@@ -493,8 +493,12 @@ const repos = [
   ['Obsidian plugin', `${OW}/obsidian-plugin`, []],
 ];
 for (const [name, dir, extra] of repos) {
-  const args = ['log', `--since=${SINCE}`, '--no-merges', '--format=%h %ad %s', '--date=short', ...extra];
-  const out = existsSync(dir) ? sh('git', args, dir) : null;
+  // What shipped is the remote's default branch, never the checkout's HEAD: keel's checkout sat on 2026-11-20 and printed
+  // 0 of keel's 25 commits since the last sweep, and Atlas's sat on a working branch and printed three commits master lacks (2026-12-01).
+  const ref = existsSync(dir) ? ['origin/main', 'origin/master'].find((r) => sh('git', ['rev-parse', '-q', '--verify', `${r}^{commit}`], dir)) : null;
+  if (!ref) { blind(`MOVED: no origin/main or origin/master to read for ${name} at ${dir}`); continue; }
+  const args = ['log', ref, `--since=${SINCE}`, '--no-merges', '--format=%h %ad %s', '--date=short', ...extra];
+  const out = sh('git', args, dir);
   if (out === null) { blind(`MOVED: could not read ${name} at ${dir}`); continue; }
   const lines = out.split('\n').filter(Boolean);
   console.log(`  ${name}: ${lines.length} commit(s)`);

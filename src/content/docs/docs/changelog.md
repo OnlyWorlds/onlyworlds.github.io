@@ -134,6 +134,16 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 <!-- atlas 1.125.39: no docs change (wording fixes on dates that take a number and two tooltips; the page's sentences still hold) -->
 <!-- atlas 1.125.40: no docs change (a very long month no longer slows the timeline; no page states it) -->
 <!-- atlas 1.125.41: no docs change (a room pressed just after a new world opens now opens; no page states it) -->
+<!-- atlas 1.125.42: no docs change (dates in the calendar a world names, names in code left as text, the standard's calendar bounds, an unreadable world.json named; the Atlas page's calendar line still holds and states no bounds) -->
+<!-- atlas 1.125.43: no docs change (a name formatted as code in the scene editor is left as text; no page states it) -->
+<!-- atlas 1.125.44: no docs change (a calendar past the bounds back in the menu, a folder in other capitals named, an older sign-in page's Cancel; no page states them) -->
+<!-- atlas 1.125.45: no docs change (an element past keel's size limits says which and what to do; the limits are keel's, on the API pages; the Atlas page states no message) -->
+<!-- atlas 1.125.46: no docs change (the Full page tab says it is a preview of this tab only; the page's Published pages section does not name Full page) -->
+<!-- atlas 1.125.47: no docs change (the size limit read by keel's name for it; no page states the message) -->
+<!-- atlas 1.125.48: no docs change (a whole-number field refuses 2.5 in the editor, the size limit named once, the calendar limit's words; no page states them) -->
+<!-- atlas 1.125.49: no docs change (an element holding 2.5 in a whole-number field is held from sync and import and named; no page states it) -->
+<!-- atlas 1.125.50: no docs change (sync leaves out a world setting of another kind, Flip says what it rounded, a waiting element's words; no page states them) -->
+<!-- atlas 1.125.51: no docs change (the timeline's dating notice speaks the chart's calendar; no page states it) -->
 <!-- obsidian-plugin 3.21.2: no docs change (eight cases where a write could be lost or overwritten are closed; the page already states the rules these fixes keep) -->
 <!-- toolkit v5.14.1: no docs change (drawn pages leave out hidden and unreadable files and the drawer's paths; no page states what a drawn page showed) -->
 <!-- toolkit v5.14.3: no docs change (the README starts from your notes and the import skill says it never edits them, which it already did not; no page says otherwise) -->
