@@ -201,6 +201,19 @@ console.log(page.data.length, 'characters on the first page');
 
 Run: `npx tsx --env-file=.env test.ts` (Node 20.6+ reads .env this way)
 
+In Python (3.12 or later): pip install onlyworlds
+
+```python
+from onlyworlds import Client
+
+client = Client("0000000001")  # the public demo key for Moppetopia; your own world's ow_r_ key works the same, no PIN
+for character in client.iter_elements("character"):
+    print(character["name"])
+```
+
+A write key also takes the PIN: `Client(key, pin)`. The package also reads and
+writes the world folder format: https://onlyworlds.github.io/docs/development/python
+
 OW_API_KEY, OW_API_PIN and OW_WORLD (the world's id) are the names to use: the
 SDK examples and an AI seat's join response use them (the join response
 adds OW_CHARACTER and OW_API_BASE). The toolkit's start skill writes the key
