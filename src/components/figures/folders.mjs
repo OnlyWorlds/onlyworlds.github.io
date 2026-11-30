@@ -15,7 +15,9 @@
 // implementation, writes it (its slugify): the name with its accents removed (NFKD, then the
 // combining marks U+0300 to U+036F dropped), lowercased, each run of anything but a-z and 0-9 one
 // hyphen, no hyphen at either end, cut to 40 characters, any hyphen left at the end removed; then
-// `--`; then the id's last 8 characters. No usable name gives `<id>.json`.
+// `--`; then the id's tail: its last 8 code points; an id of 8 or fewer is its own tail; a cut that
+// begins with `-` or holds `--` is made instead from the id with every `-` removed (schema-dist serial
+// 150). No usable name gives `<id>.json`.
 export const SLUG_CUT = 40;
 export const TAIL = 8;
 export const SEP = '--';
@@ -28,8 +30,15 @@ export const slug = (name) =>
 export function fileParts(name, id) {
   const s = slug(name);
   if (!s) return { slug: '', tail: '', file: `${id}.json` };
-  const tail = id.slice(-TAIL);
+  const tail = idTail(id);
   return { slug: s, tail, file: `${s}${SEP}${tail}.json` };
+}
+export function idTail(id) {
+  const cps = [...id];
+  if (cps.length <= TAIL) return id;
+  const cut = cps.slice(-TAIL).join('');
+  if (!cut.startsWith('-') && !cut.includes('--')) return cut;
+  return [...id.replaceAll('-', '')].slice(-TAIL).join('');
 }
 
 // Three of the example's elements, by id: a full stop and a space become one hyphen (Mr. Steinway),
@@ -79,7 +88,7 @@ export function folderExample(snap) {
     total: all.length,
     kinds: snap.kinds.length,
     expand: shown[0].kind,
-    shown: shown.map((e) => ({ ...e, idHead: e.id.slice(0, e.id.length - e.tail.length) })),
+    shown: shown.map((e) => (e.id.endsWith(e.tail) ? { ...e, idHead: e.id.slice(0, e.id.length - e.tail.length) } : fail(`the derivation ${e.id} has a tail that is not the end of its id, which the figure cannot mark`))),
   };
 }
 
@@ -90,7 +99,7 @@ export function folderWords(data, code = (s) => `\`${s}\``) {
     lead: `A world folder is plain JSON: ${code('world.json')} and one file for each element, in a folder for its element type.`,
     tree: `The example world, ${data.world.name}`,
     how: 'How a file gets its name',
-    rule: `The name with its accents removed, in lowercase ASCII, each run of other characters one hyphen and no hyphen at either end, cut to ${SLUG_CUT} characters with any hyphen left at the end removed; then ${code(SEP)}; then the id's last ${TAIL} characters. The id inside the file is the identity: rename a file and nothing breaks.`,
+    rule: `The name with its accents removed, in lowercase ASCII, each run of other characters one hyphen and no hyphen at either end, cut to ${SLUG_CUT} characters with any hyphen left at the end removed; then ${code(SEP)}; then the id's last ${TAIL} code points. The id inside the file is the identity: rename a file and nothing breaks.`,
     caption: `Generated from ${data.world.name}, the public example world in schema-dist (serial ${data.serial}, ${code(`example/${data.folder}`)}), when the docs are built: ${data.total} element files in ${data.folders.length} of the ${data.kinds} element type folders, every file named by the rule from its element's name and id. An element type with no elements has no folder.`,
     files: (n) => `${n} file${n === 1 ? '' : 's'}`,
     labels: ['name', 'id', 'file'],

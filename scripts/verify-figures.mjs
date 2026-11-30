@@ -627,13 +627,15 @@ if (!foldSnap.elements?.length) blind('contract/folder-example.json holds no ele
 const foldOutside = foldPage.replace(ff[0], '');
 const ruleP = strip(foldOutside.match(/<p>((?:(?!<\/p>)[\s\S])*?The recommended name is[\s\S]*?)<\/p>/)?.[1] ?? '');
 const cutN = Number(ruleP.match(/cut to (\d+) characters/)?.[1]);
-const tailN = Number(ruleP.match(/id(?:'|’)s last (\d+) characters/)?.[1]);
+const tailN = Number(ruleP.match(/id(?:'|’)s last (\d+) code points/)?.[1]);
 const sep = ruleP.match(/The recommended name is <slug>(\S+?)<tail>\.json\./)?.[1];
 if (!(cutN > 0 && tailN > 0 && sep)) blind(`the folders page's paragraph does not state the rule as this check reads it (cut ${cutN}, tail ${tailN}, separator ${sep}): "${ruleP}"`);
 // The second implementation: decompose the name (NFKD) and drop its combining marks (U+0300 to
 // U+036F) code point by code point, lowercase it, then walk it: letters and digits kept, a run of
 // anything else one hyphen, but only between kept characters (none at either end); cut; then every
-// hyphen left at the end off; then the separator and the id's tail.
+// hyphen left at the end off; then the separator and the id's tail: its last tailN code points, an
+// id of tailN or fewer as it stands, and a cut that begins with - or holds -- made instead from the
+// id with every - removed (the paragraph after it; schema-dist serial 150).
 const foldAccents = (s) => [...s.normalize('NFKD')].filter((ch) => { const cp = ch.codePointAt(0); return cp < 0x300 || cp > 0x36f; }).join('');
 const ruleSlug = (name) => {
   if (typeof name !== 'string') return '';
@@ -645,7 +647,14 @@ const ruleSlug = (name) => {
   while (out.endsWith('-')) out = out.substring(0, out.length - 1);
   return out;
 };
-const ruleTail = (id) => id.substring(id.length - tailN);
+const ruleTail = (id) => {
+  const cps = Array.from(id);
+  if (cps.length <= tailN) return id;
+  const cut = cps.slice(cps.length - tailN).join('');
+  if (cut[0] !== '-' && cut.indexOf('--') < 0) return cut;
+  const bare = Array.from(id.split('-').join(''));
+  return bare.slice(Math.max(0, bare.length - tailN)).join('');
+};
 const ruleFile = (name, id) => (ruleSlug(name) ? `${ruleSlug(name)}${sep}${ruleTail(id)}.json` : `${id}.json`);
 // The source: the snapshot, or the checkout when one is given (then the snapshot is held to it too).
 const exKey = (e) => `${e.kind}/${e.file} ${e.id} ${JSON.stringify(e.name)}`;
@@ -681,6 +690,19 @@ if (distDir) {
   if ([...root].sort().join() !== [...foldSnap.root].sort().join()) fails.push(`folders: the checkout's ${prefix} holds ${root.join(', ')} at its top; the snapshot ${foldSnap.root.join(', ')}`);
 } else {
   console.log('  note  folders: no schema-dist checkout given (OW_SCHEMA_DIST), so the figure is held to the snapshot only');
+}
+// The page's table of id tails: each row is the file the rule gives an element named Bob, and with
+// a checkout given, the rows are the written cases of fixtures/folder-writer/id-tail.cases.json, in order.
+const tailTable = foldOutside.match(/For an element named Bob:[\s\S]*?<table\b[\s\S]*?<\/table>/)?.[0] ?? '';
+const tailRows = [...tailTable.matchAll(/<tr>\s*<td>([\s\S]*?)<\/td>\s*<td>([\s\S]*?)<\/td>\s*<\/tr>/g)].map((m) => ({ id: strip(m[1]), file: strip(m[2]) }));
+if (!tailRows.length) blind('the folders page carries no table of id tails after "For an element named Bob:"');
+for (const r of tailRows) if (ruleFile('Bob', r.id) !== r.file) fails.push(`folders: the tail table gives ${r.file} for the id ${r.id}; the rule gives ${ruleFile('Bob', r.id)}`);
+if (distDir) {
+  const tc = join(distDir, 'fixtures', 'folder-writer', 'id-tail.cases.json');
+  if (!existsSync(tc)) blind(`OW_SCHEMA_DIST=${distDir} holds no fixtures/folder-writer/id-tail.cases.json`);
+  const want = JSON.parse(readFileSync(tc, 'utf8')).written.map((c) => `${c.id} ${c.path.split('/').pop()}`);
+  const got = tailRows.map((r) => `${r.id} ${r.file}`);
+  if (got.join('\n') !== want.join('\n')) fails.push(`folders: the tail table is not the written cases of id-tail.cases.json: the page ${got.join('; ')}; the cases ${want.join('; ')}`);
 }
 // Every one of the example's real files is the name the rule gives.
 const exCount = {};
@@ -733,7 +755,7 @@ for (const d of derivations) {
 }
 // The figure's own words: its rule line states the paragraph's numbers; its caption counts the source.
 const foldRule = strip(ff[1].match(/<p\b[^>]*class="ow-fold-rule\b[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '');
-if (!foldRule.includes(`cut to ${cutN} characters`) || !foldRule.includes(`then ${sep}; then the id's last ${tailN} characters`)) fails.push(`folders: the figure's rule line does not state the paragraph's cut ${cutN}, separator ${sep} and tail ${tailN}: "${foldRule}"`);
+if (!foldRule.includes(`cut to ${cutN} characters`) || !foldRule.includes(`then ${sep}; then the id's last ${tailN} code points`)) fails.push(`folders: the figure's rule line does not state the paragraph's cut ${cutN}, separator ${sep} and tail ${tailN}: "${foldRule}"`);
 const foldCap = strip(ff[1].match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/)?.[1] ?? '');
 const capWant = `(serial ${exSource.serial}, example/${foldSnap.folder}), when the docs are built: ${exSource.elements.length} element files in ${Object.keys(exCount).length} of the ${ELEMENT_TYPES.length} element type folders`;
 if (!foldCap.includes(capWant)) fails.push(`folders: the caption does not say "${capWant}": "${foldCap}"`);
