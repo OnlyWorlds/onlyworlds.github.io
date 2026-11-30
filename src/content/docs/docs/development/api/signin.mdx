@@ -5,7 +5,7 @@ description: How a registered tool signs a person in through onlyworlds.com and 
 
 import SigninSteps from '../../../../../components/figures/SigninSteps.astro';
 
-A tool can sign a person in through onlyworlds.com instead of asking for their email and password. The tool sends the browser to onlyworlds.com, the person signs in there (and the first time presses Continue), and the browser comes back to the tool with a code. The tool trades the code once for an `ow_a_` [account token](/docs/getting-started/keys#account-tokens). The tool never sees a password.
+A tool can sign a person in through onlyworlds.com instead of asking for their email and password. The tool sends the browser to onlyworlds.com, the person signs in there (and presses Continue: once for a tool on the list below that returns to one of its `https://` addresses, at every sign-in for any other), and the browser comes back to the tool with a code. The tool trades the code once for an `ow_a_` [account token](/docs/getting-started/keys#account-tokens). The tool never sees a password.
 
 <SigninSteps />
 
@@ -30,7 +30,7 @@ curl -s "https://www.onlyworlds.com/api/v2/auth/clients"
 | Field | Meaning |
 |:--|:--|
 | `id` | The `client_id` the tool sends |
-| `name` | The tool's name, as the Continue page and the token's name show it |
+| `name` | The tool's name, as the Continue page and the token's name show it: a token for a tool in a browser is named with the browser (Atlas on Chrome), a native app's by this name alone |
 | `redirect_uris` | The exact return addresses: a `redirect_uri` must equal one of them byte for byte, except a native app's loopback ones (below) |
 | `native` | `true` for a desktop or mobile app, `false` for every other tool |
 
@@ -41,7 +41,7 @@ The answer is sent `Cache-Control: public, max-age=60`, so a removed address sto
 - **a loopback address**, `http://127.0.0.1/<path>` or `http://[::1]/<path>`, listed with no port. The app picks its port when it runs, and a `redirect_uri` on the same host and path matches with any port from 1 to 65535. `localhost` is never accepted: a name can resolve somewhere else.
 - **a custom scheme**, matched exactly: a reverse-DNS scheme such as `com.example.app://callback`, or a known app's (`obsidian://`). `http`, `https`, `javascript`, `data` and `file` are never a custom scheme.
 
-One native app is registered: the [Obsidian plugin](/docs/tools/obsidian-plugin) (`obsidian`, shown as OnlyWorlds Builder), with `http://127.0.0.1/onlyworlds-signin` and `obsidian://onlyworlds-signin`. Since plugin 3.15.0 it signs in this way on desktop, through the loopback return; on a phone the button is hidden until the `obsidian://` return has been walked there.
+Two native apps are registered: the [Obsidian plugin](/docs/tools/obsidian-plugin) (`obsidian`, shown as OnlyWorlds Builder), with `http://127.0.0.1/onlyworlds-signin` and `obsidian://onlyworlds-signin`, and the OnlyWorlds desktop app (`onlyworlds-desktop`, shown as OnlyWorlds app, since 2026-11-30), with `http://127.0.0.1/signin/callback`. A native app is asked to press Continue at every sign-in. Since plugin 3.15.0 it signs in this way on desktop, through the loopback return; on a phone the button is hidden until the `obsidian://` return has been walked there.
 
 ## Sending the person to sign in
 
@@ -59,8 +59,8 @@ A tool that only reads may add a sixth, `scope=world:read`, for a [read-only tok
 
 What the person sees:
 
-- **Signed in, and has pressed Continue for this tool before:** nothing. A `302` sends the browser straight back to `redirect_uri?code=…&state=…`.
-- **Signed in, the first time for this tool:** one page asking whether the tool may sign in as them, with Continue and Cancel. Continue sends the code back; Cancel sends `redirect_uri?error=access_denied&state=…`.
+- **Signed in, has pressed Continue for this tool before, and the tool returns to one of its `https://` addresses on the list:** nothing. A `302` sends the browser straight back to `redirect_uri?code=…&state=…`.
+- **Signed in, any other sign-in:** the first for such a tool, and every one for a native app or a [connector that registered itself](#ai-assistants) (since 2026-11-30, when these were asked once too): one page asking whether the tool may sign in as them, with Continue and Cancel. Continue sends the code back; Cancel sends `redirect_uri?error=access_denied&state=…`.
 - **Not signed in:** the sign-in page first, then the same.
 
 A request onlyworlds.com cannot trust is never redirected. A missing or unknown `client_id`, a `redirect_uri` not on that tool's list, a `code_challenge_method` other than `S256` (`plain` or none), a `code_challenge` that is not 43 base64url characters, a `state` that is missing, empty or over 1024 characters, or a parameter named twice answers a `400` page on onlyworlds.com that says what is wrong, with no `Location` and no code. These checks come first, so a signed-in person gets the same page. Every answer from this page, the redirect included, is sent `Cache-Control: no-store` and `Referrer-Policy: same-origin`.
@@ -141,7 +141,7 @@ The authorize page's refusals are pages, not API errors: see [Sending the person
 
 ## Consent and revoking
 
-The Continue page appears once per account and tool. After that, the tool's sign-ins pass with no page until the consent ends, which happens in three ways:
+For a tool on the list that returns to one of its `https://` addresses, the Continue page appears once per account and tool, except for a tool that asks each time (below). After that, the tool's sign-ins to those addresses pass with no page until the consent ends, which happens in three ways (every other sign-in, a native app's or a self-registered connector's, shows the page each time, since 2026-11-30):
 
 - **The tool's last token revoked.** Revoking a token a tool got through Sign in with OnlyWorlds, on the account page or with `DELETE /api/v2/account/tokens/{token_id}` (the [TypeScript SDK](/docs/development/typescript)'s `revokeAccountToken`, since 4.122.0, by the `tokenId` the sign-in answered), revokes that token only (since 2026-10-25). The consent ends when the person holds no other live token from that tool's sign-ins; then its next sign-in shows the Continue page again. So a tool can replace its token, signing in again and revoking the old one, without being asked again. A tool whose registration asks for it keeps the consent through its own sign-outs, whatever its tokens: one that holds its token in memory only and revokes it when you leave, such as Little Lens, does not ask you to Continue on every visit; only Disconnect ends its consent (since 2026-10-27). The revoke a replayed code causes counts the same way.
 - **Disconnect.** The account page lists, under Tools you signed in to, every tool with a consent or a live token, with its count of live tokens and a Disconnect button. Disconnect revokes every live token the tool's sign-ins hold for the account and ends the consent, and every live world key the tool minted with those tokens (2026-10-26), kept keys included; tokens and keys minted by hand, on the site or by other tools are untouched. With an account token it is `DELETE /api/v2/account/clients/{client_id}` ([below](#disconnecting-a-tool)).
@@ -176,7 +176,7 @@ An AI assistant's connector, such as claude.ai's or ChatGPT's, signs a person in
 
 **The scope.** A connector that names the MCP server as its `resource` asks for `scope=world:read world:write` (in either order), and the sign-in page then offers the person Read and write (with their account PIN) or Read only; `world:read` alone asks to read, and `world:write` alone is refused as an unknown scope is.
 
-**Registering.** `POST /api/v2/auth/register` with `client_name`, `redirect_uris` and, if it likes, `client_uri`, as JSON and with no credential. The answer's `client_id` is random, never the name. A registered connector is a public client: no secret is issued and none is sent. It is not on [the list above](#registered-tools), and one unused for 90 days is removed. The Continue page shows the connector's own name and the host it returns the person to. Registration is rate-limited per address.
+**Registering.** `POST /api/v2/auth/register` with `client_name`, `redirect_uris` and, if it likes, `client_uri`, as JSON and with no credential. The answer's `client_id` is random, never the name. A registered connector is a public client: no secret is issued and none is sent. It is not on [the list above](#registered-tools), and one unused for 90 days is removed. The Continue page shows the connector's own name and the host it returns the person to, at every sign-in (since 2026-11-30), and the token is named by that host. Registration is rate-limited per address.
 
 **The token.** `POST /api/v2/auth/oauth/token`, form-encoded, answers in OAuth's own shape, not the API's error envelope. Two grants: `authorization_code` (`code`, `code_verifier`, `client_id`, `redirect_uri`) and `refresh_token` (`refresh_token`, `client_id`). It hands back a pair:
 
