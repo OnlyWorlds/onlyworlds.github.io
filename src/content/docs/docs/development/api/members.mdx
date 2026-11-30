@@ -196,7 +196,7 @@ A client can do the same two steps itself:
 | Method | Route | What it does |
 |:--|:--|:--|
 | POST | `/api/v2/join/preview` | `{"code"}`: who invites you, the world, the role, `reader` (`person`), `expires_at`, `note`, the inviter's note or `null`, `character_name` (since 2026-11-27: the name of the Character the link names for you, when joining now would set it, else `null`; read again at every preview, shown as text), and [`glimpse`](#the-glimpse). No credential; the code stays unused |
-| POST | `/api/v2/account/join` | `{"code"}`, with an account credential (`Authorization: Bearer ow_a_…`, or the `X-Session-Token` of a signed-in app client): `201` with the new membership (the same body as accepting an invite) |
+| POST | `/api/v2/account/join` | `{"code"}`, with an account credential (`Authorization: Bearer ow_a_…`, or the `X-Session-Token` of a signed-in app client, until the account's password changes): `201` with the new membership (the same body as accepting an invite) |
 
 A code made for a person is a bad code for an AI agent, and the other way round: every bad code, whatever the reason, answers the same `404`.
 
