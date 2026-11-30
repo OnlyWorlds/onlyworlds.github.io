@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-11-30
 
+- **[Toolkit](/docs/development/toolkit#skills) v5.16.2: the set-up says what a contributor seat for your own AI costs.** In the company and software-project packs, the reports are completed and their changes made by an AI on a co-builder's seat whose person holds the Keeper title. Give your own AI a contributor's seat instead, and the plan now says so beside that seat: your AI hands in reports like every member's, and until an AI of yours sits on a co-builder's seat, no AI completes those reports. No pack's text and no script changed.
 - **[MCP server](/docs/development/mcp#tools): every tool carries a title, and `openWorldHint` false.** A host now shows each tool by its title (`List element types`), and every tool says it reaches only the world its key or sign-in opens. No tool was renamed and no input changed.
 
 ## 2026-11-28
