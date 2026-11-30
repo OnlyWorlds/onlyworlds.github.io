@@ -83,7 +83,7 @@ Credentials travel as headers on every request, exactly as on the REST API. A cl
 
 ## Tools
 
-The tools fall into three groups by what they need. Arguments in **bold** are required; the rest are optional, with their default in brackets. Every `type` is an element type slug from `list_element_types`, such as `character`, and every `id` is a UUID. Every tool carries the three MCP hints (`readOnlyHint`, `destructiveHint`, `idempotentHint`), so a host can ask before a write without reading the name: the thirteen reads are read-only and idempotent; `create_element` and `get_image_upload_ticket` write and are not idempotent; `update_element` and `edit_links` are marked destructive and idempotent; `bulk_apply` is marked destructive and not idempotent (read live 2026-11-24).
+The tools fall into three groups by what they need. Arguments in **bold** are required; the rest are optional, with their default in brackets. Every `type` is an element type slug from `list_element_types`, such as `character`, and every `id` is a UUID. Every tool carries a title, the name a host shows a person (`List element types` for `list_element_types`), and four MCP hints: `openWorldHint` is false on every tool, since each reaches only the world its key or sign-in opens, and `readOnlyHint`, `destructiveHint` and `idempotentHint` let a host ask before a write without reading the name: the thirteen reads are read-only and idempotent; `create_element` and `get_image_upload_ticket` write and are not idempotent; `update_element` and `edit_links` are marked destructive and idempotent; `bulk_apply` is marked destructive and not idempotent (read live 2026-11-30).
 
 ### Schema: any key or a sign-in
 

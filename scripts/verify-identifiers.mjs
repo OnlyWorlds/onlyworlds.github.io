@@ -32,7 +32,7 @@ const SDK_PAGES = new Set([TS_PAGE, 'docs/development/typescript-readers.md', 'd
 // Names shaped like the SDK's that are someone else's, each with whose. A new one is added here with its reason.
 const OTHERS = {
   sessionStorage: "the browser's storage (the sign-in page keeps the verifier there)",
-  readOnlyHint: "the MCP specification's tool annotation", destructiveHint: "the MCP specification's tool annotation",
+  readOnlyHint: "the MCP specification's tool annotation", destructiveHint: "the MCP specification's tool annotation", openWorldHint: "the MCP specification's tool annotation",
   idempotentHint: "the MCP specification's tool annotation",
   toLowerCase: "JavaScript's String method (the TypeScript page says how trimAndFold's fold differs from it)",
 };

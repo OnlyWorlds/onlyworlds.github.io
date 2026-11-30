@@ -7,6 +7,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-11-30
+
+- **[MCP server](/docs/development/mcp#tools): every tool carries a title, and `openWorldHint` false.** A host now shows each tool by its title (`List element types`), and every tool says it reaches only the world its key or sign-in opens. No tool was renamed and no input changed.
+
 ## 2026-11-28
 
 - **[TypeScript](/docs/development/typescript#world-files) [4.225.0](https://www.npmjs.com/package/@onlyworlds/sdk) and [Python](/docs/development/python) [0.159.0](https://pypi.org/project/onlyworlds/): the folder writer's collision rule compares names by the folder format's fold.** Two short file names that would land on one path are compared after NFC and simple case folding, the fold the archive reader uses, where before the language's own lowercase was. A file name changes only for an id whose lowercase and fold differ (a `ς` against a `σ` in its tail): the higher id now takes its full-id name and both are written, where before they were refused. No ASCII id and no UUID changes.
