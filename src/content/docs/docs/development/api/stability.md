@@ -9,12 +9,13 @@ A tool built on the API needs to know what can change under it. This page gives 
 
 The [API document](https://www.onlyworlds.com/api/v2/openapi.json) states it under "Versions and deprecation":
 
-> The path carries the API's version: `/api/v2` is current. The old `/api/worldapi` (v1) keeps answering for the tools built on it; it is frozen, not developed. New fields and routes arrive without notice and never change what existing fields mean. A field, route or behaviour is removed only after it has been announced on the feedback page's changelog and in this document, at least six months ahead. The `X-OW-Schema-Version` header says which version of the standard shapes a reply.
+> The path carries the API's version: `/api/v2` is current. The old `/api/worldapi` (v1) keeps answering for the tools built on it; it is frozen, not developed. New fields and routes arrive without notice and never change what existing fields mean. A field, route or behaviour is removed only after it has been announced on the feedback page's changelog and in this document, at least six months ahead. Until OnlyWorlds 1.0, a change that closes a security hole may ship without that notice; it is said in the changelog the day it ships. The `X-OW-Schema-Version` header says which version of the standard shapes a reply.
 
 Read as a client:
 
 - **Additions come without notice.** A new field can appear in any answer, and a new route beside any other. Read the fields you use and pass over the rest.
 - **A removal comes with at least six months' notice.** The one change announced so far is a default that changes, and it was announced six months ahead.
+- **A security fix can come without notice, until 1.0.** The [changelog](https://www.onlyworlds.com/changelog) says so the day it ships.
 - **No end date is announced for the old API.** The [Classic API](/docs/development/api/classic) is frozen and keeps answering; a removal would get the same notice.
 
 What a client may branch on, error codes and field names but never error messages, is under [Stability](/docs/development/api-reference#stability) on the API overview.

@@ -145,7 +145,7 @@ None of these sends an `Idempotency-Key`, so a key is never stored for a replay:
 
 ## A world on the account
 
-An account token makes a world: `createAccountWorld({ name, pin, keyName, source, producer })` (since 4.66.0) answers the world and its one write key, shown once. `listAccountWorlds()` lists every world the account owns or is a member of, with its keys by name and last four, and `mintWorldKey(worldId, { scope, name })` mints a key for one: `scope` `'write'` (the default) or `'read'`, `name` as the key list shows it.
+An account token makes a world: `createAccountWorld({ name, pin, keyName, source, producer })` (since 4.66.0) answers the world and its one write key, shown once. `listAccountWorlds()` lists every world the account owns or is a member of, with its keys by name and last four (`keys` is absent on every row for the token of a client that registered itself, and optional in the type since 4.228.0), and `mintWorldKey(worldId, { scope, name })` mints a key for one: `scope` `'write'` (the default) or `'read'`, `name` as the key list shows it.
 
 `pin` is the account's PIN. A fresh account has no PIN yet, so send four digits as `pin` on the first create, and they become the account's PIN; without it, the first create answers `422` with `err.param === 'pin'`. An account that has one may send it too, and the server checks it before it makes the world: a wrong one is a `401` with `err.param === 'pin'`, and nothing is made. Left out, the world takes the account's PIN, so a tool that holds the person's PIN can always send it.
 

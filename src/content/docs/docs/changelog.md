@@ -7,6 +7,12 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-01
+
+- **[Sign in with OnlyWorlds](/docs/development/api/signin#ai-assistants): a client that registered itself reads worlds only.** Its account token, from `POST /api/v2/auth/token`, says `scope: "world:read"` and ends 720 hours after the exchange. `GET /api/v2/account/worlds` lists its worlds with no `keys` on any row. In a world it names, it reads the world, an element type's list, one element, search and metadata, and it may revoke itself; every other route answers `403` `permission_error`. A tool on the list of registered tools signs in as before.
+- **[Stability and deprecation](/docs/development/api/stability): until OnlyWorlds 1.0, a security fix can ship without the six months' notice.** The API document's policy gained that sentence, and the page quotes it. Such a change is said in the changelog the day it ships.
+- **[TypeScript](/docs/development/typescript) [4.228.0](https://www.npmjs.com/package/@onlyworlds/sdk): `OwAccountWorld.keys` is optional.** A caller that reads `keys` from a `listAccountWorlds()` row reads it as possibly absent; TypeScript says so at the next build.
+
 ## 2026-11-30
 
 - **[Account tokens](/docs/getting-started/keys#account-tokens): an app's session ends when the password changes.** An `X-Session-Token` answers on the account routes only while it matches the account's stored password: after a password change or reset it is a `401` `invalid_credentials`, and the app signs in again. An account token (`ow_a_`) is not affected.
