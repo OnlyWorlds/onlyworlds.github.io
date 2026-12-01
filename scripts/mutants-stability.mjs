@@ -45,7 +45,7 @@ const onSnap = (more, known) => checkPage(page, { ...snap, ...more }, known).fai
 const later = (date) => `${Number(date.slice(0, 4)) + 3}${date.slice(4)}`;
 
 const PAGE_MUTANTS = [
-  ['the policy reworded on the page', () => onPage((p) => swap(p, 'at least six months ahead. The', 'at least three months ahead. The')), 'word for word'],
+  ['the policy reworded on the page', () => onPage((p) => swap(p, 'at least six months ahead. Until', 'at least three months ahead. Until')), 'word for word'],
   ['a second blockquote', () => onPage((p) => swap(p, HEADING, `\n> A second quotation.\n${HEADING}`)), 'blockquotes'],
   ['the row\'s second date moved', () => onPage((p) => swap(p, ROW_OPEN, `| ${first.announced} | ${later(first.from)} |`)), 'matches no announcement'],
   ['the row removed', () => onPage((p) => swap(p, `${rowOf(p)}\n`, '')), 'has no row for'],
