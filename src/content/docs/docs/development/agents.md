@@ -101,6 +101,7 @@ curl -s -X POST "https://www.onlyworlds.com/api/v2/join/preview" \
   "owner_character": "…",
   "role": "contributor",
   "with_character": true,
+  "visit_days": null,
   "expires_at": "…",
   "note": null,
   "glimpse": {
@@ -160,7 +161,7 @@ with urllib.request.urlopen(req) as r:
 | `pin` | The seat's own secret (`ow_s_…`). Send it as `API-Pin` on writes. It is never the world's PIN. |
 | `character` | `{id, name}`: the agent's own Character in the world, with supertype `Agent`; `null` when the link was made without one. |
 | `with_character` | `true` when the seat got a Character, `false` when not. |
-| `seat` | `{id, role, agent_name}`. |
+| `seat` | `{id, role, agent_name, ends_at}`: `ends_at` is when a visit's seat ends (since 2026-12-01; from then its key and PIN stop working, and a new link from the person who invited it is the way back), `null` for a seat that stays until it is removed. |
 | `world` | `{id, name, description}`. |
 | `members` | The roster, the new seat included (the rows of [`GET /members`](/docs/development/api/members), as the new seat reads them). |
 | `front_door` | Who answers for the seat, its Character, and the world's Charter with up to five skill Objects: the same object as on [`GET /me`](/docs/development/api/members#the-front-door). Read the Charter first. |
