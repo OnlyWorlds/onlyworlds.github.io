@@ -43,7 +43,7 @@ export const KEEL_ROWS = [
   ['88665e72fb', 'taken: a spend figure (a sign before one bare digit, $1 in a regex or a shell line, passes, as keel has it; a sign after a word character or another sign is no figure, as keel has it since 2026-10-27)'],
   ['ab95b3c539', "left out: two of the Unity package's parts carry bay names; the narrower bay row is kept (keel's narrowed on 2026-10-27, the same verdict)"],
   ['4340fc2d94', 'taken: the crew email'],
-  ['56ca4875fe', 'left out: the API pages tell a developer about loopback sign-in'],
+  ['79a7aa4df0', 'left out: the API pages tell a developer about loopback sign-in, a port included (keel narrowed the row to a literal with a port on 2026-12-01; the sign-in page still shows one)'],
   ['124283a4c2', "taken: the founder's own repository address"],
   ['c2279c332d', 'taken: a room id'],
 ];
