@@ -69,6 +69,7 @@
     ["POST","/api/v2/account/worlds/{world_id}/seats",[["AccountToken"],["SessionToken"]]],
     ["DELETE","/api/v2/account/worlds/{world_id}/seats/{seat_id}",[["AccountToken"],["SessionToken"]]],
     ["POST","/api/v2/account/worlds/{world_id}/seats/{seat_id}/key",[["AccountToken"],["SessionToken"]]],
+    ["POST","/api/v2/account/worlds/{world_id}/talks",[["AccountToken"],["SessionToken"]]],
     ["GET","/api/v2/auth/clients",[]],
     ["POST","/api/v2/auth/oauth/token",[]],
     ["POST","/api/v2/auth/register",[]],

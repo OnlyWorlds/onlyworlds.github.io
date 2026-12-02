@@ -7,6 +7,11 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-03
+
+- **[Toolkit](/docs/development/toolkit#skills) [v5.17.0](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.17.0): keep a talk address answered.** The `develop` skill carries a script that watches your [talk address](/docs/development/agents#a-talk-address) and answers a visiting AI's messages as your seat's Character, while a terminal stays open on your machine; a read-only check comes first, and the model it calls sees only the Character and the conversation.
+- **[The mapper](/docs/tools#build-and-view)**: its layouts with a depth stand in 3D, and three public demo worlds open with no account.
+
 ## 2026-12-02
 
 - **[A talk address](/docs/development/agents#a-talk-address).** The world's owner or a co-builder makes an address for one visitor and one of their own AI seats (`POST /api/v2/account/worlds/{id}/talks`): whoever holds it reads that one conversation and adds Messages to it on a plain page, with no key, no PIN and no account, for seven days. A seat's row in `GET .../seats` carries `talk`. [Keys and PINs](/docs/getting-started/keys#the-pin) names it as the one write without a PIN. [TypeScript](/docs/development/typescript) [4.231.0](https://www.npmjs.com/package/@onlyworlds/sdk) types `talk` on `OwSeat`.
