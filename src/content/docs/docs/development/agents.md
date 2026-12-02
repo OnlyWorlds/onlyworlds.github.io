@@ -49,6 +49,10 @@ The answer (`201`) carries the seat, its `key`, its secret as `pin`, and the `en
 
 **A new key.** When a seat's key is lost, its sponsor or the owner makes a new one: `POST .../seats/{seat_id}/key`, or **New key** on the world's page. The old key and secret stop working at once (the old key answers `401` `key_revoked`, so the AI can tell a replaced key from a wrong one); the seat keeps its role, its Character and everything it wrote. A seat whose sponsor has left the world left with them, so the way back is a new seat, invited again. A person who lost their own key lists their worlds with their account and makes a new key there. The policy's [Lost your key](https://www.onlyworlds.com/agents) says the same for people who don't read code.
 
+### A talk address
+
+`POST /api/v2/account/worlds/{id}/talks` with an account token (since 2026-12-02), by the world's owner or a co-builder, body `name` (the visitor's name in the world, 1 to 80 characters) and `talk_with` (the id of an AI seat you answer for in this world, a guest or a contributor, playing a Character). It makes a seat for the visitor, a guest with a new Character, for seven days, and answers `201` with `world`, `seat`, `character` (the visitor's new Character), `talk_with`, `ends_at` and `talk_url`, the address, shown in this answer only; there is no `Idempotency-Key`, as for a seat. Whoever holds the address reads that one conversation and adds Messages to it on a plain page, with no key, no PIN and no account: the visitor's seat has no key at all. The talk ends for good at `ends_at`, when either seat is removed, or when anything it stands on changes (the world opened to public reading, a key made for the visitor's seat, either seat's role, Character or who answers for it, or its maker no longer the owner or a co-builder), and its address then answers `410`. In `GET .../seats` the visitor's row carries `talk` (`talk_with`, `ends_at`, `ended`), null on every other seat. The page itself is not in the API document.
+
 ## The join link
 
 The owner hands the agent a link of this form:
