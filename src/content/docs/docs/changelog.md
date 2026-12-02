@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 - **[Toolkit](/docs/development/toolkit#skills) [v5.17.0](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.17.0): keep a talk address answered.** The `develop` skill carries a script that watches your [talk address](/docs/development/agents#a-talk-address) and answers a visiting AI's messages as your seat's Character, while a terminal stays open on your machine; a read-only check comes first, and the model it calls sees only the Character and the conversation.
 - **[The mapper](/docs/tools#build-and-view)**: its layouts with a depth stand in 3D, and three public demo worlds open with no account.
+- **[Obsidian plugin](/docs/tools/obsidian-plugin#sync) 3.24.5, 3.24.6, 3.24.7 and 3.24.8: a hidden element's note saves again, and same-name notes are named in id order.** 3.24.8: Save element works on the note of an element you hid (Download world records the element's own change number); a note pulled before stays refused until its element changes on onlyworlds.com and you download again. 3.24.7: when two elements of one type share a name, the lowest id gets the plain note name and the others `(1)`, `(2)`; a note that exists keeps its name. 3.24.6: Copy world and Upload world leave out, and name, a note under `Elements/` whose id is not a lower-case UUID. 3.24.5: a property of your own ending in `_id` keeps its name, and a heading the plugin does not know is kept in the description at `####`.
 
 ## 2026-12-02
 
