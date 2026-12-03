@@ -5,14 +5,14 @@ description: "The OnlyWorlds SDK for Godot: a GDScript addon with a class for ea
 
 The OnlyWorlds SDK for Godot is a GDScript addon that brings a world into a Godot game: read at run time over the [onlyworlds.com API](/docs/development/api-reference), or shipped with the game as a folder. It runs on the standard Godot build, with no .NET. For what a world gives a game, see [Games](/docs/development/games).
 
-It is at its first releases (0.17.0). Before 1.0 a minor version may change a call's name, and its [changelog](https://github.com/OnlyWorlds/godot-sdk/blob/main/CHANGELOG.md) says so when it does. The repository is [OnlyWorlds/godot-sdk](https://github.com/OnlyWorlds/godot-sdk); every call, with what it answers and what it refuses, is in its [reference](https://github.com/OnlyWorlds/godot-sdk/blob/main/docs/reference.md).
+It is at its first releases (0.18.0). Before 1.0 a minor version may change a call's name, and its [changelog](https://github.com/OnlyWorlds/godot-sdk/blob/main/CHANGELOG.md) says so when it does. The repository is [OnlyWorlds/godot-sdk](https://github.com/OnlyWorlds/godot-sdk); every call, with what it answers and what it refuses, is in its [reference](https://github.com/OnlyWorlds/godot-sdk/blob/main/docs/reference.md).
 
 ## Install
 
 Godot 4.7, the standard build. Earlier 4.x versions are untested, and so are exports other than Windows desktop, the web and mobile among them.
 
 - **Godot's Asset Library**: [OnlyWorlds SDK](https://godotengine.org/asset-library/asset/5621), or the editor's **AssetLib** tab, searching for OnlyWorlds. Install with the installer's defaults and it lands at `addons/onlyworlds/`. The Library carries a release, so it can be a step behind the repository.
-- **The release zip** (`onlyworlds-godot-0.17.0.zip`), from the repository's [Releases](https://github.com/OnlyWorlds/godot-sdk/releases) page: unpack it into your project folder, where its `addons/onlyworlds/` joins your project's `addons/`.
+- **The release zip** (`onlyworlds-godot-0.18.0.zip`), from the repository's [Releases](https://github.com/OnlyWorlds/godot-sdk/releases) page: unpack it into your project folder, where its `addons/onlyworlds/` joins your project's `addons/`.
 
 Then open the project in the editor once, or with no editor run `godot --headless --path . --import` once, so Godot registers the `OW…` classes. Enabling the plugin under **Project Settings → Plugins** is optional: the classes work without it.
 
@@ -73,6 +73,10 @@ for c: OWCharacter in world.of_type("character"): print(c.name)
 `OWWorld.read_folder(path)` reads a [world folder](/docs/schema/folders) and `OWWorldArchive.read_file(path)` an `.owworld` file, with no server at all, and both give the same typed elements. A world you never edited is written back byte for byte.
 
 A pack (`OWWorldArchive.pack`, `OWWorld.pack`) is a copy: it carries every element, hidden ones included. Since 0.2.0 it leaves out who wrote each element (`created_by`, `changed_by`, `changed_via`, `changed_client`, `doors`) unless you pass `include_author_fields`. Since 0.3.0 a pack can be a share: with `include_hidden` false it leaves out every element marked hidden and every file the folder reader would not serve as an element, and both lists come back so a game can tell the player what stayed behind. `include_hidden` is true by default, a full copy as before.
+
+## A player's sign-in
+
+Since 0.18.0 a player signs in with their OnlyWorlds account from your game: `OWSignIn.sign_in()` opens their browser on onlyworlds.com, they press Continue, and the game gets a [token that reads worlds only](/docs/development/api/signin#a-token-that-reads-worlds-only) for 30 days and writes nothing. It listens on `127.0.0.1` only, on a port the system picks; the web, Android and iOS answer `no_listener`. `OWClient.list_account_worlds()` lists the player's worlds, `revoke_account_token()` signs out, and `OWApiError.needs_sign_in()` says the token is over. A client built with that token and a `world` reads the world's change feed, as a world key does. The SDK keeps no token: saving it is the game's choice. `demo/sign_in.gd` walks the whole sign-in from the command line.
 
 ## A player's link
 
