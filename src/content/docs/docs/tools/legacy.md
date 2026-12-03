@@ -26,7 +26,7 @@ A quick mobile web editor for elements, online or offline.
 
 A general element editor with writing, presentation and graph features.
 
-- **Status:** online, no longer developed. [onlyworlds.github.io/write-tool](https://onlyworlds.github.io/write-tool/)
+- **Status:** retired on 2026-12-03; writing lives in [Atlas](/docs/tools/atlas). Its address now holds its page: [Write Tool](/write-tool/). The source is archived at [github.com/OnlyWorlds/write-tool](https://github.com/OnlyWorlds/write-tool).
 - Writing environments for narrative and event editing.
 - Graph view of element relationships, and reverse links showing what connects to each element.
 - Showcase mode for presentation-ready views, and PDF export of elements.

@@ -36,7 +36,8 @@ const fail = [], gaps = [], notes = [];
 // Paths served by another repo's GitHub Pages site under the same host (a project site). This
 // build cannot answer for them; the live check does. The build must never write into them.
 // From `gh api orgs/OnlyWorlds/repos` (has_pages), 2026-10-08: onlyworlds.github.io and write-tool.
-const PROJECT_SITES = ['/write-tool'];
+// write-tool's site was turned off on 2026-12-03 and its address is a page of ours now: none left.
+const PROJECT_SITES = [];
 const elsewhere = (path) => PROJECT_SITES.some((p) => path === p || path.startsWith(p + '/'));
 const harness = (m) => { console.error(`CANNOT SEE: ${m}`); process.exit(2); };
 
