@@ -52,17 +52,17 @@ export default defineConfig({
       description: 'Documentation for OnlyWorlds: the open schema for world data, its API, SDKs and AI tools.',
       logo: { src: './src/assets/owmark.svg', alt: 'OnlyWorlds' },
       favicon: '/assets/images/favicon.ico',
-      customCss: ['./src/styles/ow.css'],
+      // Lato from the site itself, 400 and 700 with their italics (ow.css holds the icon face).
+      customCss: [
+        '@fontsource/lato/400.css',
+        '@fontsource/lato/400-italic.css',
+        '@fontsource/lato/700.css',
+        '@fontsource/lato/700-italic.css',
+        './src/styles/ow.css',
+      ],
       // The footer gains one line that names llms.txt, so a page read alone points at the site's index.
       components: { Footer: './src/components/Footer.astro' },
       expressiveCode: { plugins: [pluginRun()] },
-      head: [
-        { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
-        { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: true } },
-        { tag: 'link', attrs: { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap' } },
-        // the old pages' inline icons (<span class="material-symbols-outlined">) need the icon font
-        { tag: 'link', attrs: { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block' } },
-      ],
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/OnlyWorlds' },
         { icon: 'discord', label: 'Discord', href: 'https://discord.gg/twCjqvVBwb' }, // from docs/contact.md
