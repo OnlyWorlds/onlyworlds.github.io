@@ -28,6 +28,10 @@ import { rolesMarkdown } from '../src/components/figures/roles.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CONTENT = join(ROOT, 'src', 'content', 'docs');
 const DIST = join(ROOT, 'dist');
+// The docs' address, astro.config.mjs's `site`: the canonical, og:url and sitemap rules below match
+// it. scripts/verify-urls.mjs holds the built pages to the same address, so a `site` that moves
+// without this line fails the gate.
+const SITE_RE = 'https://docs\\.onlyworlds\\.com';
 
 if (!existsSync(DIST)) { console.error('postbuild: no dist/ (run astro build first)'); process.exit(2); }
 
@@ -75,16 +79,16 @@ if (movedDirs.length) {
   const enc = movedDirs.map((d) => esc(encodeURIComponent('/' + d))).join('|');
   rules.push([new RegExp(`(${enc})\\.html(?=%20|&|"|')`, 'g'), count((_, d) => `${d}${encodeURIComponent('/')}`)]);
   // canonical and og:url carry the absolute form; the sitemap lists section pages without the slash
-  rules.push([new RegExp(`(https://onlyworlds\\.github\\.io/)(${dirs})\\.html(?=["'#?])`, 'g'), count((_, h, d) => `${h}${d}/`)]);
-  rules.push([new RegExp(`(<loc>https://onlyworlds\\.github\\.io/)(${dirs})(?=</loc>)`, 'g'), count((_, h, d) => `${h}${d}/`)]);
+  rules.push([new RegExp(`(${SITE_RE}/)(${dirs})\\.html(?=["'#?])`, 'g'), count((_, h, d) => `${h}${d}/`)]);
+  rules.push([new RegExp(`(<loc>${SITE_RE}/)(${dirs})(?=</loc>)`, 'g'), count((_, h, d) => `${h}${d}/`)]);
 }
 // A page's canonical and og:url take the sitemap's bare form (/x, not /x.html), so every page has
 // one address across the sitemap, llms.txt and its own head. Runs after the
 // moved-page rule above, which has already turned those into /<dir>/.
 // (index.html first: the home page's canonical is /, not /index)
-rules.push([/((?:<link rel="canonical" href|<meta property="og:url" content)="https:\/\/onlyworlds\.github\.io\/(?:[^"]*\/)?)index\.html"/g, count((_, a) => `${a}"`)]);
-rules.push([/(<link rel="canonical" href="https:\/\/onlyworlds\.github\.io\/[^"]*?)\.html"/g, count((_, a) => `${a}"`)]);
-rules.push([/(<meta property="og:url" content="https:\/\/onlyworlds\.github\.io\/[^"]*?)\.html"/g, count((_, a) => `${a}"`)]);
+rules.push([new RegExp(`((?:<link rel="canonical" href|<meta property="og:url" content)="${SITE_RE}/(?:[^"]*/)?)index\\.html"`, 'g'), count((_, a) => `${a}"`)]);
+rules.push([new RegExp(`(<link rel="canonical" href="${SITE_RE}/[^"]*?)\\.html"`, 'g'), count((_, a) => `${a}"`)]);
+rules.push([new RegExp(`(<meta property="og:url" content="${SITE_RE}/[^"]*?)\\.html"`, 'g'), count((_, a) => `${a}"`)]);
 for (const file of walk(DIST)) {
   if (!file.endsWith('.html') && !/sitemap.*\.xml$/.test(file)) continue;
   const html = readFileSync(file, 'utf8');
@@ -216,4 +220,24 @@ if (!html404.includes('data-ow-slash')) {
   if (next === html404) { console.error('postbuild: 404.html has no </head> for the trailing-slash script'); process.exit(1); }
   writeFileSync(page404, next);
 }
-console.log(`postbuild: ${moved} folder page(s) moved to <dir>/index.html; ${rewrites} link(s) to them rewritten to <dir>/; ${alternates} page(s) name their Markdown twin; ${figureTexts} figure(s) written into their twin as text; ${codeBreaks} code line break(s) kept in the text; ${dirIndexes} directory index(es) copied; 404.html sends a trailing slash on`);
+// starlight-llms-txt opens llms-full.txt, llms-small.txt and each _llms-txt/<set>.txt with a line
+// <SYSTEM>…</SYSTEM> (its generator.ts). Agent harnesses read a SYSTEM tag in fetched text as an
+// injection attempt, so that first line becomes the plain sentence inside it, with a full stop. A
+// .txt in dist/ that still holds <SYSTEM> afterwards (a new file, a moved line) fails the build.
+let systemLines = 0;
+for (const file of walk(DIST)) {
+  if (!file.endsWith('.txt')) continue;
+  const text = readFileSync(file, 'utf8');
+  const next = text.replace(/^<SYSTEM>([^\n]*?)<\/SYSTEM>/, (_, s) => {
+    systemLines++;
+    const t = s.trim();
+    return /[.!?]$/.test(t) ? t : `${t}.`;
+  });
+  if (next !== text) writeFileSync(file, next);
+}
+const stillSystem = walk(DIST).filter((f) => f.endsWith('.txt') && readFileSync(f, 'utf8').includes('<SYSTEM>'));
+if (stillSystem.length) {
+  console.error(`postbuild: ${stillSystem.map((f) => relative(DIST, f).replace(/\\/g, '/')).join(', ')} still hold(s) <SYSTEM>, which an agent reads as an injection attempt: write it as plain text`);
+  process.exit(1);
+}
+console.log(`postbuild: ${moved} folder page(s) moved to <dir>/index.html; ${rewrites} link(s) to them rewritten to <dir>/; ${alternates} page(s) name their Markdown twin; ${figureTexts} figure(s) written into their twin as text; ${codeBreaks} code line break(s) kept in the text; ${dirIndexes} directory index(es) copied; 404.html sends a trailing slash on; ${systemLines} llms text(s) open with a plain sentence, not a SYSTEM tag`);

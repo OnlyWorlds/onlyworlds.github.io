@@ -31,6 +31,15 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const DIST = resolvePath(ROOT, arg('--dist', 'dist'));
 const CONTRACT = resolvePath(ROOT, arg('--contract', join('contract', 'urls.tsv')));
 
+// The docs' address: what every page must call itself (canonical, og:url, the sitemap, robots.txt).
+// Typed here, never read from astro.config.mjs, so a wrong `site` there fails this gate. A link to
+// the old address is still a link to one of our pages (GitHub redirects it here once the address is set),
+// so links to either host resolve against dist/.
+const HOST = 'docs.onlyworlds.com';
+const OLD_HOST = 'onlyworlds.github.io';
+const OWN = new Set([HOST, OLD_HOST]);
+const OWN_URL = '(?:https://(?:docs\\.onlyworlds\\.com|onlyworlds\\.github\\.io))';
+
 const fail = [], gaps = [], notes = [];
 
 // Paths served by another repo's GitHub Pages site under the same host (a project site). This
@@ -117,16 +126,16 @@ for (const f of walk(DIST)) {
   if (!f.endsWith('.html')) continue;
   const html = readFileSync(f, 'utf8');
   if (stubTarget(html)) continue; // a redirect stub's target is checked as its own row
-  const base = new URL(pageUrl(f), 'https://onlyworlds.github.io');
+  const base = new URL(pageUrl(f), `https://${HOST}`);
   for (const m of html.matchAll(/<a\s[^>]*?href=["']([^"']+)["']/gi)) {
     const raw = m[1].replace(/&amp;/g, '&');
     if (/^(mailto:|tel:|javascript:|data:)/i.test(raw)) continue;
     let u;
     try { u = new URL(raw, base); } catch { gaps.push(`unparseable href "${raw}" on ${pageUrl(f)}`); continue; }
-    if (u.host !== 'onlyworlds.github.io') {
+    if (!OWN.has(u.host)) {
       // "Open in Claude/ChatGPT" links carry our page's URL inside ?q=: the AI fetches it, so it must answer.
       const q = u.searchParams.get('q') || '';
-      for (const inner of q.matchAll(/https:\/\/onlyworlds\.github\.io(\/[^\s"'<>]*)/g)) {
+      for (const inner of q.matchAll(new RegExp(`${OWN_URL}(/[^\\s"'<>]*)`, 'g'))) {
         const p = inner[1].replace(/[.,;:)]+$/, '');
         hrefs++;
         if (follow(p).status !== 200 && !brokenLinks.has(p)) brokenLinks.set(p, `${pageUrl(f)} (inside a ${u.host} link)`);
@@ -153,7 +162,7 @@ for (const f of walk(DIST)) {
 // Search engines and agents take these as the page's address, so a 301 or 404 here misdirects them.
 const direct = (abs, where) => {
   const u = new URL(abs);
-  if (u.host !== 'onlyworlds.github.io') { fail.push(`${where} names another host: ${abs}`); return; }
+  if (u.host !== HOST) { fail.push(`${where} names another host than ${HOST}: ${abs}`); return; }
   const r = resolve(u.pathname);
   if (r.status !== 200) fail.push(`${where} is ${abs}, which answers ${r.status}${r.location ? ` (to ${r.location})` : ''}, not 200`);
 };
@@ -184,10 +193,10 @@ for (const f of walk(DIST)) {
   }
 }
 
-// The llms files are what agents read first: every onlyworlds.github.io URL in them must answer,
+// The llms files are what agents read first: every URL of ours in them (either host) must answer,
 // and each page's <link rel="alternate" type="text/markdown"> must point at a twin that exists.
 for (const lf of walk(DIST).filter((f) => /(llms[^/\\]*|_llms-txt[/\\][^/\\]+)\.txt$/.test(f))) {
-  for (const m of readFileSync(lf, 'utf8').matchAll(/https:\/\/onlyworlds\.github\.io(\/[^\s)\]"'<>]*)/g)) {
+  for (const m of readFileSync(lf, 'utf8').matchAll(new RegExp(`${OWN_URL}(/[^\\s)\\]"'<>]*)`, 'g'))) {
     if (elsewhere(m[1].split('#')[0])) continue;
     selfUrls++;
     const r = follow(m[1].split('#')[0]);
@@ -278,7 +287,7 @@ else {
 // nothing said so (24 pages, 9 of them linked from other repos, found 2026-10-28). The class is
 // decided as the list was built: load-bearing when another repo's tracked file links it.
 {
-  const norm = (u) => u.replace(/^https:\/\/onlyworlds\.github\.io/, '').split('#')[0].replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  const norm = (u) => u.replace(new RegExp(`^${OWN_URL}`), '').split('#')[0].replace(/\.html$/, '').replace(/\/$/, '') || '/';
   const listed = new Set(rows.map((l) => norm(l.split('\t')[0])));
   if (!sitemapUrls.size) gaps.push('the sitemap listed no page, so pages without a contract row were not looked for');
   for (const u of sitemapUrls) {

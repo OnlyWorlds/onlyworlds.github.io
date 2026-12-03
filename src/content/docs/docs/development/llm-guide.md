@@ -5,7 +5,7 @@ description: A single text file that teaches a chat assistant OnlyWorlds, so it 
 
 The LLM guide is one plain-text file, written for AI assistants, that teaches the OnlyWorlds standard, the API and the TypeScript SDK. Paste it into a chat and the assistant can help you plan and build your own tool on OnlyWorlds.
 
-**The file**: [https://onlyworlds.github.io/assets/ow_llm_guide.txt](https://onlyworlds.github.io/assets/ow_llm_guide.txt)
+**The file**: [https://docs.onlyworlds.com/assets/ow_llm_guide.txt](https://docs.onlyworlds.com/assets/ow_llm_guide.txt)
 
 The guide is for people building their own tools. Someone who wants to build a world can go straight to [Atlas](/docs/tools/atlas), and someone working in Claude Code is better served by the [toolkit](/docs/development/toolkit), which the guide itself points to.
 

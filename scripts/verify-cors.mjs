@@ -209,7 +209,10 @@ try { for (const r of snap.origin_regexes) formOf(r); } catch (e) { blind(`contr
 
 // ---- the live server against the snapshot -------------------------------------------------------
 if (args.has('--live')) {
-  const exact = 'https://onlyworlds.github.io';   // the docs' own origin
+  // A sample from keel's exact list: the docs' address before docs.onlyworlds.com, which keel lists by name
+  // (the new address is allowed through the https://*.onlyworlds.com regex). Only an Origin header is sent;
+  // nothing here fetches the docs site.
+  const exact = 'https://onlyworlds.github.io';
   if (!snap.origins.includes(exact)) blind(`${exact} is no longer an exact origin in contract/cors.json; pick another sample`);
   const viaRegex = snap.origin_regexes.map(formOf).find((f) => f.startsWith('https://*.') && f.split('*').length === 2)?.replace('*', 'docs-check');
   if (!viaRegex) blind('contract/cors.json has no https://*.<host> regex to sample');

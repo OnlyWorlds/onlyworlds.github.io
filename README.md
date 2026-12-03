@@ -1,6 +1,6 @@
 # OnlyWorlds docs
 
-The source of [onlyworlds.github.io](https://onlyworlds.github.io): the OnlyWorlds schema, API, SDKs and AI tools. Built with [Starlight](https://starlight.astro.build) and deployed to GitHub Pages by `.github/workflows/pages.yml`.
+The source of [docs.onlyworlds.com](https://docs.onlyworlds.com): the OnlyWorlds schema, API, SDKs and AI tools. Its old address, `onlyworlds.github.io`, redirects there. Built with [Starlight](https://starlight.astro.build) and deployed to GitHub Pages by `.github/workflows/pages.yml`.
 
 The Jekyll site this replaced is kept whole on the `jekyll` branch and the `jekyll-final` tag.
 
@@ -74,7 +74,7 @@ A curl sample on a `.md` page can carry a Run button: pressed, it sends the samp
 
 The method, the path (from `/api/v2/`, query included), then any header the sample sends as `Name:value` with no space, then the JSON body when there is one. Postbuild drops the line from the page's Markdown twin, and the llms texts leave the button, panel and line out.
 
-- **Which key it sends.** A read whose sample sends a demo key (`0000000000` to `0000000009`) names that key in its marker (`API-Key:0000000001`) and runs with it on the world it names, with no PIN; its button reads "with the demo key". A demo key is read-only, so only a `GET` may name one. Every other Run goes to the [practice world](https://onlyworlds.github.io/docs/getting-started/keys#the-practice-world) with its key, and its PIN on a write only (never on a `GET`); the button reads "on the practice world". The practice key, PIN and reset hour are read from `contract/practice.json` at build time, never typed into a page or a script.
+- **Which key it sends.** A read whose sample sends a demo key (`0000000000` to `0000000009`) names that key in its marker (`API-Key:0000000001`) and runs with it on the world it names, with no PIN; its button reads "with the demo key". A demo key is read-only, so only a `GET` may name one. Every other Run goes to the [practice world](https://docs.onlyworlds.com/docs/getting-started/keys#the-practice-world) with its key, and its PIN on a write only (never on a `GET`); the button reads "on the practice world". The practice key, PIN and reset hour are read from `contract/practice.json` at build time, never typed into a page or a script.
 - **Only a sample that runs as written gets a marker.** No placeholder (`{id}`, `<id>`, `…`, `$VAR`) in its URL, body or headers, and one curl request in the block. A sample that names an id stays without one: don't invent an id, and don't change a page's text to make a sample runnable.
 - **But an id an earlier Run on the page made.** A marker may name one as `{made:<type>}`, in its path or as a whole string in its body, where the sample shows `<type-id>`:
 

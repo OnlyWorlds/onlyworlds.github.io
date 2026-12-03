@@ -212,7 +212,7 @@ for character in client.iter_elements("character"):
 ```
 
 A write key also takes the PIN: `Client(key, pin)`. The package also reads and
-writes the world folder format: https://onlyworlds.github.io/docs/development/python
+writes the world folder format: https://docs.onlyworlds.com/docs/development/python
 
 OW_API_KEY, OW_API_PIN and OW_WORLD (the world's id) are the names to use: the
 SDK examples and an AI seat's join response use them (the join response
@@ -350,7 +350,7 @@ SDK throws OwApiError. The common ones:
   address without one); wait the Retry-After time. Every reply carries
   RateLimit-Remaining
 Decide what to do from code, never from type. Every code:
-onlyworlds.github.io/api/errors
+docs.onlyworlds.com/api/errors
 
 UI HELPERS
 ----------
@@ -402,8 +402,8 @@ The standard (schema): github.com/OnlyWorlds/OnlyWorlds
 Schema for tool builders (YAML, decoder, rulings): github.com/OnlyWorlds/schema-dist
 Toolkit (Claude Code plugin): github.com/OnlyWorlds/toolkit
 MCP server: https://www.onlyworlds.com/mcp (streamable HTTP; schema tools need
-  no key; setup: onlyworlds.github.io/docs/development/mcp)
-Tools: onlyworlds.github.io/docs/tools
+  no key; setup: docs.onlyworlds.com/docs/development/mcp)
+Tools: docs.onlyworlds.com/docs/tools
 Community: discord.gg/twCjqvVBwb
 
 ============================================================

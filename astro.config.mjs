@@ -1,4 +1,4 @@
-// The OnlyWorlds docs (onlyworlds.github.io), built with Starlight.
+// The OnlyWorlds docs (docs.onlyworlds.com; onlyworlds.github.io redirects there), built with Starlight.
 //
 // URL law: every path in contract/urls.tsv marked load-bearing serves its real
 // content, 200, on this host. So pages keep their old paths and the sidebar carries the new
@@ -25,7 +25,7 @@ const oldUrls = Object.fromEntries(
 );
 
 export default defineConfig({
-  site: 'https://onlyworlds.github.io',
+  site: 'https://docs.onlyworlds.com',
   build: { format: 'file' },
   trailingSlash: 'ignore',
   // Pages folded into others. Each is a 'page' row in contract/urls.tsv (nothing outside links it),
@@ -208,20 +208,20 @@ export default defineConfig({
             '- TypeScript or JavaScript: `npm install @onlyworlds/sdk`',
             '- Python: `pip install onlyworlds`',
             '- Plain HTTP: the API base is `https://www.onlyworlds.com/api/v2/`; the demo key `0000000001` reads the example world Moppetopia with no PIN and no account',
-            '- No account at all: a world is also a folder of JSON files on your own disk ([world folders](https://onlyworlds.github.io/docs/schema/folders.md))',
+            '- No account at all: a world is also a folder of JSON files on your own disk ([world folders](https://docs.onlyworlds.com/docs/schema/folders.md))',
             '',
             'Start with these pages (Markdown copies):',
             '',
-            '- [Your first hour](https://onlyworlds.github.io/docs/getting-started/first-hour.md): read a world, write to the practice world, read back and delete, in TypeScript, Python or curl, with no account',
-            '- [Getting started](https://onlyworlds.github.io/docs/getting-started.md): what OnlyWorlds is and a first call',
-            '- [Keys and PINs](https://onlyworlds.github.io/docs/getting-started/keys.md): which key and PIN a request needs',
-            '- [API overview](https://onlyworlds.github.io/docs/development/api-reference.md): base URL, headers, the error envelope',
-            '- [Reading](https://onlyworlds.github.io/docs/development/api/reads.md) · [Link fields](https://onlyworlds.github.io/docs/development/api/links.md) · [Writes and bulk](https://onlyworlds.github.io/docs/development/api/writes.md) · [Changes](https://onlyworlds.github.io/docs/development/api/changes.md)',
-            '- [Errors](https://onlyworlds.github.io/api/errors.md): every error code; each `doc_url` points here',
-            '- Clients: [TypeScript SDK](https://onlyworlds.github.io/docs/development/typescript.md) · [Python package](https://onlyworlds.github.io/docs/development/python.md) · [MCP server](https://onlyworlds.github.io/docs/development/mcp.md) · [all packages](https://onlyworlds.github.io/docs/development/packages.md) · [list your tool](https://onlyworlds.github.io/docs/development/list-your-tool.md)',
-            '- [Schema](https://onlyworlds.github.io/docs/schema.md) and [fields](https://onlyworlds.github.io/docs/schema/fields.md); one page per element type, its path `docs/schema/element_categories/<type>.md` with the type in lower case, such as [Character](https://onlyworlds.github.io/docs/schema/element_categories/character.md)',
-            '- [AI seats](https://onlyworlds.github.io/docs/development/agents.md): the key and secret of a seat, the join link, what to send on every request, in-world messages',
-            '- [The LLM guide](https://onlyworlds.github.io/assets/ow_llm_guide.txt): the whole standard in one text file',
+            '- [Your first hour](https://docs.onlyworlds.com/docs/getting-started/first-hour.md): read a world, write to the practice world, read back and delete, in TypeScript, Python or curl, with no account',
+            '- [Getting started](https://docs.onlyworlds.com/docs/getting-started.md): what OnlyWorlds is and a first call',
+            '- [Keys and PINs](https://docs.onlyworlds.com/docs/getting-started/keys.md): which key and PIN a request needs',
+            '- [API overview](https://docs.onlyworlds.com/docs/development/api-reference.md): base URL, headers, the error envelope',
+            '- [Reading](https://docs.onlyworlds.com/docs/development/api/reads.md) · [Link fields](https://docs.onlyworlds.com/docs/development/api/links.md) · [Writes and bulk](https://docs.onlyworlds.com/docs/development/api/writes.md) · [Changes](https://docs.onlyworlds.com/docs/development/api/changes.md)',
+            '- [Errors](https://docs.onlyworlds.com/api/errors.md): every error code; each `doc_url` points here',
+            '- Clients: [TypeScript SDK](https://docs.onlyworlds.com/docs/development/typescript.md) · [Python package](https://docs.onlyworlds.com/docs/development/python.md) · [MCP server](https://docs.onlyworlds.com/docs/development/mcp.md) · [all packages](https://docs.onlyworlds.com/docs/development/packages.md) · [list your tool](https://docs.onlyworlds.com/docs/development/list-your-tool.md)',
+            '- [Schema](https://docs.onlyworlds.com/docs/schema.md) and [fields](https://docs.onlyworlds.com/docs/schema/fields.md); one page per element type, its path `docs/schema/element_categories/<type>.md` with the type in lower case, such as [Character](https://docs.onlyworlds.com/docs/schema/element_categories/character.md)',
+            '- [AI seats](https://docs.onlyworlds.com/docs/development/agents.md): the key and secret of a seat, the join link, what to send on every request, in-world messages',
+            '- [The LLM guide](https://docs.onlyworlds.com/assets/ow_llm_guide.txt): the whole standard in one text file',
             '- [Agent policy](https://www.onlyworlds.com/agents) (Markdown with `Accept: text/markdown`): what an agent may do in a world, what is asked of it and what the platform keeps',
             '- [OpenAPI document](https://www.onlyworlds.com/api/v2/openapi.json): the API, machine-readable',
           ].join('\n'),

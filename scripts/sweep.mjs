@@ -75,6 +75,10 @@ const pages = walk(join(ROOT, 'src', 'content')).filter((f) => /\.mdx?$/.test(f)
 // The LLM guide is no page (it is served as it stands from public/), but an agent reads it first: checks 4 and 5 read it too.
 const GUIDE = join(ROOT, 'public', 'assets', 'ow_llm_guide.txt');
 const read = [...pages, GUIDE];
+// The docs' address, and the one before it, which GitHub redirects to it once the address is set in the Pages settings.
+const DOCS_HOST = 'docs.onlyworlds.com';
+const OLD_DOCS_HOST = 'onlyworlds.github.io';
+const OWN_DOCS = /^https:\/\/(docs\.onlyworlds\.com|onlyworlds\.github\.io)\//;
 const rel = (f) => (f === GUIDE ? 'public/assets/ow_llm_guide.txt' : relative(join(ROOT, 'src', 'content', 'docs'), f).replace(/\\/g, '/'));
 const sh = (cmd, args, cwd) => {
   try { return execFileSync(cmd, args, { cwd, encoding: 'utf8', timeout: 60000, stdio: ['ignore', 'pipe', 'ignore'], shell: cmd === 'npm' }).trim(); }
@@ -370,17 +374,18 @@ if (!flag('--no-links')) {
     const text = readFileSync(f, 'utf8');
     const found = [...text.matchAll(/https?:\/\/[^\s)<>"'`\]]+/g)].map((m) => m[0]);
     // The guide writes its links bare (onlyworlds.com/develop): read those as https, the site's own host as www, and its links into
-    // these docs too, which no other check reads in a file the build does not render.
+    // these docs too (either host, bare or not), which no other check reads in a file the build does not render.
     if (f === GUIDE) {
       for (const m of text.matchAll(/(?<![\w./@:*-])((?:[a-z0-9-]+\.)+(?:com|io|gg|org|dev|app|net)(?:\/[^\s)<>"'`\]]*)?)/g)) {
         const bare = m[1].replace(/[.,;:]+$/, '');
         const u = 'https://' + bare.replace(/^onlyworlds\.com(?=\/|$)/, 'www.onlyworlds.com');
-        if (/^https:\/\/onlyworlds\.github\.io\//.test(u) && !urls.has(u)) urls.set(u, rel(f));
+        if (OWN_DOCS.test(u) && !urls.has(u)) urls.set(u, rel(f));
         else found.push(u);
       }
     }
     for (const m of found) {
       const u = m.replace(/[.,;:]+$/, '');
+      if (f === GUIDE && OWN_DOCS.test(u)) { if (!urls.has(u)) urls.set(u, rel(f)); continue; }
       // API addresses need a key or a method (401, 405 by design): the routes check covers them; so does a wildcard or a placeholder.
       // The image edge's bare root is a prefix in the text (a key follows it), and the edge serves no root page: 404 by design.
       // A join link, the sign-in handoff's pages and the account's pages answer 400 or 404 without their code, parameters or session (by design;
@@ -388,7 +393,7 @@ if (!flag('--no-links')) {
       if (u === 'https://media.onlyworlds.com/') continue;
       // The same for the public page's root: an element's address follows it (`/w/<world>/character/<id>`), and `/w/` alone is the 404 page.
       if (u === 'https://www.onlyworlds.com/w/') continue;
-      if (!/^https?:\/\/(localhost|127\.|example\.|onlyworlds\.github\.io|upload\.onlyworlds\.com)/.test(u)
+      if (!/^https?:\/\/(localhost|127\.|example\.|docs\.onlyworlds\.com|onlyworlds\.github\.io|upload\.onlyworlds\.com)/.test(u)
         && !/^https:\/\/www\.onlyworlds\.com\/(api\/|mcp|join\/|signin\/|account\/)/.test(u) && !/^https:\/\/atlas\.onlyworlds\.com\/signin\//.test(u) && !/[*{[]/.test(u) && !urls.has(u)) urls.set(u, rel(f));
     }
   }
@@ -399,11 +404,26 @@ if (!flag('--no-links')) {
   const worker = async () => {
     while (i < list.length) {
       const [u, f] = list[i++];
+      const ask = async (url) => {
+        let r = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(15000) });
+        if (r.status >= 400 && r.status !== 404) r = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(15000) });
+        return r;
+      };
+      let why = null;
       try {
-        let r = await fetch(u, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(15000) });
-        if (r.status >= 400 && r.status !== 404) r = await fetch(u, { redirect: 'follow', signal: AbortSignal.timeout(15000) });
-        if (r.status >= 400 && !ALLOW.has(r.status)) failures.push(`${u} (${r.status}) in ${f}`);
-      } catch (e) { failures.push(`${u} (${e.cause?.code ?? e.name}) in ${f}`); }
+        const r = await ask(u);
+        if (r.status >= 400 && !ALLOW.has(r.status)) why = String(r.status);
+      } catch (e) { why = e.cause?.code ?? e.name; }
+      // Until the docs' address is set in the repository's Pages settings, docs.onlyworlds.com does not serve and the old host
+      // does; after it, the old host redirects there. The same path on the old host, redirects followed, answers in both states.
+      if (why && u.startsWith(`https://${DOCS_HOST}/`)) {
+        const old = `https://${OLD_DOCS_HOST}/` + u.slice(`https://${DOCS_HOST}/`.length);
+        try {
+          const r = await ask(old);
+          if (r.status < 400) { note(`${u} did not answer (${why}); the same path on ${OLD_DOCS_HOST} did (${r.url})`); why = null; }
+        } catch { /* keep the first answer */ }
+      }
+      if (why) failures.push(`${u} (${why}) in ${f}`);
     }
   };
   await Promise.all(Array.from({ length: 6 }, worker));

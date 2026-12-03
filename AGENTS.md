@@ -2,7 +2,7 @@
 
 ## What this repository is
 
-The source of the OnlyWorlds documentation site, https://onlyworlds.github.io, built with Astro Starlight. A push to `main` builds the site and deploys it to GitHub Pages through `.github/workflows/pages.yml`, so a merge is a release. The pages are Markdown in `src/content/docs/`; how the parts fit is in `README.md`.
+The source of the OnlyWorlds documentation site, https://docs.onlyworlds.com (the old address, https://onlyworlds.github.io, redirects there), built with Astro Starlight. A push to `main` builds the site and deploys it to GitHub Pages through `.github/workflows/pages.yml`, so a merge is a release. The pages are Markdown in `src/content/docs/`; how the parts fit is in `README.md`.
 
 ## Set up and run the gates
 
