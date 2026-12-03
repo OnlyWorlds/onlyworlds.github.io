@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-03
 
+- **[TypeScript SDK](/docs/development/typescript) [4.231.1](https://www.npmjs.com/package/@onlyworlds/sdk): `OwDraught` types `recent_cursor`, `recent_more` and a roster row's `name` as optional.** The [draught](/docs/development/api/draught) sends the first two only when `recent` is among the components served, and a roster row's `name` only for an AI or player seat; the draught page now says so of the first two. The package also names the docs at `docs.onlyworlds.com`.
 - **[Toolkit](/docs/development/toolkit#skills) [v5.16.8](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.16.8): the set-up reads which world the write key opens before it uploads.** When the key opens another world, it sends nothing and names that world.
 - **[Toolkit](/docs/development/toolkit#skills) [v5.16.7](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.16.7): when the set-up makes the empty world with your account token, its write key goes into the `.env`**, never into the chat; you fill in only the PIN.
 - **[Toolkit](/docs/development/toolkit#skills) [v5.16.6](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.16.6): the set-up's check refuses a field the element's type does not have** (a Construct given a Narrative's `story`), naming the row, the field and the type that has it, before anything is written.
