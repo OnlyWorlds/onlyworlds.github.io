@@ -255,7 +255,7 @@
   "own_proposal": {
     "type": "permission_error",
     "status": 403,
-    "summary": "A keeper tried to accept their own proposal: another keeper (the world's owner or a co-builder) decides it."
+    "summary": "A keeper tried to accept or decline their own proposal: another keeper (the world's owner or a co-builder) decides it."
   },
   "storage_full": {
     "type": "permission_error",
