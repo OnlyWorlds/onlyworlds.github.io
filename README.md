@@ -15,6 +15,8 @@ node scripts/serve.mjs   # dist/ on http://localhost:4321/, resolved the way Git
 
 Pages are Markdown in `src/content/docs/`, at the URL they are served from. The sidebar (in `astro.config.mjs`) is independent of the folders.
 
+Every built page has a Markdown twin (`/x.md` beside `/x`, named in the page's `<head>`), the copy `llms.txt` and agents read. `scripts/verify-twins.mjs`, in `npm run verify`, holds it on `dist/`: a redirect stub needs none, a copy served at a second path is held by its canonical page's twin, and a page without one is named in the script with its reason (today the 404 page). `scripts/mutants-twins.mjs` watches it fail. Not watched: a real page that turned into a redirect stub would be skipped as one.
+
 **Deploys.** `pages.yml` runs on every push to `main` and whenever schema-dist publishes (its publish step runs `gh workflow run pages.yml -R OnlyWorlds/onlyworlds.github.io`). A 4-hourly schedule is only a fallback: GitHub runs scheduled workflows late or not at all. Nothing uploads unless `npm run verify` passes. Push and manual deploys are tagged `docs-live-<date>-<run>`; to roll back, run the workflow on an earlier tag. An outside check watches the live site and notices if the workflow is disabled (GitHub does that after 60 days without activity) or the site falls behind schema-dist.
 
 Run `npm run verify` before you push: a workflow file that doesn't parse never runs, and GitHub shows no failed check, only none.
