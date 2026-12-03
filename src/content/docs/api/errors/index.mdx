@@ -103,7 +103,7 @@ Each code belongs to one family, its `type`, and a family's codes do not share o
 | [`view_as_owner_only`](#view_as_owner_only) | `permission_error` | `403` | A member key sent `as` (view as): reading as another reader is the owner's, from a key with no member. |
 | [`guest_not_supported`](#guest_not_supported) | `permission_error` | `403` | A guest key called a route guests cannot use yet, or wrote a note (Narrative) without a Character of its own in the world. |
 | [`proposed_only`](#proposed_only) | `permission_error` | `403` | The world takes an AI seat's writes as proposals (its owner's setting), and this act has no proposal form: a seat deleting an element it did not create, or accepting or declining a proposal. Propose instead, or ask a keeper. Also, on any world, a member accepting or declining a new element whose mark names it: a keeper settles it. |
-| [`own_proposal`](#own_proposal) | `permission_error` | `403` | A keeper tried to accept their own proposal: another keeper (the world's owner or a co-builder) decides it. |
+| [`own_proposal`](#own_proposal) | `permission_error` | `403` | A keeper tried to accept or decline their own proposal: another keeper (the world's owner or a co-builder) decides it. |
 | [`storage_full`](#storage_full) | `permission_error` | `403` | The account the upload counts against has used all of its image storage. |
 | [`files_full`](#files_full) | `permission_error` | `403` | The world's files have no room for this one (250 MB a world); the message gives the world's use, its cap and the file's size. Remove a file, or ask the owner. |
 | [`not_found`](#not_found) | `not_found` | `404` | The element or route does not exist in this world. |
@@ -239,9 +239,9 @@ An accept of a [proposal](/docs/development/api/proposals) found that a field th
 
 **Type** `permission_error` · **Status** `403`
 
-A keeper tried to accept their own proposal. A proposal is accepted by someone other than its proposer: the owner or a co-builder who did not make it.
+A keeper tried to accept or decline their own proposal. A proposal is decided by someone other than its proposer: the owner or a co-builder who did not make it. An owner's own proposal waits for a co-builder.
 
-- **How to fix:** another keeper accepts it, or the proposer writes the change directly with their own write key.
+- **How to fix:** another keeper decides it, or the proposer withdraws it (`DELETE /api/v2/{type}/{id}/proposals/{pid}`) and writes the change directly with their own write key.
 
 ### not_proposed
 

@@ -53,9 +53,9 @@ A world's Charter (every Law that carries `x_charter_of`) and the Objects its te
 
 With it on, for an [AI seat](/docs/development/api/members#ai-seats)'s key only:
 
-- `PATCH`, `PUT` and a [link edit](/docs/development/api/links) on an existing element answer `202 {"proposal": {...}}` instead of writing. `If-Match` is checked first: a stale one is still `412`. The proposal's evidence is the seat's client name, or else its door.
+- `PATCH`, `PUT` and a [link edit](/docs/development/api/links) on an existing element answer `202 {"proposal": {...}}` instead of writing. A `PATCH` or a link edit checks `If-Match` first: a stale one is still `412`. A `PUT` reads no `If-Match`, held or not. The proposal's evidence is the seat's client name, or else its door.
 - A `/bulk` item answers a slot `{"status": 202, "id": ..., "proposal": {...}}`.
-- The MCP's `update_element`, `edit_links` and `bulk_apply` answer `{"proposed": true, "proposal": {...}}`.
+- The MCP's `update_element` and `edit_links` answer `{"proposed": true, "proposal": {...}}`; `bulk_apply` answers as `/bulk` does, each held item a `202` slot.
 - A new element is created and carries `x_review_proposed` (`{by, evidence, expires}`, the [review profile](/docs/schema/profiles#review)'s mark), and waits in the queue as a `new_element` row. A keeper settles it with `POST /api/v2/{type}/{id}/review` `{"decision": "accept" | "decline", "reason": "..."}` (the owner or a co-builder, with the PIN): `accept` clears the mark, one keeper write, `200` `{"element": ...}`; `decline` deletes the element, `200` `{"deleted": id}`, the reason answered back and kept nowhere. An element with no mark is `422` [`not_proposed`](/api/errors/#not_proposed); the member the mark names gets `403` `proposed_only`. No MCP tool settles a mark.
 - A seat deletes only what it created; deleting anything else, and a seat's accept or decline, answer `403 proposed_only`.
 
