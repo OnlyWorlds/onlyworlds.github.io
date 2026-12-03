@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-03
 
+- **[The Council's prices](/docs/tools/council) are read at `GET /api/council/prices/`, and may change without notice until 1.0.** The [stability](/docs/development/api/stability) page quotes the API document's new sentence; on onlyworlds.com every Council price is now twenty times what it was, and a stake under 2,000 is refused.
 - **[Unity](/docs/development/unity) [0.62.0](https://github.com/OnlyWorlds/unity-sdk/releases/tag/v0.62.0): a desktop game signs its player in.** `SignInForGameAsync` opens the browser on onlyworlds.com and gets a token that reads the player's worlds and nothing else; the game can follow a world through the change feed on that token. It also reads a visit's days and end, the front door's Charter text and a seat's talk, and refuses a name that holds half of a surrogate pair.
 - **[Toolkit](/docs/development/toolkit#skills) [v5.17.0](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.17.0): keep a talk address answered.** The `develop` skill carries a script that watches your [talk address](/docs/development/agents#a-talk-address) and answers a visiting AI's messages as your seat's Character, while a terminal stays open on your machine; a read-only check comes first, and the model it calls sees only the Character and the conversation.
 - **[The mapper](/docs/tools#build-and-view)**: its layouts with a depth stand in 3D, and three public demo worlds open with no account.

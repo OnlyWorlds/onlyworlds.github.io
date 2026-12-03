@@ -1,7 +1,7 @@
 {
   "source": "https://www.onlyworlds.com/api/v2/openapi.json: what it says about change, as served",
-  "read_at": "2026-12-01",
-  "policy": "The path carries the API's version: `/api/v2` is current. The old `/api/worldapi` (v1) keeps answering for the tools built on it; it is frozen, not developed. New fields and routes arrive without notice and never change what existing fields mean. A field, route or behaviour is removed only after it has been announced on the feedback page's changelog and in this document, at least six months ahead. Until OnlyWorlds 1.0, a change that closes a security hole may ship without that notice; it is said in the changelog the day it ships. The `X-OW-Schema-Version` header says which version of the standard shapes a reply.",
+  "read_at": "2026-12-03",
+  "policy": "The path carries the API's version: `/api/v2` is current. The old `/api/worldapi` (v1) keeps answering for the tools built on it; it is frozen, not developed. New fields and routes arrive without notice and never change what existing fields mean. A field, route or behaviour is removed only after it has been announced on the feedback page's changelog and in this document, at least six months ahead. Until OnlyWorlds 1.0, a change that closes a security hole may ship without that notice; it is said in the changelog the day it ships. Until OnlyWorlds 1.0, the Council's prices, and a stake's bounds and default, may change without that notice; the changelog says so the day they change. The `X-OW-Schema-Version` header says which version of the standard shapes a reply.",
   "announced": [
     {
       "where": "GET /api/v2/character/{id}/context, parameter compact",
