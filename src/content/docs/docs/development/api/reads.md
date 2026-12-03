@@ -50,7 +50,7 @@ Besides its element type's fields (see [the schema](/docs/schema/)), every eleme
 <!-- shape: Character partial -->
 | Field | Meaning |
 |:--|:--|
-| `type` | The element's type slug, as the first key, so a body identifies itself |
+| `type` | The element's type slug, as the first key, so a body identifies itself; not in a `?fields=` read (below) |
 | `id` | The element's UUID |
 | `created_at`, `updated_at` | Server timestamps; `updated_at` is always present |
 | `change_seq` | The world's change sequence at this element's last write |
@@ -139,7 +139,7 @@ Elements whose name matches come first, then the rest, each by element type and 
 Both work on lists and on single elements.
 
 - **`?expand=location,friends`** replaces those links' ids with stub objects, one level deep: `{id, name, supertype, subtype, image_url}`. A field that is not a link is a `422`.
-- **`?fields=id,name,description`** returns only the named keys. A name the element type does not have is one `422` for the whole list, `param` `fields`. Since 2026-11-17 it names every unknown name where it named the first: the message lists them, and the error carries `unknown_fields` (each unknown name once, in the order sent), `types_with_field` (for each one another element type has, those types) and `allowed_fields` (the names this type takes), so the list can be corrected in one try. A name under an extension namespace (`atlas_*`, `shadow_*`, `x_*`) is never unknown.
+- **`?fields=id,name,description`** returns only the named keys, so no `type`: the endpoint names the type, and `type` is not a name the list takes. A name the element type does not have is one `422` for the whole list, `param` `fields`. Since 2026-11-17 it names every unknown name where it named the first: the message lists them, and the error carries `unknown_fields` (each unknown name once, in the order sent), `types_with_field` (for each one another element type has, those types) and `allowed_fields` (the names this type takes), so the list can be corrected in one try. A name under an extension namespace (`atlas_*`, `shadow_*`, `x_*`) is never unknown.
 
 ```bash
 curl -s "https://www.onlyworlds.com/api/v2/character/{id}?expand=location,institutions" -H "API-Key: {key}"
