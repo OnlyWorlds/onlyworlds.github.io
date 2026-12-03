@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-03
 
+- **[An image upload ticket needs a write key and PIN on the MCP server](/docs/development/mcp#images-a-write-key-and-pin).** A signed-in session no longer lists `get_image_upload_ticket`, and a call by its name answers that a ticket is given only to a session holding a world's write key and PIN; such a session sets a picture by giving `update_element` the address of one already online, as `image_url`.
 - **[TypeScript SDK](/docs/development/typescript) [4.231.1](https://www.npmjs.com/package/@onlyworlds/sdk): `OwDraught` types `recent_cursor`, `recent_more` and a roster row's `name` as optional.** The [draught](/docs/development/api/draught) sends the first two only when `recent` is among the components served, and a roster row's `name` only for an AI or player seat; the draught page now says so of the first two. The package also names the docs at `docs.onlyworlds.com`.
 - **[Toolkit](/docs/development/toolkit#skills) [v5.16.8](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.16.8): the set-up reads which world the write key opens before it uploads.** When the key opens another world, it sends nothing and names that world.
 - **[Toolkit](/docs/development/toolkit#skills) [v5.16.7](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.16.7): when the set-up makes the empty world with your account token, its write key goes into the `.env`**, never into the chat; you fill in only the PIN.
