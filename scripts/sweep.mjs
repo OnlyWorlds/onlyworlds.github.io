@@ -2,7 +2,7 @@
 /**
  * sweep.mjs: what has moved under the docs since the last sweep, and what in them is already stale?
  *
- * Run:  node scripts/sweep.mjs [--no-links] [--no-deck] [--since YYYY-MM-DD]
+ * Run:  node scripts/sweep.mjs [--no-links] [--no-deck] [--since YYYY-MM-DD] [--old-host-sample N]
  *
  * The docs state facts owned elsewhere (the API, the SDKs, the schema, the tools). The gates catch
  * what they can name: URLs (verify-urls), error codes (gen_errors), the element tables (the build), the MCP page's tables (verify-mcp), the CORS page's origins and headers (verify-cors), the toolkit's skills (verify-toolkit), the API pages' JSON examples and field tables (verify-shapes), the pages' limit numbers (verify-limits), the stability page's policy paragraph and announced changes (verify-stability), the API document's description of each element type (verify-groups), the LLM guide's codes, SDK names, types, key kinds, routes and list parameters (verify-guide), schema-dist's fixture counts on the pages (verify-sd-counts), the TypeScript names the pages give against the pinned SDK (verify-identifiers).
@@ -23,7 +23,8 @@
  *            newest release's skills and agents; the shapes snapshot against the API document's
  *            schemas and routes the examples and tables name; the limits snapshot against the API document's
  *            x-ow-limits; the schema-dist counts snapshot against its newest serial; the routes in the
- *            API reference against keel's OpenAPI; every external link; words the docs must not use;
+ *            API reference against keel's OpenAPI; every external link; the old address's redirect of every
+ *            contract path to the same path on docs.onlyworlds.com; words the docs must not use;
  *            every release since the last sweep (the packages, the Unity SDK, the plugin, the toolkit,
  *            schema-dist's serials) against the changelog.
  *   MOVED    what changed in the sources since the last sweep (SWEEP.md's "Last swept"): commit
@@ -430,6 +431,59 @@ if (!flag('--no-links')) {
   if (failures.length) { for (const x of failures) bad(`link: ${x}`); }
   else pass(`${list.length} external links answer`);
 } else note('external links skipped (--no-links)');
+
+// ---- 5b: the old address answers every contract path with one redirect to the same path on the new host --------------
+// The docs moved from onlyworlds.github.io to docs.onlyworlds.com on 2026-12-03, and the old address stays printed where no
+// commit reaches it (published packages, logged error links, other people's pages): each path must answer 301 (or 308) with
+// Location exactly https://docs.onlyworlds.com<path>. GitHub Pages does this for a site with a custom domain, but does not
+// document it, so it is read here, redirects not followed (check 5 follows them, so it cannot see this). The paths: every
+// row of contract/urls.tsv but the template rows, its fragment dropped, and every old address of contract/old-urls.tsv,
+// once each, one request at a time with a pause between. --old-host-sample N reads N of them spread evenly over the list
+// (0 skips the step). --no-links reads 12: the likely breaks (the domain unset, the repository renamed, GitHub's redirect
+// changed) show on any path, and a quick sweep should still see them.
+{
+  const rows = (file) => readFileSync(join(ROOT, 'contract', file), 'utf8').split(/\r?\n/)
+    .filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split('\t'));
+  const paths = [...new Set([
+    ...rows('urls.tsv').filter(([, , status]) => (status ?? '').trim() !== 'template').map(([u]) => u.replace(/#.*$/, '')),
+    ...rows('old-urls.tsv').map(([old]) => old),
+  ])].filter((p) => p.startsWith('/'));
+  const asked = arg('--old-host-sample', flag('--no-links') ? '12' : null);
+  if (asked !== null && !/^\d+$/.test(asked)) blind(`old address: --old-host-sample wants a whole number, not "${asked}": not checked`);
+  else if (asked === '0') note('old address skipped (--old-host-sample 0)');
+  else {
+    const n = asked === null ? paths.length : Math.min(paths.length, Number(asked));
+    const pick = n === paths.length ? paths : Array.from({ length: n }, (_, i) => paths[Math.floor((i * paths.length) / n)]);
+    const what = `${pick.length}${pick.length < paths.length ? ` of ${paths.length}` : ''} paths`;
+    const findings = [];
+    const unread = [];
+    const moved = { 301: 0, 308: 0 };
+    const t0 = Date.now();
+    for (const [k, p] of pick.entries()) {
+      if (k) await new Promise((r) => setTimeout(r, 250));
+      const from = new URL(`https://${OLD_DOCS_HOST}${p}`);
+      const want = `https://${DOCS_HOST}${from.pathname}${from.search}`;
+      let r;
+      try {
+        r = await fetch(from, { redirect: 'manual', headers: { 'User-Agent': 'onlyworlds-docs sweep' }, signal: AbortSignal.timeout(15000) });
+        await r.body?.cancel();
+      } catch (e) { unread.push(`${p} (${e.cause?.code ?? e.name})`); continue; }
+      // GitHub turning us away: stop asking, and every path not yet read is unseen
+      if (r.status === 429) { unread.push(`${p} (429)`, ...pick.slice(k + 1).map((q) => `${q} (not asked after a 429)`)); break; }
+      if (r.status >= 500) { unread.push(`${p} (${r.status})`); continue; }
+      const loc = r.headers.get('location');
+      if ((r.status === 301 || r.status === 308) && loc === want) moved[r.status]++;
+      else findings.push(`${from.href} answered ${r.status}, Location ${loc ?? 'none'}; the promise is 301 to ${want}`);
+    }
+    const secs = Math.round((Date.now() - t0) / 1000);
+    const why = 'the old address no longer redirects as promised: act on it today, and tell the owner of the hosting';
+    if (findings.length || unread.length) note(`old address: ${what} read in ${secs}s: ${moved[301] + moved[308]} redirect as promised, ${findings.length} do not, ${unread.length} could not be read`);
+    for (const f of findings.slice(0, 20)) bad(`old address: ${f} (${why})`);
+    if (findings.length > 20) bad(`old address: ${findings.length - 20} more paths do not redirect as promised (${why})`);
+    if (unread.length) blind(`old address: ${unread.length} of ${what} could not be read (${unread.slice(0, 5).join(', ')}${unread.length > 5 ? ', ...' : ''}): not checked`);
+    if (!findings.length && !unread.length) pass(`old address: ${what} on ${OLD_DOCS_HOST} each answer one redirect to the same path on ${DOCS_HOST} (${moved[301]} 301, ${moved[308]} 308; ${pick.length} requests, ${secs}s)`);
+  }
+}
 
 // ---- 6: every release since the last sweep has its changelog line ---------------------------------------
 // A tag ships without a commit the MOVED list makes stand out (Unity 0.21.0 and 0.23.0 were missed that way,
