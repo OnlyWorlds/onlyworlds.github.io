@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@astrojs/starlight": "0.42.5",
+    "@fontsource/lato": "5.3.0",
+    "@fontsource/material-symbols-outlined": "5.3.9",
     "astro": "7.4.7",
     "starlight-links-validator": "0.26.0",
     "starlight-llms-txt": "0.12.0",
