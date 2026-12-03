@@ -14,7 +14,7 @@ Every error from the current API (`/api/v2/`, including `/bulk` and `/changes`) 
     "code": "invalid_link",
     "message": "friends references Character '0123…' which does not exist.",
     "param": "friends",
-    "doc_url": "https://onlyworlds.github.io/api/errors/#invalid_link"
+    "doc_url": "https://docs.onlyworlds.com/api/errors/#invalid_link"
   }
 }
 ```
@@ -590,7 +590,7 @@ A read of one element (`GET /api/v2/{type}/{id}`) named an element this world he
 
 {/* shape: GET /api/v2/marker/{id} 410 */}
 ```json
-{ "error": { "type": "not_found", "code": "gone", "message": "marker '…' was deleted from this world.", "param": null, "doc_url": "https://onlyworlds.github.io/api/errors/#gone" },
+{ "error": { "type": "not_found", "code": "gone", "message": "marker '…' was deleted from this world.", "param": null, "doc_url": "https://docs.onlyworlds.com/api/errors/#gone" },
   "change_seq": 3, "deleted_at": "2026-10-08T16:43:38.278435+00:00" }
 ```
 
@@ -735,7 +735,7 @@ Image or file upload is not configured on the server right now: `POST /api/v2/me
         "code": "invalid_link",
         "message": "location references Location '…' which does not exist in this world or among the batch's surviving items.",
         "param": "location",
-        "doc_url": "https://onlyworlds.github.io/api/errors/#invalid_link"
+        "doc_url": "https://docs.onlyworlds.com/api/errors/#invalid_link"
       } }
   ]
 }

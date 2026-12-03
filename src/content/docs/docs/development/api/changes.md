@@ -118,7 +118,7 @@ Sharing is [forward-only](/docs/development/api/members#sharing-a-world): what a
 ```json
 { "error": { "type": "invalid_request", "code": "resync_required",
     "message": "Your view of this world changed (reason view). Pull the feed again from the start (since=0); drop what you hold that the new walk does not name.",
-    "param": "since", "doc_url": "https://onlyworlds.github.io/api/errors/#resync_required", "reason": "view" } }
+    "param": "since", "doc_url": "https://docs.onlyworlds.com/api/errors/#resync_required", "reason": "view" } }
 ```
 
 | `reason` | What moved since your cursor | What your copy holds that the new walk does not name |

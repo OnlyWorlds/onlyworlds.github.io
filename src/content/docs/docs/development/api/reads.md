@@ -93,7 +93,7 @@ Besides these filters, a list takes the parameters `limit`, `cursor`, `expand`, 
 ```json
 { "error": { "type": "invalid_request", "code": "invalid_request",
   "message": "Unknown filter 'foo'. Filters: name, name__icontains, supertype, subtype, ids, created_by, birthplace, location.",
-  "param": "foo", "doc_url": "https://onlyworlds.github.io/api/errors/#invalid_request" } }
+  "param": "foo", "doc_url": "https://docs.onlyworlds.com/api/errors/#invalid_request" } }
 ```
 
 The [TypeScript SDK](/docs/development/typescript) sends these under `filter`: `client.list('character', { filter: { name__icontains: 'consul' } })`. An empty value under `filter` is sent as `key=` (since 4.108.1; until then it was dropped and the list came back whole). A filter written at the top level of the parameters instead, or any key `list` does not know, is a `TypeError` before anything is sent (since 4.51.0; until then the key was dropped without a word and the list came back whole).
