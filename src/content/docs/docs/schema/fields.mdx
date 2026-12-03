@@ -29,7 +29,7 @@ The API adds these to every element it returns. They are platform bookkeeping, n
 
 | Field | Description |
 | :--- | :--- |
-| `type` | The element's type, as a lowercase slug (`character`), first key in every full body (a `?fields=` read carries only the names it asked, and `type` is not one it takes) |
+| `type` | The element's type, as a lowercase slug (`character`), first key in every full body (a `?fields=` read carries only the names it asked, `type` among them when named) |
 | `created_at`, `updated_at` | Timestamps |
 | `change_seq` | The world's change sequence at the element's last write |
 | `created_by` | The world membership that created the element, or null when the world's owner did |
