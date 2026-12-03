@@ -120,11 +120,18 @@ Every write tool takes an optional `world`. Signed in, it names the world to wri
 | `update_element` | **`type`**, **`id`**, **`fields`**: only the fields to change, `if_match` (the element's `change_seq` as you read it, a whole number: a stale one is refused `412` `precondition_failed`, `param` `if_match`, with the live element as `current`, and nothing is written; left out, the update is unconditional), `world` | The updated element; on a world that takes an AI seat's writes as [proposals](/docs/development/api/proposals#the-switch), a seat's update answers `{proposed, proposal}` and changes nothing until a keeper accepts it. A server-side read-merge: fields you leave out stay intact, `""` clears a text field, and a multi-link field you pass replaces that field's whole array (`[]` clears it). |
 | `edit_links` | **`type`**, **`id`**, **`field`**: one multi-link field, `add` (UUIDs to link), `remove` (UUIDs to unlink), `if_match` (as for `update_element`), `world` | `{type, id, field, values}`, `values` being the field's whole array after the edit. The field's other links stay untouched. A seat's edit on a world that takes its writes as proposals answers `{proposed, proposal}`. |
 | `bulk_apply` | **`items`**: up to 1000 entries of `{"type": <slug>, "element": <payload>}`, `atomic` (false), `create_only` (false), `world` | `{errors, items}`, one outcome per item. An `element` with an `id` creates that element if absent and replaces it whole if present: every field and extension the item leaves out is cleared, so a change to some fields goes through `update_element`. One without an `id` creates, and may carry `hidden: true` as `create_element` takes it; items can link to each other. With `atomic` true, any failure rolls the whole batch back. With `create_only` true, an item with an `id` is only ever created: an id the world already holds fails that item with `id_conflict` and replaces nothing. A seat's item on an existing element, on a world that takes its writes as proposals, is `{status: 202, id, proposal}`. |
-| `get_image_upload_ticket` | `world` | A single-use ticket for one image upload: `{ticket, upload_url, max_bytes, exp}`. The image never passes through the tool: the agent uploads the bytes itself to `upload_url` with the ticket, then calls `update_element` with the returned `url` as `image_url`. See [Images](/docs/development/api/images). |
 
 :::note
 There is no delete tool, by design. The MCP server creates and edits; deletion stays in the REST API and the portal, so an assistant cannot remove elements on its own. `bulk_apply` never removes an element either.
 :::
+
+### Images: a write key and PIN
+
+A ticket is given only to a session that holds a world's write key and PIN (since 2026-12-03). A [signed-in](#sign-in-from-an-ai-assistant) session does not list the tool, and a call by its name answers with one sentence, "No upload ticket in a signed-in session: a ticket is given to a session that holds a world's write key and PIN. To put a picture on an element here, give the address of a picture that is already online: update_element sets it as image_url."
+
+| Tool | Arguments | Returns |
+|:--|:--|:--|
+| `get_image_upload_ticket` | `world` | A single-use ticket for one image upload: `{ticket, upload_url, max_bytes, exp}`. The image never passes through the tool: the agent uploads the bytes itself to `upload_url` with the ticket, then calls `update_element` with the returned `url` as `image_url`. See [Images](/docs/development/api/images). |
 
 ## Resources
 
