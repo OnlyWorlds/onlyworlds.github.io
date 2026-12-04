@@ -33,6 +33,8 @@ The skills CLI copies the skills into your project, for any agent that reads a s
 npx skills add OnlyWorlds/toolkit
 ```
 
+An assistant that can fetch pages but cannot install anything starts at one address, [METHODS.md](https://raw.githubusercontent.com/OnlyWorlds/toolkit/main/METHODS.md): each job in a person's words, with its page and whether following it takes files only, a shell with Python, or a key (since 5.18.0). The reports, the drawings, most moves and the set-up need a shell, and the page says which.
+
 Or point the assistant at the knowledge files, in this order. A world is a folder of JSON files first; the API is the optional hosted case.
 
 1. [principles.md](https://raw.githubusercontent.com/OnlyWorlds/toolkit/main/knowledge/principles.md): the shared rules every skill follows

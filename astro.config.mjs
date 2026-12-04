@@ -202,7 +202,21 @@ export default defineConfig({
           // Every docs page also has a Markdown copy at its own path plus .md.
           // The lines a builder types come first: an assistant that reads only this file, or only its top,
           // can then name the packages and the API's base (scripts/verify-first-lines.mjs holds them).
+          // Above them, one line per goal, so a reader who is not building software finds a thread too
+          // (a writer, a table, a team, an AI by what it can do), each to one Markdown page.
           details: [
+            'Find the thread for the person and what their AI can do (Markdown copies):',
+            '',
+            '- Write and keep a world: [Atlas](https://docs.onlyworlds.com/docs/tools/atlas.md), where a world is a folder of JSON files on your drive or in your browser',
+            '- Carry a world on a phone and let a friend read it as their Character: [Lantern](https://docs.onlyworlds.com/docs/tools/lantern.md)',
+            '- Share one world with a team, each person with their own AI: [A team world](https://docs.onlyworlds.com/docs/getting-started/team-world.md)',
+            '- Build a tool or an app on a world: [Your first hour](https://docs.onlyworlds.com/docs/getting-started/first-hour.md)',
+            '- Build a game on a world: [Games](https://docs.onlyworlds.com/docs/development/games.md)',
+            '- An AI that calls tools, with the world on onlyworlds.com: [the MCP server](https://docs.onlyworlds.com/docs/development/mcp.md), nothing to install',
+            '- An AI that writes files and runs commands, with the world as a folder: [the toolkit](https://docs.onlyworlds.com/docs/development/toolkit.md)',
+            '- An AI that can fetch pages but not install the toolkit: [the toolkit\'s methods](https://raw.githubusercontent.com/OnlyWorlds/toolkit/main/METHODS.md), each job with its page and what following it needs',
+            '- What OnlyWorlds is: [Getting started](https://docs.onlyworlds.com/docs/getting-started.md)',
+            '',
             'What a builder types first:',
             '',
             '- TypeScript or JavaScript: `npm install @onlyworlds/sdk`',

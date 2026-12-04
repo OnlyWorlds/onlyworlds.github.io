@@ -240,4 +240,26 @@ if (stillSystem.length) {
   console.error(`postbuild: ${stillSystem.map((f) => relative(DIST, f).replace(/\\/g, '/')).join(', ')} still hold(s) <SYSTEM>, which an agent reads as an injection attempt: write it as plain text`);
   process.exit(1);
 }
+// llms.txt lists the documentation sets, and an agent that fetches the sensible-sounding one can get
+// megabytes that its fetch tool then cuts without saying where (2.06 MB complete, 1.42 MB abridged on
+// 2026-12-03). Each set's size goes beside its link, read from the built file, so it is never stale.
+// A set line whose file is not in dist/, or a llms.txt with no set line at all, fails the build.
+const llmsPath = join(DIST, 'llms.txt');
+const llms = readFileSync(llmsPath, 'utf8');
+const setsAt = llms.indexOf('\n## Documentation Sets\n');
+if (setsAt < 0) { console.error('postbuild: llms.txt has no "## Documentation Sets" section to size'); process.exit(1); }
+const sizeOf = (bytes) => (bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
+let sized = 0;
+const missingSets = [];
+// A size already there (postbuild run twice on one build) is replaced, never doubled.
+const setsPart = llms.slice(setsAt).replace(/^(- \[[^\]]+\]\(https:\/\/docs\.onlyworlds\.com\/([^)\s]+\.txt)\))(?: \([0-9.]+ [KM]B\))?/gm, (line, link, path) => {
+  const file = join(DIST, path);
+  if (!existsSync(file)) { missingSets.push(path); return line; }
+  sized++;
+  return `${link} (${sizeOf(statSync(file).size)})`;
+});
+if (missingSets.length) { console.error(`postbuild: llms.txt lists set(s) not in the build: ${missingSets.join(', ')}`); process.exit(1); }
+if (!sized) { console.error('postbuild: llms.txt\'s Documentation Sets held no set line to size'); process.exit(1); }
+writeFileSync(llmsPath, llms.slice(0, setsAt) + setsPart);
+console.log(`postbuild: ${sized} documentation set(s) in llms.txt carry their size`);
 console.log(`postbuild: ${moved} folder page(s) moved to <dir>/index.html; ${rewrites} link(s) to them rewritten to <dir>/; ${alternates} page(s) name their Markdown twin; ${figureTexts} figure(s) written into their twin as text; ${codeBreaks} code line break(s) kept in the text; ${dirIndexes} directory index(es) copied; 404.html sends a trailing slash on; ${systemLines} llms text(s) open with a plain sentence, not a SYSTEM tag`);
