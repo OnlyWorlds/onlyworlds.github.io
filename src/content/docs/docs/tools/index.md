@@ -16,6 +16,12 @@ These tools all read and write the same world format, so a world can move betwee
 | [Obsidian plugin](/docs/tools/obsidian-plugin) | Each element is a markdown note in your Obsidian vault, syncable with online worlds. | [GitHub](https://github.com/OnlyWorlds/obsidian-plugin) |
 | [onlyworlds.com](/docs/tools/onlyworlds-com) | Accounts, world hosting, keys and the API. | [onlyworlds.com](https://www.onlyworlds.com) |
 
+## Work together
+
+| Tool | What it does | Where |
+|---|---|---|
+| Parlor | A chat room inside your world: you and the people you invite talk beside it, and every line is kept in the world as its own element. Needs a free account, and a world of your own or an invite to someone else's. | [parlor.onlyworlds.com](https://parlor.onlyworlds.com) |
+
 ## Learn and govern
 
 | Tool | What it does | Where |
