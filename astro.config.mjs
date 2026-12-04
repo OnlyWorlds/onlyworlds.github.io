@@ -205,7 +205,7 @@ export default defineConfig({
           // Above them, one line per goal, so a reader who is not building software finds a thread too
           // (a writer, a table, a team, an AI by what it can do), each to one Markdown page.
           details: [
-            'Find the thread for the person and what their AI can do (Markdown copies):',
+            'Start by goal (Markdown pages):',
             '',
             '- Write and keep a world: [Atlas](https://docs.onlyworlds.com/docs/tools/atlas.md), where a world is a folder of JSON files on your drive or in your browser',
             '- Carry a world on a phone and let a friend read it as their Character: [Lantern](https://docs.onlyworlds.com/docs/tools/lantern.md)',
