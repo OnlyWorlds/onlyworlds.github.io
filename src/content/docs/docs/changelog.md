@@ -7,6 +7,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-04
+
+- **[A connector that registered itself is called a tool on the sign-in page](/docs/development/api/signin#ai-assistants).** The page reads "A tool wants to sign in as you" and gives the host it will return you to, or says the tool is on your device; it no longer heads the page with that host. `POST /api/v2/auth/register` refuses a `client_name` holding a text-direction control (`422`, `param` `client_name`).
+
 ## 2026-12-03
 
 - **[A connector that registered itself is named by the host it returns to](/docs/development/api/signin#ai-assistants).** The sign-in page for a read request now reads "claude.ai wants to sign in as you", as the write page already did, never the name the connector chose. `POST /api/v2/auth/register` takes an `https://` return address only on a host name, and a refused address is answered with its own reason.
