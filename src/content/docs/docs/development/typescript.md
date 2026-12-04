@@ -340,7 +340,7 @@ const page = await client.list('character', { limit: 50 });
 const found = await client.search('harbour');
 ```
 
-A world file is a source too: `folderFetch(readWorldFile(bytes).files)`. In a browser or a desktop shell, build the same list of `{path, data}` from whatever opened the folder.
+`entriesFromDirectory` reads `world.json`, `elements/` and the legacy `spatial/`. A folder holding one of them only in another case (`Elements/`) is collected as written, and the source then answers that the folder is not read, naming the name the format wants, as it does for a world file (since 4.231.2). A world file is a source too: `folderFetch(readWorldFile(bytes).files)`. In a browser or a desktop shell, build the same list of `{path, data}` from whatever opened the folder.
 
 It answers `getWorld` (the world file's fields, with the element counts worked out from the files), the lists with onlyworlds.com's filters, `limit`, `cursor`, `fields` and `expand` (and the same refusal for a filter it does not know), one element, `search`, and the health read, each as onlyworlds.com would answer it for the same world. The reader of a folder is its owner: hidden elements are served with their mark, the counts are the owner's, and `created_by=owner` means a file that names no maker.
 
@@ -480,7 +480,7 @@ The package also ships `SCHEMA.md` (every field and its meaning, generated) and 
 
 ## Reference
 
-Generated from the types of `@onlyworlds/sdk` 4.231.1, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
+Generated from the types of `@onlyworlds/sdk` 4.231.2, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
 
 ### Client options
 
@@ -576,7 +576,7 @@ Generated from the types of `@onlyworlds/sdk` 4.231.1, the version these docs pi
 
 ### Deprecated names
 
-Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 22 in 4.231.1. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
+Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 22 in 4.231.2. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
 
 | Name | Deprecated since | Leaves in | What its comment says |
 |---|---|---|---|
