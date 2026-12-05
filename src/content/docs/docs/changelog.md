@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-05
 
+- **[Obsidian plugin](/docs/tools/obsidian-plugin#features) 3.27.1: a link to a note whose name holds a comma saves.** A link such as `[[Lindioi, the height of Gela]]` is now one link: Save element sends that note's id, in a field that holds one link and in one that holds several, where before onlyworlds.com refused the whole Save. The relationship canvas draws such a note as one note. A plain list of ids written with commas still splits at each comma.
 - **[TypeScript](/docs/development/typescript) [4.232.1](https://www.npmjs.com/package/@onlyworlds/sdk): the package names the server as you meet it.** Its doc comments, its `AGENTS.md` and the message of the deprecated token methods say "the server" where they used an internal name, so the deprecation notes on the TypeScript page read the same way; `OwAccountToken.client`'s comment says the name is the client's own registration. No method changed.
 <!-- atlas 1.125.60: no docs change (a sign-in that ended says so in Atlas and offers it again; no page states it) -->
 - **[Sign out everywhere](/docs/development/api/signin#consent-and-revoking)**: one press in the account settings ends every browser, signs out every tool and stops every account token, with the world keys a token minted; the sign-in page lists it among the ways a consent ends, and [Keys and PINs](/docs/getting-started/keys) names it for a leak.
