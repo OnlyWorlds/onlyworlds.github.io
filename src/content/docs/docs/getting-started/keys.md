@@ -32,7 +32,7 @@ The header names are exactly `API-Key` and `API-Pin`. A world key alone determin
 
 ## Demo keys
 
-The legacy keys `0000000000` to `0000000009` are reserved for demo worlds. They are read-only on every route (a write is `403` [`permission_error`](/api/errors/#permission_error)) and read without a PIN. A demo key is one of these ten on a world open to read; a world's own keys are never demo keys, even when the world is open to read (keel, 2026-10-20). These answer today:
+The legacy keys `0000000000` to `0000000009` are reserved for demo worlds. They are read-only on every route (a write is `403` [`permission_error`](/api/errors/#permission_error)) and read without a PIN. A demo key is one of these ten on a world open to read; a world's own keys are never demo keys, even when the world is open to read (the server, since 2026-10-20). These answer today:
 
 | Key | World | Try |
 |:--|:--|:--|
