@@ -9,11 +9,11 @@ A tool can sign a person in through onlyworlds.com instead of asking for their e
 
 <SigninSteps />
 
-It is OAuth 2.1's authorization code flow with PKCE (`S256`), for public clients: no client secret, no refresh token, and one optional scope, [`world:read`](#a-read-only-token). The token is an ordinary account token, with the same reach as one the person mints themselves. It adds a door and replaces nothing: email and password, and world keys, keep working.
+It is OAuth 2.1's authorization code flow with PKCE (`S256`), for public clients: no client secret, no refresh token, and one optional scope, [`world:read`](#a-read-only-token). The token is an ordinary account token, with the same reach as one the person mints themselves. It adds a way to sign in and replaces nothing: email and password, and world keys, keep working.
 
 ## Registered tools
 
-A tool on this list signs a person in with the flow on this page. An AI assistant's connector registers itself instead, is not on the list, and has a door of its own ([AI assistants](#ai-assistants)). `GET /api/v2/auth/clients` lists the registered tools, with no credential:
+A tool on this list signs a person in with the flow on this page. An AI assistant's connector registers itself instead, is not on the list, and signs in its own way ([AI assistants](#ai-assistants)). `GET /api/v2/auth/clients` lists the registered tools, with no credential:
 
 ```bash
 curl -s "https://www.onlyworlds.com/api/v2/auth/clients"
@@ -114,7 +114,7 @@ A tool that only reads, such as a map viewer, can ask for a token that cannot wr
 { "token": "ow_a_…", "token_id": "…", "token_type": "bearer", "expires_at": null, "account": { "id": "…", "username": "…" }, "scope": "world:read" }
 ```
 
-An answer with no `scope` is a token that writes as the account does, so a tool that asked for read-only reads the field rather than assuming it. A listed tool that only reads gets this token whatever it asks (since 2026-12-04): Little Lens (`little-lens`), whose answer always carries `scope: "world:read"`, and which the [AI assistants' door](#ai-assistants) refuses. Maps was the second such entry (`maps`) until 2026-12-05; it now signs in as `worlds-only-maps` ([below](#a-token-that-reads-worlds-only)). The token reads everything the person's account reads. Every write with it (a world key minted, a world made, another token minted, an AI call) is a `403` [`permission_error`](/api/errors/#permission_error): "This token is read-only: it comes from a read-only sign-in and cannot write. Use a write key with its PIN, or sign in again without scope world:read where the tool asked for it." (worded so since 2026-12-04) The one write it makes is revoking itself with `DELETE /api/v2/account/tokens/{token_id}`; another token's id is the same `403`. It gets no AI door token: `ai_uses` with a read-only code is a `422` with `param` `ai_uses`, and the code is spent. `GET /api/v2/account/tokens` lists it with `scope: "world:read"`, a key absent on every other token, and the account page marks it read-only.
+An answer with no `scope` is a token that writes as the account does, so a tool that asked for read-only reads the field rather than assuming it. A listed tool that only reads gets this token whatever it asks (since 2026-12-04): Little Lens (`little-lens`), whose answer always carries `scope: "world:read"`, and which the [AI assistants' sign-in](#ai-assistants) refuses. Maps was the second such entry (`maps`) until 2026-12-05; it now signs in as `worlds-only-maps` ([below](#a-token-that-reads-worlds-only)). The token reads everything the person's account reads. Every write with it (a world key minted, a world made, another token minted, an AI call) is a `403` [`permission_error`](/api/errors/#permission_error): "This token is read-only: it comes from a read-only sign-in and cannot write. Use a write key with its PIN, or sign in again without scope world:read where the tool asked for it." (worded so since 2026-12-04) The one write it makes is revoking itself with `DELETE /api/v2/account/tokens/{token_id}`; another token's id is the same `403`. It gets no AI door token: `ai_uses` with a read-only code is a `422` with `param` `ai_uses`, and the code is spent. `GET /api/v2/account/tokens` lists it with `scope: "world:read"`, a key absent on every other token, and the account page marks it read-only.
 
 A read-only Continue covers only read-only sign-ins: the tool's first sign-in for the whole account shows the Continue page again, and that Continue then covers both.
 
@@ -176,7 +176,7 @@ curl -s -X DELETE "https://www.onlyworlds.com/api/v2/account/clients/atlas" \
 
 ## AI assistants
 
-An AI assistant's connector, such as claude.ai's or ChatGPT's, signs a person in to the [MCP server](/docs/development/mcp#sign-in-from-an-ai-assistant) through a door of its own, which follows MCP's sign-in: OAuth 2.1 with PKCE (`S256`), dynamic client registration (RFC 7591) and a resource indicator (RFC 8707). Its addresses are in the server's metadata, which the client reads on its own:
+An AI assistant's connector, such as claude.ai's or ChatGPT's, signs a person in to the [MCP server](/docs/development/mcp#sign-in-from-an-ai-assistant) through a sign-in of its own, which follows MCP's: OAuth 2.1 with PKCE (`S256`), dynamic client registration (RFC 7591) and a resource indicator (RFC 8707). Its addresses are in the server's metadata, which the client reads on its own:
 
 - `https://www.onlyworlds.com/.well-known/oauth-protected-resource/mcp`, which a `401` from `/mcp` names
 - `https://www.onlyworlds.com/.well-known/oauth-authorization-server`: the sign-in page `/signin/authorize`, the token endpoint and the registration endpoint
