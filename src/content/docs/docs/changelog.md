@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-05
 
+- **[The members list](/docs/development/api/members#ai-seats) says when an AI cannot change its hidden Character**: a seat that holds the right while a mark hides the Character it plays from it reads `may_change_character` `true` with the note `plays it; cannot change it while the Character is hidden`, and its change is refused until the Character is unhidden.
 - **[TypeScript](/docs/development/typescript-readers) [4.232.0](https://www.npmjs.com/package/@onlyworlds/sdk) and [Python](/docs/development/python) [0.161.0](https://pypi.org/project/onlyworlds/): a thread holds messages only.** Serial 151 ([Messages between members](/docs/schema/profiles/messages)): `threadOf` and `thread_of` list the root only when it is a message, so a board entry's thread is the lines under it, and a report or a Note under the root is walked through and not listed.
 - **[Obsidian plugin](/docs/tools/obsidian-plugin#features) 3.27.0: three property names are yours again, and a downloaded world carries its own `world.json`.** A `position`, `world` or `world_id` property you type now goes to the world inside `x_properties` and comes back on Download; Download writes the world's `world.json` (never your key); Import folder no longer offers a world your vault already holds.
 <!-- atlas 1.125.59: no docs change (a performance release) -->
