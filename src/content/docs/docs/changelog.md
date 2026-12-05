@@ -7,6 +7,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-05
+
+- **[TypeScript](/docs/development/typescript-readers#open-with) [4.231.3](https://www.npmjs.com/package/@onlyworlds/sdk) and [Python](/docs/development/python) [0.160.3](https://pypi.org/project/onlyworlds/): the Open with menu knows the Parlor.** Both packages bake the [tools list](https://github.com/OnlyWorlds/tools) at `56f7b5c`, which adds OnlyWorlds Parlor: `openersFor` and `openers_for` give it a row on a world, and on an element a row that opens the world. The [Tools](/docs/tools/) page names it OnlyWorlds Parlor, as the list does.
+
 ## 2026-12-04
 
 - **[Obsidian plugin](/docs/tools/obsidian-plugin#sync) 3.25.0 and 3.26.0: your keys out of your vault's files, and a hidden element's note says so.** 3.25.0: on Obsidian 1.11.4 or later the account token, API key and PIN move into Obsidian's own secret store and `data.json` holds them blank; please update if an AI, git or a sync service reads your vault. 3.26.0: an element you hid carries `hidden: true` in its note after Download; the mark is never sent.
