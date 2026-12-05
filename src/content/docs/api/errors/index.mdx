@@ -639,7 +639,7 @@ A daily limit is used up. These routes answer it:
 
 **Type** `rate_limited` · **Status** `429`
 
-Over the request budget: 300 requests a minute for one key or account token, 60 a minute from one address for a request with neither. Reads and writes count together, and a `/bulk` call is one request. The minute is the clock's minute, so the count starts again at its end. The message names the budget and the wait: `Too many requests: 300 a minute for this key. Wait 12 seconds.` {/* limit: requests_per_minute requests_per_minute_keyless */}
+Over the request budget: 300 requests a minute for one key or account token (an app's `X-Session-Token` and onlyworlds.com's own signed-in session each count as one), 60 a minute from one address for a request with none of them. Reads and writes count together, and a `/bulk` call is one request. The minute is the clock's minute, so the count starts again at its end. The message names the budget and the wait: `Too many requests: 300 a minute for this key. Wait 12 seconds.` {/* limit: requests_per_minute requests_per_minute_keyless */}
 
 - **Common cause:** a loop that never sleeps, or many copies of one program (every player of a game, every tab of a page) sending the same key, which share its 300. {/* limit: requests_per_minute */}
 - **How to fix:** wait the `Retry-After` seconds, which equal `RateLimit-Reset`. To stay under, read the `RateLimit-Remaining` header every reply carries, batch writes into [`/bulk`](/docs/development/api/writes#bulk), and follow [`/changes`](/docs/development/api/changes) instead of reading every element type again. A key locked by wrong PINs answers [`rate_limited`](#rate_limited) instead, even over the budget. See [Limits](/docs/development/api-reference#limits).
