@@ -377,6 +377,8 @@ Each answer is the MCP result as onlyworlds.com's server sends it: the JSON as t
 
 Since 4.209.0 `get_element`, `list_elements` and the element resource give a date its words as the server does, in [`date_labels`](/docs/development/mcp#dates-in-the-worlds-words), where the World names its calendar in `x_calendar`. One difference: the server holds back a calendar past its own bounds (a template's length, the number of eras and months), which are tighter than the calendar profile's, and these tools word one that is inside the profile's bounds. Past the profile's bounds neither gives labels.
 
+Each tool's description is the server's, with one sentence before it that says where this tool answers (a world folder on this computer, or the schema as onlyworlds.com served it when the package was built). Before 4.234.2 that sentence came last; Claude Code keeps only the first 4,096 characters of a description, so on `list_elements` the sentence was cut. `folderMcpTools(sources, { asServed: true })` gives the server's descriptions alone.
+
 ## Accounts, members and sharing
 
 Signing in, inviting people and AIs, making a world on an account and proposed changes have their own page, [Accounts, members and sharing](/docs/development/typescript-accounts):
@@ -480,7 +482,7 @@ The package also ships `SCHEMA.md` (every field and its meaning, generated) and 
 
 ## Reference
 
-Generated from the types of `@onlyworlds/sdk` 4.234.1, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
+Generated from the types of `@onlyworlds/sdk` 4.234.2, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
 
 ### Client options
 
@@ -576,7 +578,7 @@ Generated from the types of `@onlyworlds/sdk` 4.234.1, the version these docs pi
 
 ### Deprecated names
 
-Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 22 in 4.234.1. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
+Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 22 in 4.234.2. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
 
 | Name | Deprecated since | Leaves in | What its comment says |
 |---|---|---|---|

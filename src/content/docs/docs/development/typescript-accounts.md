@@ -78,8 +78,8 @@ A page with no build step cannot load the package's own files as they ship: the 
 
 ```html
 <script type="module">
-  import { OwV2Client } from 'https://esm.sh/@onlyworlds/sdk@4.234.1';
-  import { beginSignIn, finishSignIn, worldsOf } from 'https://esm.sh/@onlyworlds/sdk@4.234.1/signin';
+  import { OwV2Client } from 'https://esm.sh/@onlyworlds/sdk@4.234.2';
+  import { beginSignIn, finishSignIn, worldsOf } from 'https://esm.sh/@onlyworlds/sdk@4.234.2/signin';
 </script>
 ```
 
