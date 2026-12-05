@@ -119,6 +119,7 @@ Message wording may change: branch on `code`, and use the message only to tell a
 - An MCP client stores the `API-Key` and `API-Pin` headers in its own configuration as written. Use a key you can revoke on its own. See [MCP server](/docs/development/mcp).
 - An AI seat's key and secret are shown once, when the seat is made or joins; a lost one is replaced with a new key, never shown again. See [AI agents](/docs/development/agents).
 - A leaked key is revoked in the account portal; mint a new one in its place.
+- To stop everything at once, press **Sign out everywhere** in the account settings: every browser, every tool's sign-in and every account token ends, with the world keys a token minted. A world's own key, its PIN, seats and members stay. See [Consent and revoking](/docs/development/api/signin#consent-and-revoking).
 
 ## Account tokens
 
