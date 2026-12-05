@@ -480,7 +480,7 @@ The package also ships `SCHEMA.md` (every field and its meaning, generated) and 
 
 ## Reference
 
-Generated from the types of `@onlyworlds/sdk` 4.232.0, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
+Generated from the types of `@onlyworlds/sdk` 4.232.1, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
 
 ### Client options
 
@@ -576,7 +576,7 @@ Generated from the types of `@onlyworlds/sdk` 4.232.0, the version these docs pi
 
 ### Deprecated names
 
-Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 22 in 4.232.0. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
+Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 22 in 4.232.1. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
 
 | Name | Deprecated since | Leaves in | What its comment says |
 |---|---|---|---|
@@ -591,14 +591,14 @@ Every name the package's declarations mark `@deprecated`, read from the same fil
 | `OwLayoutByKind.version` | 4.177.0 | 5.0 | The layout profile's mark carries no version key. Leaves in 5.0. |
 | `OwLayoutAround.version` | 4.177.0 | 5.0 | The layout profile's mark carries no version key. Leaves in 5.0. |
 | `resolveCalendarLens()` | 4.85.0 | 5.0 | Use `resolveCalendar`; this name leaves in 5.0. |
-| `TokenConsumeResponse` | 4.177.0 | 5.0 | Serves only a `TokenResource` method keel answers with 404 (production, since 2026-10). Leaves in 5.0 with that method. |
-| `TokenConsumeParams` | 4.177.0 | 5.0 | Serves only a `TokenResource` method keel answers with 404 (production, since 2026-10). Leaves in 5.0 with that method. |
-| `AccessKeyResponse` | 4.177.0 | 5.0 | Serves only a `TokenResource` method keel answers with 404 (production, since 2026-10). Leaves in 5.0 with that method. |
-| `RevokeSessionResponse` | 4.177.0 | 5.0 | Serves only a `TokenResource` method keel answers with 404 (production, since 2026-10). Leaves in 5.0 with that method. |
-| `RevokeAllSessionsResponse` | 4.177.0 | 5.0 | Serves only a `TokenResource` method keel answers with 404 (production, since 2026-10). Leaves in 5.0 with that method. |
-| `TokenResource.consume()` | 4.23.0 | 5.0 | keel serves no consume route (404 on production since 2026-10; no client decides what its act costs, ruled 2026-10-14): spending happens server-side in the route that does the work. Removed in 5.0. |
-| `TokenResource.getAccessKey()` | 4.23.0 | 5.0 | keel serves no access-key route (404 on production since 2026-10). AI answers come from keel's own proxy: `OwV2Client.ai('ask', ...)` and `ai('sort', ...)`. Removed in 5.0. |
-| `TokenResource.revokeSession()` | 4.23.0 | 5.0 | keel serves no revoke-session route (404 on production since 2026-10); sessions came from getAccessKey(), which is gone too. Removed in 5.0. |
-| `TokenResource.revokeAllSessions()` | 4.23.0 | 5.0 | keel serves no revoke-all-sessions route (404 on production since 2026-10). Removed in 5.0. |
+| `TokenConsumeResponse` | 4.177.0 | 5.0 | Serves only a `TokenResource` method the server answers with 404 (production, since 2026-10). Leaves in 5.0 with that method. |
+| `TokenConsumeParams` | 4.177.0 | 5.0 | Serves only a `TokenResource` method the server answers with 404 (production, since 2026-10). Leaves in 5.0 with that method. |
+| `AccessKeyResponse` | 4.177.0 | 5.0 | Serves only a `TokenResource` method the server answers with 404 (production, since 2026-10). Leaves in 5.0 with that method. |
+| `RevokeSessionResponse` | 4.177.0 | 5.0 | Serves only a `TokenResource` method the server answers with 404 (production, since 2026-10). Leaves in 5.0 with that method. |
+| `RevokeAllSessionsResponse` | 4.177.0 | 5.0 | Serves only a `TokenResource` method the server answers with 404 (production, since 2026-10). Leaves in 5.0 with that method. |
+| `TokenResource.consume()` | 4.23.0 | 5.0 | The server serves no consume route (404 on production since 2026-10; no client decides what its act costs, ruled 2026-10-14): spending happens server-side in the route that does the work. Removed in 5.0. |
+| `TokenResource.getAccessKey()` | 4.23.0 | 5.0 | The server serves no access-key route (404 on production since 2026-10). AI answers come from the server's own proxy: `OwV2Client.ai('ask', ...)` and `ai('sort', ...)`. Removed in 5.0. |
+| `TokenResource.revokeSession()` | 4.23.0 | 5.0 | The server serves no revoke-session route (404 on production since 2026-10); sessions came from getAccessKey(), which is gone too. Removed in 5.0. |
+| `TokenResource.revokeAllSessions()` | 4.23.0 | 5.0 | The server serves no revoke-all-sessions route (404 on production since 2026-10). Removed in 5.0. |
 | `'integer_max'` (a value of `FieldType`) | 4.1.0 | 5.0.0 | Emitted by nothing, and scheduled for removal in 5.0.0. |
 | `resolveCalendarLens()` (`@onlyworlds/sdk/calendar`) | 4.85.0 | 5.0 | Use `resolveCalendar`; this name leaves in 5.0. |
