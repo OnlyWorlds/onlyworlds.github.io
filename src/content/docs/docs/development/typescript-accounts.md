@@ -78,12 +78,12 @@ A page with no build step cannot load the package's own files as they ship: the 
 
 ```html
 <script type="module">
-  import { OwV2Client } from 'https://esm.sh/@onlyworlds/sdk@4.234.0';
-  import { beginSignIn, finishSignIn, worldsOf } from 'https://esm.sh/@onlyworlds/sdk@4.234.0/signin';
+  import { OwV2Client } from 'https://esm.sh/@onlyworlds/sdk@4.234.1';
+  import { beginSignIn, finishSignIn, worldsOf } from 'https://esm.sh/@onlyworlds/sdk@4.234.1/signin';
 </script>
 ```
 
-The core tells a refusal and an ended sign-in from other errors by their class, so the client and the core must be one copy of the package. esm.sh serves them as one. jsDelivr's `+esm` builds each entry on its own, and there `finishSignIn` throws a refusal instead of returning it and `isSignInEnded` answers false for an ended sign-in.
+esm.sh serves the client and the core as one copy of the package. jsDelivr's `+esm` builds each entry on its own, so the two are separate copies: since 4.234.1 the core still knows the client's refusals and an ended sign-in there; before it, `finishSignIn` threw a refusal instead of returning it and `isSignInEnded` answered false for an ended sign-in.
 
 ## Invite links
 

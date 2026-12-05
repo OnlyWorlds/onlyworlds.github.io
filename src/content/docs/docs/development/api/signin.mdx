@@ -13,7 +13,7 @@ It is OAuth 2.1's authorization code flow with PKCE (`S256`), for public clients
 
 ## Registered tools
 
-A tool on this list signs a person in with the flow on this page. An AI assistant's connector registers itself instead, is not on the list, and signs in its own way ([AI assistants](#ai-assistants)). `GET /api/v2/auth/clients` lists the registered tools, with no credential:
+A tool on this list signs a person in with the flow on this page. An AI assistant's connector registers itself instead, is not on the list, and signs in its own way ([AI assistants](#ai-assistants)); a tool not on the list can register itself too, to read ([A tool not on the list](#a-tool-not-on-the-list)). `GET /api/v2/auth/clients` lists the registered tools, with no credential:
 
 ```bash
 curl -s "https://www.onlyworlds.com/api/v2/auth/clients"
@@ -42,6 +42,14 @@ The answer is sent `Cache-Control: public, max-age=60`, so a removed address sto
 - **a custom scheme**, matched exactly: a reverse-DNS scheme such as `com.example.app://callback`, or a known app's (`obsidian://`). `http`, `https`, `javascript`, `data` and `file` are never a custom scheme.
 
 Three native clients are registered: the [Obsidian plugin](/docs/tools/obsidian-plugin) (`obsidian`, shown as OnlyWorlds Builder), with `http://127.0.0.1/onlyworlds-signin` and `obsidian://onlyworlds-signin`, and the OnlyWorlds desktop app (`onlyworlds-desktop`, shown as OnlyWorlds app, since 2026-11-30), with `http://127.0.0.1/signin/callback`; and every game made with the engine packages (`worlds-only-games`, since 2026-12-01), with `http://127.0.0.1/signin/callback`. The Continue page names no game, only "a game", since OnlyWorlds cannot tell which game is asking, and the game's token [reads worlds only](#a-token-that-reads-worlds-only). A native app is asked to press Continue at every sign-in. The plugin signs in this way on desktop through the loopback return (since 3.15.0), and on a phone or tablet through the `obsidian://` return (since 3.16.0); a desktop that cannot open a port returns through `obsidian://` too.
+
+### A tool not on the list
+
+A web page or tool of your own can sign people in to read their worlds before it is listed, or without ever being listed. It registers itself, as an AI assistant's connector does: `POST /api/v2/auth/register` with its name and return addresses, no credential ([Registering](#ai-assistants) has the rules for both). It then sends the person to sign in with the `client_id` it was given and trades the code at [the exchange](#trading-the-code), as a listed tool does.
+
+What it gets is [a token that reads worlds only](#a-token-that-reads-worlds-only), whatever scope it asks for: the account's worlds with no keys, and in each the read routes; never a write; 720 hours, with no refresh. The person's Continue page calls it a tool and names the host it returns them to, never the name it gave itself. A client unused for 90 days is removed.
+
+It is not on the list above and carries no Signed in rung. To write, and to show on the tools list, the road is [List your tool](/docs/development/list-your-tool).
 
 ## Sending the person to sign in
 
