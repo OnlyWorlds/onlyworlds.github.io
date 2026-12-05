@@ -20,7 +20,7 @@ These tools all read and write the same world format, so a world can move betwee
 
 | Tool | What it does | Where |
 |---|---|---|
-| Parlor | A chat room inside your world: you and the people you invite talk beside it, and every line is kept in the world as its own element. Needs a free account, and a world of your own or an invite to someone else's. | [parlor.onlyworlds.com](https://parlor.onlyworlds.com) |
+| OnlyWorlds Parlor | A chat room inside your world: you and the people you invite talk beside it, and every line is kept in the world as its own element. Needs a free account, and a world of your own or an invite to someone else's. | [parlor.onlyworlds.com](https://parlor.onlyworlds.com) |
 
 ## Learn and govern
 
