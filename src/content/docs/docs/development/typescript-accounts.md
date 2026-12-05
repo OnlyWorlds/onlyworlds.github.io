@@ -74,6 +74,17 @@ if (done.ok) {
 - `SIGN_IN_WORDS` holds the sign-in's words. `signInSentence(reason, { tool })` gives the sentence for a cancelled sign-in, a refused one and one that ended, and null for any other reason. `hasEnded(signedIn)` and `isSignInEnded(err, client)` tell a tool when to show the ended sentence and sign out.
 - `EXAMPLE_WORLD` is Moppetopia, the public demo world, with its id and read-only key, for a tool to show before anything is given.
 
+A page with no build step cannot load the package's own files as they ship: the client comes from the main entry, which imports a dependency by its bare name. It can load both from a CDN that rewrites those imports, such as esm.sh, the same version from the same CDN:
+
+```html
+<script type="module">
+  import { OwV2Client } from 'https://esm.sh/@onlyworlds/sdk@4.234.0';
+  import { beginSignIn, finishSignIn, worldsOf } from 'https://esm.sh/@onlyworlds/sdk@4.234.0/signin';
+</script>
+```
+
+The core tells a refusal and an ended sign-in from other errors by their class, so the client and the core must be one copy of the package. esm.sh serves them as one. jsDelivr's `+esm` builds each entry on its own, and there `finishSignIn` throws a refusal instead of returning it and `isSignInEnded` answers false for an ended sign-in.
+
 ## Invite links
 
 A world's owner can invite a person with a link (see [Invite links](/docs/development/api/members#invite-links)). The owner makes, lists and revokes the links with the account token (since 4.24.0). The code comes back once, in the answer that makes it:
