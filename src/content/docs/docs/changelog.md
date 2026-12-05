@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-05
 
+- **[Sign in with OnlyWorlds](/docs/development/api/signin#consent-and-revoking) says what a tool does when its token answers `401` `key_revoked`**: drop the token and the keys revoked with it, stop showing the person as signed in, and offer the sign-in again; neither package does it for the tool.
 - **[TypeScript](/docs/development/typescript-readers#open-with) [4.231.3](https://www.npmjs.com/package/@onlyworlds/sdk) and [Python](/docs/development/python) [0.160.3](https://pypi.org/project/onlyworlds/): the Open with menu knows the Parlor.** Both packages bake the [tools list](https://github.com/OnlyWorlds/tools) at `56f7b5c`, which adds OnlyWorlds Parlor: `openersFor` and `openers_for` give it a row on a world, and on an element a row that opens the world. The [Tools](/docs/tools/) page names it OnlyWorlds Parlor, as the list does.
 
 ## 2026-12-04

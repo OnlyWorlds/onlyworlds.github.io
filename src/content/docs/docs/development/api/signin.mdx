@@ -157,6 +157,8 @@ For a tool on the list that returns to one of its `https://` addresses, the Cont
 
 What ties a token to its tool is how it was minted, never its name. Revoking a token you minted by hand on the account page changes no consent, even when it is named like a tool's. A tool's token mints no account token (since 2026-12-03): `POST /api/v2/account/tokens` without `ai_uses` answers `403` [`permission_error`](/api/errors/#permission_error), "No token was made: a token a tool got by signing you in cannot make account tokens. To get one, sign in again, or make one on the account page.", and nothing is made. To replace its token without losing the consent, a tool signs the person in again. Revoking a token that is already revoked withdraws nothing.
 
+**When a token answers `401` [`key_revoked`](/api/errors/#key_revoked).** The person can revoke a tool's token or press Disconnect at any time, so the tool's next call with that token, or with a world key revoked with it, answers `401` `key_revoked`. The tool then holds nothing that works: it drops the token and those keys, stops showing the person as signed in, and offers the sign-in again (where the consent ended, the Continue page appears again). Neither package does this for you: the [TypeScript SDK](/docs/development/typescript) throws `OwApiError` with `isAuthError` true, and the [Python package](/docs/development/python) raises `ApiError` with `is_auth_error` true, after one request and with no retry.
+
 ### Disconnecting a tool
 
 ```bash
