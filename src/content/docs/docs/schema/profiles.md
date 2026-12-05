@@ -11,7 +11,7 @@ A profile adds no type. Some give a meaning to an extra field an element or a wo
 
 When each rule arrived is in the [changelog](/docs/changelog) and in each profile's file in schema-dist; this page gives the rules as they stand.
 
-## All 19, by what they are for
+## All 20, by what they are for
 
 ### At a world's door
 
@@ -44,6 +44,7 @@ The work done on a world (chat, tasks, reports) can live in it as ordinary eleme
 - **[Identity](#identity)**: marks two Characters or Creatures in different worlds as the same being, without merging them.
 - **[Import map](#import-map)**: another tool's own words for its kinds of entry matched to the 22 element types (in LegendKeeper, `city` to Location), applied to an import only on the user's yes.
 - **[Record](#record)**: a game's run kept in the world its Characters live in, so a character carries what they did from run to run.
+- **[Markdown vault](#markdown-vault)**: a world written as a vault of Markdown notes that Obsidian reads, one note per element, and read back after editing there. The world's JSON stays the record.
 
 ### A world of another kind
 
@@ -137,6 +138,12 @@ Three have pages of their own: [Messages](/docs/schema/profiles/messages), [Addr
 The import map is not a field at all, but a table an import tool reads when it brings a world in from another tool.
 
 **[The import map](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/import-map.md)**: for each source tool, the words its users write for their own categories, each mapped to one of the 22 types (`city` to Location, `organization` to Institution). LegendKeeper's table is the first. An import tool offers the table and applies it only on the user's yes; it never types anything silently. The [Python package](/docs/development/python)'s LegendKeeper importer reads it since 0.58.0.
+
+### Markdown vault
+
+Like the import map, this profile adds no field: it says how a world folder becomes Markdown notes, and how the notes come back.
+
+**[The Markdown vault](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/markdown.md)**: a world folder written as a vault of Markdown notes that Obsidian and its plugins read (Bases, Dataview, the graph, tags), edited there, and read back into the folder. JSON stays the world's form and the notes are a view of it; a person's own notes, folders and properties in the vault are left alone. Each element is one note in its type's folder, named for the element with its id inside: the type's fields that are not prose are its properties and each prose field a `###` section, every one written whether set or not, so a note shows every field its type can carry. `world.json` is copied as it is, and a vault never carries a key: a reader strips one on the way back. The profile comes with a fixture of 202 cases for a reader. The [Obsidian plugin](/docs/tools/obsidian-plugin) is the profile's reference writer; the TypeScript and Python packages do not read it yet.
 
 ## On onlyworlds.com
 
