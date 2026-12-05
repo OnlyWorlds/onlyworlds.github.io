@@ -286,7 +286,7 @@ It answers one row per placed node, in the order you passed them:
 | `held` | True where the point is one you handed back. An element with a Pin on the map is never held, so false does not mean new. |
 | `unplaced` | The ids of the nodes not placed (linked to no other node and pinned on no map, a held one too), by id in code point order. |
 
-The same input gives the same points in every browser and in the Python package's `layout_by_links_3d`: to the last bit for a centre, a grouped element and a pinned one off the ring, and within a billionth of a rest for the rest and for every piece on the ring, which are placed with the runtime's own cosine, sine and arcsine. Both packages replay the method's published fixture (116 cases).
+The same input gives the same points in every browser and in the Python package's `layout_by_links_3d`: to the last bit for a centre, a grouped element and a pinned one off the ring, and within a billionth of a link's rest length (`BY_LINKS_3D_REST`) for every other point, the pieces on the ring included, which are placed with the runtime's own cosine, sine and arcsine. Both packages replay the method's published fixture (116 cases).
 
 To keep a picture still as a world grows, hand an earlier answer's points back as `held` (element id to `[x, y, z]`), with `heldUnit: 1` when you saved them as whole numbers. A held element stays where it was (one with a Pin on the map stands at its Pin, held or not), and what is new is placed round it. To count what is new, count the ids you did not hand back, never `held: false`. A layout that hands every point back costs less than one from nothing (since 4.171.1). Nothing is saved: to keep a picture, save it as a layout Map yourself. A saved layout keeps points only; the groups are read again from the world.
 
@@ -470,7 +470,7 @@ A body read with no key, as the public is served it, carries no hands and no tri
 
 ## Report threads
 
-A report that continues earlier work names the first report of that work as its `parent_narrative`, and a closed talk's report names the board entry it hangs on. `reportThreadsOf(narratives)` reads the reports among the Narratives you give it, in the order you were served them, and tells the two apart, as the [report profile](/docs/schema/profiles#report)'s rule 9 says:
+A report that continues earlier work names the first report of that work as its `parent_narrative`, and the report of a closed talk (the room's discussion of one Object or Construct, see [Talks](#talks)) names the board entry it hangs on (a Narrative with supertype `Board` in the [room](/docs/schema/profiles#room)). `reportThreadsOf(narratives)` reads the reports among the Narratives you give it, in the order you were served them, and tells the two apart, as the [report profile](/docs/schema/profiles#report)'s rule 9 says:
 
 ```typescript
 import { reportThreadsOf } from '@onlyworlds/sdk';
@@ -505,7 +505,7 @@ The text splits at every carriage return and line feed, and each line is trimmed
 
 ## Talks
 
-A line in a world's room that names an Object in its `objects` or a Construct in its `constructs` is in the talk on that element, whichever workshop session it was said in ([room profile](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/room.md)). `talksOf(element)` (since 4.181.0) answers the talks a line is in, each `{ type: 'object' | 'construct', id }`; any element that is no line in the room (a Message without the mark, a board entry, a report) answers `[]`. Each id is read as written, its case and any space left on it included; an entry that is not a string, or is empty once trimmed, names nothing. `reportTalksOf(narrative)` answers the talks a report is shown with, its `objects` and `constructs` read the same way ([report profile](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/report.md)). Neither says which talk, if any, a report closed: the report alone cannot tell.
+A line in a world's room that names an Object in its `objects` or a Construct in its `constructs` is in the talk on that element, whichever workshop session (a sitting, an Event with supertype `Sitting` in the room) it was said in ([room profile](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/room.md)). `talksOf(element)` (since 4.181.0) answers the talks a line is in, each `{ type: 'object' | 'construct', id }`; any element that is no line in the room (a Message without the mark, a board entry, a report) answers `[]`. Each id is read as written, its case and any space left on it included; an entry that is not a string, or is empty once trimmed, names nothing. `reportTalksOf(narrative)` answers the talks a report is shown with, its `objects` and `constructs` read the same way ([report profile](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/report.md)). Neither says which talk, if any, a report closed: the report alone cannot tell.
 
 ## Work items
 
@@ -552,7 +552,7 @@ A page with no build step takes the same names from `@onlyworlds/sdk/calendar` (
 
 The SDK reads the calendar profile's version 2: a leap day's rule can carry `except`, divisors that flip it in order, and `offset`, added to the year index before the rule (1 for a calendar with no year 0). Gregorian is `every_years: 4, except: [100, 400], offset: 1`. A calendar reader that knows only version 1 gives null for a version-2 calendar, so it shows the bare number, never a wrong date.
 
-A calendar is data someone else may have written, so labelling a shared world should not cost what its calendar says. Since 4.201.2 a long template, a long month name and a month of millions of days each format in under a millisecond (Python 0.148.2 the same). Since 4.208.1 the eras cost in proportion to their count, no more: a calendar with 1,500 eras takes under a millisecond a label and one with 15,000 about 4 ms (Python 0.154.1: about 9 ms and 100 ms). Leap rules cost in proportion too. A tool that labels many dates from a world it does not own can still bound the eras it accepts.
+A calendar is data someone else may have written, so labelling a shared world should not cost what its calendar says. A long template, a long month name and a month of millions of days each format in under a millisecond, and the eras cost in proportion to their count, no more: a label takes under a millisecond with 1,500 eras and about 4 ms with 15,000 (in Python, about 9 ms and 100 ms). Leap rules cost in proportion too. This needs 4.208.1 or later, or Python 0.154.1 or later. A tool that labels many dates from a world it does not own can still bound the eras it accepts.
 
 Eras count up by default; one that counts down toward its start (years before a founding) is a down era. An era that counts up and has no `end` runs to the start of the next era that counts up, whatever order the eras are listed in. An era's `year_base` says whether its first year is numbered 0 or 1 (1 when left out); any other value makes the calendar unreadable, so the reader gives null.
 
@@ -641,7 +641,7 @@ const rows = openersFor(TOOLS, 'element', parseOwLink(link), { audience: 'member
 
 ### Door history
 
-`doorsOf(element, tools = TOOLS)` reads an element's [door history](/docs/development/api/reads), the `doors` field a world's members are served: which tools wrote it, newest first, each `{ door, at, tool, last, from }`.
+`doorsOf(element, tools = TOOLS)` reads an element's [door history](/docs/development/api/reads#what-an-element-carries), the `doors` field a world's members are served: which tools wrote it, newest first, each `{ door, at, tool, last, from }`.
 
 - `tool` is the listed tool whose client name is the door, or null for a door word (`site`, `mcp`, …).
 - `last` marks the entry that made the element's last write, so a "by you" line compares `changed_by` with the viewer's own membership there.
