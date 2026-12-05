@@ -52,6 +52,28 @@ A tool with a web page, or a native app, can instead send the person to onlyworl
 
 In Node, `signInWithOnlyWorlds` needs Web Crypto as a global. Node has it from version 19 on; Node 18 has it only when started with `--experimental-global-webcrypto`, and without it the call refuses with a `TypeError` that names Web Crypto. The rest of the package runs on Node 18 as it is.
 
+### The sign-in core
+
+Since 4.234.0 the subpath `@onlyworlds/sdk/signin` holds what every tool that offers Sign in with OnlyWorlds does the same way. It draws no screen and sends nothing new.
+
+```ts
+import { OwV2Client } from '@onlyworlds/sdk';
+import { finishSignIn, worldsOf } from '@onlyworlds/sdk/signin';
+
+const done = await finishSignIn(new OwV2Client(), { clientId: 'my-tool' });
+if (done.ok) {
+  const { yours, shared } = await worldsOf(new OwV2Client({ apiKey: done.signedIn.token }));
+} else {
+  console.log(done.sentence ?? done.reason);
+}
+```
+
+- `finishSignIn(client, opts)` is `completeSignIn`, with a refusal returned instead of thrown: `{ ok: false, reason, sentence, resume, error }`. On success, `signedIn` carries the token and `endsAt`, the token's end as a `Date` (null when it has none). `beginSignIn(client, opts)` is `signInWithOnlyWorlds` as it is.
+- `worldsOf(client)` reads `listAccountWorlds()` once and splits it into `yours` and `shared`. Each list is ordered by name, trimmed and compared without regard to case, by code point, then by id. Each row has its `role` and a word for it from `ROLE_WORDS`: Owner, Co-builder, Contributor or Guest.
+- `readWayIn(text)` says what a pasted text is, from its shape alone: a `key`, a `world` id, an `invite` (a join code or an invite link), an `address`, or `none` with a reason code such as `pin`, `refresh_token` or `other_ai_key`. Nothing is sent, so the server can still refuse a key that looks right.
+- `SIGN_IN_WORDS` holds the sign-in's words. `signInSentence(reason, { tool })` gives the sentence for a cancelled sign-in, a refused one and one that ended, and null for any other reason. `hasEnded(signedIn)` and `isSignInEnded(err, client)` tell a tool when to show the ended sentence and sign out.
+- `EXAMPLE_WORLD` is Moppetopia, the public demo world, with its id and read-only key, for a tool to show before anything is given.
+
 ## Invite links
 
 A world's owner can invite a person with a link (see [Invite links](/docs/development/api/members#invite-links)). The owner makes, lists and revokes the links with the account token (since 4.24.0). The code comes back once, in the answer that makes it:

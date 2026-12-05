@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-05
 
+- **[TypeScript](/docs/development/typescript-accounts#the-sign-in-core) [4.234.0](https://www.npmjs.com/package/@onlyworlds/sdk): `@onlyworlds/sdk/signin`, the sign-in core.** One subpath for what every tool that offers Sign in with OnlyWorlds does the same way: the account's worlds in one order with one word for each role, what a pasted text is, the sign-in's sentences, and the refusal returned instead of thrown. It draws no screen.
 - **[Obsidian plugin](/docs/tools/obsidian-plugin#features): the vault it writes is the Markdown vault profile's reference layout**, named on the plugin page with a link to the [profile](/docs/schema/profiles#markdown-vault).
 - **[Obsidian plugin](/docs/tools/obsidian-plugin#features) 3.29.0: the OnlyWorlds mark beside an element's title.** In a world downloaded from onlyworlds.com, the mark after a note's title opens the element on onlyworlds.com or in a tool that can open it, or copies its link; on by default, desktop only for now.
 - **[Profiles](/docs/schema/profiles#markdown-vault): the Markdown vault.** Serial 152: how a world folder is written as a vault of Markdown notes that Obsidian reads, edited there and read back, with a fixture of 202 cases for a reader. [TypeScript](/docs/development/typescript) [4.233.0](https://www.npmjs.com/package/@onlyworlds/sdk) and [Python](/docs/development/python) [0.162.0](https://pypi.org/project/onlyworlds/) carry the serial; neither reads the profile yet.
