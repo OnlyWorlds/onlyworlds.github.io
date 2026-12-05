@@ -446,7 +446,7 @@ for (const m of unreadFor(messages, myCharacter, mark, members)) {   // members:
 }
 ```
 
-Only a message is addressed: for any other Narrative `recipientsOf` answers `[]` and `isAddressedTo` false (since 4.166.0). `isAddressedTo(m, id)` is true for a message to everyone (an empty `characters`), and `isToEveryone(m)` asks only that. Of several marks in your hand, `readMarkOf` takes the one with the newest readable `updated_at`; at the same instant, or when none can be read, the higher id by code point (since 4.161.0). `threadOf(messages, rootId)` lists a thread in order.
+Only a message is addressed: for any other Narrative `recipientsOf` answers `[]` and `isAddressedTo` false (since 4.166.0). `isAddressedTo(m, id)` is true for a message to everyone (an empty `characters`), and `isToEveryone(m)` asks only that. Of several marks in your hand, `readMarkOf` takes the one with the newest readable `updated_at`; at the same instant, or when none can be read, the higher id by code point (since 4.161.0). `threadOf(messages, rootId)` lists a thread in order: the messages under the root, and the root only when it is a message, so a board entry's thread is the lines under it; a report or a Note on the way is walked through and never listed (since 4.232.0).
 
 ### Times
 
