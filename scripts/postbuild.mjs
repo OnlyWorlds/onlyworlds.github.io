@@ -129,6 +129,40 @@ const FIGURE_TEXT = {
   ProposalLife: () => proposalsMarkdown(JSON.parse(readFileSync(join(ROOT, 'contract', 'proposals.json'), 'utf8'))),
   RolesView: () => rolesMarkdown(...['members.mdx', 'hidden.md', 'public.mdx'].map((f) => readFileSync(join(CONTENT, 'docs', 'development', 'api', f), 'utf8'))),
 };
+// page-actions writes each twin through tidymd 0.2.0's cleanStarlightMarkdown, whose MDX import
+// stripper is not anchored to a line: a prose "import" (an "import that makes its ids from a
+// source") is taken for an import statement and everything up to the next `from '…'` or `from "…"`
+// is dropped from the twin (2,311 characters of the folders page, live until 2026-12-05). A page
+// whose source holds such a prose "import" gets its twin written again here, from the same source
+// through the same function, the prose word shielded so only a real import line at a line's start
+// is stripped. A twin that is not where the plugin writes it fails the build.
+const { cleanStarlightMarkdown } = await import('tidymd');
+const TIDY_IMPORT = /(```[\s\S]*?```)|import\s+[\s\S]*?from\s+['"].*?['"];?\s*/g;
+const REAL_IMPORT = /^import\s+[^\n]*\sfrom\s+['"][^'"\n]+['"];?[ \t]*$/;
+const SHIELD = '';
+let twinsRepaired = 0;
+for (const file of walk(CONTENT)) {
+  const ext = file.match(/\.(mdx?)$/)?.[1];
+  if (!ext) continue;
+  const src = readFileSync(file, 'utf8');
+  const eaten = [...src.matchAll(TIDY_IMPORT)].some((m) => {
+    if (m[1]) return false;
+    const atLineStart = m.index === 0 || src[m.index - 1] === '\n';
+    return !(atLineStart && REAL_IMPORT.test(m[0].trimEnd()));
+  });
+  if (!eaten) continue;
+  if (/^slug:/m.test(src.split(/\r?\n---/)[0])) { console.error(`postbuild: ${relative(CONTENT, file)} sets a slug; the twin repair reads only the source path`); process.exit(1); }
+  const rel = relative(CONTENT, file).replace(/\\/g, '/').replace(/\.mdx?$/, '');
+  const twin = join(DIST, rel === 'index' ? 'index.md' : rel.endsWith('/index') ? rel.slice(0, -'/index'.length) + '.md' : rel + '.md');
+  if (!existsSync(twin)) { console.error(`postbuild: ${relative(CONTENT, file)}'s twin is not at ${relative(DIST, twin)}, where the repair writes it`); process.exit(1); }
+  // Shield every "import" that is not a real import line, outside fenced code as well (tidymd skips
+  // a fence only when its match starts at the fence), then lift the shield from the result.
+  const shielded = src.split('\n').map((line) => (REAL_IMPORT.test(line) ? line : line.replace(/import/g, `imp${SHIELD}ort`))).join('\n');
+  const text = cleanStarlightMarkdown(shielded, { frontmatter: 'title-as-heading', internalLinks: { mode: 'preserve' } }).split(SHIELD).join('');
+  writeFileSync(twin, text);
+  twinsRepaired++;
+}
+console.log(`postbuild: ${twinsRepaired} twin(s) written again past tidymd's unanchored import stripper`);
 let figureTexts = 0;
 for (const file of walk(DIST)) {
   if (!file.endsWith('.md')) continue;
@@ -146,9 +180,13 @@ for (const file of walk(DIST)) {
     // not text: the twin drops the one and unescapes the other. A limit marker sits inside a line
     // (verify-limits.mjs), in either page form: the twin drops it and the space before it. A run
     // marker (src/run/marker.mjs) is a line of its own under a sample: the twin drops the line.
+    // A doors marker (verify-limits.mjs) sits inside a line as a limit marker does.
     .replace(/^\{\/\*.*\*\/\}\n/gm, '')
-    .replace(/ ?(\{\/\*\s*limit:[^*]*\*\/\}|<!--\s*limit:[^>]*-->)/g, '')
+    .replace(/ ?(\{\/\*\s*(?:limit|doors):[^*]*\*\/\}|<!--\s*(?:limit|doors):[^>]*-->)/g, '')
     .replace(/^<!--\s*run:.*-->[ \t]*\r?\n/gm, '')
+    // Any other comment on a line of its own (the changelog's "no docs change" notes the sweep
+    // reads in the source) is hidden on the page, so the twin drops it too.
+    .replace(/^<!--[^\n]*-->[ \t]*\r?\n/gm, '')
     .replace(/\\([{}])/g, '$1');
   if (next !== md) writeFileSync(file, next);
 }

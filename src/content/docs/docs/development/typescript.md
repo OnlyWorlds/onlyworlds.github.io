@@ -366,10 +366,10 @@ The [MCP server](/docs/development/mcp)'s read tools can answer from a world fol
 import { entriesFromDirectory } from '@onlyworlds/sdk/folder';
 import { folderMcpTools } from '@onlyworlds/sdk/mcp';
 
-const door = folderMcpTools([{ entries: await entriesFromDirectory('./my-world') }]);
+const server = folderMcpTools([{ entries: await entriesFromDirectory('./my-world') }]);
 
-door.tools;                                  // as tools/list carries them
-const result = await door.callTool('list_elements', { type: 'character', limit: 10 });
+server.tools;                                // as tools/list carries them
+const result = await server.callTool('list_elements', { type: 'character', limit: 10 });
 // result is an MCP CallToolResult, ready to send: content, structuredContent and isError
 ```
 
