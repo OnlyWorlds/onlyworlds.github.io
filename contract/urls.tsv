@@ -160,6 +160,17 @@
 /docs/tools/legacy	load-bearing	200	keel:web/whatsnew_history.json (the changelog's History rows link #tool-history and #mobile-companion); source docs/tools/legacy.md
 /docs/tools/legacy#tool-history	load-bearing	200	keel:web/whatsnew_history.json
 /docs/tools/legacy#mobile-companion	load-bearing	200	keel:web/whatsnew_history.json
+/docs/development/api/cors.html	load-bearing	200	toolkit:skills/onlyworlds-develop/knowledge/deployment.md
+/docs/development/api/draught.html	load-bearing	200	toolkit:skills/onlyworlds-context/SKILL.md
+/docs/development/api/files.html	load-bearing	200	toolkit:skills/onlyworlds-develop/SKILL.md
+/docs/development/api/images.html	load-bearing	200	toolkit:skills/onlyworlds-develop/references/writing.md
+/docs/development/api/lenses.html	load-bearing	200	toolkit:skills/onlyworlds-context/SKILL.md
+/docs/development/api/proposals.html	load-bearing	200	toolkit:skills/onlyworlds-update/SKILL.md
+/docs/development/api/public.html	load-bearing	200	toolkit:skills/onlyworlds-start/SKILL.md
+/docs/development/api/signin.html	load-bearing	200	toolkit:skills/onlyworlds-develop/references/building.md
+/docs/getting-started/keys.html	load-bearing	200	toolkit:skills/onlyworlds-develop/references/writing.md; toolkit:skills/onlyworlds-start/SKILL.md
+/docs/getting-started/keys.html#the-practice-world	load-bearing	200	toolkit:skills/onlyworlds-develop/references/writing.md; toolkit:skills/onlyworlds-start/SKILL.md
+/docs/tools/atlas.html	load-bearing	200	toolkit:knowledge/atlas-conventions.md; toolkit:skills/onlyworlds-context/knowledge/atlas-conventions.md; toolkit:skills/onlyworlds-import/knowledge/atlas-conventions.md; toolkit:skills/onlyworlds-read/knowledge/atlas-conventions.md; toolkit:skills/onlyworlds-update/knowledge/atlas-conventions.md
 /api/errors#id_conflict	load-bearing	floor	keel's error-code list (contract/error-codes.json)
 /api/errors#resync_required	load-bearing	floor	keel's error-code list (contract/error-codes.json)
 /api/errors#already_member	load-bearing	floor	keel's error-code list (contract/error-codes.json)
