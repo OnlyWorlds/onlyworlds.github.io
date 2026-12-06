@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-06
 
+- **[Obsidian plugin](/docs/tools/obsidian-plugin#your-onlyworlds-account) 3.29.1: a note onlyworlds.com served trimmed saves without dropping anyone hidden from you.** A message with a hidden sender or recipient, or a lens with a hidden anchor, keeps its mark as a property, and its hidden parts are never sent back; such a note is never created on onlyworlds.com. Keys onlyworlds.com adds that are not fields stay out of your notes.
 - **[TypeScript](/docs/development/typescript) [4.237.0](https://www.npmjs.com/package/@onlyworlds/sdk) and [Python](/docs/development/python) [0.165.0](https://pypi.org/project/onlyworlds/0.165.0/): `err.linkTarget` and `link_target`**, the element a refused link names (`{ type, id }` from [`invalid_link`](/api/errors/#invalid_link)'s `target_type` and `target_id`).
 - **[Errors](/api/errors/#not_found): `not_found` says an element hidden from you answers as one the world does not hold**, as the API's own summary now does; the errors table follows the API's new `invalid_link` and `not_found` lines.
 - **[Errors](/api/errors/#invalid_link): a refused link names its element, and never says it does not exist.** `invalid_link` now reads `<field> references <Type> '<id>': no such element in this world, or none you may link to.` (a missing element and one hidden from you answer alike), and its envelope carries `target_type` and `target_id`, the element it names.
