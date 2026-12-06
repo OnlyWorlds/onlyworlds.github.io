@@ -7,6 +7,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-06
+
+- **[What links to an element](/docs/development/api/links#what-links-here).** `GET /api/v2/{type}/{id}/backlinks`, on every element type, answers the other direction of a link: the elements you can read that link to this one, each as a short row with `via`, the fields that carry its id, and on the first page how many link from each type and field. It reads as the list routes do, keyless on an open world and with a token that reads worlds only. The [MCP server](/docs/development/mcp#tools) has it as a nineteenth tool, `get_backlinks`.
+
 ## 2026-12-05
 
 - **[TypeScript](/docs/development/typescript#the-mcp-tools-on-a-world-folder) [4.234.2](https://www.npmjs.com/package/@onlyworlds/sdk): the MCP tools on a world folder keep their sentence when a client cuts a description.** The sentence saying where a tool answers now comes before the server's description, not after it. Claude Code keeps the first 4,096 characters of a description, and `list_elements` came to 4,172 with its sentence, so the sentence never reached the model. The section now says how a description is made.

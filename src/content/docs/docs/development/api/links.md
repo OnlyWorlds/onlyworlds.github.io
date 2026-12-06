@@ -57,6 +57,40 @@ A link field has one bare name and one value shape, in reads and writes alike:
 
 To read the linked elements' names alongside the ids, use [`?expand=`](/docs/development/api/reads#expansion-and-sparse-fields).
 
+## What links here
+
+A link is stored on the element it points from, so a Character's `location` says where it is, and the Location's body says nothing about who is there. `GET /api/v2/{type}/{id}/backlinks` answers the other direction, on every element type (since 2026-12-06): the elements you can read that link to this one, across every type.
+
+Moppetopia's Snack Nebula, with the demo key, asking for Characters only:
+
+```bash
+curl "https://www.onlyworlds.com/api/v2/location/0695db83-9e5d-7a42-8000-72d96ea7a86e/backlinks?source_type=character" \
+  -H "API-Key: 0000000001"
+```
+
+<!-- shape: Backlinks -->
+```json
+{
+  "counts": { "character": { "elements": 1, "fields": { "birthplace": 0, "location": 1 } } },
+  "total": 1,
+  "data": [
+    { "id": "0698c9de-ed71-775a-8000-6aed704fca7e", "type": "character", "name": "Old Biscuit", "supertype": "Fringe", "subtype": "Pirate", "via": ["location"] }
+  ],
+  "has_more": false,
+  "next_cursor": null
+}
+```
+
+- Each row is a short head, never a whole body: `id`, `type`, `name`, `supertype`, `subtype`, and `via`, the fields of that element that carry the id (a link field's name, or `element` for a Pin's). It also carries `known_of`, `hidden` and the marks that say what an element is (`x_review_proposed`, `x_record`, `x_room_of`, `x_charter_of`) where that element has them. Read a whole element with its own route.
+- Types come in the registry's order, and within a type, elements by `change_seq`, then id, as the list routes order them.
+- The first page also says how many elements link from each type and through each field (`counts`: every type that can link here, or the one `source_type` names, zeros included; an element linking through two fields counts once in `elements` and once under each field), and how many link in all (`total`).
+- `source_type` keeps one type; with it, `field` keeps one of that type's links, and `fields` adds keys of that type's body to each row, checked as that type's own `?fields=` checks them. A type or field that holds no link here, or `field` or `fields` without `source_type`, is a `422` [`invalid_request`](/api/errors/#invalid_request) naming it in `param`.
+- Page with `limit` (default 100, clamped into 1 to 1000) and `cursor`: pass back `next_cursor` with the same `source_type` and `field`. An empty `cursor` is no cursor; one that does not decode, or names another element or a type the call does not read, is a `422`. <!-- limit: list_limit_default list_limit_max -->
+- It reads the schema's link fields and a Pin's `element`. An id kept in an extension key or in text is not found, and neither is an element that names the id in a field your view of it leaves empty.
+- It serves what the list routes serve you, a parlor's room lines, reading aids and proposed elements included, and reads as they read: keyless on an open world, and with a [token that reads worlds only](/docs/development/api/signin#a-token-that-reads-worlds-only). Asked about an element you cannot read, it answers as that element's own `GET` does: `404`, or `410` for one deleted.
+
+The [MCP server](/docs/development/mcp#tools) has the same read as the tool `get_backlinks`, which leaves room elements, reading aids and proposed elements out unless asked for.
+
 ## Setting and clearing links
 
 On `POST`, `PUT` and `PATCH`, a link field takes the same shape it reads in. A multi-link value **replaces the whole list**. An element the list names twice is stored once, in its first place (the same id in two letter cases is one id): `[a, b, a]` is stored and served as `[a, b]`, and the answer shows the list as stored. A `null` entry inside the list is refused with a `422` naming the field, and nothing is written (since 2026-11-13). A `null` entry stored before that rule is left out of what a read serves (since 2026-11-17). To clear:
