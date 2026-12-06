@@ -408,7 +408,6 @@ Community: discord.gg/twCjqvVBwb
 
 ============================================================
 
-Last updated: 2026-10-29
 SDK: 4.x (OwV2Client, v2 API)
 
 Changelog:
