@@ -1526,7 +1526,7 @@ const PHRASES = [
   'free text', 'link to a representative image', 'counts only on a create, where true creates the element hidden', 'the fields of its own element type',
   "each element type's own fields are listed on its page", 'any json value', 'stored as they are, and returned verbatim', 'counted as compact utf-8 json',
   'merges extension fields by key', 'tolerated and ignored', 'rejected with 422', 'the api adds these to every element it returns',
-  'the server adds it to a message or a lens it serves', 'any other unknown field', 'naming the field, so a typo such as freinds fails loudly',
+  'the server adds it to a message, a lens or any construct whose', 'any other unknown field', 'naming the field, so a typo such as freinds fails loudly',
   'on put and patch', 'on patch, or a put that replaces',
 ];
 for (const ph of PHRASES) {

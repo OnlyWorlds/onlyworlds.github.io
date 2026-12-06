@@ -105,7 +105,7 @@ export function writeWords(data, code = (s) => `\`${s}\``) {
     ext: data.ext.prefixes.map((x) => code(`${x}*`)).join(' '),
     extNote: `extension fields: any JSON value, stored as they are, and returned verbatim; each element can carry at most ${data.ext.kb} KB of them, counted as compact UTF-8 JSON; a ${code('PATCH')} merges extension fields by key`,
     managedNote: 'the API adds these to every element it returns',
-    forbiddenNote: 'the server adds it to a message or a lens it serves',
+    forbiddenNote: 'the server adds it to a message, a lens or any Construct whose x_lens holds notes, when it serves one',
     other: 'any other unknown field',
     otherNote: `naming the field, so a typo such as ${code('freinds')} fails loudly`,
     caption: `Generated from the API's own document (${code('openapi.json')}): the ${data.categories} element types' write schemas for ${code('POST')} and ${code('PUT')} and their partial ones for ${code('PATCH')}, as read on ${data.readAt}.`,

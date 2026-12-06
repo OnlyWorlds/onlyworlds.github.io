@@ -85,7 +85,7 @@ Fields whose names start with a reserved prefix are accepted on write, stored as
 
 An extension field can hold any JSON value up to 200 levels deep, the element itself as the first. The server does not index or filter extensions, and checks only a key's prefix, a value's depth and the extensions' size. Each element can carry at most 64 KB of them, counted as compact UTF-8 JSON. A `PATCH` merges extension fields by key. {/* limit: extensions_bytes */}
 
-One `x_` key is the server's own: `x_served_trimmed`. The server adds it to a message or a lens it serves with parts hidden from the reader, and a write that carries it is rejected with `422` ([`served_trimmed_not_writable`](/api/errors/#served_trimmed_not_writable)).
+One `x_` key is the server's own: `x_served_trimmed`. The server adds it to a message, a lens or any Construct whose `x_lens` holds notes, when it serves one with parts hidden from the reader, and a write that carries it is rejected with `422` ([`served_trimmed_not_writable`](/api/errors/#served_trimmed_not_writable)).
 
 Any other unknown field is rejected with `422` naming the field, so a typo such as `freinds` fails loudly instead of being stored.
 
