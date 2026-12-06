@@ -23,7 +23,7 @@ Reads take the key alone: a prefixed key (`ow_w_`, `ow_r_`) never needs the PIN 
 
 ## Pagination
 
-Page with `?limit=` (default 100) and `?cursor=`. A `limit` outside 1 to 1000 is clamped into that range; a non-integer is a `422`. <!-- limit: list_limit_default list_limit_max -->
+Page with `?limit=` (default 100) and `?cursor=`. A `limit` outside 1 to 1000 is clamped into that range; a non-integer is a `422`. Pass back the `next_cursor` you were given: a cursor the API did not hand out is a `422` [`invalid_request`](/api/errors/#invalid_request) naming `cursor`. <!-- limit: list_limit_default list_limit_max -->
 
 ```bash
 # first page
