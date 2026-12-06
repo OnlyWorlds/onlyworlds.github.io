@@ -118,7 +118,7 @@ A bad code is one 404 (`err.isNotFound`). An empty code is a `TypeError` before 
 ```typescript
 const link = await account.createWorldLink(worldId, { reader: 'player', character: 'new' }); // or a Character's id
 // on the friend's device:
-const phone = new OwV2Client();                       // no key: only health, previewJoin, redeemJoin and signInWithPassword work
+const phone = new OwV2Client();                       // no key: only health, previewJoin, redeemJoin and the sign-in calls work
 const joined = await phone.redeemJoin(code, { name: 'Ana' }); // joined.kind === 'player'
 const reader = new OwV2Client({ apiKey: joined.key }); // a read key, no PIN, shown once
 ```
@@ -189,7 +189,7 @@ const acct = new OwV2Client({ apiKey: 'ow_a_…' });
 const made = await acct.createAccountWorld({ name: 'Hyperion', keyName: 'my tool', producer: { tool: 'my-tool', version: '1.0.0', input: 'bare' } });
 ```
 
-The token also [reads a world](/docs/getting-started/keys#reading-a-world-with-an-account-token) with no key minted: give the client the world's id as `world`, and `list`, `listAll`, `get`, `getWorld` and `draught` read it as the account's own access there. The account calls keep working on the same client. Any other world call on such a client (a write, `changes`, `me`, files) is a `TypeError` before anything is sent.
+The token also [reads a world](/docs/getting-started/keys#reading-a-world-with-an-account-token) with no key minted: give the client the world's id as `world`, and `list`, `listAll`, `get`, `search`, `getWorld`, `draught` and `backlinks` read it as the account's own access there, as `changes` and `changesHead` read its change feed. The account calls keep working on the same client. Any other world call on such a client (a write, `me`, files) is a `TypeError` before anything is sent.
 
 With no key at all, the same option is the [public reader](/docs/development/api/public#the-keyless-reads), and `getWorld()` then carries `counts`.
 
