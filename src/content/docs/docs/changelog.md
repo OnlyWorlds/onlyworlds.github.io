@@ -9,6 +9,8 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-06
 
+- **[Classic API](/docs/development/api/classic): the world's 10-digit key is read only with that key.** `GET` and `PATCH` `/api/worldapi/world/` carry `api_key` to a call made with the world's 10-digit key; a call with an `ow_r_` or `ow_w_` key reads `null` there.
+- **[Limits](/docs/development/api-reference#limits): the MCP server's tool calls have their own bound.** `/mcp` is outside the request slots; each worker runs at most six of its tool calls at once, and one past them waits its turn and is answered, never refused. [`not_author`](/api/errors/#not_author) now says `created_by` names the element's author, which a change of maker moves.
 <!-- toolkit v5.18.2: no docs change (its own pages follow serial 153's own fields; the folders page has said the rule since it published, and no new page is linked) -->
 - **[Python](/docs/development/python) [0.165.2](https://pypi.org/project/onlyworlds/0.165.2/): `ApiError.refusals` keeps a row whose `output_tokens` is written `7.0` or `1e3`**, as the TypeScript package's `err.refusals` does, giving the number back as an `int`; `1.5` and numbers past 2^53 - 1 are still left out.
 - **[Python](/docs/development/python) [0.165.1](https://pypi.org/project/onlyworlds/0.165.1/): a refusal that names an id holding half of a surrogate pair can be printed.** `write_folder` now quotes ids and file names in its refusals as `JSON.stringify` does, writing the half pair as `\ud800`, as the TypeScript package quotes it; it kept the raw code point before, which has no UTF-8 form, and printing that refusal raised `UnicodeEncodeError`.

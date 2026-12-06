@@ -11,7 +11,7 @@ The `_ids` and `_id` suffixes on this page belong to the Classic API only. In `/
 
 **Base URL**: `https://www.onlyworlds.com/api/worldapi/`
 
-**Authentication**: the same `API-Key` and `API-Pin` headers. Legacy 10-digit keys and prefixed keys both work. See [Keys and PINs](/docs/getting-started/keys).
+**Authentication**: the same `API-Key` and `API-Pin` headers. Legacy 10-digit keys and prefixed keys both work. See [Keys and PINs](/docs/getting-started/keys). The world's own record (`GET` and `PATCH` `/world/`) carries `api_key`, the world's 10-digit key, only to a call made with that key; a call with a prefixed key (`ow_r_`, `ow_w_`) reads `null` there.
 
 ## Operations
 
