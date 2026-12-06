@@ -7,7 +7,7 @@
   "invalid_link": {
     "type": "invalid_request",
     "status": 400,
-    "summary": "A link field names an element that does not exist in this world (or among a /bulk batch's surviving items)."
+    "summary": "A link field names an element this world does not hold (nor a /bulk batch's surviving items), or one the caller may not link to: the two answer alike, `target_type` and `target_id` naming it."
   },
   "id_conflict": {
     "type": "invalid_request",
@@ -270,7 +270,7 @@
   "not_found": {
     "type": "not_found",
     "status": 404,
-    "summary": "The element or route does not exist in this world."
+    "summary": "No such element or route in this world, or none the caller may see."
   },
   "gone": {
     "type": "not_found",

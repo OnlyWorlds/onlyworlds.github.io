@@ -56,7 +56,7 @@ Each code belongs to one family, its `type`, and a family's codes do not share o
 | Code | Type | Status | What happened |
 |:--|:--|:--|:--|
 | [`invalid_request`](#invalid_request) | `invalid_request` | `422` | The body or query is malformed: an unknown field or query parameter, a bad value, or a wrong-shaped payload; `param` names the culprit, or is null. |
-| [`invalid_link`](#invalid_link) | `invalid_request` | `400` | A link field names an element that does not exist in this world (or among a /bulk batch's surviving items). |
+| [`invalid_link`](#invalid_link) | `invalid_request` | `400` | A link field names an element this world does not hold (nor a /bulk batch's surviving items), or one the caller may not link to: the two answer alike, `target_type` and `target_id` naming it. |
 | [`id_conflict`](#id_conflict) | `invalid_request` | `409` | A create supplied an id that already exists, in this world or another (element ids are unique across all worlds), or an id a membership already holds (a member's or a seat's, in any world, a removed member's too). |
 | [`resync_required`](#resync_required) | `invalid_request` | `409` | A guest's, or (with the hidden mark on) a contributor's, /changes cursor predates a change to what it can see, or is not this caller's cursor shape: pull again from since=0. With the hidden mark on, the envelope's `reason` says why: `role` (your own role or membership moved: keep what the new walk does not name) or `view` (what you may see moved: drop it). |
 | [`already_member`](#already_member) | `invalid_request` | `409` | The invite names someone who is already a member, or the accepting account already is one; the envelope's `world_id` names the world. A join code the caller's own account already used answers this too, so a lost answer is read by sending the code again. |
@@ -108,7 +108,7 @@ Each code belongs to one family, its `type`, and a family's codes do not share o
 | [`own_proposal`](#own_proposal) | `permission_error` | `403` | A keeper tried to accept or decline their own proposal: another keeper (the world's owner or a co-builder) decides it. |
 | [`storage_full`](#storage_full) | `permission_error` | `403` | The account the upload counts against has used all of its image storage. |
 | [`files_full`](#files_full) | `permission_error` | `403` | The world's files have no room for this one (250 MB a world); the message gives the world's use, its cap and the file's size. Remove a file, or ask the owner. |
-| [`not_found`](#not_found) | `not_found` | `404` | The element or route does not exist in this world. |
+| [`not_found`](#not_found) | `not_found` | `404` | No such element or route in this world, or none the caller may see. |
 | [`gone`](#gone) | `not_found` | `410` | The element was deleted from this world; the body carries the deletion's `change_seq` and `deleted_at` beside the envelope (GET of one element only). |
 | [`rate_limited`](#rate_limited) | `rate_limited` | `429` | Too many failed PIN attempts: ten different wrong PINs within fifteen minutes, counted on the key and across every key of the account whose PIN it is (a world's PIN is its owner's; a member's key takes the member's own; an AI seat's secret counts on its key alone; the practice world's PIN, published, counts on nothing), refuse every PIN there until the oldest is fifteen minutes old (`param` names where the PIN was sent, as the 401 does: API-Pin, or pin on the account routes); the same wrong PIN sent again counts once; or too many sign-in attempts from one address (the password sign-in and POST /api/v2/auth/token share one count); retry after the Retry-After header's seconds. |
 | [`quota_exceeded`](#quota_exceeded) | `rate_limited` | `429` | A daily limit is used up (the world's image upload tickets, its file upload tickets, or the account's token rating for AI); retry after Retry-After. |
@@ -579,10 +579,10 @@ Asking for a ticket to attach a file to an element (`POST /api/v2/{type}/{id}/fi
 
 **Type** `not_found` · **Status** `404`
 
-The requested element or route does not exist.
+No such element or route in this world, or none the caller may see: an element hidden from the caller answers as one the world does not hold.
 
 - **Common cause:** a read, `PATCH` or link operation on an element UUID that is not in this world, or a mistyped path: an address under `/api/` that no route matches answers this envelope too, never a web page. For a guest key, an element the guest cannot see; for any key, an element [hidden](/docs/development/api/hidden) from it, also on a `PUT` or a `POST` naming its id (never `id_conflict`). An agent join code that is unknown, used, revoked or expired also answers `not_found`, the same answer for every case.
-- **How to fix:** check that the UUID exists in this world and that the path is right. `DELETE` is idempotent: deleting an element that is already gone returns `204`, not `404`.
+- **How to fix:** check that the UUID is in this world, that the caller may see it, and that the path is right. `DELETE` is idempotent: deleting an element that is already gone returns `204`, not `404`.
 
 ### gone
 
