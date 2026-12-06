@@ -12,9 +12,11 @@ Every error from the current API (`/api/v2/`, including `/bulk` and `/changes`) 
   "error": {
     "type": "invalid_request",
     "code": "invalid_link",
-    "message": "friends references Character '0123…' which does not exist.",
+    "message": "friends references Character '0123…': no such element in this world, or none you may link to.",
     "param": "friends",
-    "doc_url": "https://docs.onlyworlds.com/api/errors/#invalid_link"
+    "doc_url": "https://docs.onlyworlds.com/api/errors/#invalid_link",
+    "target_type": "character",
+    "target_id": "0123…"
   }
 }
 ```
@@ -733,7 +735,7 @@ Image or file upload is not configured on the server right now: `POST /api/v2/me
       "error": {
         "type": "invalid_request",
         "code": "invalid_link",
-        "message": "location references Location '…' which does not exist in this world or among the batch's surviving items.",
+        "message": "location references Location '…': no such element in this world or among the batch's surviving items, or none you may link to.",
         "param": "location",
         "doc_url": "https://docs.onlyworlds.com/api/errors/#invalid_link"
       } }
