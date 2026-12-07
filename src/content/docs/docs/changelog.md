@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-07
 
+- **[MCP](/docs/development/mcp): the server also answers MCP's newest version, 2026-07-28**, where each request carries its version and there is no handshake; a client on an earlier version is answered as before. On 2026-07-28 a resource URI that names nothing answers `-32602` with the URI in `data` (on the earlier versions it stays `-32002`), and `subscriptions/listen` answers `-32601`: the server offers no subscriptions.
 - **[Unity](/docs/development/unity) [0.64.0](https://github.com/OnlyWorlds/unity-sdk/releases/tag/v0.64.0) and [Godot](/docs/development/godot) [0.20.0](https://github.com/OnlyWorlds/godot-sdk/releases/tag/v0.20.0) and [Unreal](https://github.com/OnlyWorlds/unreal-sdk#first-run) [0.21.0](https://github.com/OnlyWorlds/unreal-sdk/releases/tag/v0.21.0): a refused link names its element.** On an [`invalid_link`](/api/errors/#invalid_link), `OWApiError.LinkTarget`, `link_target()` and `OWApiError::LinkTarget()` (on Blueprints `LinkTargetType` and `LinkTargetId`) give the element's type and id, on a bulk slot's error too. Unity also reads an AI use's refused answers (`OWApiError.Refusals`), and Unreal's Blueprint error carries the fields refusal. Each engine's wire test fails on a key of the server's error answer it neither reads nor names.
 
 ## 2026-12-06

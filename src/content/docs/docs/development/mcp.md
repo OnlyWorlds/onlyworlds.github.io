@@ -9,6 +9,7 @@ OnlyWorlds runs a hosted [Model Context Protocol](https://modelcontextprotocol.i
 
 - **Transport**: streamable HTTP. Point an MCP client at the URL; there is no package to install.
 - MCP clients POST JSON-RPC to that exact URL, with no trailing slash. The server is stateless: each POST stands alone, with no session to open first.
+- **MCP versions**: 2024-11-05, 2025-03-26, 2025-06-18 and 2025-11-25, which open with a handshake, and 2026-07-28 (since 2026-12-07), where each request carries its version and there is none. A client on any of them is offered the same tools.
 - A browser opening the URL gets a short page with the connect commands, and a GET asking for `text/markdown` or `text/plain` gets the same text as Markdown. Any other GET, such as a bare `curl`, answers `405 Method Not Allowed`: the server is up, it only speaks POST.
 - The old npm client (`@onlyworlds/mcp-client`) and the `/mcp/messages/` endpoint are retired. Use the hosted server above.
 
@@ -145,7 +146,7 @@ Besides tools, the server offers resources, which a client can show a person to 
 | `onlyworlds://world` | A key, or a sign-in to an account with one world | `{world: {id, name}, types, limit_per_type, proposed_left_out}`: the key's world and its elements by type, ids and names only, at most 100 per type by name with `has_more` beyond. Types with nothing are left out, and so are room elements and proposed elements, which `proposed_left_out` counts. A type's full list is `list_elements`, in its own order. |
 | `onlyworlds://element/{type}/{id}` | A key, or a sign-in to an account with one world | One element, the same body as `get_element`, its `date_labels` included. |
 
-The two world resources go through the same key check and the same scoping as the read tools: a guest key sees only what it may see, and no key sees an element [hidden](/docs/development/api/hidden) from it, in a tool's answer or in the world index. No tool hides or unhides an element. An element the world does not hold and one the key may not see answer alike: `get_element`, `get_backlinks`, `update_element` and `edit_links` say `not found: no such element in this world, or none this key may see.` A URI that names nothing answers the JSON-RPC error `-32002`, resource not found.
+The two world resources go through the same key check and the same scoping as the read tools: a guest key sees only what it may see, and no key sees an element [hidden](/docs/development/api/hidden) from it, in a tool's answer or in the world index. No tool hides or unhides an element. An element the world does not hold and one the key may not see answer alike: `get_element`, `get_backlinks`, `update_element` and `edit_links` say `not found: no such element in this world, or none this key may see.` A URI that names nothing answers the JSON-RPC error `-32002`, resource not found, on the versions with a handshake, and `-32602` with the URI in `data` on 2026-07-28, which retired `-32002`. The server offers no subscriptions: on 2026-07-28, `subscriptions/listen` answers `-32601`, method not found.
 
 ## Dates in the world's words
 
