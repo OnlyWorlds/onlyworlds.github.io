@@ -21,9 +21,9 @@ The docs state facts that other people's work changes: the API, the MCP server, 
 5. **Walk the living map of sharing** (the maintainer's map of every sharing route, kept outside this repository; its check runs with `--write`). A DRIFT (a row names a route keel no longer has) is fixed in the map's `rows.json` before the stamp. Its findings (a sharing route with no row, a route nothing classifies, a row with no walk or no control, a walk older than two weeks) are the sweep's walking list: re-walk what the docs' pages lean on, and route the rest to the row's owner.
 6. **Stamp it below** and report the sweep in one line: what was stale, what was fixed, what is open.
 
-**Last swept**: 2026-12-05 15:21 (Kael, two days early). Stale: 0, none blind. MOVED since 11-30: 43 keel commits, each PR held by the follows map; 25 SDK and 12 Python commits, their releases checked by the sweep's release check; Atlas 1.125.52 to 1.125.60, each named in a line or a marker (52 to 56 as one range). The living map: one standing finding, the talk address with no walk. Open: nothing.
+**Last swept**: 2026-12-07 23:26 (Kael, five days early). Stale: 8, none blind: Atlas 1.125.61 to 1.125.67 and the Obsidian plugin's 3.32.1, each now a changelog line or a marker; the Atlas page says what a published page shares (1.125.61) and that Atlas keeps the seal (1.125.67). MOVED since 12-05: 21 keel commits, each PR held by the follows map; 3 schema-dist (serials 154 and 155, followed the day each published); 22 SDK and 15 Python commits, their releases checked by the sweep's release check. The living map: one standing finding, the talk address with no walk. Open: nothing.
 
-Before it: 2026-11-30 23:41, stale 13, ten of them Atlas releases marked; the MOVED list was mended to read origin/main or origin/master.
+Before it: 2026-12-05 15:21, stale 0; Atlas 1.125.52 to 1.125.60 named in a line or a marker.
 
 ## The terms (one place)
 

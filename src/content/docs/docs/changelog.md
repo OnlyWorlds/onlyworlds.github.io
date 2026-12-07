@@ -9,6 +9,11 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-07
 
+- **[Atlas](/docs/tools/atlas) 1.125.67: Atlas keeps `left_out_seal`**, the sealed list of up to eight links your copy of an element left out, with the values it came with, and sends it back with your next change, so a link you could not see stays when you save that list (once onlyworlds.com sends seals; it does not yet). A folder Atlas writes says folder format 0.3.29.
+- **[Obsidian plugin](/docs/tools/obsidian-plugin#sync) 3.32.1: words typed while a save waits are kept.** Typing in a note while Save element or auto-sync waited for onlyworlds.com could lose the words not yet on disk; links right after a Download could be exported empty or left out of an upload.
+<!-- atlas 1.125.66: no docs change (a copy's chip on one line, and no sign-in line beside the worlds list; no page states either) -->
+<!-- atlas 1.125.65: no docs change (its folders say format 0.3.28; the folders page states the format, not Atlas's stamp) -->
+<!-- atlas 1.125.64: no docs change (a sync title ends with a full stop; no page states it) -->
 <!-- toolkit v5.18.4: no docs change (its set-up writer stamps folder format 0.3.29, which the folders page has said since serial 155 published) -->
 - **[Obsidian plugin](/docs/tools/obsidian-plugin#sync) 3.32.0: a note keeps `left_out_seal`, the sealed list of the links your copy left out**, and Save element and Upload world send it back, so a guest's edit keeps up to eight of those links on an element once onlyworlds.com sends the seal (it does not yet). Update every device that shares a vault: an older version would send the property as your own.
 - **[TypeScript](/docs/development/typescript) [4.240.2](https://www.npmjs.com/package/@onlyworlds/sdk): `createMediaTicket` and `createFileTicket` name both causes of a 429 `rate_limited`**: wrong PINs (`param` `API-Pin`), and more than 20 different old ten-digit keys from one address in fifteen minutes (`param` `API-Key`). Comments only.
@@ -35,6 +40,9 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-06
 
+- **[Atlas](/docs/tools/atlas#published-pages) 1.125.61: a published page shares only an element's standard fields and your own `x_` fields.** Anything else an element file holds, such as a note a server or another tool added, stays off the page.
+<!-- atlas 1.125.63: no docs change (OnlyWorlds Parlor among the tools a world opens in; no page lists Atlas's) -->
+<!-- atlas 1.125.62: no docs change (a refused link is read from keel's answer by name; the review it offers is unchanged) -->
 - **[Lenses](/docs/lenses): a lens written back keeps the notes its writer is not served.** A member served only part of a world reads only the notes in `x_lens.notes` it may see; its write, on every road (`PATCH`, `PUT`, `/bulk`, a proposal, the MCP server's write tools, a create), leaves every other note as stored, and a note under an element it would not be served is not added. This holds on any Construct whose `x_lens` holds notes, which also carries [`x_served_trimmed`](/docs/schema/folders#a-list-trimmed-for-its-reader) when one was left out, and is matched by the [`characters` filter](/docs/development/api/reads#filters) the same way as a Message.
 - **[Classic API](/docs/development/api/classic): the world's 10-digit key is read only with that key.** `GET` and `PATCH` `/api/worldapi/world/` carry `api_key` to a call made with the world's 10-digit key; a call with an `ow_r_` or `ow_w_` key reads `null` there.
 - **[Limits](/docs/development/api-reference#limits): the MCP server's tool calls have their own bound.** `/mcp` is outside the request slots; each worker runs at most six of its tool calls at once, and one past them waits its turn and is answered, never refused. [`not_author`](/api/errors/#not_author) now says `created_by` names the element's author, which a change of maker moves.
