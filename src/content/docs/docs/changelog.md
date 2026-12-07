@@ -7,6 +7,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-07
+
+- **[Unity](/docs/development/unity) [0.64.0](https://github.com/OnlyWorlds/unity-sdk/releases/tag/v0.64.0) and [Godot](/docs/development/godot) [0.20.0](https://github.com/OnlyWorlds/godot-sdk/releases/tag/v0.20.0) and [Unreal](https://github.com/OnlyWorlds/unreal-sdk#first-run) [0.21.0](https://github.com/OnlyWorlds/unreal-sdk/releases/tag/v0.21.0): a refused link names its element.** On an [`invalid_link`](/api/errors/#invalid_link), `OWApiError.LinkTarget`, `link_target()` and `OWApiError::LinkTarget()` (on Blueprints `LinkTargetType` and `LinkTargetId`) give the element's type and id, on a bulk slot's error too. Unity also reads an AI use's refused answers (`OWApiError.Refusals`), and Unreal's Blueprint error carries the fields refusal. Each engine's wire test fails on a key of the server's error answer it neither reads nor names.
+
 ## 2026-12-06
 
 - **[Lenses](/docs/lenses): a lens written back keeps the notes its writer is not served.** A member served only part of a world reads only the notes in `x_lens.notes` it may see; its write, on every road (`PATCH`, `PUT`, `/bulk`, a proposal, the MCP server's write tools, a create), leaves every other note as stored, and a note under an element it would not be served is not added. This holds on any Construct whose `x_lens` holds notes, which also carries [`x_served_trimmed`](/docs/schema/folders#a-list-trimmed-for-its-reader) when one was left out, and is matched by the [`characters` filter](/docs/development/api/reads#filters) the same way as a Message.
