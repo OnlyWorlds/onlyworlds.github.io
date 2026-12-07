@@ -6,13 +6,13 @@ The source of the OnlyWorlds documentation site, https://docs.onlyworlds.com (th
 
 ## Set up and run the gates
 
-CI uses Node 22 and Python 3.12. Every command here runs from the repository root in a POSIX shell (Git Bash on Windows); the setup and the build need the network. Work in a full clone, not a shallow one, and `git fetch origin` first. Set up once, then run the gates before you call a change done:
+CI uses Node 22 and Python 3.12. Every command here runs from the repository root in a POSIX shell (Git Bash on Windows); the setup (`npm ci`) needs the network, and so do the checks that compare with the live site, which print `STALE` or `CANNOT SEE` without it. Work in a full clone, not a shallow one, and `git fetch origin` first. Set up once, then run the gates before you call a change done:
 
 ```bash
 npm ci
 pip install pyyaml
 node scripts/gen_sdk_ref.mjs --check   # the TypeScript reference matches the pinned SDK
-node scripts/gen_errors.mjs --check    # the errors table and contract floor rows match the snapshot
+node scripts/gen_errors.mjs --check    # the errors table and contract floor rows match the snapshot, each public code has its section, and the Upload host table its rows
 npm run check                          # npm run build, then npm run verify
 node scripts/verify-commit-words.mjs origin/main..HEAD   # your commit messages
 ```
@@ -30,7 +30,7 @@ pip install onlyworlds mypy
 python scripts/verify-examples-py.py   # without mypy it prints BLIND and exits 2: not a pass
 ```
 
-Exit codes across `scripts/`: 0 pass, 1 a finding (FAIL or STALE), 2 BLIND or CANNOT SEE (the check could not read its source; never a pass). `gen_elements.py` is the exception: a source it cannot read exits 1. `npm run verify` also compares several snapshots with the live API document and prints `STALE` without failing; mention any `STALE` line in your pull request.
+Exit codes across `scripts/`: 0 pass, 1 a finding (FAIL or STALE), 2 BLIND or CANNOT SEE (the check could not read its source; never a pass). `gen_elements.py` is the exception: a source it cannot read exits 1. `npm run verify` also compares several snapshots with the live API document and prints `STALE` without failing, and `verify-figures.mjs` prints `CANNOT SEE` for a cross-check whose live source it could not reach, also without failing; mention any `STALE` or `CANNOT SEE` line in your pull request.
 
 ## How a change reaches main
 
@@ -42,7 +42,7 @@ Make a branch, open a pull request, and wait for the required checks to go green
 - `src/content/docs/docs/development/typescript.md` below its `generated:sdk-reference` marker: written by `node scripts/gen_sdk_ref.mjs` from the pinned `@onlyworlds/sdk`.
 - `src/content/docs/api/errors/index.mdx` between its `generated:error-codes` markers, and the `floor` rows of `contract/urls.tsv`: written by `node scripts/gen_errors.mjs` from `contract/error-codes.json`.
 - `src/content/docs/docs/schema/element_categories/*.md` below their `generated:fields` marker, and `contract/folder-example.json`: written by `python scripts/gen_elements.py --dist <a clone of schema-dist>`. Every deploy regenerates them from a published tag of schema-dist; leave them alone unless the job is about them. The field descriptions are the standard's own text: a change to one belongs in https://github.com/OnlyWorlds/OnlyWorlds.
-- `contract/*.json` snapshots. Each is refreshed by its script, never by hand: `error-codes.json` (`node scripts/gen_errors.mjs --refresh`), `callers.json`, `signin.json`, `time.json`, `write.json`, `draught.json`, `proposals.json` (`node scripts/gen_<name>.mjs --refresh`; `gen_signin.mjs` then also reads the platform's own code beside this repository, which an outside clone does not have, so after its `wrote contract/signin.json` line it ends BLIND, exit 2: the snapshot is written, and only that further comparison was not made), `mcp.json`, `toolkit.json`, `shapes.json`, `limits.json`, `stability.json`, `sd-counts.json` (`node scripts/verify-<name>.mjs --refresh`). `cors.json`, `palettes.json`, `public.json` and `practice.json` are read from the server's private code and cannot be refreshed from a clone: stop and ask.
+- `contract/*.json` snapshots. Each is refreshed by its script, never by hand: `error-codes.json` (`node scripts/gen_errors.mjs --refresh`), `callers.json`, `signin.json`, `time.json`, `write.json`, `draught.json`, `proposals.json` (`node scripts/gen_<name>.mjs --refresh`; `gen_signin.mjs` then also reads the platform's own code beside this repository, which an outside clone does not have, so after its `wrote contract/signin.json` line it ends BLIND, exit 2: the snapshot is written, and only that further comparison was not made), `mcp.json`, `toolkit.json`, `shapes.json`, `limits.json`, `stability.json`, `sd-counts.json` (`node scripts/verify-<name>.mjs --refresh`). `gen_time.mjs` also reads a clone of the public schema distribution (`../schema-dist`, `OW_SCHEMA_DIST`, or `--dist PATH`) and ends BLIND, exit 2, writing nothing, without one. `cors.json`, `palettes.json`, `public.json` and `practice.json` are read from the server's private code and cannot be refreshed from a clone: stop and ask.
 - `contract/urls.tsv` and `contract/old-urls.tsv`: the list of addresses the site promises. Never remove a row, move a listed page, or turn one into a redirect stub: a move changes the contract first, which is a stop-and-ask. `README.md` ("Old URLs are part of the contract") explains the row kinds.
 - `package-lock.json`: changes only with a dependency change, which is a stop-and-ask.
 
