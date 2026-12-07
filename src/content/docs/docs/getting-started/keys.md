@@ -67,6 +67,7 @@ The PIN is a 4-digit number (1000 to 9999) set on your account in [account setti
 - **A world with a PIN requires it on every write.** New worlds always have one. An account without a PIN chooses it when creating its first world, and changing it in account settings changes it on every world the account owns. One way in is the exception: the holder of a [talk address](/docs/development/agents#a-talk-address) adds Messages to its one conversation with no key and no PIN, for up to seven days (since 2026-12-02).
 - **Reads with a prefixed key (`ow_w_`, `ow_r_`) never need the PIN.** Only a legacy 10-digit key (other than the demo keys) must send it, on every read of a world that has a PIN, whether or not the world is open to read. A PIN that is sent is checked all the same: a wrong one is refused on a read too, so a connection test learns of it at once. A demo key never checks it, and a member's key checks it only on a write.
 - Failed PIN attempts are limited (since 2026-11-21): a wrong PIN is a `401` every time until ten different wrong PINs have been tried on one key or account inside fifteen minutes; then every request carrying a PIN there answers `429` [`rate_limited`](/api/errors/#rate_limited), the right PIN included, with a `Retry-After` of up to 900 seconds. The same wrong PIN sent again never locks anything, and a request with no PIN is never counted.
+- Old ten-digit keys are counted by address (since 2026-12-07): one address may send 20 different ones inside fifteen minutes, and each further one answers `429` [`rate_limited`](/api/errors/#rate_limited) with `param` `API-Key` until the oldest is fifteen minutes old. A key from the account page is never counted.
 
 Creating a world through the API with an account token: an account without a PIN sends `pin` (4 digits, 1000 to 9999) with its first world, and it becomes the account's PIN. An account that has one may send its `pin` too, to have it checked before the world is made: a wrong one answers `401` [`invalid_credentials`](/api/errors/#invalid_credentials) with `param` `pin` and nothing is made, counted toward the same lockout as a write's PIN. Left out, the world takes the account's PIN.
 
@@ -108,7 +109,8 @@ Send the PIN with a read and the read checks it. `/me` and every read take the k
 | `401` `invalid_credentials` | `Incorrect PIN.` | The key is valid; the PIN is wrong (`param` `API-Pin`) |
 | `401` [`key_revoked`](/api/errors/#key_revoked) | | The key was recognized but revoked |
 | `403` [`permission_error`](/api/errors/#permission_error) | `This key is read-only and cannot write to this world.` | The key is genuine but lacks the scope, such as a read key on a write route |
-| `429` [`rate_limited`](/api/errors/#rate_limited) | `Too many failed PIN attempts. Try again later.` | Too many wrong PINs: wait the `Retry-After` seconds |
+| `429` [`rate_limited`](/api/errors/#rate_limited) | `Too many failed PIN attempts. Try again later.` | Too many wrong PINs (`param` `API-Pin`): wait the `Retry-After` seconds |
+| `429` [`rate_limited`](/api/errors/#rate_limited) | `Too many different keys from this address. Try again later.` | More than 20 different old ten-digit keys from your address in fifteen minutes (`param` `API-Key`): wait the `Retry-After` seconds |
 
 Message wording may change: branch on `code`, and use the message only to tell a person what to fix.
 

@@ -343,7 +343,8 @@ SDK throws OwApiError. The common ones:
   element over 1,048,576 bytes of text and links or 5,000 link ids (no param)
 - 400 invalid_link: a link to a UUID that does not exist
 - 409 id_conflict: POST with an id that exists (use upsert)
-- 429 rate_limited: too many wrong PINs; wait the Retry-After time
+- 429 rate_limited: too many wrong PINs (param API-Pin), or too many different
+  old ten-digit keys from one address (param API-Key); wait the Retry-After time
 - 429 quota_exceeded: the world's image or file upload tickets for the last
   24 hours (200 of each) are used up; wait the Retry-After time
 - 429 too_many_requests: over 300 requests a minute for this key (60 per
