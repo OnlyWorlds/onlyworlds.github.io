@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-07
 
+<!-- toolkit v5.18.4: no docs change (its set-up writer stamps folder format 0.3.29, which the folders page has said since serial 155 published) -->
 - **[TypeScript](/docs/development/typescript) [4.240.1](https://www.npmjs.com/package/@onlyworlds/sdk): `left_out_seal` is never shown as a field.** `renderElement` and `isOwnField` leave out every key the schema distribution lists as one a tool sends back, as they leave out the server's keys. Before, the card of an element whose type the schema does not know showed `left_out_seal` as a field.
 - **[Obsidian plugin](/docs/tools/obsidian-plugin#sync) 3.31.0: saving a note no longer removes a link it never showed you.** Save element and Upload world send a link field only when you changed it since the note's last Download, Save or Upload, from a record the plugin keeps in `.ow-held-links.json`.
 - **[Obsidian plugin](/docs/tools/obsidian-plugin#hidden-and-known-of-elements) 3.30.1: one hidden element no longer blocks Upload and Copy**, and a note whose properties cannot be read is named instead of left out.
