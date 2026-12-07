@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-07
 
+- **[MCP server](/docs/development/mcp#tools): a tool call takes at most 32 arguments.** A call naming more, an argument name longer than 64 characters, or a list of more than 5,000 items is refused before the tool runs, with the limit and the count. A large `/bulk` whose items link to each other answers sooner.
 - **[World folders](/docs/schema/folders#rules-for-tools): a name that is not well-formed Unicode gives no file** (folder format 0.3.28, schema-dist serial 154). An element whose id holds half of a surrogate pair gets no file name and is not written. Those two cases sit in a file of their own, `fixtures/folder-writer/lone-surrogate-ids.cases.json`, so a reader in a language that cannot hold such a string skips that one file; `unsafe-ids.cases.json` keeps 24 refused and 7 written.
 - **[TypeScript](/docs/development/typescript) [4.239.0](https://www.npmjs.com/package/@onlyworlds/sdk) and [Python](/docs/development/python) [0.167.0](https://pypi.org/project/onlyworlds/0.167.0/): serial 154**; a folder either package writes says format 0.3.28, and both run the two case files.
 - **[Public worlds](/docs/development/api/public#what-a-visitor-sees): the public pages' scripts named.** The page said they carry none but the graph's; the world's page and each element's page also carry the Open with menu beside the name.
