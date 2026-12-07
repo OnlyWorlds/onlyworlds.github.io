@@ -83,7 +83,7 @@ Fields whose names start with a reserved prefix are accepted on write, stored as
 | `atlas_*` | Atlas |
 | `shadow_*` | The world folder format |
 
-An extension field can hold any JSON value up to 200 levels deep, the element itself as the first. The server does not index or filter extensions, and checks only a key's prefix, a value's depth and the extensions' size. Each element can carry at most 64 KB of them, counted as compact UTF-8 JSON. A `PATCH` merges extension fields by key. {/* limit: extensions_bytes */}
+An extension field can hold any JSON value up to 200 levels deep, the element itself as the first. The server does not index or filter extensions, and checks only a key's prefix, a value's depth and the extensions' size. Each element can carry at most 64 KB of them, counted as compact UTF-8 JSON. A `PATCH` merges extension fields by key. One key's inside is kept on every write: a Construct's `x_lens.notes`, where a note the body leaves out stays as stored, on `PATCH`, a `PUT` that replaces and a `/bulk` item alike, and a note goes only when its key is sent with `null` ([Lenses](/docs/lenses)). {/* limit: extensions_bytes */}
 
 One `x_` key is the server's own: `x_served_trimmed`. The server adds it to a message, a lens or any Construct whose `x_lens` holds notes, when it serves one with parts hidden from the reader, and a write that carries it is rejected with `422` ([`served_trimmed_not_writable`](/api/errors/#served_trimmed_not_writable)).
 
