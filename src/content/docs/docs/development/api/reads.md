@@ -111,7 +111,7 @@ The [TypeScript SDK](/docs/development/typescript) sends these under `filter`: `
 | `type` | One element type slug; without it, all 22 are searched |
 | `limit` | Default 50, clamped into 1 to 200; a non-integer is a `422` <!-- limit: search_limit_default search_limit_max --> |
 
-Any other parameter is a `422` [`invalid_request`](/api/errors/#invalid_request) naming the three.
+Search also takes [`as`](/docs/development/api/hidden#view-as) and [`world`](/docs/development/api/public), as a list does. Any other parameter is a `422` [`invalid_request`](/api/errors/#invalid_request) naming the three.
 
 ```bash
 curl -s "https://www.onlyworlds.com/api/v2/search?q=drippers&limit=3" -H "API-Key: 0000000001"
