@@ -75,7 +75,7 @@ Name your tool: `Client("ow_w_...", "1234", client="atlas")` (since 0.21.0) send
 
 ## A world as a folder
 
-`export_world` saves the world a key reads as a [world folder](/docs/schema/folders), one JSON file per element. `push` sends back what you changed: it compares the folder with a baseline, an untouched copy of the same export, and patches only the fields that differ. Since 0.168.0 each patch also carries the baseline element's `left_out_seal` when it has one, so a member's push keeps the links their copy did not show; after a push, export again for the next baseline. With the practice world's key and PIN in the environment, as above:
+`export_world` saves the world a key reads as a [world folder](/docs/schema/folders), one JSON file per element. `push` sends back what you changed: it compares the folder with a baseline, an untouched copy of the same export, and patches only the fields that differ. Since 0.168.0 each patch also carries the baseline element's `left_out_seal` when it has one, so a member's push keeps up to eight of the links their copy did not show on each element; after a push, export again for the next baseline. With the practice world's key and PIN in the environment, as above:
 
 ```python
 import json
