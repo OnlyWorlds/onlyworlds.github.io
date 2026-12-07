@@ -27,6 +27,22 @@ const PLANTS = [
   { name: "a Pin's row made its first sentence", file: 'index.mdx', exit: 1, says: 'DRIFT  pin: the table says "A Pin is a special Map element."',
     edit: (t) => t.replace(ROW('pin'), (_, a, b, c) => `${a}A Pin is a special Map element.${c}`) },
   { name: 'a type page gone', file: 'element_categories/law.md', exit: 2, says: 'CANNOT SEE: 21 type pages', edit: () => null },
+  // The Conventions page's pairs (since 2026-12-07): each quoted fragment against its type's page.
+  { name: 'a Conventions quote reworded', file: 'conventions.mdx', exit: 1,
+    says: 'DRIFT  Conventions Character / Creature: "an individual of agency',
+    edit: (t) => t.replace('"an individual with agency', '"an individual of agency') },
+  { name: 'a type page reworded under its quote (every mention)', file: 'element_categories/creature.md', exit: 1,
+    says: 'is not in the creature page', edit: (t) => t.replaceAll('strategic reasoning', 'tactical reasoning') },
+  { name: "a quote given to the pair's other type", file: 'conventions.mdx', exit: 1,
+    says: 'DRIFT  Conventions Institution / Collective: "acts as a unit but has no formal governance of its own." is not in the institution page',
+    edit: (t) => t.replace('a Collective "acts as a unit', 'an Institution "acts as a unit') },
+  { name: 'a period put inside a cut quote', file: 'conventions.mdx', exit: 1,
+    says: 'is not in the ability page', edit: (t) => t.replace('skill, or effect". |', 'skill, or effect." |') },
+  { name: 'a half that names no type', file: 'conventions.mdx', exit: 2,
+    says: 'INCOMPLETE  Conventions Character / Creature: "It is" names 0', edit: (t) => t.replace('A Character is "an individual', 'It is "an individual') },
+  { name: "the pairs' heading renamed", file: 'conventions.mdx', exit: 2,
+    says: 'CANNOT SEE: no pair rows', edit: (t) => t.replace('## Choosing between neighbouring element types', '## Neighbours') },
+  { name: 'the Conventions page gone', file: 'conventions.mdx', exit: 2, says: 'conventions.mdx is missing', edit: () => null },
 ];
 
 const dir = mkdtempSync(join(tmpdir(), 'ow-defs-'));
