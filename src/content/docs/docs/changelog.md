@@ -7,6 +7,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-08
+
+- **[MCP](/docs/development/mcp#tools): to change a list of links, `edit_links`.** The descriptions of `update_element` and `bulk_apply` now send a change to one list there, since an array sent back from an earlier read can drop a link added or shown since; the tools' rows on the MCP page say the same.
+
 ## 2026-12-07
 
 - **[Atlas](/docs/tools/atlas) 1.125.67: Atlas keeps `left_out_seal`**, the sealed list of up to eight links your copy of an element left out, with the values it came with, and sends it back with your next change, so a link you could not see stays when you save that list (once onlyworlds.com sends seals; it does not yet). A folder Atlas writes says folder format 0.3.29.
