@@ -7,6 +7,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-09
+
+- **[Obsidian plugin](/docs/tools/obsidian-plugin#features) 3.32.2: a link in a tool's property to an ordinary note stays a link.** A property such as `x_` whose link named a note of yours holding an `id` property of its own (another plugin's, say) was sent to onlyworlds.com as that id, and the link text was lost; it now saves as the link you wrote. A link to an element note still goes as the element's id.
+
 ## 2026-12-08
 
 - **[MCP](/docs/development/mcp#tools): to change a list of links, `edit_links`.** The descriptions of `update_element` and `bulk_apply` now send a change to one list there, since an array sent back from an earlier read can drop a link added or shown since; the tools' rows on the MCP page say the same.
