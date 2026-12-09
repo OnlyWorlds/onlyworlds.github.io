@@ -286,6 +286,8 @@ A world's owner can hold every seat's changes for a person's word: with **AI sea
 | A friend who reads as one Character, with no account | A [player link](#player-links) |
 | An AI agent with its own seat | A [seat for your AI](/docs/development/agents#making-a-seat), or an [AI link](/docs/development/agents#the-join-link) |
 
+**A tool you didn't write.** Give it a [seat for your AI](/docs/development/agents#making-a-seat) with the contributor role, not a key of your own: a contributor changes only the elements it created (anyone else's answers `403` [`not_author`](/api/errors/#not_author)) and never reads what you [hid](/docs/development/api/hidden). To have every change it makes wait for you, turn on **AI seats propose, a person accepts**: keel then holds the seat's edits as [proposals](/docs/development/api/proposals#the-switch) and marks its new elements as proposed until you or a co-builder accept them, whatever the tool sends. The keys you mint, and a person's, are never held.
+
 A read key also works as a subscription: someone who holds it can follow the world's live state through [`/changes`](/docs/development/api/changes). With an account, they can store it as a **watched world** (`/api/v2/account/watched`), so the list follows them across tools. A watched key that stops working, for example because the owner revoked it, is marked stale rather than removed.
 
 Sharing is forward-only: what someone has already read is theirs to keep. A key, a role or a membership governs what they receive from now on. Revoking a key, lowering a role or removing a member stops or narrows what arrives next, and takes nothing back from a copy already made.
