@@ -33,7 +33,7 @@ curl -s "https://www.onlyworlds.com/api/v2/character?limit=100" -H "API-Key: {ke
 curl -s "https://www.onlyworlds.com/api/v2/character?limit=100&cursor={next_cursor}" -H "API-Key: {key}"
 ```
 
-Treat the cursor as opaque: do not parse or build it. Pages come in change order, the order the cursor walks, so each element appears exactly once in a walk. To pull a whole world, or to keep a local copy in sync, use the [change feed](/docs/development/api/changes) instead.
+Treat the cursor as opaque: do not parse or build it. Pages come in change order, the order the cursor walks, so in a world nobody writes to during the walk each element appears exactly once. An element written during the walk moves to the end of that order and appears again on a later page, with its newer body: keep the last body you get for each id. To pull a whole world, or to keep a local copy in sync, use the [change feed](/docs/development/api/changes) instead.
 
 ## Single elements
 
