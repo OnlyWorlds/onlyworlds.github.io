@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-09
 
+- **[Obsidian plugin](/docs/tools/obsidian-plugin) [3.32.3](https://github.com/OnlyWorlds/obsidian-plugin/releases/tag/3.32.3): its writes carry the client name `obsidian`.** What you save, upload or create from Obsidian is recorded as written by the Obsidian plugin, where it was recorded with no client before. Nothing else changes.
 - **[World folders](/docs/schema/folders#rules-for-tools): folder format 0.3.30, with schema-dist serial 156.** An id given to a writer twice in one type is one element, written once from the last body; an id given under two types is written under neither, and named; the Windows device names a file may not take are exactly the 22, so `COM0`, `LPT0` and `COM¹` are written; a writer refusing elements whose names still fold alike names at least the first two ids by code point. No writer's behaviour changed: the format now says what both packages did.
 - **[Python](/docs/development/python) [0.169.0](https://pypi.org/project/onlyworlds/0.169.0/): schema-dist serial 156, folder format 0.3.30.** `write_folder` and the export stamp 0.3.30; nothing they write or refuse changes.
 - **[TypeScript](/docs/development/typescript) [4.241.0](https://www.npmjs.com/package/@onlyworlds/sdk): schema-dist serial 156, folder format 0.3.30.** `worldFolderFiles` and `convertKanka` stamp 0.3.30 (`FOLDER_FORMAT_VERSION`); nothing they write or refuse changes.
