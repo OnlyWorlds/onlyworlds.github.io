@@ -162,6 +162,10 @@ A date in OnlyWorlds is a whole number, a step of the world's own count. Since 2
 - **The number stays the value**: change a date by writing its number. A write that carries `date_labels` is refused.
 - **Where it is not**: `search_elements`, `get_draught` and the REST API's element reads are unchanged. The words are the world's own text, data like any other field.
 
+## What the server counts
+
+The server keeps weekly totals of what it answers, and nothing else: each tool call by the tool's name and whether it answered or erred (a name it does not have counts as unknown, never by the text sent), the kind of caller (an API key, a signed-in app, or neither), and every other request by its method. It keeps no world, key, address, argument or client name in them. A request refused before the server answers (a 429, a sign-in the hosted door refuses) and a method it has no handler for are not counted. The [privacy policy](https://www.onlyworlds.com/privacy) lists these weekly counts.
+
 ## How it differs from REST
 
 | | MCP tools | REST (`/api/v2/`) |
