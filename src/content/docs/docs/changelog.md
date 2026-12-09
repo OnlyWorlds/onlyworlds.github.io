@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-09
 
+- **[Unity](/docs/development/unity) [0.65.0](https://github.com/OnlyWorlds/unity-sdk/releases/tag/v0.65.0): `AdoptAsync` is deprecated and refuses before sending**, as TypeScript's `adopt` does since 4.242.0: an InvalidOperationException for every call, nothing sent. It stays, as this refusal, until 1.0.
 - **[Toolkit](/docs/development/toolkit#a-world-folder-or-an-account-world) 5.19.0: `model` works for an AI that has only the MCP server.** In a chat app with the connector and no shell, the skill reads the world's rules first, takes each type's fields from the server's schema tools instead of a copied page, and creates what you agreed to in one `bulk_apply` call. With a shell and files, nothing changes.
 - **[Atlas](/docs/tools/atlas) 1.125.68: a folder Atlas writes says folder format 0.3.30.** Atlas writes one element at a time and never one id under two types, so nothing it writes changes.
 <!-- toolkit v5.18.5: no docs change (its set-up writer stamps folder format 0.3.30, which the folders page has said since serial 156 published; its talk answerer sends X-OW-Client toolkit, and the Writes page names clients only as examples) -->
