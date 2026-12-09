@@ -9,6 +9,8 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-09
 
+- **[TypeScript](/docs/development/typescript) [4.240.3](https://www.npmjs.com/package/@onlyworlds/sdk): an agent client says so on every write the API declares it on.** With `agent: true`, hide, unhide, `propose`, `acceptProposal` and `reviewNewElement` now send `X-OW-Agent` too, so a proposal an agent makes records `via: "declared"` instead of `"api"`, as [Agent writes](/docs/development/api/writes#agent-writes) describes. Built with TypeScript 6; the JavaScript and the declaration files are byte for byte the same.
+- **[Unity](/docs/development/unity) [0.64.1](https://github.com/OnlyWorlds/unity-sdk/releases/tag/v0.64.1) and [Godot](/docs/development/godot) [0.20.1](https://github.com/OnlyWorlds/godot-sdk/releases/tag/v0.20.1) and [Unreal](https://github.com/OnlyWorlds/unreal-sdk#first-run) [0.21.1](https://github.com/OnlyWorlds/unreal-sdk/releases/tag/v0.21.1): serial 155.** A folder each writes says format 0.3.29, and an element's `left_out_seal` stays with its copy. No call added.
 - **[Obsidian plugin](/docs/tools/obsidian-plugin#features) 3.32.2: a link in a tool's property to an ordinary note stays a link.** A property such as `x_` whose link named a note of yours holding an `id` property of its own (another plugin's, say) was sent to onlyworlds.com as that id, and the link text was lost; it now saves as the link you wrote. A link to an element note still goes as the element's id.
 
 ## 2026-12-08

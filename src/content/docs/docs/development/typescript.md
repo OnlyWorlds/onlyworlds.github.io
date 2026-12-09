@@ -109,7 +109,7 @@ These are optional; use them when you need them.
 
   Without a key, an `id` is minted on the client when you leave it out (in `create` and in each item of `bulk`), a fresh one for each call. A plain REST request without an `id` gets one from the server instead.
 - **Only if unchanged: `ifMatch`.** Pass `{ ifMatch: el.change_seq }` to `patch` or `editLinks` when the write must not land if somebody changed the element since you read it. If it moved, nothing is written and the call throws `OwPreconditionFailedError`, whose `current` is the element as it is now. See [Only if unchanged](/docs/development/api/writes#only-if-unchanged).
-- **An AI agent: `agent`.** Set `new OwV2Client({ ..., agent: true })` when your code is an AI agent. It sends `X-OW-Agent` on the client's element writes, and OnlyWorlds records them as an AI's. A tool people use leaves it off, since it would mark every person's edit. See [Agents](/docs/development/agents).
+- **An AI agent: `agent`.** Set `new OwV2Client({ ..., agent: true })` when your code is an AI agent. It sends `X-OW-Agent` on the client's element writes, and since 4.240.3 on hide, unhide, a file's upload ticket, a proposal, its accept and a review too, every write the API declares it on, and OnlyWorlds records them as an AI's. A tool people use leaves it off, since it would mark every person's edit. See [Agents](/docs/development/agents).
 - **Your tool's name: `client`.** Set `new OwV2Client({ ..., client: 'atlas' })` to your tool's name. It is sent as `X-OW-Client` on every element write (and on a proposal, its accept and a review), never on a read or another write, and OnlyWorlds keeps the name on the element as `changed_client` ([a write can name its client](/docs/development/api/writes#agent-writes)).
 
   The default is `sdk`. A name outside lower case letters, digits and hyphens, 1 to 32 characters, is a `TypeError` at construction.
@@ -482,7 +482,7 @@ The package also ships `SCHEMA.md` (every field and its meaning, generated) and 
 
 ## Reference
 
-Generated from the types of `@onlyworlds/sdk` 4.240.2, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
+Generated from the types of `@onlyworlds/sdk` 4.240.3, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
 
 ### Client options
 
@@ -496,7 +496,7 @@ Generated from the types of `@onlyworlds/sdk` 4.240.2, the version these docs pi
 | `pageSize` | `number` | Page size for element lists, default 100 (the server's default; at most 1000). |
 | `changesPageSize` | `number` | Page size for /changes pulls, default 100. |
 | `fetch` | `typeof globalThis.fetch` | A fetch implementation to use instead of globalThis.fetch (for tests and other runtimes). |
-| `agent` | `boolean` | Declare this client an AI agent: every element write (create, upsert, patch, delete, editLinks, bulk) carries `X-OW-Agent`, the operations the API document declares it on, and onlyworlds.com records its writes as an AI's (`changed_via: 'declared'`; the server stores that the header was there, never its value). |
+| `agent` | `boolean` | Declare this client an AI agent: every element write (create, upsert, patch, delete, editLinks, bulk, adopt), the file ticket, hide, unhide, propose, acceptProposal and reviewNewElement carry `X-OW-Agent`, the operations the API document declares it on, and onlyworlds.com records its writes as an AI's (`changed_via: 'declared'`; the server stores that the header was there, never its value). |
 | `client` | `string` | This client's own name, sent as `X-OW-Client` on every element write (create, upsert, patch, delete, editLinks, bulk, adopt), on propose, acceptProposal and reviewNewElement, and on no read. |
 | `world` | `string` | A world's id, for a client that holds an account token (`ow_a_`) or no key. |
 
@@ -579,7 +579,7 @@ Generated from the types of `@onlyworlds/sdk` 4.240.2, the version these docs pi
 
 ### Deprecated names
 
-Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 22 in 4.240.2. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
+Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 22 in 4.240.3. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
 
 | Name | Deprecated since | Leaves in | What its comment says |
 |---|---|---|---|

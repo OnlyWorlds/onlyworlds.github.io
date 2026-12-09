@@ -19,7 +19,7 @@
     "starlight-page-actions": "0.7.1"
   },
   "devDependencies": {
-    "@onlyworlds/sdk": "4.240.2",
+    "@onlyworlds/sdk": "4.240.3",
     "typescript": "5.9.3"
   },
   "overrides": {
