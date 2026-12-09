@@ -482,7 +482,7 @@ The package also ships `SCHEMA.md` (every field and its meaning, generated) and 
 
 ## Reference
 
-Generated from the types of `@onlyworlds/sdk` 4.241.0, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
+Generated from the types of `@onlyworlds/sdk` 4.242.0, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
 
 ### Client options
 
@@ -523,7 +523,7 @@ Generated from the types of `@onlyworlds/sdk` 4.241.0, the version these docs pi
 | `patch(type, id, partial, opts?)` | `PATCH /{type}/{id}/` | DESTRUCTIVE on sent fields: arrays replace wholesale, omitted fields stay untouched. | `Promise<OwElement>` |
 | `delete(type, id, opts?)` | `DELETE /{type}/{id}/` | idempotent (204 on absent). | `Promise<void>` |
 | `editLinks(type, id, field, edit, opts?)` | `POST /{type}/{id}/links/{field} with {add, remove}` | atomic link merge. | `Promise<OwElement>` |
-| `adopt(type, id, member)` | `POST /{type}/{id}/adopt with {member}` | change who made an element. | `Promise<OwElement>` |
+| `adopt(type, id, member)` |  | Refuses, before anything is sent: the API no longer changes who made an element. **Deprecated**: There is no replacement: who made an element stays who made it. | `Promise<OwElement>` |
 | `bulk(items, opts?)` | `POST /bulk` | up to ~1000 items. | `Promise<OwBulkResponse>` |
 | `changes(opts?)` | `GET /changes` | one page of the world's ordered change feed. | `Promise<OwChangesPage>` |
 | `changesHead()` | `GET /changes?head=true` | where the feed is now, without a page: no element is read. | `Promise<{ head: number; cursor: string; epoch: number | null; unchanged: boolean; epoch_reason?: OwResyncReason | null; }>` |
@@ -579,11 +579,12 @@ Generated from the types of `@onlyworlds/sdk` 4.241.0, the version these docs pi
 
 ### Deprecated names
 
-Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 22 in 4.241.0. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
+Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.242.0. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
 
 | Name | Deprecated since | Leaves in | What its comment says |
 |---|---|---|---|
 | `FieldInfo.max` | 4.1.0 | 5.0.0 | Never populated; removed in 5.0.0. See `FieldType.integer_max`. |
+| `OwV2Client.adopt()` | 4.242.0 | 5.0 | There is no replacement: who made an element stays who made it. This name keeps working, as a refusal, until 5.0. |
 | `OwV2Client.ask()` | 4.139.0 | 5.0 | Use `ai('ask', { world_id, question, context }, { idempotencyKey })`: the same answer, with the use's meter (`use_remaining`) and a retry under the same key is never billed twice. This name keeps working until 5.0. |
 | `OwV2Client.sort()` | 4.139.0 | 5.0 | Use `ai('sort', { world_id, notes, slice }, { idempotencyKey })`: the same answer, with the use's meter (`use_remaining`) and a retry under the same key is never billed twice. This name keeps working until 5.0. |
 | `ElementFamily` | 4.102.0 | 5.0 | Use `ElementGroup`, the colour words; this name leaves in 5.0. |
