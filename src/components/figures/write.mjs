@@ -17,6 +17,7 @@ export const NOTES = {
   subtype: 'free text',
   image_url: 'link to a representative image',
   hidden: 'counts only on a create, where true creates the element hidden',
+  left_out_seal: 'not kept itself: the seal a read served with these values, sent back with them so the links it names stay; a create ignores it',
 };
 // When a field the full write stores is ignored instead, in the page's words; the document's
 // descriptions must say so (writeView checks each).
