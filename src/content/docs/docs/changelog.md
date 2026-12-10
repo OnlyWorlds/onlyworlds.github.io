@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-10
 
+- **[TypeScript](/docs/development/typescript) [4.244.1](https://www.npmjs.com/package/@onlyworlds/sdk) and [Python](/docs/development/python) [0.169.2](https://pypi.org/project/onlyworlds/0.169.2/): schema-dist serial 157.** Text only: the distribution's README says the platform serves `left_out_seal`, and the report profile no longer says the maker in `created_by` can be moved. Nothing either package sends, reads or writes changes.
 - **[TypeScript](/docs/development/typescript) [4.244.0](https://www.npmjs.com/package/@onlyworlds/sdk): every element type knows `left_out_seal`**, as onlyworlds.com serves it since this morning; `isServedTrimmedNotWritable` says to keep the same read's seal in the write sent again. The client has sent the seal back as given since 4.240.0.
 <!-- python-sdk v0.169.1: no docs change (its wire test counts the seal; the OKF exporter's pinned commit moves with SPEC.md unchanged, and the Python page names no commit) -->
 - **[Writes](/docs/development/api/writes#a-copy-with-links-left-out): a copy with links left out carries a seal.** A guest's, a contributor's or an AI seat's copy of an element names, sealed, up to 8 of the links it left out in `left_out_seal`; sent back with the values of that read, it keeps those links when they have been shown since, so a save from an old copy no longer removes them.
