@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-10
 
+- **[Atlas](/docs/tools/atlas#working-with-others) 1.125.72: the Character you play, yours to change when the owner says so.** In a world you joined, Home and a strand offer the changes of a Character someone else made and you play once the world's owner gives you the right; deleting it stays with the owner.
 - **[Godot](/docs/development/godot) [0.22.1](https://github.com/OnlyWorlds/godot-sdk/releases/tag/v0.22.1): `is_not_author` names the played Character's right, and schema-dist serial 157.** A patch: no call changes.
 - **[Unity](/docs/development/unity) [0.66.0](https://github.com/OnlyWorlds/unity-sdk/releases/tag/v0.66.0): `OWEdit`'s patch sends the read's `left_out_seal`, and a seat names its newest key.** A patch made from a copy that carries the seal sends it with any change; `OWSeat` reads `KeyIssuedAt`, `KeyIssuedBy` and `KeysIssued`; schema-dist serial 157.
 - **[TypeScript](/docs/development/typescript) [4.245.0](https://www.npmjs.com/package/@onlyworlds/sdk): `OwMe.may_change_character`**, the caller's own right to change the Character they play, as `GET /api/v2/me` serves it; `isNotAuthor` names the exception and that its delete still answers `not_author`.

@@ -122,6 +122,8 @@ When others can change a world with you (people you invited, or an agent with a 
 
 In a world someone shared with you, Atlas sends a change to the world's own details, such as its description, whole. onlyworlds.com takes those details from the owner and from a co-builder, all but the owner's Character, which Atlas never sends. When it refuses them, as it does for a contributor or a guest, Atlas sends only the world's current date (its now), keeps the rest of the change in your copy, says so once, and tries again when you change those details again. Since 1.125.67 Atlas keeps `left_out_seal`, onlyworlds.com's sealed list of up to eight links an element's copy left out, with the values it came with (in the element's file too), and sends it back with your next change of that element, so a link you could not see stays when you save that list. onlyworlds.com does not send it yet.
 
+If the owner lets you change the Character you play, which someone else made ([Members](/docs/development/api/members#roles)), Home and a strand offer its changes (since 1.125.72), and Atlas follows when the owner takes the right back or gives it again. Deleting that Character stays with the owner.
+
 If the owner makes you a guest, your copy keeps everything you had and Atlas says so once. What you no longer see online stays as it is and stops syncing, your changes to it stay in your copy, and a bigger role later brings those elements back into sync. Settings → This world names your role and how many elements are kept.
 
 A page keeps its layout on the computer that built it, and OnlyWorlds holds its text. Opened anywhere else (a shared world, your own on a second device), the page shows that text, and adding to it there keeps it.
