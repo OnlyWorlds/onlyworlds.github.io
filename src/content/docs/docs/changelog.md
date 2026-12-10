@@ -9,6 +9,8 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-10
 
+- **[TypeScript](/docs/development/typescript) [4.244.0](https://www.npmjs.com/package/@onlyworlds/sdk): every element type knows `left_out_seal`**, as onlyworlds.com serves it since this morning; `isServedTrimmedNotWritable` says to keep the same read's seal in the write sent again. The client has sent the seal back as given since 4.240.0.
+<!-- python-sdk v0.169.1: no docs change (its wire test counts the seal; the OKF exporter's pinned commit moves with SPEC.md unchanged, and the Python page names no commit) -->
 - **[Writes](/docs/development/api/writes#a-copy-with-links-left-out): a copy with links left out carries a seal.** A guest's, a contributor's or an AI seat's copy of an element names, sealed, up to 8 of the links it left out in `left_out_seal`; sent back with the values of that read, it keeps those links when they have been shown since, so a save from an old copy no longer removes them.
 - **[Toolkit](/docs/development/toolkit) 5.19.1: the develop skill's writing pages say what to do with `left_out_seal`**: keep a read's seal with that read's values and send it back with them, never beside values from another read; a world folder sent to `/bulk` sends a file's seal as it is; a file Atlas wrote keeps its seal untouched.
 - **[Members](/docs/development/api/members#created_by): who made an element never changes.** `created_by` is set when an element is created and stays; `POST /api/v2/{type}/{id}/adopt`, which moved it, is gone and answers `404`, as is the owner's Author card on the site. It was removed without notice, as a security fix. An element moved before today keeps the maker it was given.
