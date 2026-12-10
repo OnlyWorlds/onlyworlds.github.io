@@ -63,7 +63,6 @@ An answer under `/api/` that sets no `Cache-Control` of its own carries `Cache-C
 | GET | `/api/v2/changes` | The world's change feed, and full export | [Changes](/docs/development/api/changes) |
 | GET | `/api/v2/world` | The world named by the key | [Reads](/docs/development/api/reads#the-world) |
 | PATCH | `/api/v2/world` | Update the world's own fields (the owner, or a co-builder for every writable field but `owner_character`) | [Writes](/docs/development/api/writes#the-world) |
-| POST | `/api/v2/{type}/{id}/adopt` | Change who made an element (the owner and co-builders) | [Members](/docs/development/api/members#created_by) |
 | GET | `/api/v2/members` | The world's roster | [Members](/docs/development/api/members) |
 | GET | `/api/v2/me` | Who the calling key is | [Members](/docs/development/api/members) |
 | PUT | `/api/v2/me/character` | A person member picks the Character that is them | [Members](/docs/development/api/members#picking-your-character) |

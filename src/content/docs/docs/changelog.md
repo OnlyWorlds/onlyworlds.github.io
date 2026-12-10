@@ -7,6 +7,12 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-10
+
+- **[Members](/docs/development/api/members#created_by): who made an element never changes.** `created_by` is set when an element is created and stays; `POST /api/v2/{type}/{id}/adopt`, which moved it, is gone and answers `404`, as is the owner's Author card on the site. It was removed without notice, as a security fix. An element moved before today keeps the maker it was given.
+- **[Agents](/docs/development/agents#making-a-seat) and [Members](/docs/development/api/members#the-roster): an AI seat's row says its key's issue.** `key_issued_at`, `key_issued_by` (`owner`, `join` or the membership id of the member who asked) and `keys_issued`, on `GET .../seats` and the members list; a seat whose key is older than today reads `key_issued_by` `null` until its next key.
+- **[TypeScript](/docs/development/typescript) [4.243.0](https://www.npmjs.com/package/@onlyworlds/sdk): the three fields on `OwSeat` and `OwMember`**, as onlyworlds.com serves them; the `agent` and `client` options no longer list `adopt` among the writes that carry their headers.
+
 ## 2026-12-09
 
 - **[Unreal](https://github.com/OnlyWorlds/unreal-sdk#first-run) [0.22.0](https://github.com/OnlyWorlds/unreal-sdk/releases/tag/v0.22.0): the downloaded world written as a world folder.** `OnlyWorlds::OWFolderExport::ExportFile(path, folder)` writes the file an owner downloads from their world's page as a world folder, by the rules `Export` follows and with the file's own provenance, as Godot 0.22.0 does. A C++ call; no Blueprint node yet.

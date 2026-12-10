@@ -482,7 +482,7 @@ The package also ships `SCHEMA.md` (every field and its meaning, generated) and 
 
 ## Reference
 
-Generated from the types of `@onlyworlds/sdk` 4.242.0, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
+Generated from the types of `@onlyworlds/sdk` 4.243.0, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
 
 ### Client options
 
@@ -496,8 +496,8 @@ Generated from the types of `@onlyworlds/sdk` 4.242.0, the version these docs pi
 | `pageSize` | `number` | Page size for element lists, default 100 (the server's default; at most 1000). |
 | `changesPageSize` | `number` | Page size for /changes pulls, default 100. |
 | `fetch` | `typeof globalThis.fetch` | A fetch implementation to use instead of globalThis.fetch (for tests and other runtimes). |
-| `agent` | `boolean` | Declare this client an AI agent: every element write (create, upsert, patch, delete, editLinks, bulk, adopt), the file ticket, hide, unhide, propose, acceptProposal and reviewNewElement carry `X-OW-Agent`, the operations the API document declares it on, and onlyworlds.com records its writes as an AI's (`changed_via: 'declared'`; the server stores that the header was there, never its value). |
-| `client` | `string` | This client's own name, sent as `X-OW-Client` on every element write (create, upsert, patch, delete, editLinks, bulk, adopt), on propose, acceptProposal and reviewNewElement, and on no read. |
+| `agent` | `boolean` | Declare this client an AI agent: every element write (create, upsert, patch, delete, editLinks, bulk), the file ticket, hide, unhide, propose, acceptProposal and reviewNewElement carry `X-OW-Agent`, the operations the API document declares it on, and onlyworlds.com records its writes as an AI's (`changed_via: 'declared'`; the server stores that the header was there, never its value). |
+| `client` | `string` | This client's own name, sent as `X-OW-Client` on every element write (create, upsert, patch, delete, editLinks, bulk), on propose, acceptProposal and reviewNewElement, and on no read. |
 | `world` | `string` | A world's id, for a client that holds an account token (`ow_a_`) or no key. |
 
 ### Methods
@@ -579,7 +579,7 @@ Generated from the types of `@onlyworlds/sdk` 4.242.0, the version these docs pi
 
 ### Deprecated names
 
-Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.242.0. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
+Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.243.0. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
 
 | Name | Deprecated since | Leaves in | What its comment says |
 |---|---|---|---|
