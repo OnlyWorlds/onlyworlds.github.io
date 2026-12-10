@@ -476,7 +476,7 @@ The credential is valid but lacks the scope for this route.
 
 A contributor or guest key changed, replaced, relinked or deleted an element someone else created. In `/bulk` it is reported per item.
 
-- **How to fix:** these roles change only their own elements (`created_by` names the element's author, its creator, and [never changes](/docs/development/api/members#created_by)). Ask the owner for the co-builder role, or leave the element alone. One exception: a seat the owner gave a Character to play with the right to change it may change it, never delete it ([After joining](/docs/development/agents#after-joining)). See [Roles](/docs/development/api/members#roles).
+- **How to fix:** these roles change only their own elements (`created_by` names the element's author, its creator, and [never changes](/docs/development/api/members#created_by)). Ask the owner for the co-builder role, or leave the element alone. One exception: a seat the owner gave a Character to play with the right to change it ([After joining](/docs/development/agents#after-joining)), and since 2026-12-10 a person the owner lets change the Character they play, may change that Character, never delete it: `may_change_character` on [`GET /api/v2/me`](/docs/development/api/members#who-am-i) says whether you hold it, and a delete of that Character answers this code with the message "You can change this Character, never delete it." See [Roles](/docs/development/api/members#roles).
 
 ### not_reader
 
