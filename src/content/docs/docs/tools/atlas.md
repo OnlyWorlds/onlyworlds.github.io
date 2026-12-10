@@ -23,6 +23,8 @@ On desktop Chrome, Edge and Brave, a new world asks whether it goes in a folder 
 
 On Firefox and Safari a world lives in the browser, and that is a full home. Either way the world is plain JSON files you own, and Atlas works offline.
 
+On Windows, Atlas also runs as a desktop app: [OnlyWorlds for Windows](https://atlas.onlyworlds.com/desktop), an early beta since 1.125.70, keeps your worlds as plain folders on your computer with no account. It is for 64-bit Windows and installs for your user alone. It is not yet code-signed, so Windows warns the first time you open the installer.
+
 ### Your first story
 
 A new world's Home asks for its first story, one question at a time: the story's name and text, then who it is about, what happens in it, where it happened, and whether they are still there. The main character can take a Born date and the location a Founded date.
