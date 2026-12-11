@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-11
 
+- **[TypeScript](/docs/development/typescript#schema-constants) [4.247.0](https://www.npmjs.com/package/@onlyworlds/sdk): `fieldDescription(type, field)` gives what a field means in the schema's own sentence.** `fieldDescription('character', 'birthplace')` is "Location where the character was born"; a custom or unknown field gives `undefined`. A tool can show it beside a field without a dictionary of its own.
 - **[Toolkit](/docs/development/toolkit) [5.19.2](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.19.2): the start skill points a person with a short text and nothing installed to Atlas's Data room, and the set-up writer stamps folder format 0.3.31.** Under Import, Copy our prompt gives a chat AI its instruction, and its reply loads as a world.
 - **[Files](/docs/development/api/files#listing-files): a file names no username to a reader the member list shows none.** A guest, a contributor or anyone else who is not the owner or a co-builder reads "a member" for a person member's file and "the owner" for the owner's; `added_by.name` stays a string, and `membership`, `agent` and `owner` do not change.
 - **[Unity](/docs/development/unity) [0.66.1](https://github.com/OnlyWorlds/unity-sdk/releases/tag/v0.66.1): schema-dist serial 158.** `OWElement.Extensions` no longer lists an extension key that holds `null`, as the standard now reads it as the key left out, and folder exports stamp format 0.3.31. A patch: no call added.

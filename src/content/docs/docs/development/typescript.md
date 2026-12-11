@@ -428,6 +428,7 @@ import {
   GROUP_COLORS,     // each group's light and dark colour
   elementColor,     // the colour of a type's group
   fieldLabel,       // a field name as the words a tool shows
+  fieldDescription, // what a field means, in the schema's own sentence
   dragField,        // the link a drag between two types writes
   viewOf,           // how an element is shown by its kind: its row, its one sentence, its banners, its drawing order
   isRoomElement,    // whether an element belongs to a world's chat room
@@ -438,6 +439,7 @@ import {
 
 elementColor('character', 'dark'); // '#3987e5'
 fieldLabel('image_url'); // "Image URL"
+fieldDescription('character', 'birthplace'); // "Location where the character was born"
 dragField('location', 'character'); // { on: 'character', field: 'location', holds: true }
 viewOf({ type: 'narrative', supertype: 'Message', story: 'See you at the gate.\nBring the map.' }).sentence; // 'See you at the gate.'
 ```
@@ -445,6 +447,8 @@ viewOf({ type: 'narrative', supertype: 'Message', story: 'See you at the gate.\n
 Colour marks a type's colour group and the icon marks the type. Always pair a colour with its icon and label, because colour alone is not accessible. The four groups are a visual aid for drawing the 22 types, not part of the standard, so never show a group's word as a label. They are named by their colour, `blue`, `green`, `pink` and `amber`, in `GROUP_ORDER`, the order the palette was checked in for colour-vision separation; `groupOf(type)` gives a type's group. Their names before 4.102.0, `ELEMENT_FAMILIES`, `FAMILY_COLORS`, `FAMILY_ORDER` and `familyOf`, stay, deprecated, in their old words (`agents`, `world`, `abstract`, `temporal`) until 5.0. A [graph node](/docs/development/typescript-readers#a-world-as-a-graph) still names its type's group in a field called `family`.
 
 `fieldLabel` writes a field's label in sentence case with acronyms kept (`birth_date` is "Birth date", `image_url` is "Image URL"; a word written all in capitals stays as written, so a custom `STR` is "STR"), the house rule for OnlyWorlds tools. A tool that hides an extension prefix drops it before calling it.
+
+`fieldDescription(type, field)` gives what a field means, the sentence the OnlyWorlds schema writes for it, so a tool can show it beside the field (a tooltip, a link picker) without a dictionary of its own (4.247.0). `type` is a type's slug or `'world'`; a type's own field is read before the fields every element has. A custom field, an unknown field or an unknown type gives `undefined`. The sentences ship with the package's schema; a bundle that never calls it leaves them out.
 
 `isRoomElement(el)` is true for an element of a world's chat room. A lore view (a list, a count, a search, a graph, a link picker, a story's context) leaves room elements out unless the person asks, and the room's own views show them whole. The room keeps its lines, board entries, reports, work items, specs, hearts, takes, votes, sittings and member cards in the world as ordinary elements, one pair each in `ROOM_PAIRS`. A tool that writes the world writes room elements like any other, the mark kept byte for byte. The charter (a Law with supertype `Charter`) is never a room element: with its own mark it is a [reading aid](/docs/development/typescript-readers#reading-aids), and without it lore.
 
@@ -482,7 +486,7 @@ The package also ships `SCHEMA.md` (every field and its meaning, generated) and 
 
 ## Reference
 
-Generated from the types of `@onlyworlds/sdk` 4.246.0, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
+Generated from the types of `@onlyworlds/sdk` 4.247.0, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
 
 ### Client options
 
@@ -579,7 +583,7 @@ Generated from the types of `@onlyworlds/sdk` 4.246.0, the version these docs pi
 
 ### Deprecated names
 
-Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.246.0. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
+Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.247.0. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
 
 | Name | Deprecated since | Leaves in | What its comment says |
 |---|---|---|---|
