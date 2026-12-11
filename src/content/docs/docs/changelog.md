@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-11
 
+- **[Files](/docs/development/api/files#listing-files): a file names no username to a reader the member list shows none.** A guest, a contributor or anyone else who is not the owner or a co-builder reads "a member" for a person member's file and "the owner" for the owner's; `added_by.name` stays a string, and `membership`, `agent` and `owner` do not change.
 - **[Unity](/docs/development/unity) [0.66.1](https://github.com/OnlyWorlds/unity-sdk/releases/tag/v0.66.1): schema-dist serial 158.** `OWElement.Extensions` no longer lists an extension key that holds `null`, as the standard now reads it as the key left out, and folder exports stamp format 0.3.31. A patch: no call added.
 - **[Godot](/docs/development/godot) [0.22.2](https://github.com/OnlyWorlds/godot-sdk/releases/tag/v0.22.2): schema-dist serial 158.** `get_value` reads an extension key that holds `null` as the key left out, and folder exports stamp format 0.3.31. A patch: no call changes.
 - **[Folders](/docs/schema/folders#rules-for-tools): an extension key that holds `null` is the key left out, and a key a door derives is not a field (folder format 0.3.31, schema-dist serial 158).** A file with `"x_mood": null` and one without `x_mood` say the same, and a comparer counts them equal; an empty string, list or object is still a value. The MCP server's `date_labels` joins the keys that are never a field of the world.
