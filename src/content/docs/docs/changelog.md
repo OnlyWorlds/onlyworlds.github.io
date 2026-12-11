@@ -7,6 +7,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-11
+
+- **onlyworlds.com opens on a new front page at the bare name.** `https://www.onlyworlds.com/` and the old tour's addresses now send a browser to `https://onlyworlds.com/`; the home page asked as Markdown answers its text as before, and nothing on the API moved. The [Getting started](/docs/getting-started), [Tools](/docs/tools), [Developers](/docs/development), Unity and Godot pages link the front at the bare name, and Godot's keys sentence links the account's Worlds page.
+
 ## 2026-12-10
 
 - **[Changes](/docs/development/api/changes#restores-in-the-feed): a restore writes back only what it changes.** An element already as the day's file has it is not written: it keeps its last hand, its `updated_at`, its doors and its `change_seq`, and does not appear in the changes feed. The [errors page](/api/errors/#not_author)'s `not_author` quotes the new message for a person refused on the Character they play: "You play this Character but cannot change it. Ask the world's owner to let you."

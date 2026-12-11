@@ -39,7 +39,7 @@ Attach it to any node and run the scene. The Output panel shows `Moppetopia`, th
 
 ## Your own world
 
-A world's keys are on its page on [onlyworlds.com](https://www.onlyworlds.com) ([Keys and PINs](/docs/getting-started/keys)).
+A world's keys are on its page on [onlyworlds.com](https://www.onlyworlds.com/account/) ([Keys and PINs](/docs/getting-started/keys)).
 
 - A read key (`ow_r_`) reads, with no PIN. This is the key to ship in a game.
 - A write key (`ow_w_`) reads and writes, and a write also sends your PIN, as `api_pin`.

@@ -3,7 +3,7 @@ title: "Unity SDK"
 description: "The OnlyWorlds Unity SDK: typed C# models for the 22 element types, a client for the v2 API, and a world cache that lives in your project as an asset."
 ---
 
-`com.onlyworlds.sdk` reads and writes OnlyWorlds worlds from Unity, on [onlyworlds.com](https://www.onlyworlds.com) or in a world folder on disk. For what that gives a game, see [Games](/docs/development/games). It has three parts:
+`com.onlyworlds.sdk` reads and writes OnlyWorlds worlds from Unity, on [onlyworlds.com](https://onlyworlds.com/) or in a world folder on disk. For what that gives a game, see [Games](/docs/development/games). It has three parts:
 
 | Part | C# assembly | What it is |
 |---|---|---|

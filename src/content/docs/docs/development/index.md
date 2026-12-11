@@ -3,7 +3,7 @@ title: Build on OnlyWorlds
 description: Where to start for apps, scripts, games and AI agents that read and write OnlyWorlds worlds.
 ---
 
-OnlyWorlds is open source and license free. A world on [onlyworlds.com](https://www.onlyworlds.com) is reachable through a REST API, a change feed and an MCP server; every interface reads and writes the same data, scoped by a per-world key. New here? [Getting started](/docs/getting-started/) walks through a first read and write.
+OnlyWorlds is open source and license free. A world on [onlyworlds.com](https://onlyworlds.com/) is reachable through a REST API, a change feed and an MCP server; every interface reads and writes the same data, scoped by a per-world key. New here? [Getting started](/docs/getting-started/) walks through a first read and write.
 
 ## API
 

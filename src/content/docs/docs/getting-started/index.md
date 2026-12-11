@@ -12,7 +12,7 @@ It has four layers:
 | Layer | What it is |
 | :--- | :--- |
 | **Standard** | The element types, their fields and links, kept as YAML files, governed in public by the [Council](https://council.onlyworlds.com). See [Schema](/docs/schema/). |
-| **Platform** | [onlyworlds.com](https://www.onlyworlds.com) stores worlds, their members and roles, and issues per-world keys. |
+| **Platform** | [onlyworlds.com](https://onlyworlds.com/) stores worlds, their members and roles, and issues per-world keys. |
 | **Interfaces** | The REST API, the change feed, the MCP server and AI seats. |
 | **Clients** | Apps and tools (Atlas, the Obsidian plugin, converters), SDKs, and AI agents. |
 
