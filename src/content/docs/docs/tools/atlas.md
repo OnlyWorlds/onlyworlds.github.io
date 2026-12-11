@@ -23,7 +23,7 @@ On desktop Chrome, Edge and Brave, a new world asks whether it goes in a folder 
 
 On Firefox and Safari a world lives in the browser, and that is a full home. Either way the world is plain JSON files you own, and Atlas works offline.
 
-On Windows, Atlas also runs as a desktop app: [OnlyWorlds for Windows](https://atlas.onlyworlds.com/desktop), an early beta since 1.125.70, keeps your worlds as plain folders on your computer with no account. It is for 64-bit Windows and installs for your user alone. It is not yet code-signed, so Windows warns the first time you open the installer.
+On Windows, Atlas also runs as a desktop app: [OnlyWorlds for Windows](https://atlas.onlyworlds.com/desktop), an early beta since 1.125.70, keeps your worlds as plain folders on your computer with no account. It is for 64-bit Windows and installs for your user alone. It is not yet code-signed, so Microsoft Edge may stop the installer's download and Windows may warn the first time you open it; the app's page says how to get past each.
 
 ### Your first story
 

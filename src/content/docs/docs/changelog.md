@@ -9,6 +9,8 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-11
 
+- **[Atlas](/docs/tools/atlas) 1.125.73 and 1.125.74: what the Windows app's download meets.** Microsoft Edge can stop the installer's download before Windows shows its own warning; the app's page now says where to keep the file and how to get past each, and Atlas calls the app OnlyWorlds for Windows wherever it points to it.
+<!-- atlas 1.125.75: no docs change (Atlas's Help calls Lantern the app made for a phone; no page here calls it otherwise) -->
 - **[Profiles](/docs/schema/profiles#strand): an element the strand names is made only by the owner or a co-builder.** A create under an id the World's `x_strand` names (its `narrative`, `event` or `location`) by any other member answers `409` [`id_conflict`](/api/errors/#id_conflict), as the calendar's id already did; an element that exists is changed and deleted as before.
 - **onlyworlds.com opens on a new front page at the bare name.** `https://www.onlyworlds.com/` and the old tour's addresses now send a browser to `https://onlyworlds.com/`; the home page asked as Markdown answers its text as before, and nothing on the API moved. The [Getting started](/docs/getting-started), [Tools](/docs/tools), [Developers](/docs/development), Unity and Godot pages link the front at the bare name, and Godot's keys sentence links the account's Worlds page.
 
