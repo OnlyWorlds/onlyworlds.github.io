@@ -628,6 +628,8 @@ An element's menu takes the element as you were served it, `openersFor(tools, 'e
 
 A tool can also list the kinds of element it opens, in its row's `element_types`. On an element's menu, a tool whose list leaves out that element's type (read from the address) has no row, not even one to its world door. A world's menu is unchanged.
 
+A tool that carries a few worlds of its own lists their ids in its row's `worlds` (since 4.250.0). On any other world, and on an element of one, it has no row, on a member's menu and a public page alike. Left out or `null`, a row opens any world.
+
 ```typescript
 import { openersFor, TOOLS, parseOwLink } from '@onlyworlds/sdk';
 
