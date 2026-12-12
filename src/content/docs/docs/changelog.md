@@ -7,6 +7,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-13
+
+- **[Unreal](https://github.com/OnlyWorlds/unreal-sdk#first-run) [0.26.0](https://github.com/OnlyWorlds/unreal-sdk/releases/tag/v0.26.0): 0.25.0's world calls on Blueprints.** `PatchWorld`, `CreateAccountWorld`, `RemoveElement` and `DeleteElementFromFolder` nodes, and `bEnded` on an account world's keys.
+
 ## 2026-12-12
 
 - **[A key ends with its sign-in](/docs/development/api/signin#consent-and-revoking), and a key can be bound to its token.** A key a sign-in token minted without `keep` stops when the token reaches its end, answering 401 [`key_revoked`](/api/errors/#key_revoked) with its own message, and every key row gains `ended`; `keep: true` from a token that ends answers 422; `bound: true` on the mint keeps a key from passing to the tool's newest token, with `bound` on the mint's, list's and `keys/made` rows. [TypeScript](/docs/development/typescript-accounts) [4.252.0](https://www.npmjs.com/package/@onlyworlds/sdk) takes `bound` on `mintWorldKey` and types both fields. Maps signs in as `mapper` only: its old `worlds-only-maps` entry is gone.
