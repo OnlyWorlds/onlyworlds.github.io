@@ -440,8 +440,8 @@ The API key or PIN is missing, unknown or wrong.
 
 The API key was recognized but has been revoked.
 
-- **Common cause:** a key that was revoked in the account portal is still used by an old client or script, or an AI seat's old key, after its sponsor or the owner made it a new one. An account token answers it too once it is past its `expires_at`, and while its account is switched off by OnlyWorlds (since 2026-12-01; the token answers again if the account is switched back on).
-- **How to fix:** mint a new key in the [account portal](https://www.onlyworlds.com/account/) and update the client; an AI seat asks its sponsor or the owner for a new key ([Making a seat](/docs/development/agents#making-a-seat)). Revocation is permanent for that key.
+- **Common cause:** a key that was revoked in the account portal is still used by an old client or script, or an AI seat's old key, after its sponsor or the owner made it a new one. An account token answers it too once it is past its `expires_at`, and while its account is switched off by OnlyWorlds (since 2026-12-01; the token answers again if the account is switched back on). A world key a sign-in token minted without `keep` answers it once that token reaches its end, with the message "This key ended with its sign-in. Sign in again for a new key." ([a key ends with its sign-in](/docs/development/api/signin#consent-and-revoking), since 2026-12-12).
+- **How to fix:** mint a new key in the [account portal](https://www.onlyworlds.com/account/) and update the client; an AI seat asks its sponsor or the owner for a new key ([Making a seat](/docs/development/agents#making-a-seat)); a tool whose key ended with its sign-in signs the person in again and mints a new one. Revocation is permanent for that key.
 
 ### wrong_audience
 

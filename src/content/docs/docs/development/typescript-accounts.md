@@ -199,7 +199,7 @@ for await (const el of reader.listAll('character', { signal })) { /* … */ }
 const open = new OwV2Client({ world: worldId });   // no key: what the public reads
 ```
 
-A tool that stores a world key on the device mints it with `mintWorldKey(worldId, { keep: true })`, so signing out keeps the key; without `keep`, revoking a token from Sign in with OnlyWorlds revokes the keys it minted, unless another live sign-in token of the same tool remains that is not read-only. A token from `signInWithPassword`, or one made by hand on the account page, never takes its keys: those stay until revoked one by one ([the keys a token minted](/docs/development/api/signin#consent-and-revoking)).
+A tool that stores a world key on the device mints it with `mintWorldKey(worldId, { keep: true })`, so signing out keeps the key; without `keep`, revoking a token from Sign in with OnlyWorlds revokes the keys it minted, unless another live sign-in token of the same tool remains that is not read-only. A token from `signInWithPassword`, or one made by hand on the account page, never takes its keys: those stay until revoked one by one ([the keys a token minted](/docs/development/api/signin#consent-and-revoking)). A key minted without `keep` by a token that ends (since 4.252.0 its rows say `ended: true`) stops with that token, and such a token is refused `keep: true`. `mintWorldKey(worldId, { bound: true })` ties the key to the token that minted it, so it never passes to the tool's newest token ([a key ends with its sign-in](/docs/development/api/signin#consent-and-revoking)).
 
 ## Proposed changes
 
