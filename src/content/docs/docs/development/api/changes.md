@@ -117,7 +117,7 @@ Each page of a walk carries `kept`:
 | `why` | `null` when it moved. Otherwise `nothing_past_kept` (the walk reached nothing past the kept place), `overtaken` (since the walk began, the place was moved past where it reached), `walk_not_from_kept` (the walk started past the kept place), `view_moved` (your view changed since the page was served: walk again), `key_revoked`, or `past_head` (the walk reached past the newest change: walk again) |
 | `kept_cursor` | The kept place now, as an ordinary cursor; `null` when none is kept, or when your view changed since it was |
 
-[`GET /api/v2/me`](/docs/development/api/members#who-am-i) also gives `kept_cursor`. The TypeScript SDK reads the place with `changes({ since: 'kept' })` and moves it with `keepMyPlace(cursor)` (since 4.251.0); the Python package with `changes(since="kept")` and `keep_my_place(cursor)` (since 0.173.0).
+[`GET /api/v2/me`](/docs/development/api/members#who-am-i) also gives `kept_cursor`. The TypeScript SDK reads the place with `changes({ since: 'kept' })` and moves it with `keepMyPlace(cursor)` (since 4.251.0); the Python package with `changes(since="kept")` and `keep_my_place(cursor)` (since 0.173.0). The engine packages read and move it too: [Unity](/docs/development/unity) with `ChangesAsync(OWKept.Place)` and `KeepMyPlaceAsync` (since v0.67.0), [Godot](/docs/development/godot) with `changes({"since": OWClient.KEPT_PLACE})` and `keep_my_place` (since 0.23.0), and the [Unreal SDK](https://github.com/OnlyWorlds/unreal-sdk#first-run) with `OWKept::Place` and `OWClient::KeepMyPlace`, a Blueprint node too (since 0.23.0).
 
 ## Full export
 
