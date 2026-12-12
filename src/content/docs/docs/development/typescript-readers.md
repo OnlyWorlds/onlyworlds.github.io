@@ -688,6 +688,7 @@ Its stylesheet is `@onlyworlds/sdk/waymark.css`. The options:
 - `entry` picks the way in: the mark (`'mark'`, the default), an Open with item for your page's own menu (`'menu'`, given back as `entry` on the returned function), or both.
 - `returnFocus`, with `'menu'` or `'both'`: your page's own visible element (its "..." button) that takes focus back when the menu, opened from the entry, closes by Escape; without it the entry takes it. It is refused with `'mark'`.
 - `world` is `{ id, name }` as `getWorld()` or a folder's `world.json` gives them; its `x_names`, when present, words the type.
+- `element` is the element as you were served it (`id`, `type`, `name`; a member's body carries `doors`), for an element's menu; absent or null, the menu is the world's own. It goes to `openersFor` as its `element`, so a tool whose element door does not open what the element carries has no row, as in [Open with](#open-with).
 - `tools` is the tools list's rows, `TOOLS` by default.
 - `lenses` is `[{ id, name }]`, the lenses your page offers, drawn as a row headed "Through" (read the world through a lens) and never shown to the public; a lens chosen rides on the copied link as `?lens=`.
 
