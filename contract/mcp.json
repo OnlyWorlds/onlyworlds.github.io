@@ -1,6 +1,6 @@
 {
   "source": "https://www.onlyworlds.com/mcp: tools/list, resources/list and resources/templates/list, asked with the public demo key 0000000001",
-  "read_at": "2026-12-06",
+  "read_at": "2026-12-12",
   "tools": {
     "list_element_types": {"needs":"none","hints":{"readOnly":true,"destructive":false,"idempotent":true},"params":{}},
     "get_element_schema": {"needs":"none","hints":{"readOnly":true,"destructive":false,"idempotent":true},"params":{"type":{"required":true}}},
@@ -23,5 +23,6 @@
     "get_image_upload_ticket": {"needs":"write key and PIN","hints":{"readOnly":false,"destructive":false,"idempotent":false},"params":{"world":{"required":false,"default":null}}}
   },
   "resources": ["onlyworlds://schema","onlyworlds://world"],
+  "not_on_page": ["skill://onlyworlds-model/SKILL.md","skill://onlyworlds-model/knowledge/common-errors.md","skill://onlyworlds-model/knowledge/decision-trees.md","skill://onlyworlds-model/knowledge/element-types.md","skill://onlyworlds-model/knowledge/modeling-patterns.md","skill://onlyworlds-model/knowledge/principles.md","skill://onlyworlds-model/knowledge/schema-reference.md","skill://onlyworlds-model/knowledge/world-folder.md","skill://onlyworlds-model/_manifest"],
   "templates": ["onlyworlds://schema/{type}","onlyworlds://element/{type}/{id}"]
 }
