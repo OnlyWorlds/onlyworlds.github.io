@@ -23,7 +23,9 @@
  *   (other than null) is printed; each enum value is named;
  *   the hints sentence: each tool it names has the hints it claims, "the N reads" counts the first
  *   two tables, and every tool marked destructive or not idempotent is said to be;
- *   the Resources table lists exactly the server's resource URIs and URI templates.
+ *   the Resources table lists exactly the server's resource URIs and URI templates, but those under
+ *   NOT_ON_PAGE, which the snapshot keeps apart as `not_on_page`: served, and held to the server like
+ *   the rest (one that moves or goes is STALE), but not described on the page yet.
  * Not checked, printed by name: a limit the row prints that the schema does not carry (keel enforces
  * it in code, and its description says so in prose); the PIN half of the write heading for a tool
  * whose description names no PIN; the Resources table's Key column; the rest of each row's prose.
@@ -40,6 +42,10 @@ const SNAP = join(ROOT, 'contract', 'mcp.json');
 const PAGE = join(ROOT, 'src', 'content', 'docs', 'docs', 'development', 'mcp.md');
 const SERVER = 'https://www.onlyworlds.com/mcp';
 const DEMO_KEY = '0000000001';
+// Resources the server lists that the page does not describe yet: the skill files the server offers beside
+// its tools. When the page takes them, empty this list, run --refresh, and add their rows.
+const NOT_ON_PAGE = ['skill://'];
+const notOnPage = (uri) => NOT_ON_PAGE.some((p) => uri.startsWith(p));
 const LIMITS = ['minimum', 'maximum', 'minLength', 'maxLength', 'minItems', 'maxItems'];
 const args = new Set(process.argv.slice(2));
 const blind = (why) => { console.log(`verify-mcp: BLIND: ${why}`); process.exit(2); };
@@ -111,7 +117,8 @@ function snapshotOf(tools, resources, templates) {
       params,
     };
   }
-  return { tools: t, resources: resources.map((r) => r.uri), templates: templates.map((r) => r.uriTemplate) };
+  const uris = resources.map((r) => r.uri);
+  return { tools: t, resources: uris.filter((u) => !notOnPage(u)), not_on_page: uris.filter(notOnPage), templates: templates.map((r) => r.uriTemplate) };
 }
 
 // One tool per line, so a diff names the one that moved.
@@ -123,11 +130,12 @@ const format = (s) => [
   Object.entries(s.tools).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n'),
   '  },',
   `  "resources": ${JSON.stringify(s.resources)},`,
+  `  "not_on_page": ${JSON.stringify(s.not_on_page)},`,
   `  "templates": ${JSON.stringify(s.templates)}`,
   '}',
   '',
 ].join('\n');
-const body = (s) => JSON.stringify({ tools: s.tools, resources: s.resources, templates: s.templates });
+const body = (s) => JSON.stringify({ tools: s.tools, resources: s.resources, not_on_page: s.not_on_page ?? [], templates: s.templates });
 
 if (args.has('--live') || args.has('--refresh')) {
   let live;
@@ -137,7 +145,7 @@ if (args.has('--live') || args.has('--refresh')) {
   let snap = null;
   try { snap = JSON.parse(readFileSync(SNAP, 'utf8')); } catch { /* none yet, or unreadable */ }
   const unchanged = snap && body(snap) === body(live);
-  const summary = (s) => `${Object.keys(s.tools).length} tools, ${s.resources.length} resources, ${s.templates.length} templates`;
+  const summary = (s) => `${Object.keys(s.tools).length} tools, ${s.resources.length} resources (and ${(s.not_on_page ?? []).length} not on the page), ${s.templates.length} templates`;
   if (args.has('--refresh')) {
     const read_at = unchanged ? snap.read_at : new Date().toISOString().slice(0, 10);
     writeFileSync(SNAP, format({ read_at, ...live }));
@@ -160,7 +168,7 @@ if (args.has('--live') || args.has('--refresh')) {
       }
     }
     if (JSON.stringify(Object.keys(live.tools)) !== JSON.stringify(Object.keys(snap.tools ?? {})) && JSON.stringify(Object.keys(live.tools).sort()) === JSON.stringify(Object.keys(snap.tools ?? {}).sort())) console.log('  the tools\' order changed');
-    for (const k of ['resources', 'templates']) if (JSON.stringify(live[k]) !== JSON.stringify(snap[k])) console.log(`  ${k}: ${JSON.stringify(snap[k])} -> ${JSON.stringify(live[k])}`);
+    for (const k of ['resources', 'not_on_page', 'templates']) if (JSON.stringify(live[k] ?? []) !== JSON.stringify(snap[k] ?? [])) console.log(`  ${k}: ${JSON.stringify(snap[k] ?? [])} -> ${JSON.stringify(live[k] ?? [])}`);
     process.exit(1);
   }
 }
@@ -356,7 +364,9 @@ const resRows = section('Resources').split('\n').map(cells).filter((c) => c.leng
 if (!resRows.length) blind('no resource rows found under "## Resources"');
 const resWant = [...snap.resources, ...snap.templates];
 for (const u of resWant) if (!resRows.includes(u)) fail(`resource ${u}: on the server, missing from the Resources table`);
-for (const u of resRows) if (!resWant.includes(u)) fail(`resource ${u}: has a row, but the server lists no such resource or template`);
+for (const u of resRows) if (!resWant.includes(u)) fail((snap.not_on_page ?? []).includes(u) ? `resource ${u}: has a row, but it is under NOT_ON_PAGE: empty that list and run --refresh first` : `resource ${u}: has a row, but the server lists no such resource or template`);
+for (const u of snap.not_on_page ?? []) if (!notOnPage(u)) fail(`resource ${u}: in the snapshot's not_on_page, but NOT_ON_PAGE does not hold it; run --refresh`);
+if ((snap.not_on_page ?? []).length) unchecked.push(`${snap.not_on_page.length} resource(s) the server lists under ${NOT_ON_PAGE.join(', ')}, not described on the page yet`);
 unchecked.push('the Resources table\'s Key column (no list answer says which resource needs a key)');
 
 for (const u of unchecked) console.log(`  not checked  ${u}`);
