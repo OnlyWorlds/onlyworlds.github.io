@@ -7,6 +7,11 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-12
+
+- **[TypeScript](/docs/development/typescript#schema-constants) [4.249.0](https://www.npmjs.com/package/@onlyworlds/sdk) and [Python](/docs/development/python) [0.171.1](https://pypi.org/project/onlyworlds/0.171.1/): schema-dist serial 159, and `linkPhrase(type, field)`.** The serial adds one file, `phrases.json`: a short phrase for each end of a link, for a tool that writes words on the lines it draws. `linkPhrase('collective', 'characters')` gives `{ out: 'includes', back: 'part of', side: 'back', from: 'phrases' }`, and a link field with no row answers with its label. Python vendors the file and reads nothing from it yet. No schema file, profile or fixture moved.
+- **[Sign in](/docs/development/api/signin#sending-the-person-to-sign-in): Maps is also listed as `mapper`, and a listed tool whose tokens carry a lifetime gets no token for the AI assistants' sign-in.** `mapper`'s token is not read-only and ends six hours after the sign-in; `worlds-only-maps` stays. Little Lens, Windrose and Maps under either id are refused at the AI assistants' sign-in page, its exchange and its refresh.
+
 ## 2026-12-11
 
 - **[Link fields](/docs/development/api/links#one-shape-both-directions): which fields join two types, and their words, from the packages.** The page now names `linkFields`, `fieldLabel` and `fieldDescription` in TypeScript and `link_fields` in Python, so a tool reads the list and the sentences instead of keeping its own.

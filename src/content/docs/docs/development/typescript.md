@@ -431,6 +431,7 @@ import {
   fieldDescription, // what a field means, in the schema's own sentence
   dragField,        // the link a drag between two types writes
   linkFields,       // every link field that joins two types
+  linkPhrase,       // a short phrase for each end of a link field
   viewOf,           // how an element is shown by its kind: its row, its one sentence, its banners, its drawing order
   isRoomElement,    // whether an element belongs to a world's chat room
   typeWord,         // the word a world uses for a type, or null
@@ -470,6 +471,8 @@ Colour marks a type's colour group and the icon marks the type. Always pair a co
 
 `linkFields(a, b)` (4.248.0) lists every link field that joins two types, from the standard's field table, for a tool that lets a person choose the link when they draw a line between two elements: each as `{ on, field, target, kind }`, first the fields on `a` that name a `b`, then those on `b` that name an `a`. One type twice lists each field once (`linkFields('location', 'location')` gives five), and which end it is written on is the tool's choice. A Pin's `element`, which names any type, is never listed. Two types that share no link field, or anything that is not one of the 22 type slugs, give an empty list. `dragField` stays the one link a drag writes; `linkFields` is the whole list to choose from.
 
+`linkPhrase(type, field)` (4.249.0) gives a short phrase for each end of a link field, for a tool that writes words on the line it draws: `out` reads from the element that holds the field, `back` from the element it names, and `side` is the one to show when a line has room for one, at the end it reads from. `linkPhrase('collective', 'characters')` gives `{ out: 'includes', back: 'part of', side: 'back', from: 'phrases' }`: "The Guild includes Old Brannoc", "Old Brannoc part of The Guild". The phrases come from the distribution's `phrases.json` (serial 159 on), which has a row for some fields; every other link field answers with its label on both ends, `side` `'out'` and `from` `'label'`, so every field `linkFields` lists has an answer. Anything that is not a link between two types (a base field, a Pin's `element`, a slug not as written) gives `undefined`. The phrases are presentation, not the standard: a tool may use its own words.
+
 `PUBLIC_FIELDS` gives, per type, the fields onlyworlds.com shows on a known-of element (`known_of: true`) besides the base fields; every other field of such a stub reads unset.
 
 `viewOf(element)` says how an element is shown by its kind (since 4.147.0), from the distribution's `views.json`: `row`, the row that matches (with its `lead` and `fold` fields and its `layout`), or `null` when the element draws as its type; `sentence`, the one line for a card, a list row or a hover (the first field the row names that holds text, up to its first line break), or `null`; and `banners`, the marks to show at the head of its page, in order (`known_of`, `hidden`, the review marks, `x_served_trimmed`, then the row's own, such as `x_room_of`); and, since 4.151.0, `order`, the fields its page draws in the order drawn (the row's lead, then the type's other fields in the schema's own section order, then the row's folds, each once and only where it holds something). A row matches a profile's pair only with that profile's mark, then a type with a supertype, then a type alone. Today's rows are a report, a charter, a message and a line in a room. Which fields a page draws, in what order, open or folded, are the row's; the words on a heading or a fold are your tool's own drawing, and a fold's `label` is the word to use where your tool has none of its own. Pass the element as you were served it: the banners read what was served. `VIEWS` is the table itself. Like the colours, it is presentation, not part of the standard, and it says nothing about who may see what.
@@ -489,7 +492,7 @@ The package also ships `SCHEMA.md` (every field and its meaning, generated) and 
 
 ## Reference
 
-Generated from the types of `@onlyworlds/sdk` 4.248.0, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
+Generated from the types of `@onlyworlds/sdk` 4.249.0, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
 
 ### Client options
 
@@ -586,7 +589,7 @@ Generated from the types of `@onlyworlds/sdk` 4.248.0, the version these docs pi
 
 ### Deprecated names
 
-Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.248.0. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
+Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.249.0. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
 
 | Name | Deprecated since | Leaves in | What its comment says |
 |---|---|---|---|
