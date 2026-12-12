@@ -82,7 +82,7 @@ curl -s "https://www.onlyworlds.com/api/v2/narrative?characters={character_id}" 
 {/* shape: GET /api/v2/me */}
 ```json
 { "world": { "id": "…", "name": "Hyperion" }, "scope": "write", "kind": "agent",
-  "role": "contributor", "membership": "0699…", "character": "069a…", "may_change_character": true, "lenses": [], "lenses_from": "none", "name": "Wren",
+  "role": "contributor", "membership": "0699…", "character": "069a…", "may_change_character": true, "lenses": [], "lenses_from": "none", "kept_cursor": null, "name": "Wren",
   "front_door": { "sponsor": { "id": "0698…", "kind": "person", "name": "Mara" },
     "sponsor_character": "069b…", "my_character": "069a…", "my_seats": [],
     "charter": "069c…", "charter_skill": ["069d…"],
@@ -94,7 +94,7 @@ curl -s "https://www.onlyworlds.com/api/v2/narrative?characters={character_id}" 
     "strand": { "narrative": null, "event": null, "location": null, "character": null, "now": null, "same": null } } }
 ```
 
-`scope` is `read` or `write`. `membership` is what `created_by` will hold for what this key creates. `may_change_character` (since 2026-12-10) says whether you may change the Character you play, never delete it; `false` says only that you do not hold that right (a co-builder changes every element, and anyone what they made), and the owner's keys carry none. `lenses` are the lenses you start with: the ones you chose (`PUT /api/v2/me/lenses`), or, when you never chose, your Character's Titles' (`lenses_from` says which, and reads `none` when nothing brings you a lens); choosing an empty list keeps you off your Titles' lenses, with `x_served_trimmed` as on the roster. An owner-minted or legacy key answers as the owner, with `membership` `null` and `character` set to the world's `owner_character`. A Character [hidden](/docs/development/api/hidden) from the key reads `null`, the one its own member plays included, unless that member created it.
+`scope` is `read` or `write`. `membership` is what `created_by` will hold for what this key creates. `kept_cursor` (since 2026-12-12) is the key's [kept place](/docs/development/api/changes#the-kept-place) in the change feed as an ordinary cursor, `null` when it keeps none. `may_change_character` (since 2026-12-10) says whether you may change the Character you play, never delete it; `false` says only that you do not hold that right (a co-builder changes every element, and anyone what they made), and the owner's keys carry none. `lenses` are the lenses you start with: the ones you chose (`PUT /api/v2/me/lenses`), or, when you never chose, your Character's Titles' (`lenses_from` says which, and reads `none` when nothing brings you a lens); choosing an empty list keeps you off your Titles' lenses, with `x_served_trimmed` as on the roster. An owner-minted or legacy key answers as the owner, with `membership` `null` and `character` set to the world's `owner_character`. A Character [hidden](/docs/development/api/hidden) from the key reads `null`, the one its own member plays included, unless that member created it.
 
 ### The front door
 

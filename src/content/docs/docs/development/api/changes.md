@@ -35,6 +35,7 @@ That is Hyperion's first page. The next call sends `?since=1:068e2e60-fc37-789e-
 | `head` | The world's change sequence as the page began to be read. Every op on the page is at or below it, and a change made while the page was being read comes on a later read from its cursor (since 2026-11-19) |
 | `epoch` | A guest's or a contributor's view epoch ([Guests' cursors](#guests-cursors)); `null` for the owner's and co-builders' keys |
 | `epoch_reason` | Why `epoch` last moved, `role` or `view` ([What a reset keeps](#what-a-reset-keeps)); `null` when `epoch` is |
+| `kept` | Only on a walk from the [kept place](#the-kept-place) (since 2026-12-12): where this page started |
 
 An `upsert` carries the whole element at its latest state, in the same body a [read](/docs/development/api/reads#what-an-element-carries) returns. The upsert a hide or an unhide gives the readers who still see the element also says when, who and through which [door](/docs/development/api/reads#what-an-element-carries) (`changed_at`, `changed_by`, `changed_via`; see [Hidden elements](/docs/development/api/hidden#the-feed)); no other upsert carries them. A `delete` carries the id, `deleted_at`, who deleted it through which door and which client (`deleted_by`, `deleted_via`, `deleted_client`: see [Agent writes](/docs/development/api/writes#agent-writes)), and why, in `reason`: `deleted` for a tombstone, `hidden` for an element [hidden](/docs/development/api/hidden#the-feed) from this key (a third value, `out_of_view`, is reserved: nothing sends it yet). Remove the element from your copy either way.
 
@@ -49,7 +50,7 @@ Pass the returned `cursor` back as `?since=` until `has_more` is `false`. Store 
 <!-- shape: GET /api/v2/changes query -->
 | Parameter | Meaning |
 |:--|:--|
-| `since` | The cursor to continue from. Omit it to start from the beginning |
+| `since` | The cursor to continue from. Omit it to start from the beginning. Or `kept`: start after this key's [kept place](#the-kept-place) (since 2026-12-12) |
 | `limit` | Ops per page: default 500, at most 1000. A value out of range or not an integer is a `422` <!-- limit: changes_limit_default changes_limit_max --> |
 | `head` | `?head=true` returns only the current tip (`head`, and a `cursor` to follow from), with no elements. The answer carries `ETag: "<head>:<epoch>"` (`-` for a null epoch) and `Cache-Control: no-store`; send that tag back exactly as received in `If-None-Match` on your next poll (the `200`'s tag may carry a `W/` prefix, a compressed body's weak tag; never strip or compare it) and an unmoved head answers `304` with no body, which is given back to your [request budget](/docs/development/api-reference#limits): up to 120 a minute per key or account token, and a `200`, or a `304` past those 120, counts. The tag covers the epoch on purpose: a guest's or contributor's view can move with `head` unchanged, and the tag moves with it. After a `409`, poll once without the tag to read `epoch_reason` (since 2026-10-22) <!-- limit: changes_head_free_per_minute --> |
 | `after` | An ISO 8601 time (`2026-10-21T09:00:00Z`; no offset means UTC; send a `+` offset as `%2B`): only the changes made at or after it, an upsert by its `updated_at`, a delete by its `deleted_at`. A filter, not a position: the order, `cursor`, `has_more` and `head` are as without it, so read the whole window by passing the cursor back as `since` with the same `after` until `has_more` is false. Anything that is not a date and time is a `422` naming `after` |
@@ -82,6 +83,41 @@ def pull(since=None):
         if not page["has_more"]:
             return ops, since
 ```
+
+## The kept place
+
+Since 2026-12-12 the server can keep a key's place in the feed, for a reader that keeps nothing between visits, such as an AI chat or a script run now and then. Read with `?since=kept`: that read and the pages after it are a walk. Pass each page's `cursor` back as `since` as usual. Once you have taken in the walk's changes, send the last page's `cursor` to `POST /api/v2/me/kept`, and the next walk from `kept` starts after it.
+
+```bash
+curl -s "https://www.onlyworlds.com/api/v2/changes?since=kept" -H "API-Key: ow_r_…"
+curl -s -X POST "https://www.onlyworlds.com/api/v2/me/kept" -H "API-Key: ow_r_…" \
+  -H "Content-Type: application/json" -d '{"cursor": "<the last page'"'"'s cursor>"}'
+```
+
+- **Which keys keep a place.** An `ow_r_` or `ow_w_` key, the owner's or a member's. A read key is enough to move it; a write key sends its PIN, as every write does. A classic ten-digit key and an account token keep none, and the practice world's key is refused: `since=kept` and `POST /me/kept` answer them `422`.
+- **Where a new key starts.** At the world's newest change when the key is made, so its first walk serves what changed since then. A key that replaces a seat's key takes that key's place.
+- **One place per key.** Whoever holds the key shares its place: a reader that must see every change itself takes a key of its own.
+- **A copy of the world keeps its own cursor.** A reader that keeps its own copy keeps a plain cursor and takes the feed's `409 resync_required`, as in [Guests' cursors](#guests-cursors): a walk from the kept place tells it `why` instead and never serves the whole view again.
+
+Each page of a walk carries `kept`:
+
+<!-- shape: ChangesPage kept -->
+| Key | Meaning |
+|:--|:--|
+| `from` | `kept`: after the kept place. `walk`: where the cursor sent as `since` left off, or where its walk started if your view changed since. `newest`: from the world's newest change, and `why` says why |
+| `why` | `null` on most pages. `nothing_kept`: the key kept no place. `past_head`: the place, or the cursor sent, was beyond the world's newest change. `view` or `role`: your view or your role changed since the place was kept or the cursor was made; rows may have come into your view that these pages do not show, so beside them read the world as it stands |
+| `token` | `true` when the page's `cursor` is a walk's cursor; `false` on a read with `after`, whose cursor is an ordinary one and cannot move the place |
+
+`POST /api/v2/me/kept` answers whether the place moved and where it stands. `moved: false` is an answer, not an error:
+
+<!-- shape: POST /api/v2/me/kept 200 -->
+| Key | Meaning |
+|:--|:--|
+| `moved` | Whether the place moved: to where your walk reached, or, when it reached nothing past a place kept in another view, into your view as it is now |
+| `why` | `null` when it moved. Otherwise `nothing_past_kept` (the walk reached nothing past the kept place), `overtaken` (since the walk began, the place was moved past where it reached), `walk_not_from_kept` (the walk started past the kept place), `view_moved` (your view changed since the page was served: walk again), `key_revoked`, or `past_head` (the walk reached past the newest change: walk again) |
+| `kept_cursor` | The kept place now, as an ordinary cursor; `null` when none is kept, or when your view changed since it was |
+
+[`GET /api/v2/me`](/docs/development/api/members#who-am-i) also gives `kept_cursor`. The TypeScript SDK reads the place with `changes({ since: 'kept' })` and moves it with `keepMyPlace(cursor)` (since 4.251.0); the Python package with `changes(since="kept")` and `keep_my_place(cursor)` (since 0.173.0).
 
 ## Full export
 
