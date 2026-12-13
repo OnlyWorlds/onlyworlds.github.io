@@ -5,14 +5,14 @@ description: "The OnlyWorlds SDK for Godot: a GDScript addon with a class for ea
 
 The OnlyWorlds SDK for Godot is a GDScript addon that brings a world into a Godot game: read at run time over the [onlyworlds.com API](/docs/development/api-reference), or shipped with the game as a folder. It runs on the standard Godot build, with no .NET. For what a world gives a game, see [Games](/docs/development/games).
 
-It is at its first releases (0.25.0). Before 1.0 a minor version may change a call's name, and its [changelog](https://github.com/OnlyWorlds/godot-sdk/blob/main/CHANGELOG.md) says so when it does. The repository is [OnlyWorlds/godot-sdk](https://github.com/OnlyWorlds/godot-sdk); every call, with what it answers and what it refuses, is in its [reference](https://github.com/OnlyWorlds/godot-sdk/blob/main/docs/reference.md).
+It is at its first releases (0.26.0). Before 1.0 a minor version may change a call's name, and its [changelog](https://github.com/OnlyWorlds/godot-sdk/blob/main/CHANGELOG.md) says so when it does. The repository is [OnlyWorlds/godot-sdk](https://github.com/OnlyWorlds/godot-sdk); every call, with what it answers and what it refuses, is in its [reference](https://github.com/OnlyWorlds/godot-sdk/blob/main/docs/reference.md).
 
 ## Install
 
 Godot 4.7, the standard build. Earlier 4.x versions are untested, and so are exports other than Windows desktop, the web and mobile among them.
 
 - **Godot's Asset Library**: [OnlyWorlds SDK](https://godotengine.org/asset-library/asset/5621), or the editor's **AssetLib** tab, searching for OnlyWorlds. Install with the installer's defaults and it lands at `addons/onlyworlds/`. The Library carries a release, so it can be a step behind the repository.
-- **The release zip** (`onlyworlds-godot-0.25.0.zip`), from the repository's [Releases](https://github.com/OnlyWorlds/godot-sdk/releases) page: unpack it into your project folder, where its `addons/onlyworlds/` joins your project's `addons/`.
+- **The release zip** (`onlyworlds-godot-0.26.0.zip`), from the repository's [Releases](https://github.com/OnlyWorlds/godot-sdk/releases) page: unpack it into your project folder, where its `addons/onlyworlds/` joins your project's `addons/`.
 
 Then open the project in the editor once, or with no editor run `godot --headless --path . --import` once, so Godot registers the `OW…` classes. Enabling the plugin under **Project Settings → Plugins** is optional: the classes work without it.
 
@@ -66,7 +66,7 @@ if r.ok: world.write_file("user://world.owcache")
 for c: OWCharacter in world.of_type("character"): print(c.name)
 ```
 
-`read_file` answers `null` for a file of another format or a newer version. `await OWSync.has_changes(client, world)` asks with one cheap request whether a sync would do anything, so a game can poll it on a timer. The same sync runs in the [Unity SDK](/docs/development/unity), which this one ports with its tests.
+`read_file` answers `null` for a file of another format or a newer version. `await OWSync.has_changes(client, world)` asks with one cheap request whether a sync would do anything, so a game can poll it on a timer. One sync runs on a cache at a time: a second asked while one is in flight answers `REFUSED`, nothing sent, and `OWWorldCache.syncing` says when one is (since 0.26.0). The same sync runs in the [Unity SDK](/docs/development/unity), which this one ports with its tests.
 
 ## A world on disk
 

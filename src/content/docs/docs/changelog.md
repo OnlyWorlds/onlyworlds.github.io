@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-13
 
+- **[Godot](/docs/development/godot) [0.26.0](https://github.com/OnlyWorlds/godot-sdk/releases/tag/v0.26.0): one sync on a held world at a time.** Two syncs on one cache at once could leave the game holding an older world after a sync that reported success; a second sync now answers `REFUSED`, nothing sent, and `OWWorldCache.syncing` says when one is in flight.
 - **[Unreal](https://github.com/OnlyWorlds/unreal-sdk#first-run) [0.26.0](https://github.com/OnlyWorlds/unreal-sdk/releases/tag/v0.26.0): 0.25.0's world calls on Blueprints.** `PatchWorld`, `CreateAccountWorld`, `RemoveElement` and `DeleteElementFromFolder` nodes, and `bEnded` on an account world's keys.
 
 ## 2026-12-12
