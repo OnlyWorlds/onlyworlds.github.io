@@ -6,7 +6,7 @@ The source of the OnlyWorlds documentation site, https://docs.onlyworlds.com (th
 
 ## Set up and run the gates
 
-CI uses Node 22 and Python 3.12. Every command here runs from the repository root in a POSIX shell (Git Bash on Windows); the setup (`npm ci`) needs the network, and so do the checks that compare with the live site, which print `STALE` or `CANNOT SEE` without it. Work in a full clone, not a shallow one, and `git fetch origin` first. Set up once, then run the gates before you call a change done:
+CI uses Node 22 and Python 3.12. Every command here runs from the repository root in a POSIX shell (Git Bash on Windows); the setup (`npm ci`) needs the network, and so does the figures check's comparison with the live API on onlyworlds.com, which prints `CANNOT SEE` without it. Work in a full clone, not a shallow one, and `git fetch origin` first. Set up once, then run the gates before you call a change done:
 
 ```bash
 npm ci
@@ -17,7 +17,7 @@ npm run check                          # npm run build, then npm run verify
 node scripts/verify-commit-words.mjs origin/main..HEAD   # your commit messages
 ```
 
-`npm run check` is the main local gate; it ends with `mutants-twins: PASS`. The build runs the two generators without `--check`, so it rewrites the generated parts of three tracked files when they are behind (the TypeScript reference, the errors table, the floor rows of `contract/urls.tsv`): if `git status` shows a file you did not mean to change, do not commit it; say so in your pull request. Run `npm run verify` alone only right after a build: on a build older than any source file it answers `CANNOT SEE` with exit 2, which is not a pass. Run one build at a time.
+`npm run check` is the main local gate; it ends with `mutants-twins: PASS`. The build runs the two generators without `--check`, so it rewrites the generated parts of three tracked files when they are behind (the TypeScript reference, the errors table, the floor rows of `contract/urls.tsv`): if `git status` shows a file you did not mean to change, do not commit it; say so in your pull request. Run `npm run verify` alone only right after a build: on a build older than any file under `src/`, `contract/` or `scripts/`, or `astro.config.mjs` or `package.json`, it answers `CANNOT SEE` with exit 2, which is not a pass. Run one build at a time.
 
 `main` requires two checks: `build` (in `.github/workflows/ci.yml`: install, then `npm run build` and `npm run verify`) and `check` (in `.github/workflows/generated.yml`: the two `--check` commands above). A pull request also runs `commits` (`.github/workflows/commits.yml`, the commit-message check), which is not required but must be green.
 
