@@ -375,7 +375,7 @@ An element write carried `known_of` (`param` `known_of`), whatever its value. Th
 
 A write body carried `x_served_trimmed` (`param` `x_served_trimmed`). The server adds the key to a message it serves with recipients or a sender hidden from the reader ([a message to someone hidden from you](/docs/development/agents#in-world-messages)); it is never stored. Nothing was written.
 
-- **How to fix:** drop `x_served_trimmed` and send only the fields you mean to change. Sending the trimmed `characters` back is safe: the ids hidden from you are kept.
+- **How to fix:** drop `x_served_trimmed` and send only the fields you mean to change. Sending the trimmed `characters` back is safe: the ids hidden from you are kept. The TypeScript and Python packages drop it themselves since 4.255.0 and 0.176.0, so this answer comes only to a request made by hand.
 
 ### review_mark_empty
 
