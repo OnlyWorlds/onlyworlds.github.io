@@ -7,6 +7,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-14
+
+- **[A listed tool's sign-in page says what the tool can do as you](/docs/development/api/signin#consent-and-revoking).** Where a listed tool asks for the whole account, the page now says it can do anything on the account the person can, including inviting people into their worlds; that it never sees the password and cannot change it or the email or delete the account; and that Disconnect ends its sign-in but does not undo what it did. A read-only sign-in's page, a game's and a chat app's are unchanged.
+
 ## 2026-12-13
 
 - **[A chat app reaches the worlds its person chooses](/docs/development/api/signin#ai-assistants).** The sign-in page of a connector that registered itself asks "every world" or "only the worlds you tick"; its tokens read only those, at `/mcp` and at the API's exchange, a world off the choice answers as one the account does not hold, and `GET /api/v2/account/worlds` and `list_worlds` list only the chosen. The account page changes the choice; an app connected before today reaches every world.
