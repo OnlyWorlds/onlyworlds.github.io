@@ -129,7 +129,7 @@ World fields (`name`, the time fields and the rest of `GET /api/v2/world`) are n
 
 ## Rewinds and `head`
 
-In normal operation a world's change sequence only moves forward. The one exception is a restore of the whole platform's database from backup after a disaster, which rewinds it. Restoring one world, an owner's [restore to a day](#restores-in-the-feed) included, arrives as ordinary writes and never rewinds. If your stored position is beyond the `head` in a response, a restore happened: treat your cursor as invalid and pull again from the start.
+In normal operation a world's change sequence only moves forward. The one exception is a restore of the whole platform's database from backup after a disaster, which rewinds it. Restoring one world, an owner's [restore to a day](#restores-in-the-feed) included, arrives as ordinary writes and never rewinds. If your stored position is beyond the `head` in a response, a restore happened: treat your cursor as invalid and pull again from the start. A walk from the [kept place](#the-kept-place) needs no such check: a place beyond the `head` reads from the world's newest change, with `kept.why` `past_head`.
 
 ## Guests' cursors
 
