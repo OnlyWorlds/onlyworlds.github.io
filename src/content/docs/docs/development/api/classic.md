@@ -55,4 +55,4 @@ The Classic API answers errors in its own envelope, not the one on the [error re
 { "detail": "Unauthorized", "error": { "code": "unauthorized", "detail": "Authentication required." } }
 ```
 
-Unknown fields, including `world` in a body, are a `422` naming the field, in the `{"detail": [ … ]}` shape.
+Unknown fields, including `world` in a body, are a `422` naming the field, in the `{"detail": [ … ]}` shape. The world's own `PATCH /world/` also refuses with a `422`, where it answered `500`, a value the database cannot keep (since 2026-12-14): a NUL or an unpaired surrogate in any text of the body, in a list or an object too ("<field> holds a character that cannot be stored."), and a `name`, `image_url` or `time_basic_unit` longer than its column ("<field> must be N characters or fewer."). Nothing it stored before is refused.

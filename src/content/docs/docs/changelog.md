@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-14
 
+- **[The Classic API's world record refuses what it cannot keep](/docs/development/api/classic)** with a `422` where it answered `500`: a NUL or an unpaired surrogate in a text of the body, and a name, `image_url` or `time_basic_unit` past its column. Nothing stored before is refused.
 - **[A listed tool's sign-in page says what the tool can do as you](/docs/development/api/signin#consent-and-revoking).** Where a listed tool asks for the whole account, the page now says it can do anything on the account the person can, including inviting people into their worlds; that it never sees the password and cannot change it or the email or delete the account; and that Disconnect ends its sign-in but does not undo what it did. A read-only sign-in's page, a game's and a chat app's are unchanged.
 
 ## 2026-12-13
