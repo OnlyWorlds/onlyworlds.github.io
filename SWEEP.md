@@ -21,9 +21,9 @@ The docs state facts that other people's work changes: the API, the MCP server, 
 5. **Walk the living map of sharing** (the maintainer's map of every sharing route, kept outside this repository; its check runs with `--write`). A DRIFT (a row names a route keel no longer has) is fixed in the map's `rows.json` before the stamp. Its findings (a sharing route with no row, a route nothing classifies, a row with no walk or no control, a walk older than two weeks) are the sweep's walking list: re-walk what the docs' pages lean on, and route the rest to the row's owner.
 6. **Stamp it below** and report the sweep in one line: what was stale, what was fixed, what is open.
 
-**Last swept**: 2026-12-10 18:03 (Kael, four days early). Stale: 3, none blind: Atlas 1.125.69, 1.125.70 and 1.125.71, each now a changelog line; the Atlas page says OnlyWorlds for Windows runs it as a desktop app, an early beta (1.125.70). MOVED since 12-07: 17 keel commits, each PR held by the follows map but 733 (D387), live 16:58 Z and followed after this stamp; 3 schema-dist (serials 155 to 157, followed the day each published); 17 SDK and 13 Python commits, their releases checked by the sweep's release check; 9 Atlas commits, the three releases above. The living map: one standing finding, the talk address with no walk. Open: nothing but D387's follow.
+**Last swept**: 2026-12-14 05:25 (Kael, three days early). Stale: 5, none blind: Atlas 1.125.76 to 1.125.80; 1.125.76 and 1.125.79 a changelog line (a folder Atlas writes says 0.3.31; `date_labels` kept in a folder but never sent, shared, exported or compared), 1.125.77, 1.125.78 and 1.125.80 a marker each. MOVED since 12-10: 21 keel commits, each PR in the follows map (docs-markers PASS at the 04:43 wake); schema-dist 157 to 160, the SDK, the Python package and Unity followed as each shipped (tool-releases PASS); the SDK's build on TypeScript 7 changes nothing a page says. The living map: no DRIFT, its one standing finding (the talk address, not yet walked).
 
-Before it: 2026-12-05 15:21, stale 0; Atlas 1.125.52 to 1.125.60 named in a line or a marker.
+Before it: 2026-12-10 18:03, stale 3; Atlas 1.125.69 to 1.125.71, each a changelog line.
 
 ## The terms (one place)
 
