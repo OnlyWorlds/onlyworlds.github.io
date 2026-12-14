@@ -624,11 +624,13 @@ Each row is `{ id, name, href, state }`; a menu draws the rows as given and deci
 - `browser`: false in a desktop app, which cannot see the browser's sign-in; a tool that needs an account then says `Opens in your browser`. Default true.
 - `phone`: true on a phone, where a tool that needs the world on the device says `Needs the world on this phone`. Default false.
 
-An element's menu takes the element as you were served it, `openersFor(tools, 'element', address, surface, { element })`. A tool whose element door does not open what it carries (a room element, a hidden or proposed one, a Map, Pin or Marker, a reading aid: the list's `element_skips`, each read as [`worldGraph`](#a-world-as-a-graph) reads it) has no row, rather than a link to a page that cannot open it. Without it every row is there. The element must be the one the address names: the address's id is read in either case, the element's own `id` as written ([the same id](/docs/schema/profiles/addresses#the-same-id)), so an element held in upper case is refused with a `TypeError` (`its id differs`).
+An element's menu takes the element as you were served it, `openersFor(tools, 'element', address, surface, { element })`. A tool whose element door does not open what it carries (a room element, a hidden or proposed one, a Map, Pin or Marker, a reading aid: the list's `element_skips`, each read as [`worldGraph`](#a-world-as-a-graph) reads it) has no row, rather than a link to a page that cannot open it. Without it every row is there. The element must be the one the address names: the address's id is read in either case, the element's own `id` as written ([the same id](/docs/schema/profiles/addresses#the-same-id)), so an element held in upper case has no rows, since no address can name it (since 4.161.0), and an element whose id differs by more than case is refused with a `TypeError` (`its id differs`).
 
 A tool can also list the kinds of element it opens, in its row's `element_types`. On an element's menu, a tool whose list leaves out that element's type (read from the address) has no row, not even one to its world door. A world's menu is unchanged.
 
 A tool that carries a few worlds of its own lists their ids in its row's `worlds` (since 4.250.0). On any other world, and on an element of one, it has no row, on a member's menu and a public page alike. Left out or `null`, a row opens any world.
+
+A row of the tools list that the menu cannot read is left out, and the rest of the menu is answered as if it were not there (since 4.256.0). That covers a row that is not an object, has no string `id` or `name`, or has an `open` value outside the [list's format](/docs/development/list-your-tool). The [list's check](https://github.com/OnlyWorlds/tools) refuses such a row before it joins the list, so this happens only with an older list or a copy changed by hand. The row is never left out silently. Pass `{ onSkip }` with the options, and each left-out row is handed to it as `{ id, index, reason }`: the row's `id` when it is a string, else null, its place in the list from 0, and what is wrong with it. Without `onSkip`, the call names every left-out row on one `console.warn` line. A mistake of your own still throws: the address, the surface, the options, or a `tools` that is not an array.
 
 ```typescript
 import { openersFor, TOOLS, parseOwLink } from '@onlyworlds/sdk';
@@ -690,6 +692,7 @@ Its stylesheet is `@onlyworlds/sdk/waymark.css`. The options:
 - `world` is `{ id, name }` as `getWorld()` or a folder's `world.json` gives them; its `x_names`, when present, words the type.
 - `element` is the element as you were served it (`id`, `type`, `name`; a member's body carries `doors`), for an element's menu; absent or null, the menu is the world's own. It goes to `openersFor` as its `element`, so a tool whose element door does not open what the element carries has no row, as in [Open with](#open-with).
 - `tools` is the tools list's rows, `TOOLS` by default.
+- `onSkip` is `openersFor`'s, as in [Open with](#open-with). It hears each row the menu cannot read once, when the menu is mounted; without it, one `console.warn` line names them (since 4.256.0).
 - `lenses` is `[{ id, name }]`, the lenses your page offers, drawn as a row headed "Through" (read the world through a lens) and never shown to the public; a lens chosen rides on the copied link as `?lens=`.
 
 An unknown option is refused by name, and a value of the wrong kind with a `TypeError`, before anything is drawn.
