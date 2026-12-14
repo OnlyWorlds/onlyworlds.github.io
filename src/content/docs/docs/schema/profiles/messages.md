@@ -17,6 +17,7 @@ In-world messages are [Narratives](/docs/schema/element_categories/narrative) wi
 - **Only a message has recipients.** A Narrative of any other supertype, a Story or a Note, is addressed to nobody, whatever its `characters` holds: there `characters` names who it is about. A message names each recipient once, and a list served with one twice is read once, in its first place.
 - **A Note is not a message.** A Narrative with supertype `Note` is a member's own line in the world: addressed to nobody, never unread, never in an inbox or a thread. A Character's line is its newest Note in its own hand that is neither hidden nor proposed.
 - **A thread holds messages.** The thread of a root is the messages whose chain of `parent_narrative` reaches it, and the root itself only when it is a message: the thread of a board entry is the lines under it, never the entry. The walk goes up through every parent a reader holds, a report, a Note or a lore message included, and lists only the messages (serial 151).
+- **A line in a room is read like any other message.** The room mark (`x_room_of`) changes nothing above: who a line is for, who sent it, whether it is unread and which thread it is in are read exactly as for a message without the mark (serial 163).
 
 The TypeScript and Python SDKs carry the readers (`isMessage`, `isAddressedTo`, `isToEveryone`, `hasUnseenRecipients`, `senderStatus`, `readMarkOf`, `unreadFor`, `threadOf`, `editedBy`, `isNote`, `noteOf`, and their snake-case twins).
 
