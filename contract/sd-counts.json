@@ -1,11 +1,11 @@
 {
-  "source": "schema-dist v0.34.1-dist.163: VERSION, profiles/*.fixture.json cases, fixtures/owworld/verdicts.json reasons",
-  "read_at": "2026-12-14",
-  "tag": "v0.34.1-dist.163",
+  "source": "schema-dist v0.34.1-dist.164: VERSION, profiles/*.fixture.json cases, fixtures/owworld/verdicts.json reasons",
+  "read_at": "2026-12-15",
+  "tag": "v0.34.1-dist.164",
   "canonical": "00.34.01",
   "profiles": {
     "address": 238,
-    "calendar": 191,
+    "calendar": 208,
     "charter": 61,
     "checks": 35,
     "import-map": 27,

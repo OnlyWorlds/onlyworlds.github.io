@@ -7,6 +7,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-15
+
+- **[Serial 164](https://github.com/OnlyWorlds/schema-dist/releases/tag/v0.34.1-dist.164): [a calendar key of the wrong kind reads as absent](/docs/schema/profiles#calendar), in [TypeScript](/docs/development/typescript) [4.256.4](https://www.npmjs.com/package/@onlyworlds/sdk) and [Python](/docs/development/python) [0.177.4](https://pypi.org/project/onlyworlds/).** An era's `direction` is down only as the string `down`, `restart` is off only as `false`, and an `abbrev` or `step_name` that is not a string is ignored, so `{era}` prints the era's name. Both packages read `direction` so from these releases: an era with another value counted its own years up but never ended an open era before it, and a valid calendar was refused as overlapping. The other three they already read as the page says. 17 cases join the calendar fixture (208).
+
 ## 2026-12-14
 
 - **[TypeScript](/docs/development/typescript) [4.256.3](https://www.npmjs.com/package/@onlyworlds/sdk) and [Python](/docs/development/python) [0.177.3](https://pypi.org/project/onlyworlds/): a calendar's leap rule with an offset near 2^53 counts each year exactly.** A year plus the offset was added in a double, which rounds there, so a year could start one step off (an offset of 2^53 - 1 with a leap day every year put year 3 at step 5, not 6). Any other calendar reads as before.
