@@ -616,7 +616,7 @@ Too many failed authentication attempts, such as repeated wrong PINs, or too man
 
 A daily limit is used up. These routes answer it:
 
-- `POST /api/v2/media/ticket`: the world has asked for 200 image upload tickets in the last 24 hours ([Images](/docs/development/api/images#limits)). {/* limit: image_tickets_per_day */}
+- `POST /api/v2/media/ticket`: the world has asked for 1,000 image upload tickets in the last 24 hours ([Images](/docs/development/api/images#limits)). {/* limit: image_tickets_per_day */}
 - `POST /api/v2/{type}/{id}/files`: the world has asked for 200 file tickets in the last 24 hours ([Files](/docs/development/api/files#limits)). {/* limit: file_tickets_per_day */}
 - `POST /api/v2/account/ask` and `POST /api/v2/account/sort`, and the AI door's `POST /api/v2/account/ai/{use}`: the account has used its daily token rating (fewer tokens left than the call's output cap). Tokens used reset at midnight UTC.
 

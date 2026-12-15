@@ -81,8 +81,8 @@ const GUIDE = [
   ['bulk_items', /^Up to (\S+) items\. Only 2xx answers/m],
   ['requests_per_minute', /over (\S+) requests a minute for this key/],
   ['requests_per_minute_keyless', /\((\S+) per\s+address without one\)/],
-  ['image_tickets_per_day', /upload tickets for the last\s+24 hours \((\S+) of each\)/],
-  ['file_tickets_per_day', /upload tickets for the last\s+24 hours \((\S+) of each\)/],
+  ['image_tickets_per_day', /upload tickets for the last\s+24 hours \((\S+) image, \S+ file\)/],
+  ['file_tickets_per_day', /upload tickets for the last\s+24 hours \(\S+ image, (\S+) file\)/],
   ['element_bytes', /element over (\S+) bytes of text and links/],
   ['element_link_ids', /or (\S+) link ids \(no param\)/],
 ];
