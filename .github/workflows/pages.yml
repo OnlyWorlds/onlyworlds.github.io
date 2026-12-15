@@ -135,6 +135,9 @@ jobs:
   # Every deploy from a push or a manual run is tagged docs-live-<date>-<run>, so a rollback is a
   # manual run of this workflow on the previous tag. Scheduled and schema-dist rebuilds are not tagged
   # (same source commit; only the generated element pages differ).
+  # Retention: every tag of the last 14 days is kept, and before that only the first tag of each
+  # day; the rest are deleted after the new tag is pushed. Every deployed commit was a commit of main
+  # and stays in its history: to roll back to one whose tag is gone, tag it again and run on that tag.
   tag:
     needs: deploy
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
@@ -147,3 +150,22 @@ jobs:
           tag="docs-live-$(date -u +%Y-%m-%d)-${GITHUB_RUN_NUMBER}"
           git tag "$tag" "$GITHUB_SHA"
           git push origin "$tag"
+      - name: Prune old deploy tags
+        run: |
+          set -euo pipefail
+          cutoff="$(date -u -d '14 days ago' +%Y-%m-%d)"
+          git ls-remote --tags origin 'refs/tags/docs-live-*' \
+            | awk '{print $2}' | sed 's#^refs/tags/##' \
+            | { grep -E '^docs-live-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]+$' || true; } > all-tags.txt
+          # docs-live- is 10 characters: the date is characters 11 to 20, the run number from 22.
+          awk -v c="$cutoff" '{
+            d = substr($0, 11, 10); n = substr($0, 22) + 0
+            if (d >= c) next
+            if (!(d in first)) { first[d] = n; name[d] = $0 }
+            else if (n < first[d]) { print name[d]; first[d] = n; name[d] = $0 }
+            else print $0
+          }' all-tags.txt > drop-tags.txt
+          echo "$(wc -l < all-tags.txt) deploy tags, $(wc -l < drop-tags.txt) to delete (older than $cutoff and not the first of their day)"
+          if [ -s drop-tags.txt ]; then
+            xargs -n 100 git push origin --delete < drop-tags.txt
+          fi
