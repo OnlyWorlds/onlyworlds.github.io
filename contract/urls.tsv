@@ -117,6 +117,7 @@
 # 2026-10-28: pages built since the list was made, classed by the same scan (another repo under Development/OnlyWorlds links it: load-bearing)
 /docs/changelog	page	200	source docs/changelog.md
 /docs/development/agents	load-bearing	200	godot-sdk:README.md; keel:web/templates/web/home.html; mcp-client:README.md; onlyworlds-python:README.md; sdk:README.md
+/docs/development/cloud-session	page	200	source docs/development/cloud-session.md (new 2026-12-15)
 /docs/development/api/changes	page	200	source docs/development/api/changes.md
 /docs/development/api/classic	page	200	source docs/development/api/classic.md
 /docs/development/api/cors	load-bearing	200	toolkit:skills/onlyworlds-develop/knowledge/deployment.md
