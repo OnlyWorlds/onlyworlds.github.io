@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-15
 
+- **[The Classic API](/docs/development/api/classic): four writes answered as they should be.** A body that is JSON but no object is a `422` (a `PATCH` or `PUT` answered `500`); on `PATCH /world/`, a `null` for a field `/api/v2/world` refuses is refused the same way, a body that names a field moves the world's `updated_at` (and with it `/api/v2/world`'s `ETag`), and one that names no field writes nothing.
 - **[Serial 164](https://github.com/OnlyWorlds/schema-dist/releases/tag/v0.34.1-dist.164): [a calendar key of the wrong kind reads as absent](/docs/schema/profiles#calendar), in [TypeScript](/docs/development/typescript) [4.256.4](https://www.npmjs.com/package/@onlyworlds/sdk) and [Python](/docs/development/python) [0.177.4](https://pypi.org/project/onlyworlds/).** An era's `direction` is down only as the string `down`, `restart` is off only as `false`, and an `abbrev` or `step_name` that is not a string is ignored, so `{era}` prints the era's name. Both packages read `direction` so from these releases: an era with another value counted its own years up but never ended an open era before it, and a valid calendar was refused as overlapping. The other three they already read as the page says. 17 cases join the calendar fixture (208).
 
 ## 2026-12-14
