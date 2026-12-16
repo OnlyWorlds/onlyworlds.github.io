@@ -59,9 +59,14 @@ export default defineConfig({
         '@fontsource/lato/700-italic.css',
         './src/styles/ow.css',
       ],
-      // The site title is the main site's top bar (its word, line and three worlds, from src/assets/bar/kit.json).
+      // The site title is the main site's top bar (its word, line and three worlds, from src/assets/bar/kit.json);
+      // below 420px its three worlds move into the phone menu's footer.
       // The footer gains one line that names llms.txt, so a page read alone points at the site's index.
-      components: { SiteTitle: './src/components/SiteTitle.astro', Footer: './src/components/Footer.astro' },
+      components: {
+        SiteTitle: './src/components/SiteTitle.astro',
+        MobileMenuFooter: './src/components/MobileMenuFooter.astro',
+        Footer: './src/components/Footer.astro',
+      },
       expressiveCode: { plugins: [pluginRun()] },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/OnlyWorlds' },

@@ -107,12 +107,14 @@ header.header {
 }
 
 /* Links: the accent, underline on hover only (the develop page's rule) */
-.sl-markdown-content a:not(:where(.not-content *)) {
+.sl-markdown-content a:not(:where(.not-content *)),
+.hero .tagline a {
   color: var(--ow-link);
   text-decoration: none;
   border-bottom: 1px solid transparent;
 }
-.sl-markdown-content a:not(:where(.not-content *)):hover {
+.sl-markdown-content a:not(:where(.not-content *)):hover,
+.hero .tagline a:hover {
   border-bottom-color: currentColor;
 }
 /* In a light aside the link reads on its tint, not on white: #0e7490 on the note's
