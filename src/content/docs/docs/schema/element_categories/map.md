@@ -19,7 +19,7 @@ Maps are the spatial foundation of your world. They interact with:
 They are distinct from:
 
 - **Locations** (which are named places with properties and relationships)
-- **Zones** (which are meaningful areas defined by Markers on a Map)
+- **Zones** (which are meaningful areas or paths defined by Markers on a Map)
 
 <!-- generated:fields (scripts/gen_elements.py rewrites everything below this line) -->
 

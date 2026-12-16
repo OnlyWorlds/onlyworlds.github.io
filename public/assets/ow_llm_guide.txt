@@ -125,7 +125,7 @@ standard either.
 - title: a formal designation conferring standing or power (King, Archmage);
   many holders allowed
 - trait: something an entity IS (brave, cursed, tall)
-- zone: a meaningful area, drawn by markers
+- zone: a meaningful area or path, drawn by markers
 
 MAPPING USER CONCEPTS
 ---------------------

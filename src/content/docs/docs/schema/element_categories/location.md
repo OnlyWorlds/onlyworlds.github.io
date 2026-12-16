@@ -20,7 +20,7 @@ Locations are a structural backbone of your world. They interact with:
 
 They are distinct from:
 
-- **Zones** (which represent a specific marked area)
+- **Zones** (which represent a specific marked area or path)
 - **Institutions** (which organize power and policy within and towards them)
 
 A Location is a place you can name and visit; a Zone is a region that matters because of a border, a jurisdiction or an effect, and takes its shape from Markers.

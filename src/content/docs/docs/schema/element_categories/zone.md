@@ -1,13 +1,13 @@
 ---
 title: "Zone"
-description: "Zones represent abstract or meaningful areas within the world that hold significance due to cultural, political, environmental, or narrative reasons."
+description: "Zones represent abstract or meaningful areas or paths within the world that hold significance due to cultural, political, environmental, or narrative reasons."
 sidebar:
   order: 21
 ---
 
 <img src="/icons/zone.png" alt="" width="48" height="48" class="ow-type-icon" />
 
-Zones represent abstract or meaningful areas within the world that hold significance due to cultural, political, environmental, or narrative reasons. They are not defined by geometry themselves but gain spatial presence through linked map markers. Zones can be used to track boundaries, effects, or jurisdictions that extend beyond a single location.
+Zones represent abstract or meaningful areas or paths within the world that hold significance due to cultural, political, environmental, or narrative reasons. They are not defined by geometry themselves but gain spatial presence through linked map markers. Their shape says whether those markers close into an area or run as a path, such as a road or a river. Zones can be used to track boundaries, effects, or jurisdictions that extend beyond a single location.
 
 Zones are spatial definitions within a world. They interact with:
 
