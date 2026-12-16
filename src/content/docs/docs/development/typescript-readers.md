@@ -661,6 +661,34 @@ const [newest] = doorsOf(element);
 doorWhere(newest); // 'in Atlas'
 ```
 
+## Markdown in text fields
+
+A text field of the 22 types may hold Markdown (CommonMark): a description, a story. A tool may show it as it is, or draw it. `markdownToHtml(text, options)` (since 4.257.0) draws it by the standard's set and returns HTML for your page:
+
+```ts
+import { markdownToHtml, parseOwLink, escapeHtmlText } from '@onlyworlds/sdk';
+
+const html = markdownToHtml(element.description ?? '', {
+  owLink: (address, labelHtml) => {
+    try {
+      const a = parseOwLink(address);
+      if (!a.id || !elements.some((e) => e.id === a.id)) return null; // not an element of this world: its label as text
+      return `<a href="#/element/${escapeHtmlText(a.id)}">${labelHtml}</a>`;
+    } catch {
+      return null; // not an address
+    }
+  },
+});
+```
+
+- **What it draws.** Headings, emphasis and strong, strike, lists, quotes, code, rules and tables, and links on `http` and `https`, which open in a new tab. Nothing else is drawn, and every character of the text but the marks themselves reaches the page.
+- **What it never does.** It never draws raw HTML: a tag in the text is shown as text. It never fetches an image: `![alt](address)` shows as its alt text, linked when the address is `http` or `https`.
+- **Element links are yours.** Only an `ow://` address reaches `owLink`, with its label already escaped as HTML. Read it with [`parseOwLink`](#addresses) and return the HTML to draw, or `null` for the label as text; with no `owLink`, every element link is its label. Any other address that is not `http` or `https` (`javascript:` and `data:` among them) shows as its label, and a `mailto` as its label and address, in text.
+- **Line breaks.** `breaks: true` keeps a line break inside a paragraph (drawn with `white-space: pre-wrap`); without it a single break reads as a space. A hard break (two spaces, or a backslash, before the break) is a `<br>` either way.
+- **Its cost.** A long or hostile text costs its length.
+
+Not drawn, shown as text: setext headings, indented code, nested quotes and lists (a nested item is an item of the same list), link reference definitions, footnotes and bare web addresses. Two known gaps: with `breaks` off, a two-space hard break inside a list item is lost, and an escaped double backtick opens a code span CommonMark would not. `markdownLinkSpans`, `escapeLinkLabel` and `unescapeLinkLabel` read and write a link's `[label](target)` the same way, for a tool that edits links in a story.
+
 ## The Open with menu, drawn
 
 The subpath `@onlyworlds/sdk/waymark` draws the [Open with menu](#open-with) for a page: `mountWaymark(target, options)` puts the OnlyWorlds mark beside a world's or an element's name, and the mark opens the menu (the name line, the Open with rows, the lenses you pass, Copy link). It returns a function that removes everything it added.
