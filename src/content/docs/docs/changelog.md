@@ -7,6 +7,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-16
+
+- **[The image and file tickets name the client](/docs/development/api/writes#agent-writes).** The API document declares `X-OW-Client` on `POST /api/v2/media/ticket` and the 22 `POST /api/v2/{type}/{id}/files` routes. A ticket refused at a world's daily limit is recorded with the tool's name, and nothing a client is served changes. [TypeScript](/docs/development/typescript) [4.256.7](https://github.com/OnlyWorlds/sdk/blob/main/CHANGELOG.md) sends it from `createMediaTicket` and `createFileTicket` (and so `uploadImage` and `uploadFile`). [Python](/docs/development/python) [0.177.8](https://pypi.org/project/onlyworlds/0.177.8/) sends it on those two routes asked through the raw `call`.
+
 ## 2026-12-15
 
 - **[Images](/docs/development/api/images#limits): 1,000 upload tickets a world in 24 hours, where it was 200.** More is still a `429` [`quota_exceeded`](/api/errors/#quota_exceeded) with `Retry-After`, and `image_tickets_per_day` in the API document's `info.x-ow-limits` now says 1000. File tickets stay at 200 a world in 24 hours, and an account's 1 GB of images is unchanged.
