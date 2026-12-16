@@ -1,0 +1,140 @@
+{
+ "kit": "the one top bar of onlyworlds.com (PLAN30-BAR, D459); made by the frame (Studio) with make_kit.py, vendored by keel into web/static/web/bar/; never edited by hand on either side",
+ "words": {
+  "word": "OnlyWorlds",
+  "line": "An open standard for worldbuilding",
+  "names": {
+   "home": "Overview",
+   "sikelia": "Sikelia",
+   "yours": "Create a world"
+  },
+  "row": "Worlds",
+  "links": {
+   "tools": "Tools",
+   "developers": "Developers",
+   "signin": "Sign in"
+  }
+ },
+ "row": [
+  "home",
+  "sikelia",
+  "yours"
+ ],
+ "href": {
+  "home": "https://onlyworlds.com/?w=home",
+  "sikelia": "https://onlyworlds.com/?w=sikelia",
+  "yours": "https://onlyworlds.com/?w=yours"
+ },
+ "vars": {
+  "selector": ".ow-nav",
+  "set": {
+   "--ow-nav-current": "#37c1f0",
+   "--ow-nav-hi": "#e4e9f2",
+   "--ow-nav-muted": "#8aa0c8",
+   "--ow-nav-ring": "rgba(126,154,206,.32)",
+   "--ow-nav-ring-hi": "rgba(180,204,248,.62)",
+   "--ow-nav-ring-in": "rgba(60,84,124,.22)",
+   "--ow-nav-ring-out": "rgba(4,6,10,.92)"
+  }
+ },
+ "px": {
+  "label": {
+   "x": 37,
+   "top": 12
+  },
+  "word": {
+   "top": 17,
+   "size": 24,
+   "line": 30,
+   "weight": 700,
+   "tracking": ".02em",
+   "color": "--ow-nav-hi"
+  },
+  "line": {
+   "top": 48,
+   "size": 13,
+   "line": 16,
+   "weight": 400,
+   "tracking": ".02em",
+   "color": "--ow-nav-muted"
+  },
+  "logos": {
+   "gap_after_label": 20,
+   "top": 16,
+   "size": 32,
+   "gap": 8,
+   "ring": {
+    "border": 1,
+    "color": "--ow-nav-ring",
+    "hover": "--ow-nav-ring-hi",
+    "ground": "radial-gradient(circle at 50% 42%, var(--ow-nav-ring-in), var(--ow-nav-ring-out) 72%)"
+   },
+   "home": {
+    "mark": "owmark.svg",
+    "size": 22,
+    "color": "--ow-nav-current"
+   },
+   "sikelia": {
+    "img": "island.webp",
+    "width": 26
+   },
+   "yours": {
+    "svg": "nw-d.svg",
+    "size": 32,
+    "color": "--ow-nav-muted",
+    "hover": "--ow-nav-hi"
+   },
+   "name_under": {
+    "below": 1100,
+    "top": 32,
+    "size": 13,
+    "line": 16,
+    "tracking": ".02em",
+    "color": "--ow-nav-muted",
+    "when": "hover and focus"
+   },
+   "label_after": {
+    "from": 1100,
+    "gap": 4,
+    "size": 14,
+    "line": 32,
+    "tracking": ".02em",
+    "color": "--ow-nav-hi",
+    "when": "the open world only; none on a page with no logo pressed"
+   }
+  }
+ },
+ "face": {
+  "family": "Lato",
+  "by": "house rule 9 (style/RULES.md)",
+  "files": {
+   "400": {
+    "keel": "web/static/web/public/fonts/lato-latin-400-normal.woff2",
+    "bytes": 23580,
+    "sha256": "918b7dc3e2e2d015c16ce08b57bcb64d2253bafc1707658f361e72865498e537"
+   },
+   "700": {
+    "keel": "web/static/web/public/fonts/lato-latin-700-normal.woff2",
+    "bytes": 23040,
+    "sha256": "c447dd7677b419db7b21dbdfc6277c7816a913ffda76fd2e52702df538de0e49"
+   }
+  }
+ },
+ "files": {
+  "owmark.svg": {
+   "bytes": 4197,
+   "sha256": "43f21541575b1f7802c2c2727982c8e09240059e6d9e0522b28b19bcddccb870"
+  },
+  "nw-d.svg": {
+   "bytes": 2971,
+   "sha256": "ea7c531d4ae68ae80e8bd2eec64bd0566dc030be532b2aba19da00ef4eaf6187"
+  },
+  "island.webp": {
+   "bytes": 3754,
+   "sha256": "a274db9a83fe8da889006b96a096f3aa135d3444cb8b9621edf7ef1c4d59e35c"
+  }
+ },
+ "from": {
+  "keel": "774cb293"
+ }
+}

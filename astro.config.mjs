@@ -50,7 +50,6 @@ export default defineConfig({
     starlight({
       title: 'OnlyWorlds',
       description: 'Documentation for OnlyWorlds: the open schema for world data, its API, SDKs and AI tools.',
-      logo: { src: './src/assets/owmark.svg', alt: 'OnlyWorlds' },
       favicon: '/assets/images/favicon.ico',
       // Lato from the site itself, 400 and 700 with their italics (ow.css holds the icon face).
       customCss: [
@@ -60,8 +59,9 @@ export default defineConfig({
         '@fontsource/lato/700-italic.css',
         './src/styles/ow.css',
       ],
+      // The site title is the main site's top bar (its word, line and three worlds, from src/assets/bar/kit.json).
       // The footer gains one line that names llms.txt, so a page read alone points at the site's index.
-      components: { Footer: './src/components/Footer.astro' },
+      components: { SiteTitle: './src/components/SiteTitle.astro', Footer: './src/components/Footer.astro' },
       expressiveCode: { plugins: [pluginRun()] },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/OnlyWorlds' },
