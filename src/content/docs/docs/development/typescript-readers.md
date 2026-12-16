@@ -661,6 +661,37 @@ const [newest] = doorsOf(element);
 doorWhere(newest); // 'in Atlas'
 ```
 
+## An element's card
+
+`cardFields(input)` (since 4.258.0) gives what an element's full card says below its name: one row per field of its type that holds a value, in the schema's order, each with its label and its value as a card shows it. It is one rule for every card that shows an element whole, the Waymark's View card among them; the words and the drawing are yours.
+
+```ts
+import { cardFields, cardCalendar, worldUnit } from '@onlyworlds/sdk';
+
+const theWorld = (await client.getWorld()) as unknown as Record<string, unknown>; // the World as served
+const bodies = new Map(elements.map((e) => [e.id, e as unknown as Record<string, unknown>]));
+const rows = cardFields({
+  type: element.type,
+  body: element as unknown as Record<string, unknown>,
+  held: (id) => {
+    const t = bodies.get(id);
+    return t ? { type: String(t.type), name: typeof t.name === 'string' ? t.name : null, supertype: t.supertype } : null;
+  },
+  names: theWorld.x_names,              // the world's own words for the kinds
+  calendar: cardCalendar(theWorld, bodies), // read once for these bodies, kept for the next card
+  unit: worldUnit(theWorld),            // the World's time_basic_unit
+});
+// each row: { field, label, kind: 'text' | 'value' | 'links' | 'none', text, links, missing, trimmed }
+```
+
+- **Left out**: `name` and `description` (your card draws them itself), `image_url` (an address on any host, never fetched), every key the schema does not name for the type (`id`, `type`, `world`, times, `x_` keys), and every field with no value: an empty or blank string, `null`, an empty list, or a value of the wrong kind.
+- **Text** (`kind: 'text'`) keeps its lines: line ends become `\n`, a run of blank lines becomes one, and both ends are trimmed (`cardLines`). A text field may hold Markdown; the row keeps it as text, and a card that draws it uses [`markdownToHtml`](#markdown-in-text-fields).
+- **A number** (`kind: 'value'`) is written as it is, never rounded. A whole number in a field named `date` or ending in `_date` speaks the world's calendar (`cardCalendar`), else the World's unit and the number (`Year 12`), else the number.
+- **Links** (`kind: 'links'`): each target your `held` answers is its name, else the world's word for its kind and "with no name" (by its supertype first, then its type; the type's own name when the world has none). A target `held` answers null for is counted in `missing`, not drawn. A repeated id counts once.
+- **Trimmed**: a field the server left out for this reader (the element's `x_served_trimmed` names it) keeps a row with `trimmed: true`, `kind: 'none'` when nothing of it was served, so the card can say some of it may be missing.
+
+The input is checked like an options object: a key it does not take throws a `TypeError`.
+
 ## Markdown in text fields
 
 A text field of the 22 types may hold Markdown (CommonMark): a description, a story. A tool may show it as it is, or draw it. `markdownToHtml(text, options)` (since 4.257.0) draws it by the standard's set and returns HTML for your page:

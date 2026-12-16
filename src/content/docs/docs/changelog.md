@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-16
 
+- **[TypeScript](/docs/development/typescript-readers#an-elements-card) [4.258.0](https://github.com/OnlyWorlds/sdk/releases/tag/v4.258.0): an element's card.** `cardFields` gives what an element's full card shows below its name: its fields in the schema's order, text as lines, a date in the world's calendar, a link by its target's name.
 - **[TypeScript](/docs/development/typescript-readers#markdown-in-text-fields) [4.257.0](https://github.com/OnlyWorlds/sdk/releases/tag/v4.257.0): a text field's Markdown, drawn.** `markdownToHtml` draws a description or a story by the standard's set (headings, emphasis, strike, lists, quotes, code, rules, tables, links on http and https). It never draws raw HTML and never fetches an image, and only an `ow://` link reaches your `owLink`, which draws an element of your world.
 - **[The strand can be set on the site](/docs/schema/profiles#strand).** A world's owner can make a Narrative the story the world is about from that Narrative's own page on onlyworlds.com. The pick writes the World's `x_strand` with the story alone (`event` and `location` null), and undoing it removes the key. Nothing in the API changed.
 - **[A public page's link shows a picture](/docs/development/api/public).** A link to a public world or element shared in a chat now carries a picture: the element's own where its page shows one, else the world's, else the picture of one of its Maps that anyone may see, else the site's own.
