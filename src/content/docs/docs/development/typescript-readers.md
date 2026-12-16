@@ -589,7 +589,8 @@ import { readOwHref } from '@onlyworlds/sdk';
 
 const href = 'ow://character/01A1D4EF-0000-7000-8000-000000000084@3';
 readOwHref(href);                           // { type: 'character', id: '01a1d4ef-…', idAsWritten: '01A1D4EF-…', moment: 3, lens: null, lensAsWritten: null }
-readOwHref(href, id => elements.has(id))?.heldId;   // the id your world holds, or null
+const held = new Set(elements.map(e => e.id));
+readOwHref(href, id => held.has(id))?.heldId;   // the id your world holds, or null
 readOwHref('ow://Character/01a1d4ef-0000-7000-8000-000000000084');   // null: a type word is lowercase
 ```
 
