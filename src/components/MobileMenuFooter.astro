@@ -1,0 +1,62 @@
+---
+// The phone menu's footer: below 420px it first holds the main site's three worlds (the row the header drops at
+// that width, see SiteTitle.astro), each ring with its name beside it, one link per world; then Starlight's own
+// footer unchanged (social links, theme select).
+import Default from '@astrojs/starlight/components/MobileMenuFooter.astro';
+import { kit, vars, worlds } from './bar/bar';
+import Ring from './bar/Ring.astro';
+---
+
+<div class="ow-nav ow-sheet" style={vars} role="group" aria-label={kit.words.row}>
+  {
+    worlds.map((w) => (
+      <a class="ow-world" href={w.href}>
+        <Ring world={w.key} />
+        <span class="ow-name">{w.name}</span>
+      </a>
+    ))
+  }
+</div>
+<Default />
+
+<style>
+  /* Shown only where the header leaves the row out (bar.ts PHONE_ROW_BELOW). */
+  .ow-sheet {
+    display: none;
+  }
+  @media (max-width: 419.98px) {
+    .ow-sheet {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--sl-color-gray-6);
+      padding: 0.5rem 0;
+      font-family: var(--sl-font);
+    }
+  }
+  /* A world: its ring (kit.json px.logos), then its name in the bar's names' size (px.logos.label_after, 14px),
+     muted and bright on hover and focus. Each row is 44px tall, a finger's target. */
+  .ow-world {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    text-decoration: none;
+    border-radius: 6px;
+  }
+  .ow-name {
+    font: 400 14px/20px var(--sl-font);
+    letter-spacing: 0.02em;
+    color: var(--ow-nav-muted);
+  }
+  .ow-world:is(:hover, :focus-visible) .ow-name {
+    color: var(--ow-nav-hi);
+  }
+  /* The light theme: the names stand on the menu's own ground, so they take the site's text colours (the rings
+     keep the kit's dark coins). */
+  :global(:root[data-theme='light']) .ow-name {
+    color: var(--sl-color-gray-3);
+  }
+  :global(:root[data-theme='light']) .ow-world:is(:hover, :focus-visible) .ow-name {
+    color: var(--sl-color-white);
+  }
+</style>

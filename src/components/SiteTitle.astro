@@ -1,25 +1,10 @@
 ---
 // The header's left end, drawn as the top bar of onlyworlds.com: the word and its line, linked to the main
-// site, then its row of three worlds. Every word, address, size and colour comes from the main site's bar kit,
-// src/assets/bar/kit.json, vendored with its three pictures and held unchanged by scripts/verify-bar-kit.mjs.
-// No world is open on the docs, so no ring is lit and no name stands after the row.
-import kit from '../assets/bar/kit.json';
-import owmark from '../assets/bar/owmark.svg?raw';
-import newWorld from '../assets/bar/nw-d.svg?raw';
-import island from '../assets/bar/island.webp';
-
-// kit.json's colours, set on .ow-nav (its vars.selector) as an inline style, so a new kit needs no CSS edit.
-if (kit.vars.selector !== '.ow-nav') throw new Error(`bar kit: vars.selector is ${kit.vars.selector}, this header sets .ow-nav`);
-const vars = Object.entries(kit.vars.set).map(([k, v]) => `${k}:${v}`).join(';');
-
-// The two marks are inlined (so currentColor reaches them) and hidden from assistive tech: each link names itself.
-const inline = (svg: string) =>
-  svg.trim().replace(/^<svg\b([^>]*)>/, (_, a: string) => `<svg${a.replace(/\s(?:role|aria-label)="[^"]*"/g, '')} aria-hidden="true" focusable="false">`);
-
-const px = kit.px.logos;
-const islandHeight = Math.round((island.height * px.sikelia.width) / island.width);
-const worlds = kit.row.map((key) => ({ key, href: kit.href[key as keyof typeof kit.href], name: kit.words.names[key as keyof typeof kit.words.names] }));
-for (const w of worlds) if (!w.href || !w.name) throw new Error(`bar kit: world ${w.key} has no href or name`);
+// site, then its row of three worlds. Every word, address, size and colour comes from the main site's bar kit
+// (src/assets/bar/kit.json, read through ./bar/bar.ts). No world is open on the docs, so no ring is lit and no
+// name stands after the row. Below 420px the row is in the phone menu instead (MobileMenuFooter.astro).
+import { kit, vars, worlds } from './bar/bar';
+import Ring from './bar/Ring.astro';
 ---
 
 <div class="ow-nav" style={vars}>
@@ -30,16 +15,9 @@ for (const w of worlds) if (!w.href || !w.name) throw new Error(`bar kit: world 
   <div class="ow-row" role="group" aria-label={kit.words.row}>
     {
       worlds.map((w) => (
-        <div class="ow-mk" data-w={w.key}>
+        <div class="ow-mk">
           <a class="ow-mb" href={w.href} aria-label={w.name}>
-            <span class="ow-ring" />
-            <span class="ow-pl">
-              {w.key === 'home' && <Fragment set:html={inline(owmark)} />}
-              {w.key === 'sikelia' && (
-                <img src={island.src} width={px.sikelia.width} height={islandHeight} alt="" decoding="async" />
-              )}
-              {w.key === 'yours' && <Fragment set:html={inline(newWorld)} />}
-            </span>
+            <Ring world={w.key} />
           </a>
           <span class="ow-ml" aria-hidden="true">{w.name}</span>
         </div>
@@ -91,47 +69,8 @@ for (const w of worlds) if (!w.href || !w.name) throw new Error(`bar kit: world 
     flex: none;
   }
   .ow-mb {
-    position: relative;
     display: block;
-    width: 32px;
-    height: 32px;
     border-radius: 50%;
-  }
-  .ow-ring {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 1px solid var(--ow-nav-ring);
-    background: radial-gradient(circle at 50% 42%, var(--ow-nav-ring-in), var(--ow-nav-ring-out) 72%);
-  }
-  .ow-mb:hover .ow-ring,
-  .ow-mb:focus-visible .ow-ring {
-    border-color: var(--ow-nav-ring-hi);
-  }
-  .ow-pl {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-  }
-  .ow-pl :global(svg),
-  .ow-pl img {
-    position: relative;
-    display: block;
-  }
-  [data-w='home'] .ow-pl :global(svg) {
-    width: 22px;
-    height: 22px;
-    color: var(--ow-nav-current);
-  }
-  [data-w='yours'] .ow-pl :global(svg) {
-    width: 32px;
-    height: 32px;
-    color: var(--ow-nav-muted);
-  }
-  [data-w='yours'] .ow-mb:hover :global(svg),
-  [data-w='yours'] .ow-mb:focus-visible :global(svg) {
-    color: var(--ow-nav-hi);
   }
 
   /* A world's name under its ring, on hover and keyboard focus, below 1100px only (px.logos.name_under). */
@@ -180,6 +119,13 @@ for (const w of worlds) if (!w.href || !w.name) throw new Error(`bar kit: world 
     /* and the row 12px after the word, not 20px: at 20px the third ring was cut by 2px at 390px wide. */
     .ow-nav {
       gap: 12px;
+    }
+  }
+  /* Below 420px (bar.ts PHONE_ROW_BELOW) the row is drawn in the phone menu instead: beside the word, search and
+     the menu button it was cut. */
+  @media (max-width: 419.98px) {
+    .ow-row {
+      display: none;
     }
   }
 

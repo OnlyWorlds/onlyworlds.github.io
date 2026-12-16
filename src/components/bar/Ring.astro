@@ -1,0 +1,61 @@
+---
+// One world's 32px ring (kit.json px.logos): the ring and its ground, and the world's mark inside. The link that holds
+// it lights the ring on hover and keyboard focus.
+import { marks, island, islandWidth, islandHeight } from './bar';
+
+interface Props { world: string }
+const { world } = Astro.props;
+---
+
+<span class="ow-coin" data-w={world}>
+  <span class="ow-ring"></span>
+  <span class="ow-pl">
+    {marks[world] && <Fragment set:html={marks[world]} />}
+    {world === 'sikelia' && <img src={island.src} width={islandWidth} height={islandHeight} alt="" decoding="async" />}
+  </span>
+</span>
+
+<style>
+  .ow-coin {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+  }
+  .ow-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid var(--ow-nav-ring);
+    background: radial-gradient(circle at 50% 42%, var(--ow-nav-ring-in), var(--ow-nav-ring-out) 72%);
+  }
+  :global(a:is(:hover, :focus-visible)) > .ow-coin > .ow-ring {
+    border-color: var(--ow-nav-ring-hi);
+  }
+  .ow-pl {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+  .ow-pl :global(svg),
+  .ow-pl img {
+    position: relative;
+    display: block;
+  }
+  [data-w='home'] .ow-pl :global(svg) {
+    width: 22px;
+    height: 22px;
+    color: var(--ow-nav-current);
+  }
+  [data-w='yours'] .ow-pl :global(svg) {
+    width: 32px;
+    height: 32px;
+    color: var(--ow-nav-muted);
+  }
+  :global(a:is(:hover, :focus-visible)) > [data-w='yours'] .ow-pl :global(svg) {
+    color: var(--ow-nav-hi);
+  }
+</style>
