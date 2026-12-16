@@ -1,5 +1,5 @@
 {
- "kit": "the one top bar of onlyworlds.com (PLAN30-BAR, D459); made by the frame (Studio) with make_kit.py, vendored by keel into web/static/web/bar/; never edited by hand on either side",
+ "kit": "the one top bar of onlyworlds.com, made from the front's own files; never edited by hand",
  "words": {
   "word": "OnlyWorlds",
   "line": "An open standard for worldbuilding",
@@ -106,15 +106,14 @@
  },
  "face": {
   "family": "Lato",
-  "by": "house rule 9 (style/RULES.md)",
   "files": {
    "400": {
-    "keel": "web/static/web/public/fonts/lato-latin-400-normal.woff2",
+    "file": "lato-latin-400-normal.woff2",
     "bytes": 23580,
     "sha256": "918b7dc3e2e2d015c16ce08b57bcb64d2253bafc1707658f361e72865498e537"
    },
    "700": {
-    "keel": "web/static/web/public/fonts/lato-latin-700-normal.woff2",
+    "file": "lato-latin-700-normal.woff2",
     "bytes": 23040,
     "sha256": "c447dd7677b419db7b21dbdfc6277c7816a913ffda76fd2e52702df538de0e49"
    }
@@ -133,8 +132,5 @@
    "bytes": 3754,
    "sha256": "a274db9a83fe8da889006b96a096f3aa135d3444cb8b9621edf7ef1c4d59e35c"
   }
- },
- "from": {
-  "keel": "774cb293"
  }
 }
