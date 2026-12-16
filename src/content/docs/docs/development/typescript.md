@@ -258,6 +258,8 @@ Both functions remove `world.json`'s `api` block, so the world's link and key ne
 
 A world you hold as plain objects becomes a folder's files with `worldFolderFiles(world, elements)` from `@onlyworlds/sdk/convert` (since 4.224.0): `world` with its `id` and `name`, `elements` an object from an element type to a list of bodies. It answers the files in memory (`{ path, data }[]`), named and written byte for byte as the Python package's `write_folder` writes them, and `writeWorldFile` packs them as they are. An element id that cannot be a file name (empty, holding `/`, `\`, `:` or a control character, or `.` or `..`) is refused before any file is made, since 4.225.2 so is one whose `<id>.json` a world file's name check refuses (holding `<`, `>`, `"`, `|`, `?` or `*`, or a Windows device name such as `con`), so a folder it writes always packs, and since 4.224.1 so are two elements of one type whose file names are one name once folded (ids such as `Ab1` and `ab1`, which a case-insensitive disk would keep as one file). A whole number past 2^53 is written rounded, where Python writes every digit.
 
+Another tool's HTML becomes Markdown with `htmlToMarkdown(html)` from `@onlyworlds/sdk/convert` (since 4.260.0), the reader the Kanka import uses: paragraphs, breaks, headings, emphasis, strike, code, links, lists, quotes, rules, images and tables, any other tag read through to its text, and `''` for `null` or an empty string. A tool that changes the HTML first, taking a section out or rewriting a link, does it in two steps: `parseHtml(html)` answers the tree (`HtmlNode`: `tag`, `attrs` as a `Map`, `children` as nodes and strings), and `htmlTreeToMarkdown(node)` writes it, exactly as the one call would.
+
 A tool that writes one element at a time names and refuses as the writer does with five functions from `@onlyworlds/sdk/folder` (since 4.226.0), each the one `worldFolderFiles` calls: `elementIdFault(id)` says why an id cannot be a file name, in the writer's words, or null; `fileNameFault(name)` reads one file name as a world file's check does; `foldName(name)` is the comparison the collision rule makes (NFC, then simple case folding at Unicode 15.1); `elementFileName(id, name)` gives the short name, `<slug>--<tail>.json` or `<id>.json`, and `elementFileNameFullId(id, name)` the long one the collision rule falls back to. The two name functions do not check the id: ask `elementIdFault` first.
 
 ### Reading a world file
@@ -492,7 +494,7 @@ The package also ships `SCHEMA.md` (every field and its meaning, generated) and 
 
 ## Reference
 
-Generated from the types of `@onlyworlds/sdk` 4.259.1, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
+Generated from the types of `@onlyworlds/sdk` 4.260.0, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
 
 ### Client options
 
@@ -590,7 +592,7 @@ Generated from the types of `@onlyworlds/sdk` 4.259.1, the version these docs pi
 
 ### Deprecated names
 
-Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.259.1. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
+Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.260.0. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
 
 | Name | Deprecated since | Leaves in | What its comment says |
 |---|---|---|---|
