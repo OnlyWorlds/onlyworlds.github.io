@@ -582,6 +582,17 @@ found?.reading.id;   // '01a1d4ef-0000-7000-8000-000000000084'
 
 `findOwLinks(text)` (since 4.165.0) finds every address in a text, in order, as `{ start, end, reading }` each, none overlapping; it reads at each place a prefix starts, so it answers what `readOwLinkAt` answers there, in time linear in the text.
 
+`readOwHref(href)` (since 4.259.0) reads a link's href whole, as an editor or a viewer does when it draws a Markdown link whose target is an `ow://` address. It answers an element address inside this world (`ow://<type>/<id>`, with an optional moment and lens) when the address ends exactly where the href ends, as `{ type, id, idAsWritten, moment, lens, lensAsWritten }`, and `null` for anything else: the other forms, `OW://` or a type word in capitals, an id not in the id form, anything before or after the address, a value that is not a string. `id` and `lens` come lowercase, `idAsWritten` and `lensAsWritten` as the href spells them. Pass `has(id)` to look the id up: the answer then carries `heldId`, the id as written when `has` holds it, else the lowercase id when that differs and `has` holds it, else `null`.
+
+```typescript
+import { readOwHref } from '@onlyworlds/sdk';
+
+const href = 'ow://character/01A1D4EF-0000-7000-8000-000000000084@3';
+readOwHref(href);                           // { type: 'character', id: '01a1d4ef-…', idAsWritten: '01A1D4EF-…', moment: 3, lens: null, lensAsWritten: null }
+readOwHref(href, id => elements.has(id))?.heldId;   // the id your world holds, or null
+readOwHref('ow://Character/01a1d4ef-0000-7000-8000-000000000084');   // null: a type word is lowercase
+```
+
 ### Names in prose
 
 `nameFinder` (since 4.194.0) finds a world's element names in any text, so a page can show which words are elements: a hover, a suggestion, a link a person chooses to make. It finds and never writes. Make the finder once per world, then call it on each text:
