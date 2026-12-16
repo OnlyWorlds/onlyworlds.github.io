@@ -68,7 +68,7 @@ A signed-out reader is sent to sign in instead (since 2026-11-02): a `302` to th
 
 Under a live page, every element address that answers nothing gets one other page, also `404`: a hidden, deleted or unknown element, a wrong element type, a garbled id. It reads "This page isn't available." and links back to the world's page by its name, the same bytes for every case, so it says nothing about whether an element exists.
 
-Every answer, the `404` included, carries `Cache-Control: no-store` and `X-Robots-Tag: noindex`. A link shared in a chat unfurls with the world's or element's name and the hero line (else the description's first sentence); the canonical address is the one with the page's address when it has one. Page reads count against the same budget as keyless API reads: 60 a minute per address ([Limits](/docs/development/api-reference#limits)), over it a `429`. {/* limit: requests_per_minute_keyless */}
+Every answer, the `404` included, carries `Cache-Control: no-store` and `X-Robots-Tag: noindex`. A link shared in a chat unfurls with the world's or element's name and the hero line (else the description's first sentence), and since 2026-12-16 with a picture: the element's own where its page shows one, else the world's, else the picture of one of its Maps that anyone may see, else the site's own, counting only an absolute `http` or `https` address; the canonical address is the one with the page's address when it has one. Page reads count against the same budget as keyless API reads: 60 a minute per address ([Limits](/docs/development/api-reference#limits)), over it a `429`. {/* limit: requests_per_minute_keyless */}
 
 ## The keyless reads
 
