@@ -724,7 +724,7 @@ const html = markdownToHtml(element.description ?? '', {
 });
 ```
 
-- **What it draws.** Headings, emphasis and strong, strike, lists, quotes, code, rules and tables, and links on `http` and `https`, which open in a new tab. Nothing else is drawn, and every character of the text but the marks themselves reaches the page.
+- **What it draws.** Headings, emphasis and strong, strike, lists, quotes, code, rules and tables, and links on `http` and `https`, which open in a new tab. Nothing else is drawn, and every character of the text but the marks themselves reaches the page. A table row with fewer cells than its header is filled out with empty cells, up to 65,536 filled cells in one text (since 4.259.1); a short row past that ends its table, and the lines from it on are drawn as text.
 - **What it never does.** It never draws raw HTML: a tag in the text is shown as text. It never fetches an image: `![alt](address)` shows as its alt text, linked when the address is `http` or `https`.
 - **Element links are yours.** Only an `ow://` address reaches `owLink`, with its label already escaped as HTML. Read it with [`parseOwLink`](#addresses) and return the HTML to draw, or `null` for the label as text; with no `owLink`, every element link is its label. Any other address that is not `http` or `https` (`javascript:` and `data:` among them) shows as its label, and a `mailto` as its label and address, in text.
 - **Line breaks.** `breaks: true` keeps a line break inside a paragraph (drawn with `white-space: pre-wrap`); without it a single break reads as a space. A hard break (two spaces, or a backslash, before the break) is a `<br>` either way.
