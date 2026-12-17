@@ -2,7 +2,7 @@
 // The header's left end, drawn as the top bar of onlyworlds.com: the word, linked to the main
 // site, then its row of three worlds. Every word, address, size and colour comes from the main site's bar kit
 // (src/assets/bar/kit.json, read through ./bar/bar.ts). No world is open on the docs, so no ring is lit and no
-// name stands after the row. Below 420px the row is in the phone menu instead (MobileMenuFooter.astro).
+// name stands at rest. Below 420px the row is in the phone menu instead (MobileMenuFooter.astro).
 import { kit, vars, worlds } from './bar/bar';
 import Ring from './bar/Ring.astro';
 ---
@@ -70,40 +70,39 @@ import Ring from './bar/Ring.astro';
     border-radius: 50%;
   }
 
-  /* A world's name under its ring, on hover and keyboard focus, below 1100px only (px.logos.name_under). */
+  /* A world's name under its own ring, from the ring's left edge, on hover and keyboard focus (px.logos.name_under).
+     Below about 1500px "Create a world" runs on under the search box, which ends above it. */
   .ow-ml {
     position: absolute;
-    left: 50%;
-    top: 32px;
-    transform: translateX(-50%);
+    left: 0;
+    top: 35px;
     font: 400 13px/16px var(--sl-font);
     letter-spacing: 0.02em;
-    color: var(--ow-nav-muted);
+    color: var(--ow-nav-hi);
     white-space: nowrap;
     visibility: hidden;
     pointer-events: none;
   }
-  /* The last name ends at its ring's right edge rather than centred under it: centred, it would run past the
-     header's title column into the search (the main site has its links far off to the right there; the docs do not). */
-  .ow-mk:last-child > .ow-ml {
-    left: auto;
-    right: 0;
-    transform: none;
-  }
-  @media (max-width: 1099.98px) {
-    .ow-mb:hover ~ .ow-ml,
-    .ow-mb:focus-visible ~ .ow-ml {
-      visibility: visible;
+  /* name_under.top_low_resolution */
+  @media (max-resolution: 1.4dppx) {
+    .ow-ml {
+      top: 36px;
     }
+  }
+  .ow-mb:hover ~ .ow-ml,
+  .ow-mb:focus-visible ~ .ow-ml {
+    visibility: visible;
+  }
+  /* One name at a time: the pointer's before the keyboard focus's (name_under.gives_way). */
+  .ow-row:has(.ow-mb:hover) .ow-mb:focus-visible:not(:hover) ~ .ow-ml {
+    visibility: hidden;
   }
 
   /* The light theme: the kit gives only the dark bar. The rings keep it (dark coins); the words that stand on the
      header itself take the site's own text colours. */
-  :global(:root[data-theme='light']) .ow-word {
-    color: var(--sl-color-white);
-  }
+  :global(:root[data-theme='light']) .ow-word,
   :global(:root[data-theme='light']) .ow-ml {
-    color: var(--sl-color-gray-3);
+    color: var(--sl-color-white);
   }
 
   /* Below 50rem the row stands 12px after the word, not 20px: at 20px the third ring was cut by 2px. */
@@ -120,10 +119,23 @@ import Ring from './bar/Ring.astro';
     }
   }
 
-  /* Starlight clips its title wrapper so a long title cannot run under the search. Keep that sideways, but let the
-     label's focus ring and a ring's name below it show. */
+  /* The header is the main site's 68px wherever the row is drawn, 4px more than Starlight's, all of it below the
+     row: the name's line. Starlight's own offsets (the sidebar, anchors, the phone's contents bar) read the height. */
+  @media (min-width: 420px) {
+    :global(:root) {
+      --sl-nav-height: 4.25rem;
+    }
+    :global(.page > header.header) {
+      padding-bottom: calc(var(--sl-nav-pad-y) + 4px);
+    }
+    /* The menu button centres itself in the height: 2px up, level with the row. */
+    :global(.sl-menu-button) {
+      margin-top: -2px;
+    }
+  }
+
+  /* Starlight clips its title wrapper: let the label's focus ring and a ring's name show past it. */
   :global(.header .title-wrapper) {
-    overflow-x: clip;
-    overflow-y: visible;
+    overflow: visible;
   }
 </style>

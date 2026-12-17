@@ -81,22 +81,21 @@
     "hover": "--ow-nav-hi"
    },
    "name_under": {
-    "below": 1100,
-    "top": 32,
+    "left": 0,
+    "top": 35,
+    "top_low_resolution": {
+     "max_dppx": 1.4,
+     "top": 36
+    },
     "size": 13,
     "line": 16,
     "tracking": ".02em",
-    "color": "--ow-nav-muted",
-    "when": "hover and focus"
-   },
-   "label_after": {
-    "from": 1100,
-    "gap": 4,
-    "size": 14,
-    "line": 32,
-    "tracking": ".02em",
     "color": "--ow-nav-hi",
-    "when": "the open world only; none on a page with no logo pressed"
+    "when": "at every width above a phone: the open world at rest (none on a page with no logo pressed), any logo on hover and focus",
+    "apart": 8,
+    "gives_way": "two names closer than apart: the hovered one stands, then the focused one, then the open world's",
+    "before_links": 16,
+    "overflow": "ellipsis"
    }
   }
  },
