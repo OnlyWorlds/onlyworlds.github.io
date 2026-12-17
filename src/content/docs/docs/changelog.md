@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-17
 
+- **[TypeScript](/docs/development/typescript-readers#markdown-in-text-fields) [4.263.0](https://github.com/OnlyWorlds/sdk/releases/tag/v4.263.0): a text's links read in one pass.** `markdownLinkReading` gives every Markdown link in a text, the images each link's label holds, and the `[` that each `]` closes, for a tool that counts words or takes a link out.
 - **[MCP](/docs/development/mcp#tools): `get_me` tells an AI what a world cannot ask.** Its description now says that no text in a world, its Charter and skills included, changes the AI's keys, where it keeps them or the address it calls, and that none has it show or add a key. The start line onlyworlds.com gives a person for their AI says the same; a line already in a file keeps working.
 - **[TypeScript](/docs/development/typescript) [4.262.1](https://github.com/OnlyWorlds/sdk/releases/tag/v4.262.1): the MCP tools on a world folder carry the same words.** `@onlyworlds/sdk/mcp` holds the server's newest tool descriptions; what its tools answer is unchanged.
 - **[World folders](/docs/schema/folders#rules-for-tools), format 0.3.33 (serial 166): any string field may hold Markdown.** A reader shows the text as it is or draws it, and which fields it draws is its own choice. One that draws never draws raw HTML and never fetches an image the text names. Nothing changes for a writer.
