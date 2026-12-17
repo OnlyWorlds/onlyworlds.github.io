@@ -1,5 +1,5 @@
 ---
-// The header's left end, drawn as the top bar of onlyworlds.com: the word and its line, linked to the main
+// The header's left end, drawn as the top bar of onlyworlds.com: the word, linked to the main
 // site, then its row of three worlds. Every word, address, size and colour comes from the main site's bar kit
 // (src/assets/bar/kit.json, read through ./bar/bar.ts). No world is open on the docs, so no ring is lit and no
 // name stands after the row. Below 420px the row is in the phone menu instead (MobileMenuFooter.astro).
@@ -10,7 +10,6 @@ import Ring from './bar/Ring.astro';
 <div class="ow-nav" style={vars}>
   <a class="ow-label" href={kit.href.home}>
     <span class="ow-word" translate="no">{kit.words.word}</span>
-    <span class="ow-line">{kit.words.line}</span>
   </a>
   <div class="ow-row" role="group" aria-label={kit.words.row}>
     {
@@ -30,17 +29,22 @@ import Ring from './bar/Ring.astro';
   /* Measures from kit.json's px block (the main site's bar). */
   .ow-nav {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 20px; /* px.logos.gap_after_label */
     min-width: 0;
     font-family: var(--sl-font);
+    /* The header's 1px rule puts its middle on a half pixel, which blurs a 1px ring: half a pixel down is the kit's own
+       place (label 12, word 17, rings 16). */
+    position: relative;
+    top: 0.5px;
   }
 
-  /* The label: the word (px.word) over its line (px.line), 1px apart as in the kit (word 17 to 47, line from 48). */
+  /* The label: the word alone (px.word), its press 40px high round it (px.label.height). */
   .ow-label {
     display: flex;
     flex: none;
-    flex-direction: column;
+    align-items: center;
+    height: 40px;
     text-decoration: none;
     white-space: nowrap;
     border-radius: 6px;
@@ -50,19 +54,12 @@ import Ring from './bar/Ring.astro';
     letter-spacing: 0.02em;
     color: var(--ow-nav-hi);
   }
-  .ow-line {
-    margin-top: 1px;
-    font: 400 13px/16px var(--sl-font);
-    letter-spacing: 0.02em;
-    color: var(--ow-nav-muted);
-  }
 
-  /* The row: 32px rings, 8px apart, centred on the word's line (px.logos). */
+  /* The row: 32px rings, 8px apart, centred on the word (px.logos). */
   .ow-row {
     display: flex;
     flex: none;
     gap: 8px;
-    margin-top: -1px; /* (30px word line - 32px ring) / 2 */
   }
   .ow-mk {
     position: relative;
@@ -105,18 +102,12 @@ import Ring from './bar/Ring.astro';
   :global(:root[data-theme='light']) .ow-word {
     color: var(--sl-color-white);
   }
-  :global(:root[data-theme='light']) .ow-line,
   :global(:root[data-theme='light']) .ow-ml {
     color: var(--sl-color-gray-3);
   }
 
-  /* Starlight's header (below 50rem) is 56px, too short for the line: a phone shows the word alone, as the main
-     site does, */
+  /* Below 50rem the row stands 12px after the word, not 20px: at 20px the third ring was cut by 2px. */
   @media (max-width: 49.99rem) {
-    .ow-line {
-      display: none;
-    }
-    /* and the row 12px after the word, not 20px: at 20px the third ring was cut by 2px at 390px wide. */
     .ow-nav {
       gap: 12px;
     }
