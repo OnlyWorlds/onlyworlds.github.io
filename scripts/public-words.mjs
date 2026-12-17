@@ -21,7 +21,7 @@ export const WORDS = [
   [/github\.com\/tmoosting\b/g, "the founder's own repository address (the organisation's, or nothing)"],
   [/\bh\d{1,3}(?= \d{4}-\d{2}-\d{2})/g, 'a room beside a date'],
   [/(?<![\w-])h\d{2,3}(?=\s*[(·,])/g, 'a room id'],
-  [new RegExp(String.raw`(?<![\w.])${NUM}\s+of\s+${NUM}\s?${CUR}|(?<![\w$])[$€£]\s?(?!\d(?![\d,]|\.\d))${NUM}|(?<![\w.])${NUM}\s?(?:${CUR}|[€£])|\b(?:USD|EUR|GBP)\s?${NUM}`, 'g'),
+  [new RegExp(String.raw`(?<![\w.])${NUM}\s+of\s+${NUM}\s?${CUR}|(?<![\w$])[$€£]\s?(?!\d(?!\d|,\d{3}|\.\d))${NUM}|(?<![\w.])${NUM}\s?(?:${CUR}|[€£])|\b(?:USD|EUR|GBP)\s?${NUM}`, 'g'),
     'a spend figure (money is the owner\'s, never public)'],
   [/\b[Kk]eel PR #?\d{1,5}\b/g, "a pull request in the platform's private repository (inside a comment too: a comment is published with its page)"],
 ];
@@ -40,7 +40,7 @@ export const KEEL_ROWS = [
   ['bb0ea4d978', 'taken: a keel pull request (inside a comment too, since 2026-11-24: no page carries a follow marker any more, SWEEP.md rule 1)'],
   ['b7f62ef47c', 'left out: every changelog date is an anchor (a hash sign and the date; narrowed by keel on 2026-10-27, still met by an anchor in a link)'],
   ['f33a2c9b3e', 'taken: a room beside a date'],
-  ['88665e72fb', 'taken: a spend figure (a sign before one bare digit, $1 in a regex or a shell line, passes, as keel has it; a sign after a word character or another sign is no figure, as keel has it since 2026-10-27)'],
+  ['45944cff8a', 'taken: a spend figure (a sign before one bare digit, $1 in a regex or a shell line, a comma after it included, passes, as keel has it since 2026-12-16; a sign after a word character or another sign is no figure, as keel has it since 2026-10-27)'],
   ['ab95b3c539', "left out: two of the Unity package's parts carry bay names; the narrower bay row is kept (keel's narrowed on 2026-10-27, the same verdict)"],
   ['4340fc2d94', 'taken: the crew email'],
   ['79a7aa4df0', 'left out: the API pages tell a developer about loopback sign-in, a port included (keel narrowed the row to a literal with a port on 2026-12-01; the sign-in page still shows one)'],
