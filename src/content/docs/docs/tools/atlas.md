@@ -23,7 +23,7 @@ On desktop Chrome, Edge and Brave, a new world asks whether it goes in a folder 
 
 On Firefox and Safari a world lives in the browser, and that is a full home. Either way the world is plain JSON files you own, and Atlas works offline.
 
-On Windows, Atlas also runs as a desktop app: [OnlyWorlds for Windows](https://atlas.onlyworlds.com/desktop), an early beta since 1.125.70, keeps your worlds as plain folders on your computer with no account. It is for 64-bit Windows and installs for your user alone. It is not yet code-signed, so Microsoft Edge may stop the installer's download and Windows may warn the first time you open it; the app's page says how to get past each.
+On Windows and Linux, Atlas also runs as a desktop app: [OnlyWorlds for Windows and Linux](https://atlas.onlyworlds.com/desktop), an early beta since 1.125.70, keeps your worlds as plain folders on your computer with no account. On 64-bit Windows it installs for your user alone. On 64-bit Linux it comes as a .deb for Ubuntu 22.04 or newer, or as an AppImage, which needs FUSE. It is not yet code-signed, so on Windows Microsoft Edge may stop the installer's download and Windows may warn the first time you open it; the app's page says how to get past each.
 
 ### Your first story
 
@@ -45,6 +45,8 @@ A world kept only in this browser asks for a copy once its first story is whole:
 
 Atlas also opens a world file another tool saved as `.owworld`. Under any other name but `.json`, a file opens by what it holds.
 
+A page that made a world can hand it to Atlas in a link (since 1.125.86): `https://atlas.onlyworlds.com/#/take/` followed by the `.owworld` file's bytes in base64url without padding, at most 512,000 characters. The part after `#` is never sent to a server, and Atlas takes it out of the address bar before it reads it, so a reload never takes the world twice. Atlas reads at most 16 MiB unpacked and 5,000 files, and asks before it keeps the world.
+
 A world file of a world already in Atlas can open beside it as a copy to read, never changed and never online. It is named in your list with the day the file was made, when the file says one, so last week's world sits next to today's.
 
 A world folder or file whose `world.json` says `writable: false`, as a [snapshot](/docs/schema/folders#snapshots) does, opens view only.
@@ -59,7 +61,7 @@ Before you have a world, Other ways in → **Bring in a file, notes or JSON** op
 
 ## Features
 
-- **Build and browse.** Every element type in an editor driven by the standard. Link fields are pickers, and every element lists what links to it.
+- **Build and browse.** Every element type in an editor driven by the standard. Link fields are pickers, and every element lists what links to it. A description or other text field written in Markdown reads as headings, lists and tables (since 1.125.90), and so does a story (1.125.92); the editor shows the text as you wrote it.
 - **Home.** A world's charter, its guide and its domains come first, each a link. They stay out of the element list, the counts, Search and Charts, so the world reads as its story. A world's charter is the newest one marked as its charter, and its owner or a co-builder sees **Mark as this world's charter** on an unmarked one's page.
 - **Write.** Books, chapters and scenes (you set the tier names). Names in your prose become links with a click, and the find bar's **Link to element…** links every match at once. The words stay yours.
 - **Web.** Any element's connections as a small graph, including everything that links to it. An element waiting for review or hidden on OnlyWorlds gets a dotted ring and the word beside its name.
@@ -151,6 +153,8 @@ Sharing is [forward-only](/docs/development/api/members#sharing-a-world).
 ### Published pages
 
 Publish read-only pages of your world to send to anyone. Publishing needs an account and a world on onlyworlds.com: a world kept only in the browser or in a folder is made online first (Publish offers Make online). Each world can have 20 published pages at a time.
+
+Since 1.125.93 a published page's cards and pop-ups draw the Markdown their text holds, as Atlas's own element view does.
 
 Before you publish, the Publish section lists each element the page sends more than a name for, with the fields and picture it sends (since 1.125.13). Since 1.125.61 an element shown whole on a page shares only its fields in the OnlyWorlds standard and your own `x_` fields; anything else its file holds, such as a note a server or another tool added, stays off the page. A page's data can be read by anyone with its address, and a page keeps what it was published with until you press **Republish**. Pages published before 1.125.14 (23 November 2026) could carry more than they drew: a map pin set to Full sent when its element was made and, in a world that syncs, the ids of the members who made and last changed it, and a card of a hidden element left that element's id in the page's data. Republish such a page to take them out.
 

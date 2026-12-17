@@ -7,6 +7,22 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-17
+
+- **[Addresses](/docs/schema/profiles/addresses#an-address-in-prose): a Markdown link to an address is one link named by its label.** On onlyworlds.com's element pages, `[Label](ow://…)`, the shape the import doors write, now draws as one link whose text is the Label (1 to 200 characters on one line, no bracket inside); any other shape is drawn as typed, as before.
+- **[MCP](/docs/development/mcp#tools): `get_changes` pages fit one tool result.** A page now also stops at about 40,000 characters of changes, when that comes before `limit`, and `has_more` says to page on; an element longer than that comes alone.
+- **[Contact](/docs/contact#questions-and-bugs): a report about onlyworlds.com can also go to info@onlyworlds.com**, which onlyworlds.com's `security.txt` now lists beside the GitHub form. Mail the site sends carries it as its Reply-To.
+- **[Atlas](/docs/tools/atlas) 1.125.84 to 1.125.93: Linux, a world handed over in a link, and Markdown drawn.** The desktop app comes for 64-bit Linux too, as a .deb or an AppImage (1.125.84). A page that made a world can open it in Atlas through a `#/take/` link that carries the world file and never reaches a server (1.125.86). A text field written in Markdown reads as headings, lists and tables in the element view (1.125.90) and in a story (1.125.92), and on a published page's cards and pop-ups (1.125.93).
+<!-- atlas 1.125.81: no docs change (a still logo for reduced motion, and its folders say format 0.3.32, which the folders page already states) -->
+<!-- atlas 1.125.82: no docs change (a read-only file, or a folder that takes no new files, says so; no page states Atlas's messages) -->
+<!-- atlas 1.125.83: no docs change (sync says a read-only file too; no page states the message) -->
+<!-- atlas 1.125.85: no docs change (a read-only folder says so when a new element is saved in it; no page states the message) -->
+<!-- atlas 1.125.87: no docs change (a read-only folder says so when Atlas makes a folder or file in it, and desktop sync finishes past it; no page states either) -->
+<!-- atlas 1.125.88: no docs change (a fault of the desktop app itself no longer blames the folder; no page states the message) -->
+<!-- atlas 1.125.89: no docs change (in the desktop app, a reload or close while a world moves into its folder asks first; no page states it) -->
+<!-- atlas 1.125.91: no docs change (a very wide table no longer slows a description; the bound is the TypeScript SDK's, already on its readers page) -->
+- **[Unity](/docs/development/unity) [0.69.1](https://github.com/OnlyWorlds/unity-sdk/releases/tag/v0.69.1), [Godot](/docs/development/godot) [0.28.3](https://github.com/OnlyWorlds/godot-sdk/releases/tag/v0.28.3) and [Unreal](/docs/development/games) [0.30.3](https://github.com/OnlyWorlds/unreal-sdk/releases/tag/v0.30.3): the image and file tickets name your tool.** Each sends `X-OW-Client` on its ticket requests as on its element writes, and Windrose's links in the tools list carry `{from}`. The Unity page's folder maker line and the Godot page's zip name move to the new versions.
+
 ## 2026-12-16
 
 - **[TypeScript](/docs/development/typescript-readers#markdown-in-text-fields) [4.261.0](https://github.com/OnlyWorlds/sdk/releases/tag/v4.261.0): which fields a reader draws as Markdown.** `isMarkdownField(type, field)` answers for every field of the 22 types: the schema's text fields, but for the four one-line fields and the three a program reads. Atlas's element view draws the same fields.
