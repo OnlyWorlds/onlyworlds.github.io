@@ -46,17 +46,12 @@ import Ring from './bar/Ring.astro';
   .ow-name {
     font: 400 14px/20px var(--sl-font);
     letter-spacing: 0.02em;
-    color: var(--ow-nav-muted);
-  }
-  .ow-world:is(:hover, :focus-visible) .ow-name {
     color: var(--ow-nav-hi);
   }
-  /* The light theme: the names stand on the menu's own ground, so they take the site's text colours (the rings
-     keep the kit's dark coins). */
+  /* The names are drawn bright, as the main site's phone menu draws them beside its links. The light theme:
+     the names stand on the menu's own ground, so they take the site's text colour (the rings keep the kit's
+     dark coins). */
   :global(:root[data-theme='light']) .ow-name {
-    color: var(--sl-color-gray-3);
-  }
-  :global(:root[data-theme='light']) .ow-world:is(:hover, :focus-visible) .ow-name {
     color: var(--sl-color-white);
   }
 </style>
