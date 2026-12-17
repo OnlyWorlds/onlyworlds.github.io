@@ -2,7 +2,6 @@
  "kit": "the one top bar of onlyworlds.com, made from the front's own files; never edited by hand",
  "words": {
   "word": "OnlyWorlds",
-  "line": "An open standard for worldbuilding",
   "names": {
    "home": "Overview",
    "sikelia": "Sikelia",
@@ -40,7 +39,8 @@
  "px": {
   "label": {
    "x": 37,
-   "top": 12
+   "top": 12,
+   "height": 40
   },
   "word": {
    "top": 17,
@@ -49,14 +49,6 @@
    "weight": 700,
    "tracking": ".02em",
    "color": "--ow-nav-hi"
-  },
-  "line": {
-   "top": 48,
-   "size": 13,
-   "line": 16,
-   "weight": 400,
-   "tracking": ".02em",
-   "color": "--ow-nav-muted"
   },
   "logos": {
    "gap_after_label": 20,
@@ -71,8 +63,12 @@
    },
    "home": {
     "mark": "owmark.svg",
-    "size": 22,
-    "color": "--ow-nav-current"
+    "size": 32,
+    "color": "--ow-nav-current",
+    "ring_outside": {
+     "px": 3,
+     "when": "hover"
+    }
    },
    "sikelia": {
     "img": "island.webp",
@@ -129,8 +125,8 @@
    "sha256": "ea7c531d4ae68ae80e8bd2eec64bd0566dc030be532b2aba19da00ef4eaf6187"
   },
   "island.webp": {
-   "bytes": 3754,
-   "sha256": "a274db9a83fe8da889006b96a096f3aa135d3444cb8b9621edf7ef1c4d59e35c"
+   "bytes": 4028,
+   "sha256": "fbcd6dc50c73027881f16d376fa6efd9da754e7380f9d95ff7cd81ebe40e860e"
   }
  }
 }

@@ -46,9 +46,14 @@ const { world } = Astro.props;
     display: block;
   }
   [data-w='home'] .ow-pl :global(svg) {
-    width: 22px;
-    height: 22px;
+    width: 32px;
+    height: 32px;
     color: var(--ow-nav-current);
+  }
+  /* The globe fills its ring, so the lit ring stands 3px outside it, or the globe would hide it
+     (px.logos.home.ring_outside). */
+  :global(a:is(:hover, :focus-visible)) > [data-w='home'] > .ow-ring {
+    inset: -3px;
   }
   [data-w='yours'] .ow-pl :global(svg) {
     width: 32px;
