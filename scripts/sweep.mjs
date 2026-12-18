@@ -394,7 +394,8 @@ if (!flag('--no-links')) {
       if (u === 'https://media.onlyworlds.com/') continue;
       // The same for the public page's root: an element's address follows it (`/w/<world>/character/<id>`), and `/w/` alone is the 404 page.
       if (u === 'https://www.onlyworlds.com/w/') continue;
-      if (!/^https?:\/\/(localhost|127\.|example\.|docs\.onlyworlds\.com|onlyworlds\.github\.io|upload\.onlyworlds\.com)/.test(u)
+      // `https://…` is a page showing the shape of a link, not an address.
+      if (!/^https?:\/\/(…|localhost|127\.|example\.|docs\.onlyworlds\.com|onlyworlds\.github\.io|upload\.onlyworlds\.com)/.test(u)
         && !/^https:\/\/www\.onlyworlds\.com\/(api\/|mcp|join\/|signin\/|account\/)/.test(u) && !/^https:\/\/atlas\.onlyworlds\.com\/signin\//.test(u) && !/[*{[]/.test(u) && !urls.has(u)) urls.set(u, rel(f));
     }
   }
