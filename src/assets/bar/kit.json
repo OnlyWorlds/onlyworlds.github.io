@@ -63,10 +63,10 @@
    },
    "home": {
     "mark": "owmark.svg",
-    "size": 32,
+    "size": 28,
     "color": "--ow-nav-current",
     "ring_outside": {
-     "px": 3,
+     "px": 1,
      "when": "hover"
     }
    },

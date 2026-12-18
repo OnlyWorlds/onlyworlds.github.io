@@ -46,18 +46,17 @@ const { world } = Astro.props;
     display: block;
   }
   [data-w='home'] .ow-pl :global(svg) {
-    width: 32px;
-    height: 32px;
+    width: var(--ow-mark-home);
+    height: var(--ow-mark-home);
     color: var(--ow-nav-current);
   }
-  /* The globe fills its ring, so the lit ring stands 3px outside it, or the globe would hide it
-     (px.logos.home.ring_outside). */
+  /* The globe comes close to its ring, so the lit ring stands outside its place (px.logos.home.ring_outside). */
   :global(a:is(:hover, :focus-visible)) > [data-w='home'] > .ow-ring {
-    inset: -3px;
+    inset: calc(-1 * var(--ow-ring-outside-home));
   }
   [data-w='yours'] .ow-pl :global(svg) {
-    width: 32px;
-    height: 32px;
+    width: var(--ow-mark-yours);
+    height: var(--ow-mark-yours);
     color: var(--ow-nav-muted);
   }
   :global(a:is(:hover, :focus-visible)) > [data-w='yours'] .ow-pl :global(svg) {

@@ -7,9 +7,16 @@ import island from '../../assets/bar/island.webp';
 
 export { kit, island };
 
-// kit.json's colours, set as an inline style on each .ow-nav (its vars.selector), so a new kit needs no CSS edit.
+// kit.json's colours, and the sizes of the marks inside their rings, set as an inline style on each .ow-nav (its
+// vars.selector), so a new kit needs no CSS edit.
 if (kit.vars.selector !== '.ow-nav') throw new Error(`bar kit: vars.selector is ${kit.vars.selector}, this site sets .ow-nav`);
-export const vars = Object.entries(kit.vars.set).map(([k, v]) => `${k}:${v}`).join(';');
+const { home, yours } = kit.px.logos;
+const sizes = { '--ow-mark-home': home.size, '--ow-mark-yours': yours.size, '--ow-ring-outside-home': home.ring_outside.px };
+for (const [k, v] of Object.entries(sizes)) if (!Number.isFinite(v)) throw new Error(`bar kit: ${k} is ${v}, not a number of pixels`);
+export const vars = [
+  ...Object.entries(kit.vars.set).map(([k, v]) => `${k}:${v}`),
+  ...Object.entries(sizes).map(([k, v]) => `${k}:${v}px`),
+].join(';');
 
 // The two marks are inlined (so currentColor reaches them) and hidden from assistive tech: each link names itself.
 const inline = (svg: string) =>
