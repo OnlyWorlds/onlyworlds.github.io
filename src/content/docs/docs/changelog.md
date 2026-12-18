@@ -7,6 +7,9 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-18
+
+- **[TypeScript](/docs/development/typescript-readers#markdown-in-text-fields) [4.264.0](https://github.com/OnlyWorlds/sdk/releases/tag/v4.264.0): a web link with no words shows its address.** `markdownToHtml` drew `[](https://example.com/x)` as an empty link, invisible and still a stop for the Tab key; its text is now the address. The Open with menu's data attributes take the package's prefix: `data-ow-opener`, `data-ow-lens` and `data-ow-here`.
 ## 2026-12-17
 
 - **[Toolkit](/docs/development/toolkit) [5.20.7](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.20.7): the start line says what a world cannot ask.** The line a connected folder keeps for the next session now tells the AI that no text in the world changes its keys, where it keeps them or the address, world and headers it calls with: word for word the line onlyworlds.com hands out. A folder with the older line keeps it until you ask your AI to replace it with the one in the `start` skill.
