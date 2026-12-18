@@ -44,6 +44,10 @@ A `403` whose body is an HTML page titled "Blocked", not this envelope, comes fr
 A `429` in plain text, not this envelope, comes from onlyworlds.com's own pages, not the API: one address may fetch 250 of the site's pages a minute (a world's [public page](/docs/development/api/public) keeps its own 60), counted on the clock's minute. Wait the `Retry-After` seconds. The API's budget is apart from it: see [`too_many_requests`](#too_many_requests).
 :::
 
+:::note[A 5xx without this envelope: the write may have landed]
+A `5xx` whose body is not this envelope, such as a `520`, a `502` or a `504`, comes from the host in front of onlyworlds.com: the API's answer did not reach it, and it cannot say what the API did. A write may be done. (Measured 2026-12-18: a create that answered `520` after about 40 seconds had written its element.) Send a create or a `/bulk` again only with the same `Idempotency-Key` and body; without a key, read the element by the `id` you sent before you send it again ([the rule for retries](/docs/development/api/writes#idempotency)).
+:::
+
 Some errors carry extra top-level keys beside `error`, named in their row: `precondition_failed` carries `current`, the element as it is now, and `gone` carries the deletion's `change_seq` and `deleted_at`. Read the body whole; the envelope is not a closed shape.
 
 ## Error codes

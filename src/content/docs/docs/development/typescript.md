@@ -140,7 +140,7 @@ A slot holds the API's own answer for that item, so its fields keep the API's sp
 To retry a bulk write safely:
 
 1. Send it with an `idempotencyKey`, and keep the key until you have the answer. The server stores every 2xx answer under its idempotency key, and never an error.
-2. If the answer is lost, retry with the **same** key and body: a stored answer replays (`res.wasReplay` is true when the server answered from that store), and an error runs again. If the first request is still running, the retry throws with `err.isIdempotencyInFlight` (409): wait `err.retryAfter` seconds and send it again, same key and body.
+2. If the answer is lost (a timeout, or a `5xx` from the host in front, such as `520`, which says nothing about whether the write landed), retry with the **same** key and body: a stored answer replays (`res.wasReplay` is true when the server answered from that store), and an error runs again. If the first request is still running, the retry throws with `err.isIdempotencyInFlight` (409): wait `err.retryAfter` seconds and send it again, same key and body.
 3. If the answer came back with item errors, it is still a 200, so it is stored too, and the same key would replay the same errors. Fix the failed items and send them with a **new** key.
 
 ## Errors
