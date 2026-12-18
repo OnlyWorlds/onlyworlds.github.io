@@ -9,6 +9,7 @@
   },
   "row": "Public worlds",
   "links": {
+   "history": "History",
    "tools": "Tools",
    "developers": "Developers",
    "signin": "Sign in"
@@ -22,7 +23,8 @@
  "href": {
   "home": "https://onlyworlds.com/?w=home",
   "sikelia": "https://onlyworlds.com/?w=sikelia",
-  "yours": "https://onlyworlds.com/?w=yours"
+  "yours": "https://onlyworlds.com/?w=yours",
+  "history": "https://onlyworlds.com/?w=sikelia"
  },
  "vars": {
   "selector": ".ow-nav",
