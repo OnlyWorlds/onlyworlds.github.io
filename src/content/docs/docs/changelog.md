@@ -7,6 +7,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-19
+
+- **[onlyworlds.com](/docs/tools/onlyworlds-com): the Changelog's own dates are called Timeline.** Its switch reads Plain, Full and Timeline. History is now the top bar's link to Sikelia; `/changelog?view=history` still opens the Timeline.
+
 ## 2026-12-18
 
 - **[Public worlds](/docs/development/api/public#what-a-visitor-sees): a small world opens on its story, a Map with no picture is drawn, and View opens an element's card.** The page says what the public page of a world with twelve elements or fewer shows, how a Map with no picture is drawn from its Pins, and what the mark's new **View** row opens. It also said the demo worlds have no public page; Moppetopia has one.
