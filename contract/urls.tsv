@@ -13,6 +13,15 @@
 /llms.txt	load-bearing	200	keel:web/views.py (llms.txt at www.onlyworlds.com, 5664c52)
 /llms-full.txt	load-bearing	200	keel:web/views.py (llms.txt at www.onlyworlds.com, 5664c52)
 /api/errors.md	load-bearing	200	keel:web/views.py (llms.txt at www.onlyworlds.com, 5664c52)
+/llms-small.txt	load-bearing	200	keel:web/views.py (llms.txt at www.onlyworlds.com, 89af8160)
+/docs/getting-started.md	load-bearing	200	keel:web/views.py (llms.txt at www.onlyworlds.com, 89af8160)
+/docs/getting-started/first-hour.md	load-bearing	200	keel:web/views.py (llms.txt at www.onlyworlds.com, 89af8160)
+/docs/getting-started/team-world.md	load-bearing	200	keel:web/views.py (llms.txt at www.onlyworlds.com, 89af8160)
+/docs/development/mcp.md	load-bearing	200	keel:web/views.py (llms.txt at www.onlyworlds.com, 89af8160)
+/docs/development/toolkit.md	load-bearing	200	keel:web/views.py (llms.txt at www.onlyworlds.com, 89af8160)
+/docs/development/games.md	load-bearing	200	keel:web/views.py (llms.txt at www.onlyworlds.com, 89af8160)
+/docs/tools/atlas.md	load-bearing	200	keel:web/views.py (llms.txt at www.onlyworlds.com, 89af8160)
+/docs/tools/lantern.md	load-bearing	200	keel:web/views.py (llms.txt at www.onlyworlds.com, 89af8160)
 /api/errors#	load-bearing	301 -> https://onlyworlds.github.io/api/errors/	keel:core/errors.py; toolkit:skills/api/SKILL.md
 /api/errors#apply_failed	load-bearing	floor; 301 -> https://onlyworlds.github.io/api/errors/	keel:docs/briefs/bout-3.4b-REPORT.md
 /api/errors#invalid_link	load-bearing	floor; 301 -> https://onlyworlds.github.io/api/errors/	keel:docs/spec/api-v2-spec.md; sdk:test/v2-client.test.mjs; toolkit:skills/api/SKILL.md; onlyworlds.github.io:docs/development/api-reference.md; onlyworlds.github.io:docs/development/errors.md
