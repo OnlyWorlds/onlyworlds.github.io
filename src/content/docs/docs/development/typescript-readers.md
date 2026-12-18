@@ -796,6 +796,7 @@ mountWaymark(document.querySelector('#title')!, {
 
 - `elements` is all the card can open. It reads nothing from a server itself. A link to an element in it is a button that moves the card there.
 - `named`, optional, is a Map of id to `{ type, name, href }`, for elements your page can name but holds no body of: each is a link to its own page, or plain words without an `href`.
+- An element's [address](#addresses) in a text, an `ow://` one or the site's own in the same world, is read as the element (since 4.267.0): its name, pressed or linked as a field's link is, or the word for its kind when neither Map holds it. An address in another world, and one in code, stay as typed.
 - A link to anything else is counted, as in "2 not shown here". The count is of the ids the served body names, so an id the server left out is never hinted at.
 - Each of the three is a value or a function. A function is asked at every press, so a page that refreshes its world under a mounted mark shows the newer read.
 - An element marked as known of, hidden or proposed says so under its name (the last two since 4.266.0), so a proposal never reads as agreed. Whether to hand such an element to the card is your page's choice.
