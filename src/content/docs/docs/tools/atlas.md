@@ -33,6 +33,8 @@ Each answer becomes a box joined to the one before. A step can wait (**Skip for 
 
 A short line above each box says where it can grow: the story in the writing room, the event on the timeline in Charts, the location on a map, the character on their own page.
 
+A story that began outside Atlas, on onlyworlds.com or in a world file, may have no supertype, so no room in Atlas holds it yet. Its line then offers **Write it** in the writing room (since 1.125.100): a press sets the story's supertype to your first writing label, Book unless you renamed it, and opens it there. A story that has a supertype keeps it.
+
 Once the world holds more than this first story and its parts, Home shows **Picture** and **Strand** as tabs. On Picture the story and its parts stand first, in the same places every time.
 
 ## Keeping your world
@@ -56,6 +58,8 @@ A world folder or file whose `world.json` says `writable: false`, as a [snapshot
 Atlas imports and exports the same world file onlyworlds.com exports.
 
 A world folder written by another tool opens in place. An element file in it that is damaged, has no id or nests more than 200 levels deep is left on disk as it is, and the element list says how many cannot be read and names them, so fixing one brings its element back. A world folder or world file whose `world.json` nests that deep is refused, and so is a folder that holds `world.json`, `elements/` or `spatial/` only in other capitals, such as `Elements/`: Atlas says which name to change. A world file with a damaged entry is refused, never half read.
+
+When the browser or your disk will not list a world's files, Atlas leaves that world closed and says so, with a button to try again (since 1.125.102). Before that it could open empty, as if the world held nothing.
 
 Before you have a world, Other ways in → **Bring in a file, notes or JSON** opens the Data room. A world file opens as it is. OnlyWorlds JSON, such as the JSON an AI assistant makes from your notes, is reviewed first, then **Create world** makes a world from it.
 
