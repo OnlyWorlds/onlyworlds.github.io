@@ -32,7 +32,7 @@ Sign up at [onlyworlds.com](https://www.onlyworlds.com/accounts/signup/) and cre
 | 10-digit | The original world key, no longer issued | The key and the PIN when the world has one; the demo keys read with the key alone | The key and the PIN |
 | `ow_a_…` | An [account token](/docs/getting-started/keys#account-tokens), from signing in | A world you name with `world=<id>`, as you | Your account's own routes, never a world's elements |
 
-Each world key decides which world a request reads or writes, so you never send a world id. Older 10-digit keys still work and never expire. [Keys and PINs](/docs/getting-started/keys) covers each kind in full.
+Each world key decides which world a request reads or writes, so you never send a world id. Older 10-digit keys still work. [Keys and PINs](/docs/getting-started/keys) covers each kind in full.
 
 Send the key as the `API-Key` header, and the PIN as `API-Pin`. The PIN is a 4-digit number (1000 to 9999) set on your account in [account settings](https://www.onlyworlds.com/account/settings), and it guards writes to every world you own; a member writes with their own account PIN.
 
