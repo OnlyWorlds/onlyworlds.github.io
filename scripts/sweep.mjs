@@ -432,6 +432,17 @@ if (!flag('--no-links')) {
   else pass(`${list.length} external links answer`);
 } else note('external links skipped (--no-links)');
 
+// ---- 5a: every docs address the platform's llms.txt links is a contract row (it builds them from a variable, so
+// the repository scan never sees them; exit 2 from the reader is BLIND, never a pass) --------------------------------
+{
+  let code = 0;
+  try { execFileSync('node', ['scripts/verify-llms-links.mjs'], { cwd: ROOT, timeout: 60000, stdio: 'ignore' }); }
+  catch (e) { code = e.status ?? 2; }
+  if (code === 0) pass('every docs address www.onlyworlds.com/llms.txt links is a contract row');
+  else if (code === 1) bad('www.onlyworlds.com/llms.txt links a docs address with no contract row (node scripts/verify-llms-links.mjs says which; add each as load-bearing)');
+  else blind('could not read www.onlyworlds.com/llms.txt (node scripts/verify-llms-links.mjs says why): its docs links were not checked');
+}
+
 // ---- 5b: the old address answers every contract path with one redirect to the same path on the new host --------------
 // The docs moved from onlyworlds.github.io to docs.onlyworlds.com on 2026-12-03, and the old address stays printed where no
 // commit reaches it (published packages, logged error links, other people's pages): each path must answer 301 (or 308) with
