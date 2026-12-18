@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-18
 
+- **[Toolkit](/docs/development/toolkit) [5.20.8](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.20.8): an import checks the world against your sources.** After writing the elements, your AI lists by script every number and name found in none of your sources and reports or mends each, then rereads a sample beside its source. A new world for your account is a folder first, shown to you before it is sent; one of more than 1,000 elements is sent without its links first, then whole, so no link points at an element not yet there.
 - **[TypeScript](/docs/development/typescript-readers#markdown-in-text-fields) [4.264.0](https://github.com/OnlyWorlds/sdk/releases/tag/v4.264.0): a web link with no words shows its address.** `markdownToHtml` drew `[](https://example.com/x)` as an empty link, invisible and still a stop for the Tab key; its text is now the address. The Open with menu's data attributes take the package's prefix: `data-ow-opener`, `data-ow-lens` and `data-ow-here`.
 ## 2026-12-17
 
