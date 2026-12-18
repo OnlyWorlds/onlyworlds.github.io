@@ -765,9 +765,40 @@ Its stylesheet is `@onlyworlds/sdk/waymark.css`. The options:
 - `element` is the element as you were served it (`id`, `type`, `name`; a member's body carries `doors`), for an element's menu; absent or null, the menu is the world's own. It goes to `openersFor` as its `element`, so a tool whose element door does not open what the element carries has no row, as in [Open with](#open-with).
 - `tools` is the tools list's rows, `TOOLS` by default.
 - `onSkip` is `openersFor`'s, as in [Open with](#open-with). It hears each row the menu cannot read once, when the menu is mounted; without it, one `console.warn` line names them (since 4.256.0).
+- `view` adds the View row to an element's menu: [the element's card, read in place](#the-view-card) (since 4.265.0). Without it there is no row.
 - `lenses` is `[{ id, name }]`, the lenses your page offers, drawn as a row headed "Through" (read the world through a lens) and never shown to the public; a lens chosen rides on the copied link as `?lens=`.
 
 An unknown option is refused by name, and a value of the wrong kind with a `TypeError`, before anything is drawn.
+
+### The View card
+
+With a `view`, the first row of an element's menu is **View** (since 4.265.0). Pressed, the menu gives way to the element's card in the same place: its kind and name, its description drawn as [Markdown](#markdown-in-text-fields), then the rows of [`cardFields`](#an-elements-card), and Close. The card is its own subpath with its own stylesheet, so a page that offers no View loads none of it.
+
+```typescript
+import { mountWaymark } from '@onlyworlds/sdk/waymark';
+import { waymarkCard } from '@onlyworlds/sdk/waymark-card';
+import '@onlyworlds/sdk/waymark.css';
+import '@onlyworlds/sdk/waymark-card.css';
+
+const theWorld = await client.getWorld();
+const bodies = new Map(elements.map((e) => [e.id, e as unknown as Record<string, unknown>]));
+const view = waymarkCard({
+  world: () => theWorld,         // the World as served: its calendar, its time unit and its own words for the types
+  elements: () => bodies,        // what this reader was served, by id
+});
+mountWaymark(document.querySelector('#title')!, {
+  world: { id: theWorld.id, name: theWorld.name },
+  element,
+  reader: 'member',
+  view,
+});
+```
+
+- `elements` is all the card can open. It reads nothing from a server itself. A link to an element in it is a button that moves the card there.
+- `named`, optional, is a Map of id to `{ type, name, href }`, for elements your page can name but holds no body of: each is a link to its own page, or plain words without an `href`.
+- A link to anything else is counted, as in "2 not shown here". The count is of the ids the served body names, so an id the server left out is never hinted at.
+- Each of the three is a value or a function. A function is asked at every press, so a page that refreshes its world under a mounted mark shows the newer read.
+- Escape, Close and a press outside fold the card away. The button that opened it keeps `aria-expanded="true"` until then, so a page that redraws itself can wait for it.
 
 Copy link copies the site's address with the world's id (`elementAddress`), never a slug, and says "Link copied". With no clipboard, or the copy refused, the menu stays open and says "Could not copy the link." over the address, selected in a read-only line to copy by hand, until the menu closes. A public reader sees the name line without its "Last shaped" line (the newest entry of `doorsOf`), then the rows and Copy link.
 
