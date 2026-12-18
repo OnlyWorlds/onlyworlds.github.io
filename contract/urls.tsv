@@ -35,6 +35,7 @@
 /docs/development/	load-bearing	200	OnlyWorlds:README.md; keel:web/templates/web/develop.html; toolkit:.claude-plugin/marketplace.json; toolkit:.claude-plugin/plugin.json
 /docs/development/ai.html	load-bearing	200	keel:web/templates/web/about.html; keel:web/templates/web/about_lab_2.html; keel:web/templates/web/about_lab_3.html; keel:web/templates/web/start.html
 /docs/development/api-reference	load-bearing	200	keel:core/api.py
+/docs/development/api-reference#limits	load-bearing	200	keel:web/terms_content/terms.md
 /docs/development/mcp	load-bearing	200	onlyworlds.github.io:assets/ow_llm_guide.txt
 /docs/development/packages	load-bearing	200	keel:web/templates/web/about.html; keel:web/templates/web/about_lab_2.html; keel:web/templates/web/about_lab_3.html
 /docs/framework/	load-bearing	404	tool-factory:labs/research/interactive-text-mobile/sources.md
@@ -70,6 +71,7 @@
 /write-tool/	internal	200	onlyworlds.github.io:docs/tools/index.md; onlyworlds.github.io:docs/tools/write-tool.md
 /docs/contact	page	200	source docs/contact.md
 /docs/development/ai	page	200	source docs/development/ai.md
+/docs/development/ai#ask-your-world-without-a-key-of-your-own	load-bearing	200	keel:web/terms_content/terms.md
 /docs/development/api/draught	load-bearing	200	toolkit:skills/onlyworlds-context/SKILL.md; source docs/development/api/draught.mdx (new 2026-10-22)
 /docs/development/api/signin	load-bearing	200	toolkit:skills/onlyworlds-develop/SKILL.md; source docs/development/api/signin.mdx (new 2026-10-22)
 /docs/development/api/proposals	load-bearing	200	toolkit:skills/onlyworlds-update/SKILL.md; source docs/development/api/proposals.mdx (new 2026-10-22)
@@ -134,9 +136,9 @@
 /docs/development/api/hidden	page	200	source docs/development/api/hidden.md
 /docs/development/api/images	load-bearing	200	toolkit:skills/onlyworlds-develop/SKILL.md; source docs/development/api/images.md
 /docs/development/api/links	page	200	source docs/development/api/links.md
-/docs/development/api/members	page	200	source docs/development/api/members.mdx
+/docs/development/api/members	load-bearing	200	keel:web/terms_content/terms.md; source docs/development/api/members.mdx
 /docs/development/api/reads	page	200	source docs/development/api/reads.md
-/docs/development/api/stability	page	200	source docs/development/api/stability.md (new 2026-11-23)
+/docs/development/api/stability	load-bearing	200	keel:web/terms_content/terms.md; source docs/development/api/stability.md (new 2026-11-23)
 /docs/development/api/writes	page	200	source docs/development/api/writes.md
 /docs/development/games	load-bearing	200	OnlyWorlds:README.md; keel:codegen/publish_dist.py; keel:web/develop_route/bundle/frame/footer.html; keel:web/templates/web/_site_index.html; onlyworlds-python:codegen/schema-dist/README.md; schema-dist:README.md; sdk:README.md; sdk:codegen/schema-dist/README.md
 /docs/development/list-your-tool	load-bearing	200	keel:tests/test_tools_list.py; keel:web/tools_list.py; tools:.github/ISSUE_TEMPLATE/config.yml; tools:.github/ISSUE_TEMPLATE/list-a-tool.yml; tools:README.md
@@ -151,6 +153,7 @@
 /docs/getting-started/first-hour	load-bearing	200	keel:core/api.py (the API document's externalDocs, since 2026-11-24); source docs/getting-started/first-hour.mdx (new 2026-11-13)
 /docs/getting-started/keys	page	200	source docs/getting-started/keys.md
 /docs/getting-started/keys#the-practice-world	load-bearing	200	toolkit:skills/onlyworlds-develop/SKILL.md; toolkit:skills/onlyworlds-start/SKILL.md
+/docs/getting-started/keys#the-pin	load-bearing	200	keel:web/terms_content/terms.md
 /docs/getting-started/team-world	page	200	source docs/getting-started/team-world.md
 /docs/lenses	page	200	source docs/lenses.mdx (new 2026-10-28, from the conventions page)
 /docs/lenses/api	page	200	source docs/lenses/api.md (new 2026-10-28, from the conventions page); since its content moved to /docs/development/api/lenses the same day, a short page that names the routes and points on
