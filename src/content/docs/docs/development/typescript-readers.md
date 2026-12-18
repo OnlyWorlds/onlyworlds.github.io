@@ -772,7 +772,7 @@ An unknown option is refused by name, and a value of the wrong kind with a `Type
 
 ### The View card
 
-With a `view`, the first row of an element's menu is **View** (since 4.265.0). Pressed, the menu gives way to the element's card in the same place: its kind and name, its description drawn as [Markdown](#markdown-in-text-fields), then the rows of [`cardFields`](#an-elements-card), and Close. The card is its own subpath with its own stylesheet, so a page that offers no View loads none of it.
+With a `view`, the first row of an element's menu is **View** (since 4.265.0). Pressed, the menu gives way to the element's card in the same place: its kind and name, its description, then the rows of [`cardFields`](#an-elements-card), and Close. The description and every other field that may hold [Markdown](#markdown-in-text-fields), a Narrative's `story` among them, are drawn as Markdown (the other fields since 4.266.0). The card is its own subpath with its own stylesheet, so a page that offers no View loads none of it.
 
 ```typescript
 import { mountWaymark } from '@onlyworlds/sdk/waymark';
@@ -798,6 +798,8 @@ mountWaymark(document.querySelector('#title')!, {
 - `named`, optional, is a Map of id to `{ type, name, href }`, for elements your page can name but holds no body of: each is a link to its own page, or plain words without an `href`.
 - A link to anything else is counted, as in "2 not shown here". The count is of the ids the served body names, so an id the server left out is never hinted at.
 - Each of the three is a value or a function. A function is asked at every press, so a page that refreshes its world under a mounted mark shows the newer read.
+- An element marked as known of, hidden or proposed says so under its name (the last two since 4.266.0), so a proposal never reads as agreed. Whether to hand such an element to the card is your page's choice.
+- The stylesheet sets the look of the text's headings, lists, quotes and paragraphs, so your page's own rules for them do not change it (since 4.266.0).
 - Escape, Close and a press outside fold the card away. The button that opened it keeps `aria-expanded="true"` until then, so a page that redraws itself can wait for it.
 
 Copy link copies the site's address with the world's id (`elementAddress`), never a slug, and says "Link copied". With no clipboard, or the copy refused, the menu stays open and says "Could not copy the link." over the address, selected in a read-only line to copy by hand, until the menu closes. A public reader sees the name line without its "Last shaped" line (the newest entry of `doorsOf`), then the rows and Copy link.
