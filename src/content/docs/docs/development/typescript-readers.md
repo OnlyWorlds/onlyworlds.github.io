@@ -819,6 +819,6 @@ The menu opens toward the room it has, becomes a sheet from the bottom on a narr
 - A row whose link is a web address opens in a new tab, and one that opens an app is handed to the device.
 - The mark sits a little under the name's capitals (0.6em, never under 16 px).
 
-From the keyboard, Tab goes from the mark through every row in order (in Safari too), the arrow keys, Home and End move within the menu, and Escape closes it and gives focus back to what opened it. Focus that leaves the menu closes it, including focus that comes back to the page on another control after the window lost it.
+From the keyboard, Tab goes from the mark through every row in order (in Safari too), the arrow keys, Home and End move within the menu, and Escape closes it and gives focus back to what opened it. Focus that leaves the menu closes it, including focus that comes back to the page on another control after the window lost it. A mouse press on a row, on the card's buttons or on Close keeps the focus where it is, so it lands in Safari too when the mark sits inside an element that takes the focus, such as a heading with a `tabindex` (since 4.269.2).
 
 </details>
