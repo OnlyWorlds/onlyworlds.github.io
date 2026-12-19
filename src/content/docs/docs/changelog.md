@@ -3,6 +3,8 @@ title: Changelog
 description: What changed for developers on OnlyWorlds (the API, the clients and these docs), newest first.
 ---
 
+<div data-pagefind-weight="0.1">
+
 What changed for developers, newest first: the API on onlyworlds.com, the clients and tools these docs describe, and the docs themselves. Each day lists what a page now says; every release of a package is in its own changelog: [TypeScript SDK](https://github.com/OnlyWorlds/sdk/blob/main/CHANGELOG.md), [Unity SDK](https://github.com/OnlyWorlds/unity-sdk/blob/main/Packages/com.onlyworlds.sdk/CHANGELOG.md), [Python package](https://github.com/OnlyWorlds/python-sdk/blob/main/CHANGELOG.md).
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
@@ -1693,3 +1695,5 @@ The docs moved from Jekyll to [Starlight](https://starlight.astro.build), at the
 - **Search** covers every page (Ctrl K).
 
 The previous site is kept whole in the repository, on the `jekyll` branch.
+
+</div>

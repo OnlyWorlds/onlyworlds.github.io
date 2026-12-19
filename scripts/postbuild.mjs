@@ -188,7 +188,12 @@ for (const file of walk(DIST)) {
     // reads in the source) is hidden on the page, so the twin drops it too.
     .replace(/^<!--[^\n]*-->[ \t]*\r?\n/gm, '')
     .replace(/\\([{}])/g, '$1');
-  if (next !== md) writeFileSync(file, next);
+  // A search-weight wrapper (the changelog's, so it stops leading the site's search) tells the
+  // search index how much a page counts; it is no text, so the twin drops its opening line and
+  // the closing tag at the file's end, in that file only.
+  const WEIGHT = /^<div data-pagefind-weight="[0-9.]+">[ \t]*\r?\n(?:\r?\n)?/m;
+  const unwrapped = WEIGHT.test(next) ? next.replace(WEIGHT, '').replace(/\r?\n<\/div>[ \t]*\r?\n?$/, '\n') : next;
+  if (unwrapped !== md) writeFileSync(file, unwrapped);
 }
 // A code block's lines are block <div class="ec-line"> with no newline between them, so a reader
 // that takes the page's text (an agent's fetch, a tag-stripper) gets each block as one line.
