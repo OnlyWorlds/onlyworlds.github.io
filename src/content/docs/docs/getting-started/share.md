@@ -5,8 +5,8 @@ description: Open a world on onlyworlds.com to everyone, give it a public page a
 
 A world on onlyworlds.com is private until its owner opens it. Opening it has two steps, and you can stop after the first:
 
-- **Anyone can read it.** People and tools can read the world with no account: [Atlas](/docs/tools/atlas), the [API](/docs/development/api/public#the-keyless-reads) and anything built on it. It has no page of its own.
-- **It has a public page** at `onlyworlds.com/w/<address>`, an address you choose: a page anyone can open in a browser and share as a link.
+- **Anyone can read it.** Even without a public page, anyone can read an open world through tools such as [Atlas](/docs/tools/atlas), with no account, and so can the [API](/docs/development/api/public#the-keyless-reads) and anything built on it.
+- **It has a public page.** Add one if you want a link you can send to readers: `onlyworlds.com/w/<address>`, an address you choose, a page anyone can open in a browser.
 
 Both are off for every world until you turn them on, and you can turn them off at any time; the door closes at once.
 
@@ -30,7 +30,7 @@ So before you open a world, [hide](/docs/getting-started/secrets) what visitors 
 4. For a page, tick **Give it a public page at onlyworlds.com/w/…** and type an address: 3 to 40 lowercase letters, numbers and hyphens. The card says **Free** or **Taken** as you type.
 5. Press **Save**.
 
-To close it again, pick **Only people you invite**. That closes the page too, and frees its address for anyone else.
+To close it again, pick **Only people you invite**. That closes the page too. Closing the page frees its address for someone else to use.
 
 ## Choose its look
 
@@ -47,7 +47,7 @@ Once the page is on, the same card has **Look of the page**, all of it optional:
 - **An element's page**: its picture, text, details and what it is connected to. The mark beside its name opens **View**, a card with the whole element, and **Open with**, to take it into a tool such as Atlas.
 - **The graph**: every public element as a point and every link as a line.
 
-Visitors need no account. Search engines are kept off every public page, so a public world is found through the links you share, not through a web search. A link shared in a chat shows the world's name, its hero line and a picture.
+Visitors need no account. You can share the link with anyone, and they can pass it on too. Every public page asks search engines not to list it. A link shared in a chat shows the world's name, its hero line and a picture.
 
 The example world Moppetopia has a public page: [onlyworlds.com/w/moppetopia](https://www.onlyworlds.com/w/moppetopia).
 
