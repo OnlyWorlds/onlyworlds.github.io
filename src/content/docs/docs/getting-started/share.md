@@ -1,0 +1,56 @@
+---
+title: Share a world
+description: Open a world on onlyworlds.com to everyone, give it a public page at onlyworlds.com/w/<address>, choose its look, and know what stays private.
+---
+
+A world on onlyworlds.com is private until its owner opens it. Opening it has two steps, and you can stop after the first:
+
+- **Anyone can read it.** People and tools can read the world with no account: [Atlas](/docs/tools/atlas), the [API](/docs/development/api/public#the-keyless-reads) and anything built on it. It has no page of its own.
+- **It has a public page** at `onlyworlds.com/w/<address>`, an address you choose: a page anyone can open in a browser and share as a link.
+
+Both are off for every world until you turn them on, and you can turn them off at any time; the door closes at once.
+
+## What stays private
+
+Opening a world never shows:
+
+- the elements you [hid](/docs/development/api/hidden), and every link and count that would reveal them;
+- changes an AI proposed that nobody has accepted yet;
+- the world's chat room;
+- who is a member and who plays whom;
+- files attached to elements.
+
+So before you open a world, hide what visitors should not see. A secret kept for your players works the same way: a hidden element stays hidden from the public as it does from them.
+
+## Turn it on
+
+1. On the world's page on onlyworlds.com, open **Settings**, then the card **Who can see this world**.
+2. Press **View as the public** first: it shows the world exactly as a stranger will see it.
+3. Pick **Anyone can read it, with no account**.
+4. For a page, tick **Give it a public page at onlyworlds.com/w/…** and type an address: 3 to 40 lowercase letters, numbers and hyphens. The card says **Free** or **Taken** as you type.
+5. Press **Save**.
+
+To close it again, pick **Only people you invite**. That closes the page too, and frees its address for anyone else.
+
+## Choose its look
+
+Once the page is on, the same card has **Look of the page**, all of it optional:
+
+- **Palette**: Midnight (the default), Daylight, Parchment, Brass or Dusk.
+- **Hero line**: one sentence under the world's name.
+- **Sections**: the order the element types appear in.
+- **Pinned element**: one element shown in a card at the top.
+
+## What visitors see
+
+- **The world's page**: its picture, name, hero line and description, then its elements by type, with your maps. A small world (up to twelve elements a visitor can read, and no map) opens on its story instead: its words, a drawing of how its elements link, and each element in turn.
+- **An element's page**: its picture, text, details and what it is connected to. The mark beside its name opens **View**, a card with the whole element, and **Open with**, to take it into a tool such as Atlas.
+- **The graph**: every public element as a point and every link as a line.
+
+Visitors need no account. Search engines are kept off every public page, so a public world is found through the links you share, not through a web search. A link shared in a chat shows the world's name, its hero line and a picture.
+
+The example world Moppetopia has a public page: [onlyworlds.com/w/moppetopia](https://www.onlyworlds.com/w/moppetopia).
+
+## The details
+
+Every rule, from the address's limits to what a developer reads with no key: [Public worlds](/docs/development/api/public).
