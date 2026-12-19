@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-19
 
+- **[Public worlds](/docs/development/api/public#the-look): Sections only orders the element types, and a growing world keeps its story.** Every element type with something public shows on the page; the setting no longer keeps one off, and `public_page.sections` in [`GET /world`](/docs/development/api/reads) is read that way. A world of 13 to 60 elements and no Map keeps its story and drawing at the top of its page.
 - **[onlyworlds.com](/docs/tools/onlyworlds-com): the Changelog's own dates are called Timeline.** Its switch reads Plain, Full and Timeline. History is now the top bar's link to Sikelia; `/changelog?view=history` still opens the Timeline.
 
 ## 2026-12-18
