@@ -154,6 +154,7 @@
 /docs/getting-started/keys	page	200	source docs/getting-started/keys.md
 /docs/getting-started/keys#the-practice-world	load-bearing	200	toolkit:skills/onlyworlds-develop/SKILL.md; toolkit:skills/onlyworlds-start/SKILL.md
 /docs/getting-started/keys#the-pin	load-bearing	200	keel:web/terms_content/terms.md
+/docs/getting-started/charters	page	200	source docs/getting-started/charters.md (new 2026-12-19)
 /docs/getting-started/team-world	page	200	source docs/getting-started/team-world.md
 /docs/lenses	page	200	source docs/lenses.mdx (new 2026-10-28, from the conventions page)
 /docs/lenses/api	page	200	source docs/lenses/api.md (new 2026-10-28, from the conventions page); since its content moved to /docs/development/api/lenses the same day, a short page that names the routes and points on

@@ -84,6 +84,7 @@ export default defineConfig({
             { slug: 'docs/getting-started/first-hour' },
             { slug: 'docs/getting-started/keys' },
             { slug: 'docs/getting-started/team-world' },
+            { slug: 'docs/getting-started/charters' },
             { slug: 'docs/development' },
           ],
         },
