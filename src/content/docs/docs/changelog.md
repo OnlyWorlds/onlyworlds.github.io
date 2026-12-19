@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-19
 
+- **[Tools](/docs/tools#bring-in-your-notes): bringing a world from another app says plainly what it takes.** An export from Campfire, Kanka, LegendKeeper, Notion or World Anvil comes in through the toolkit (ask your coding agent) or one Python command; there is no converter in the browser yet.
 - **[Who can do what](/docs/getting-started/roles): the roles in plain words.** Owner, co-builder, contributor, guest and player, an AI's seat, and how people get and change a role. Every rule stays on [Members](/docs/development/api/members#roles).
 - **[Secrets and what players see](/docs/getting-started/secrets): a page for game masters.** Hiding an element on onlyworlds.com, what a player reads as their Character, player links for a table, and **View as** to check before game night. Every rule stays on [Hidden elements](/docs/development/api/hidden).
 - **[Share a world](/docs/getting-started/share): a page for the owner.** Opening a world to everyone and giving it a public page, step by step: what stays private, the look, and what visitors see. Every rule stays on [Public worlds](/docs/development/api/public).
