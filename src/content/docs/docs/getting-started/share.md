@@ -20,7 +20,7 @@ Opening a world never shows:
 - who is a member and who plays whom;
 - files attached to elements.
 
-So before you open a world, hide what visitors should not see. A secret kept for your players works the same way: a hidden element stays hidden from the public as it does from them.
+So before you open a world, [hide](/docs/getting-started/secrets) what visitors should not see. A secret kept for your players works the same way: a hidden element stays hidden from the public as it does from them.
 
 ## Turn it on
 

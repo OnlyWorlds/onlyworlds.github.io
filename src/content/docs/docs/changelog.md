@@ -9,6 +9,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-19
 
+- **[Secrets and what players see](/docs/getting-started/secrets): a page for game masters.** Hiding an element on onlyworlds.com, what a player reads as their Character, player links for a table, and **View as** to check before game night. Every rule stays on [Hidden elements](/docs/development/api/hidden).
 - **[Share a world](/docs/getting-started/share): a page for the owner.** Opening a world to everyone and giving it a public page, step by step: what stays private, the look, and what visitors see. Every rule stays on [Public worlds](/docs/development/api/public).
 - **[Charters](/docs/getting-started/charters): a page of their own.** What a world's house rules say, who reads them first (every person and AI who enters), how to make one in Atlas, through the API or with the toolkit, and the Guide and Domains beside it.
 - **[TypeScript](/docs/development/typescript) [4.269.2](https://github.com/OnlyWorlds/sdk/releases/tag/v4.269.2): a press on the Waymark's rows and its card's buttons lands in Safari when the mark sits inside a heading that takes the focus.** Safari moved the focus to the heading, which closed the menu before View or Close arrived; a press now keeps the focus where it is ([the Open with menu, drawn](/docs/development/typescript-readers#the-open-with-menu-drawn)).
