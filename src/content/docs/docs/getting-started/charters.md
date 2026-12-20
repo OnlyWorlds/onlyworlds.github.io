@@ -40,9 +40,17 @@ The rules say what an AI does in the world, never how it connects to it. Its key
 
 ## Make one
 
-**Who may.** On onlyworlds.com, only the world's owner and its co-builders can mark a Charter or change its text. Other members can propose a change. In a world folder, whoever can write the folder can write the Charter.
+**Who may.** For a world on onlyworlds.com, only its owner and its co-builders can mark a Charter or change its text: the owner on the world's page or in Atlas, a co-builder in Atlas or through the API. Other members can propose a change. In a world folder, whoever can write the folder can write the Charter.
 
-1. **Write the Law.** In [Atlas](/docs/tools/atlas), create a Law, set its supertype to `Charter`, and write the rules in its description.
+**On onlyworlds.com** (since 2026-12-20, the world's owner):
+
+1. **Open Settings** on the world's page and find the **Charter** card.
+2. **Write it.** Give it a name (it starts as "Charter") and write the rules in the text box, up to 20,000 characters. An Object's address in the text makes that Object one of the Charter's skills, the first five.
+3. **Press Save.** The card makes the Law, its supertype `Charter` and the mark in one step, and everyone who opens the world reads it first from then on, unless it is hidden. Once the world has a Charter, the same card holds its name and text, and Save changes them.
+
+**In [Atlas](/docs/tools/atlas):**
+
+1. **Write the Law.** Create a Law, set its supertype to `Charter`, and write the rules in its description.
 2. **Mark it as the world's Charter.** Open the Law and press **Mark as this world's charter**. A Law with the supertype `Charter` and no mark stays ordinary lore (a kingdom's charter in a novel), so the mark is what makes it the world's own.
 3. **Check it.** On onlyworlds.com, open the world's page: your Charter leads under **About this world**.
 
