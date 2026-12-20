@@ -9,6 +9,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-20
+
+- **[TypeScript](/docs/development/typescript#world-files) [4.269.3](https://github.com/OnlyWorlds/sdk/releases/tag/v4.269.3) and [Python](/docs/development/python) [0.178.3](https://pypi.org/project/onlyworlds/0.178.3/): a world file never holds `__MACOSX`, `.DS_Store` or `Thumbs.db`.** An operating system adds these to any folder a person opens or zips. Both readers already ignored them wherever they sit, but both writers carried them inside `records/` and `media/`, so a file read back without them. A name is matched as written: `thumbs.db` still travels.
+
 ## 2026-12-19
 
 - **[Tools](/docs/tools#bring-in-your-notes): bringing a world from another app says plainly what it takes.** An export from Campfire, Kanka, LegendKeeper, Notion or World Anvil comes in through the toolkit (ask your coding agent) or one Python command; there is no converter in the browser yet.
