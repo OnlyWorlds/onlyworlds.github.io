@@ -48,7 +48,7 @@ The rules say what an AI does in the world, never how it connects to it. Its key
 
 The [toolkit's](/docs/development/toolkit) setup skill writes a Charter for you, with the rest of a new world's starting set, when you set up a world for a team, a company or an AI.
 
-**A new Charter.** The newest marked Charter leads. An older one is superseded, not deleted: Atlas offers **Retire it**, which takes its mark off and leaves it in the world as lore.
+**A new Charter.** The newest marked Charter leads. An older one is superseded, not deleted: Atlas offers **Retire it**, and on onlyworlds.com the world's page names each older one to its owner with **Retire** and its name. Either takes its mark off and leaves it in the world as lore.
 
 ## The Guide and the Domains
 
