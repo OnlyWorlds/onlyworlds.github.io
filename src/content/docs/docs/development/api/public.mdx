@@ -123,7 +123,7 @@ That is Moppetopia. The answer is what the owner's own key gets with [`?as=publi
 - **`Cache-Control: no-store`** on every keyless answer, errors included, so turning public reading off closes the door at once. `ETag` and `If-None-Match` work as with a key.
 - **The budget**: 60 a minute per address, shared with the public pages ([Limits](/docs/development/api-reference#limits)). {/* limit: requests_per_minute_keyless */}
 
-The [TypeScript SDK](/docs/development/typescript) reads a public world with no key: `new OwV2Client({ world: id })` (since 4.88.0; reads only). The [Python package](/docs/development/python) sends a key on every read and has no keyless call yet; there a keyless read is a plain HTTP `GET`.
+The [TypeScript SDK](/docs/development/typescript) reads a public world with no key: `new OwV2Client({ world: id })` (since 4.88.0; reads only). The [Python package](/docs/development/python#read-a-world) does the same since 0.180.0: `Client(world=id)`, with no key, reads only.
 
 ### How big OnlyWorlds is
 
