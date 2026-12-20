@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-20
 
+- **[Obsidian plugin](/docs/tools/obsidian-plugin) 3.35.2: an export declares folder format 0.3.34** (it said 0.3.32). Nothing else changes: the plugin has left the three system file names out since 3.35.1.
 - **[Folder format](/docs/schema/folders) 0.3.34, serial 169: `__MACOSX`, `.DS_Store` and `Thumbs.db` are never part of a world, wherever they sit.** A reader ignores them and a writer never writes them, `records/` and `media/` included; every other file keeps what it had. The world file set holds three cases more. The phrases file has rows for a Narrative's Characters and Locations ("involves") and a Location's founders ("founded by"), which [a small world's page](/docs/development/api/public) on onlyworlds.com now draws.
 - **[TypeScript](/docs/development/typescript) [4.270.0](https://github.com/OnlyWorlds/sdk/releases/tag/v4.270.0) and [Python](/docs/development/python) [0.179.0](https://pypi.org/project/onlyworlds/0.179.0/): serial 169.** Both write folder format 0.3.34, and the TypeScript SDK's `linkPhrase` answers the three new links.
 - **[Obsidian plugin](/docs/tools/obsidian-plugin) 3.35.1: the folder import and the export leave out `.DS_Store`, `Thumbs.db` and `__MACOSX`**, wherever they sit in a world, as the world-file import already did. Everything else in `records/` still arrives and leaves byte for byte.
