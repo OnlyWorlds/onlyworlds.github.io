@@ -192,6 +192,7 @@ The world page's **Download JSON** button (Access, **This world as a file**; the
 ```
 
 - `format` is always the literal `"onlyworlds-world-export"`; a reader should reject a file without it. The envelope's shape is keyed by `format` alone: a breaking change would change it.
+- The file is compact JSON on one line, with no indentation (since 2026-12-21); the example above is indented to be read.
 - `elements` is keyed by lowercase element type slug, each an array ordered by `created_at`. Only element types with at least one element appear.
 - Element bodies are what the API returns to the owner, extension fields included, less two keys. `doors`, the record of which tools wrote an element, is left out: the file is the world, not its trail. `hidden` is left out too: a [hidden element](/docs/development/api/hidden) is in the file like any other, with nothing to mark it.
 - `world.id` is the world's identity: an importer should keep it rather than mint a new one.

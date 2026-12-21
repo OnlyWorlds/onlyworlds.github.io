@@ -197,7 +197,7 @@ curl -s -X POST "https://www.onlyworlds.com/api/v2/account/worlds" \
 
 Since 2026-11-07 the route takes an `Idempotency-Key`, as [`/bulk`](/docs/development/api/writes#idempotency) does, so a retry after a lost answer makes no second world: the same key and body answer the same world with `Idempotent-Replay: true`, but without `key`, which is shown only the once it is minted (mint another with the keys route above). The same key with another body is `409` [`idempotency_error`](/api/errors/#idempotency_error). Past the day a key replays, `GET /api/v2/account/worlds/made?key=<the key>` still finds the world (below).
 
-Since 2026-10-31 this route, and the hand-over's `world` below, also take the World's extension keys (`x_…`, `atlas_…`, `shadow_…`), as [`PATCH /world`](/docs/development/api/writes#the-world) does: each kept as given, a `null` one not stored, all of them within the same 64 KB, written with the world and echoed on the answer. Any other key the route does not name is ignored.
+Since 2026-10-31 this route, and the hand-over's `world` below, also take the World's extension keys (`x_…`, `atlas_…`, `shadow_…`), as [`PATCH /world`](/docs/development/api/writes#the-world) does: each kept as given, a `null` one not stored, all of them within the same 64 KB, counted with `source`, `producer` and the time-format lists when sent, written with the world and echoed on the answer. Any other key the route does not name is ignored.
 
 ### A lost mint
 

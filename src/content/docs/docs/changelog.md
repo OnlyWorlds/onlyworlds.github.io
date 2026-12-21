@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-21
 
+- **[Writes](/docs/development/api/writes#field-rules): a stored value nests at most 16 levels deep** (it was 200), the element or World record as the first, under an extension key or in a World's `source` or `producer`; deeper is a `422` `invalid_request` with `param` the key, and nothing changes. The folder format's 200 for a reader is unchanged, so a folder may hold an element onlyworlds.com refuses ([Fields](/docs/schema/fields#extension-fields)). A World's `source`, `producer`, `time_format_names` and `time_format_equivalents` now count with its extension keys toward its 64 KB ([the World](/docs/development/api/writes#the-world)), and a world's JSON download is written on one line ([the export](/docs/development/api/changes)). This shipped without the six months' notice, as a [security fix](/docs/development/api/stability) may.
 - **[A cloud session](/docs/development/cloud-session#2-create-a-seat): the seat card links this page.** The card onlyworlds.com shows once after a seat for an AI is made or rekeyed has a fold, **Running it in a Claude Code session on claude.ai?**, that opens to a link to the page. The text a person copies for their AI is unchanged.
 
 ## 2026-12-20
