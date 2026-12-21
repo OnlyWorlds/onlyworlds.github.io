@@ -9,6 +9,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-21
+
+- **[A cloud session](/docs/development/cloud-session#2-create-a-seat): the seat card links this page.** The card onlyworlds.com shows once after a seat for an AI is made or rekeyed has a fold, **Running it in a Claude Code session on claude.ai?**, that opens to a link to the page. The text a person copies for their AI is unchanged.
+
 ## 2026-12-20
 
 - **[Unity](/docs/development/unity) v0.69.3, [Godot](/docs/development/godot) 0.28.5 and [Unreal](https://github.com/OnlyWorlds/unreal-sdk#first-run) 0.31.1: serial 169, and an export says folder format 0.3.34.** A visitor's Open with menu on a public world offers Tactical Tangle as a plain row, since Tangle opens one with nothing signed in, as in the TypeScript and Python packages. Nothing you call is renamed. Godot's zip is `onlyworlds-godot-0.28.5.zip`, Unreal's `onlyworlds-unreal-0.31.1.zip`.

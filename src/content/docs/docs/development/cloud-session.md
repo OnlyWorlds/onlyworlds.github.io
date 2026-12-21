@@ -19,7 +19,7 @@ Give the seat a name and a role. The role sets what your AI may read and write i
 
 The card that opens shows two values: the key under `OW_API_KEY`, and the secret under `OW_API_PIN`. This secret belongs to the seat; it is not your own account PIN. Leave the card open for the next step: both values are shown once and cannot be recovered.
 
-Skip the **Copy instructions for your AI** button. That button is for a local AI on your own computer (it tells the AI to save both values to a `.env` file) and is not used here.
+Skip the **Copy instructions for your AI** button. That button is for a local AI on your own computer (it tells the AI to save both values to a `.env` file) and is not used here. The card's fold **Running it in a Claude Code session on claude.ai?** links to this page.
 
 ## 3. Add the key and secret to the environment
 
