@@ -129,7 +129,7 @@
 /docs/changelog	page	200	source docs/changelog.md
 /docs/development/agents	load-bearing	200	godot-sdk:README.md; keel:web/templates/web/home.html; mcp-client:README.md; onlyworlds-python:README.md; sdk:README.md
 /docs/development/cloud-session	load-bearing	200	keel:portal/templates/portal/_seat_made.html (the seat card's cloud-session fold, 2405e68); source docs/development/cloud-session.md (new 2026-12-15)
-/docs/development/api/changes	page	200	source docs/development/api/changes.md
+/docs/development/api/changes	load-bearing	200	godot-sdk:addons/onlyworlds/ow_sync.gd; unreal-sdk:Plugin/OnlyWorlds/Core/Public/OWSync.h; source docs/development/api/changes.md
 /docs/development/api/classic	page	200	source docs/development/api/classic.md
 /docs/development/api/cors	load-bearing	200	toolkit:skills/onlyworlds-develop/knowledge/deployment.md
 /docs/development/api/files	load-bearing	200	toolkit:skills/onlyworlds-develop/SKILL.md; source docs/development/api/files.md
@@ -139,6 +139,7 @@
 /docs/development/api/members	load-bearing	200	keel:web/terms_content/terms.md; source docs/development/api/members.mdx
 /docs/development/api/reads	page	200	source docs/development/api/reads.md
 /docs/development/api/stability	load-bearing	200	keel:web/terms_content/terms.md; source docs/development/api/stability.md (new 2026-11-23)
+/docs/development/api/stability#the-standard-the-packages-and-this-site	load-bearing	200	unity-sdk:README.md; unreal-sdk:README.md
 /docs/development/api/writes	page	200	source docs/development/api/writes.md
 /docs/development/games	load-bearing	200	OnlyWorlds:README.md; keel:codegen/publish_dist.py; keel:web/develop_route/bundle/frame/footer.html; keel:web/templates/web/_site_index.html; onlyworlds-python:codegen/schema-dist/README.md; schema-dist:README.md; sdk:README.md; sdk:codegen/schema-dist/README.md
 /docs/development/list-your-tool	load-bearing	200	keel:tests/test_tools_list.py; keel:web/tools_list.py; tools:.github/ISSUE_TEMPLATE/config.yml; tools:.github/ISSUE_TEMPLATE/list-a-tool.yml; tools:README.md
@@ -146,9 +147,11 @@
 /docs/development/python	load-bearing	200	onlyworlds-python:pyproject.toml
 /docs/development/toolkit	load-bearing	200	keel:web/templates/web/home.html
 /docs/development/typescript	load-bearing	200	sdk:README.md
-/docs/development/typescript-readers	page	200	source docs/development/typescript-readers.md (new 2026-11-04, the readers' sections moved from /docs/development/typescript)
+/docs/development/typescript-readers	load-bearing	200	schema-dist:profiles/report.md; source docs/development/typescript-readers.md (new 2026-11-04, the readers' sections moved from /docs/development/typescript)
+/docs/development/typescript-readers#report-lines	load-bearing	200	schema-dist:profiles/report.md
+/docs/development/typescript-readers#report-threads	load-bearing	200	schema-dist:profiles/report.md
 /docs/development/typescript-accounts	page	200	source docs/development/typescript-accounts.md (new 2026-11-04, the account and membership sections moved from /docs/development/typescript)
-/docs/development/unity	page	200	source docs/development/unity.md
+/docs/development/unity	load-bearing	200	unity-sdk:Packages/com.onlyworlds.sdk/package.json; source docs/development/unity.md
 /docs/development/godot	page	200	source docs/development/godot.md (new 2026-11-24, when the addon entered Godot's Asset Library)
 /docs/getting-started/connect-your-ai	load-bearing	200	the front onlyworlds.com's Overview (the MCP server's press); source docs/getting-started/connect-your-ai.md (new 2026-12-21)
 /docs/tools/foundry	load-bearing	200	the front onlyworlds.com's Overview (the Foundry converter's press); source docs/tools/foundry.md (new 2026-12-21)
@@ -174,7 +177,7 @@
 /docs/schema/conventions#lenses	page	200	kept anchor: its section moved to /docs/lenses (2026-10-28); one paragraph points on, for bookmarks and old links
 /docs/schema/conventions#data-the-schema-does-not-model	page	200	kept anchor: the section stays, its profile list moved to /docs/schema/profiles (2026-10-28)
 /docs/schema/example	page	200	source docs/schema/example.md
-/docs/schema/profiles	page	200	source docs/schema/profiles.md (new 2026-10-28, from the conventions page)
+/docs/schema/profiles	load-bearing	200	schema-dist:README.md; source docs/schema/profiles.md (new 2026-10-28, from the conventions page)
 /docs/schema/profiles/addresses	page	200	source docs/schema/profiles/addresses.md (new 2026-10-28, from the conventions page)
 /docs/schema/profiles/messages	page	200	source docs/schema/profiles/messages.md (new 2026-10-28, from the conventions page)
 /docs/tools/legacy	load-bearing	200	keel:web/whatsnew_history.json (the changelog's History rows link #tool-history and #mobile-companion); source docs/tools/legacy.md
