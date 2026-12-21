@@ -146,7 +146,8 @@ jobs:
       - name: Pages this push changed, to IndexNow (report only)
         env:
           RANGE: ${{ github.event.before }}..${{ github.sha }}
-        run: node scripts/indexnow.mjs --range "$RANGE" || echo "::warning::IndexNow was not told about this push: the line above says why"
+        run: |
+          node scripts/indexnow.mjs --range "$RANGE" || echo "::warning::IndexNow was not told about this push: the line above says why"
 
   # Every deploy from a push or a manual run is tagged docs-live-<date>-<run>, so a rollback is a
   # manual run of this workflow on the previous tag. Scheduled and schema-dist rebuilds are not tagged
