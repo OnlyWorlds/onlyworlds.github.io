@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-21
 
+- **[Obsidian plugin](/docs/tools/obsidian-plugin) 3.36.2: importing a large world file is about five times faster.** The mark's menu beside a title offers Windrose in Moppetopia and Sikelia, the two worlds it carries.
 - **[Obsidian plugin](/docs/tools/obsidian-plugin#hidden-and-known-of-elements) 3.36.0: a new note marked `hidden: true` creates its element hidden.** Before, Upload world and Save element made it open to everyone in the world. A save of an element that exists never hides or shows it.
 - **[Obsidian plugin](/docs/tools/obsidian-plugin) 3.36.1: Upload world names a link it left out** because the element it points to was not created. An existing note with such a link now saves its other edits, where the whole update was refused.
 - **[Unreal](/docs/development/unreal#shipping-your-world) and [Godot](/docs/development/godot#a-world-on-disk): how a world on disk gets into the game you ship.** A packaged Unreal game leaves the world behind unless it is under `Content` and named in a packaging setting, and an exported Godot game leaves an `.owworld` file behind unless its export filter names it. The Unreal page is rewritten to be easier to follow.
