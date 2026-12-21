@@ -93,7 +93,7 @@ Type `OnlyWorlds.FirstRun` in the editor's console. The Output Log shows `Moppet
 
 ## Your own world
 
-**From disk.** Keep the world as a [world folder](/docs/schema/folders) beside your project and open it with **Open World Folder**. **Open World File** opens an `.owworld` file, and **Open World Export** the file you download from your world's page on onlyworlds.com.
+**From disk.** Keep the world as a [world folder](/docs/schema/folders) beside your project and open it with **Open World Folder**. **Open World File** opens an `.owworld` file, which **Download world file** on your world's page on onlyworlds.com gives you, and **Open World Export** the JSON file from the same page.
 
 **From onlyworlds.com.** A world's keys are on its page on [onlyworlds.com](https://www.onlyworlds.com/account/) ([Keys and PINs](/docs/getting-started/keys)).
 

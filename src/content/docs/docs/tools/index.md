@@ -42,8 +42,8 @@ These tools all read and write the same world format, so a world can move betwee
 
 | Tool | What it does | Where |
 |---|---|---|
-| [Foundry Converter](/docs/tools/foundry) | Converts a world folder into an installable Foundry VTT module. | [GitHub](https://github.com/OnlyWorlds/foundry-converter) |
-| [OnlyWorlds Export for Foundry](/docs/tools/foundry#take-a-campaign-out-of-foundry) | A Foundry VTT module for a GM: one button turns a campaign's journals and actors into two world files, one with everything and one to share, without what the players cannot read. Tried on Foundry 14. | [GitHub](https://github.com/OnlyWorlds/foundry-converter#export-a-campaign-from-foundry) |
+| [OnlyWorlds for Foundry](/docs/tools/foundry) | A Foundry VTT module for a GM, both ways: one button brings a world in as linked journals, another turns a campaign's journals and actors into two world files, one with everything and one to share, without what the players cannot read. Tried on Foundry 14. | [GitHub](https://github.com/OnlyWorlds/foundry-converter) |
+| [Foundry Converter](/docs/tools/foundry#a-module-of-your-own-to-hand-out) | From the command line, converts a world folder into an installable Foundry VTT module, to share with other tables. | [GitHub](https://github.com/OnlyWorlds/foundry-converter#make-a-module-of-your-own) |
 | Azgaar Converter | Turns an Azgaar Fantasy Map Generator export into a world, with a map and pins. | [GitHub](https://github.com/OnlyWorlds/azgaar-converter) |
 | Unity SDK | Typed C# models and a client for worlds in the Unity engine. | [Unity SDK](/docs/development/unity) |
 

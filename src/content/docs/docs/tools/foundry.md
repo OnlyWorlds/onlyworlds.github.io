@@ -3,37 +3,31 @@ title: Foundry VTT
 description: Bring an OnlyWorlds world into Foundry VTT as linked journals, or take a Foundry campaign out as a world.
 ---
 
-Your world becomes a set of journals in Foundry: one page for each element, sorted by type, with links you can press from one page to the next. It also works the other way: a campaign's journals and actors can become a world.
+The OnlyWorlds module for Foundry works both ways. It brings your world in as a set of journals: one page for each element, sorted by type, with links you can press from one page to the next. And it takes a campaign out: your journals and actors become a world.
 
-## Bring a world into Foundry
+## Install it
 
-This part uses a terminal for now. You need [Node.js](https://nodejs.org) 18 or later and [Git](https://git-scm.com).
+1. In Foundry's setup screen, open **Add-on Modules → Install Module**, paste this address and install:
 
-**1. Have your world as a folder.** Open it in [Atlas](/docs/tools/atlas) in Chrome, Edge or Brave on a computer, and keep it as a folder on your drive. The folder holds a `world.json`.
-
-**2. Get the converter.** Open a terminal and run:
-
-```bash
-git clone https://github.com/OnlyWorlds/foundry-converter
-cd foundry-converter
-npm install
+```
+https://github.com/OnlyWorlds/foundry-converter/releases/latest/download/onlyworlds.json
 ```
 
-**3. Convert your world.** Put your own folder's path in the first line, in quotes. It ends by naming the folder it made, such as `ow-my-world`: use that name in the second line.
+2. Open your game world as the GM. In the sidebar on the right, open the **Settings** tab, press **Module Management**, tick **OnlyWorlds** and save. Say yes when Foundry asks to reload.
 
-```bash
-node src/cli.js "C:/Worlds/My World"
-node scripts/pack.js --module ./ow-my-world
-```
+It is made for Foundry 14. If you have the older **OnlyWorlds Export** module, remove it: this one replaces it.
 
-**4. Add it to Foundry.**
+## Bring a world in
 
-1. Copy the `ow-my-world` folder into `Data/modules`, inside Foundry's user data folder. On Windows that is usually `%LOCALAPPDATA%\FoundryVTT`.
-2. Start Foundry, open your game world, and go to **Settings → Manage Modules**.
-3. Switch on **My World (OnlyWorlds)** and reload.
-4. Open the **My World Lore** compendium. Every element is there.
+1. Save your world as a file. On [onlyworlds.com](https://www.onlyworlds.com), open your world's page and press **Download world file** under **Access**. In [Atlas](/docs/tools/atlas), press **Download the whole world**.
+2. In your game, open the Journal sidebar and press **Import OnlyWorlds**.
+3. Choose the file, read what will happen, and press **Import**.
 
-Changed your world? Run step 3 again and copy the folder over the old one. Links in your own notes keep working.
+Your world now stands under **Compendium Packs**.
+
+**Your players cannot open it** until you let them, since a world can hold what they must not know. To show it, right-click it, choose **Configure Ownership** and set **Player** to **Observer**. That opens every page, hidden elements included. A file from onlyworlds.com does not say which elements you hid, so the module cannot warn you about them.
+
+**Your world changed?** Press the same button and choose the new file. Pages that changed are rewritten, and lose anything you wrote on them. Everything else stays as it is, your own pages always, and nothing is removed unless you tick it.
 
 ### What comes along
 
@@ -42,14 +36,12 @@ Changed your world? Run step 3 again and copy the folder over the old one. Links
 - No pictures: a picture's address shows as text. Markdown in a description shows as you typed it.
 - No character sheets or items, since those depend on the game you play.
 
-## Take a campaign out of Foundry
+## Take a campaign out
 
-No terminal here. In Foundry's setup screen, open **Add-on Modules → Install Module** and paste this address:
-
-```
-https://github.com/OnlyWorlds/foundry-converter/releases/latest/download/onlyworlds-export.json
-```
-
-Switch the module on in your game world. As the GM, press **OnlyWorlds export** at the top of the Journal sidebar and choose what to include. You get two files: one for you, and one you can share, without what your players cannot read. Open either in Atlas.
+As the GM, press **Export OnlyWorlds** at the top of the Journal sidebar and choose what to include. You get two files: one for you, and one you can share, without what your players cannot read. Open either in Atlas.
 
 Your journals and actors stay as they are, and nothing is sent anywhere.
+
+## A module of your own to hand out
+
+A command-line version turns a world folder into a Foundry module of its own, for a world you want to share with other tables. It needs Node.js: see [its steps on GitHub](https://github.com/OnlyWorlds/foundry-converter#make-a-module-of-your-own).
