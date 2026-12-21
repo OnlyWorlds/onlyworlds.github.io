@@ -9,7 +9,7 @@ It is at its first releases (0.28.5). Before 1.0 a minor version may change a ca
 
 ## Install
 
-Godot 4.7, the standard build. Earlier 4.x versions are untested, and so are exports other than Windows desktop, the web and mobile among them.
+Godot 4.7 or 4.8, the standard build. Earlier 4.x versions are untested, and so are exports other than Windows desktop, the web and mobile among them.
 
 - **Godot's Asset Library**: [OnlyWorlds SDK](https://godotengine.org/asset-library/asset/5621), or the editor's **AssetLib** tab, searching for OnlyWorlds. Install with the installer's defaults and it lands at `addons/onlyworlds/`. The Library carries a release, so it can be a step behind the repository.
 - **The release zip** (`onlyworlds-godot-0.28.5.zip`), from the repository's [Releases](https://github.com/OnlyWorlds/godot-sdk/releases) page: unpack it into your project folder, where its `addons/onlyworlds/` joins your project's `addons/`.

@@ -3,6 +3,8 @@ title: MCP server
 description: The hosted OnlyWorlds MCP server, how to connect a client to it, and the tools it offers.
 ---
 
+Want to connect Claude or ChatGPT to your own world? [Connect your AI](/docs/getting-started/connect-your-ai) has the few steps. This page is for people who build with it.
+
 OnlyWorlds runs a hosted [Model Context Protocol](https://modelcontextprotocol.io) server. Any MCP client can read and write your worlds through it, with nothing to install.
 
 **Server URL**: `https://www.onlyworlds.com/mcp`
