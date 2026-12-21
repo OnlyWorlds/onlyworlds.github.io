@@ -57,7 +57,7 @@ A link field has one bare name and one value shape, in reads and writes alike:
 
 To read the linked elements' names alongside the ids, use [`?expand=`](/docs/development/api/reads#expansion-and-sparse-fields).
 
-Which link fields join two types, and their words, come from the packages rather than a list of your own. In TypeScript, `linkFields(a, b)` gives every link field between two types, `fieldLabel(field)` a field's name as a person reads it, and `fieldDescription(type, field)` the schema's own sentence for it ([Schema constants](/docs/development/typescript#schema-constants)). In Python, `link_fields(a, b)` gives the same list ([What it covers](/docs/development/python#what-it-covers)).
+Which link fields join two types, and their words, come from the packages rather than a list of your own. In TypeScript, `linkFields(a, b)` gives every link field between two types, `fieldLabel(field)` a field's name as a person reads it, `fieldDescription(type, field)` the schema's own sentence for it, and `linkPhrase(type, field)` how the link reads from each of its ends, `born at` and `birthplace of` for a Character's `birthplace` ([Schema constants](/docs/development/typescript#schema-constants)). In Python they are `link_fields`, `field_label`, `field_description` and `link_phrase`, with the same answers ([What it covers](/docs/development/python#what-it-covers)).
 
 ## What links here
 

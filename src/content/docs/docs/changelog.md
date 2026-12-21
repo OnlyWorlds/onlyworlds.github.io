@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-21
 
+- **[Python](/docs/development/python#what-it-covers) [0.182.0](https://pypi.org/project/onlyworlds/0.182.0/): the words for a field and a link.** `link_phrase` says how a link reads from each of its ends ("born at", "birthplace of"), `field_label` gives a field's name as a person reads it, and `field_description` the schema's own sentence for it, with the TypeScript SDK's answers. [Link fields](/docs/development/api/links) names them for both languages.
 - **[Tools](/docs/tools): Windrose opens a world of your own**, from an `.owworld` file or the JSON you downloaded, with no account, or by signing in. The page still said it held only the two worlds it carries.
 - **[Toolkit](/docs/development/toolkit) [5.20.10](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.20.10): a company's Charter tells a new colleague more.** It says where the work lives, who the people and AIs are, which rules are about AIs, and which page a person starts with. The software project and governance packs gained the parts that are true of them. A world you already have keeps working as it is.
 - **[Obsidian plugin](/docs/tools/obsidian-plugin) 3.36.2: importing a large world file is about five times faster.** The mark's menu beside a title offers Windrose in Moppetopia and Sikelia, the two worlds it carries.
