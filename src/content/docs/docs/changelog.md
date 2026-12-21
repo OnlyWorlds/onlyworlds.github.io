@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-21
 
+- **[Toolkit](/docs/development/toolkit) [5.20.10](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.20.10): a company's Charter tells a new colleague more.** It says where the work lives, who the people and AIs are, which rules are about AIs, and which page a person starts with. The software project and governance packs gained the parts that are true of them. A world you already have keeps working as it is.
 - **[Obsidian plugin](/docs/tools/obsidian-plugin) 3.36.2: importing a large world file is about five times faster.** The mark's menu beside a title offers Windrose in Moppetopia and Sikelia, the two worlds it carries.
 - **[Obsidian plugin](/docs/tools/obsidian-plugin#hidden-and-known-of-elements) 3.36.0: a new note marked `hidden: true` creates its element hidden.** Before, Upload world and Save element made it open to everyone in the world. A save of an element that exists never hides or shows it.
 - **[Obsidian plugin](/docs/tools/obsidian-plugin) 3.36.1: Upload world names a link it left out** because the element it points to was not created. An existing note with such a link now saves its other edits, where the whole update was refused.
