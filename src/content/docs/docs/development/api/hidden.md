@@ -208,6 +208,6 @@ On onlyworlds.com, the owner's world page has a **View as** picker (me, a player
 ## What the mark does not reach
 
 - **Published share pages.** A page that already holds the element keeps showing it: unpublish the page, or republish it without the element.
-- **The owner's copies.** The owner's downloads, the [export file](/docs/development/api/changes#the-export-file) and the `.owworld` world file, carry hidden elements like any other, with nothing in the body to mark them. The owner's walk of `/changes` carries them too, each upsert with [`hidden: true`](#the-hidden-flag).
+- **The owner's copies.** The owner's [export file](/docs/development/api/changes#the-export-file), the JSON download, carries hidden elements like any other, with nothing in the body to mark them. The `.owworld` world file marks each with `hidden: true`, as a [world folder](/docs/schema/folders) does. The owner's walk of `/changes` carries them too, each upsert with [`hidden: true`](#the-hidden-flag).
 
 On onlyworlds.com, the owner hides and unhides from the element's page: see [onlyworlds.com](/docs/tools/onlyworlds-com).

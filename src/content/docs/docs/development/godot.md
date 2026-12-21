@@ -72,7 +72,15 @@ for c: OWCharacter in world.of_type("character"): print(c.name)
 
 `OWWorld.read_folder(path)` reads a [world folder](/docs/schema/folders) and `OWWorldArchive.read_file(path)` an `.owworld` file, with no server at all, and both give the same typed elements. A world you never edited is written back byte for byte. Since 0.25.0 `OWWorld.remove_element(id)` takes an element out of a world held in memory, and `OWWorld.delete_element(path, id)` removes the files in a folder that hold its id, whichever type folder they sit in.
 
-An exported game takes the JSON files of a world folder with it and leaves an `.owworld` file behind, though the file opens in the editor. To ship an `.owworld`, add `*.owworld` to **Filters to export non-resource files/folders** in the export preset's **Resources** tab. A file you download from your own world holds the elements you hid, too, so anyone who has the game could read them: take out what a player must not find.
+An exported game takes the JSON files of a world folder with it and leaves an `.owworld` file behind, though the file opens in the editor. To ship an `.owworld`, add `*.owworld` to **Filters to export non-resource files/folders** in the export preset's **Resources** tab. A file you download from your own world holds the elements you hid, too, so anyone who has the game could read them. To leave them out, make a second file and ship that one:
+
+```gdscript
+var world := OWWorldArchive.read_file("res://worlds/my-world.owworld").to_world()
+var packed := world.pack("my-world", false, false)   # the last false leaves hidden elements out
+FileAccess.open("res://worlds/for-players.owworld", FileAccess.WRITE).store_buffer(packed.bytes)
+```
+
+Only the elements go: a link to one keeps its id, and a text that names one still does.
 
 On Windows, Godot itself cannot open a file named for a device, and its list is longer than the folder format's: `com0`, `lpt0`, and `com` or `lpt` with ¹, ² or ³ are allowed in a world and other tools write them. Since 0.21.0 `write_folder` refuses such a world whole, before its first write, instead of leaving half a folder, and `read_folder` names each file it could not open in `errors`. `OWWorld.engine_name_fault(path)` tells you in advance; on other systems these names are written.
 

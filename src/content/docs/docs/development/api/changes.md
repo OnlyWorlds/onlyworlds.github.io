@@ -170,7 +170,7 @@ A `409` with no `reason` (from a server older than 2026-10-20) is kept like `rol
 
 ## The export file
 
-The world page's **Download JSON** button (Access, **This world as a file**; the owner's) downloads the whole world as one JSON file, separate from the API feed. **Download world file** beside it (since 2026-12-21) gives the same world as an [`.owworld` file](/docs/schema/folders#folders-and-onlyworldscom), the one tools open; it leaves out who wrote each element, and like the JSON it holds hidden elements with nothing to mark them. The JSON file is self-describing:
+The world page's **Download JSON** button (Access, **This world as a file**; the owner's) downloads the whole world as one JSON file, separate from the API feed. **Download world file** beside it (since 2026-12-21) gives the same world as an [`.owworld` file](/docs/schema/folders#folders-and-onlyworldscom), the one tools open; it leaves out who wrote each element, and marks each hidden element with `hidden: true`, which the JSON does not. The JSON file is self-describing:
 
 ```json
 {
