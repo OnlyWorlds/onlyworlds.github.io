@@ -3,34 +3,35 @@ title: "Unreal SDK"
 description: "The OnlyWorlds SDK for Unreal: a C++ source plugin with a Blueprint struct for each of the 22 element types, world folders and .owworld files on disk, and a client for the v2 API."
 ---
 
-The OnlyWorlds SDK for Unreal is a plugin that brings a world into an Unreal game, in Blueprints or C++: shipped with the game as a folder, or read at run time over the [onlyworlds.com API](/docs/development/api-reference). For what a world gives a game, see [Games](/docs/development/games).
+The OnlyWorlds SDK for Unreal is a plugin that brings a world into your Unreal game, in Blueprints or C++. You can ship a world with your game, as a world folder or an `.owworld` file, or read it at run time over the [onlyworlds.com API](/docs/development/api-reference). For what a world gives a game, see [Games](/docs/development/games).
 
-It is at its first releases (0.31.2). Its [changelog](https://github.com/OnlyWorlds/unreal-sdk/blob/main/CHANGELOG.md) lists what each version changed. The repository is [OnlyWorlds/unreal-sdk](https://github.com/OnlyWorlds/unreal-sdk); every class and node, with what it answers and what it refuses, is in its [reference](https://github.com/OnlyWorlds/unreal-sdk/blob/main/docs/reference.md).
+The plugin is an early release (0.31.2); its [changelog](https://github.com/OnlyWorlds/unreal-sdk/blob/main/CHANGELOG.md) lists what each version changed. The source is at [OnlyWorlds/unreal-sdk](https://github.com/OnlyWorlds/unreal-sdk), and the [reference](https://github.com/OnlyWorlds/unreal-sdk/blob/main/docs/reference.md) covers every class and Blueprint node, with what each one refuses.
 
 ## Install
 
-Unreal Engine 5.8 on Windows, with Visual Studio 2022 (17.14 or later) and its **Game development with C++** workload. Other engine versions and platforms are untested.
+You need Unreal Engine 5.8 on Windows, and Visual Studio 2022 (17.14 or later) with its **Game development with C++** workload. Other engine versions and platforms are untested.
 
-Unreal compiles the plugin with your project, so the project must be a C++ project. A Blueprint-only project becomes one with its first C++ class (**Tools → New C++ Class**); you can go on working in Blueprints after that.
+Unreal compiles the plugin with your project, so the project must be a C++ project. If yours is Blueprint-only, add one empty C++ class (**Tools → New C++ Class**) to convert it; after that you can keep working in Blueprints.
 
-1. Download the release zip (`onlyworlds-unreal-0.31.2.zip`) from the repository's [Releases](https://github.com/OnlyWorlds/unreal-sdk/releases) page.
+1. Download `onlyworlds-unreal-0.31.2.zip` from the repository's [Releases](https://github.com/OnlyWorlds/unreal-sdk/releases) page.
 2. Unpack it into the `Plugins` folder beside your `.uproject`; make the folder if there is none. The plugin is then at `Plugins/OnlyWorlds/OnlyWorlds.uplugin`.
-3. Open the project. The first open takes a while, since Unreal builds the plugin.
+3. Open the project. The first open takes a while, since Unreal compiles the plugin.
 4. Check that **OnlyWorlds** is enabled under **Edit → Plugins**.
-
-To call it from C++, add `"OnlyWorlds"` to `PrivateDependencyModuleNames` in your module's `.Build.cs`.
+5. To call the plugin from C++, add `"OnlyWorlds"` to `PrivateDependencyModuleNames` in your module's `.Build.cs`.
 
 ## First run, in Blueprints
 
 This reads a small example world from disk. No account, no key and no connection.
 
-1. Copy the folder [`codegen/schema-dist/example/hyperion`](https://github.com/OnlyWorlds/unreal-sdk/tree/main/codegen/schema-dist/example/hyperion) from the repository into your project as `Worlds/hyperion`, beside the `.uproject`.
+1. Copy the folder [`codegen/schema-dist/example/hyperion`](https://github.com/OnlyWorlds/unreal-sdk/tree/main/codegen/schema-dist/example/hyperion) from the repository on GitHub into your project as `Worlds/hyperion`, beside your `.uproject`.
 2. In the Level Blueprint, from **Event BeginPlay**, place **Open World Folder** and type `Worlds/hyperion` in its **Path**.
 3. From its **Return Value**, place **Get All Characters**.
 4. From Open World Folder's exec output, place a **For Each Loop** on that array. Break its **Array Element**, and print the struct's **Name** from **Loop Body**.
 5. Play in the editor. The screen shows `Mr. Steinway`, `Rachmaninov` and `The Consul`.
 
 When **Return Value** is empty, **Error** says why. There is a node like Get All Characters for each of the 22 element types.
+
+If you already have a world as an `.owworld` file, skip step 1: put the file beside your `.uproject` and, in step 2, place **Open World File** with the file's name as its **Path**. When it opens nothing, its **Verdict** says why.
 
 ## First run, in C++
 
@@ -93,22 +94,36 @@ Type `OnlyWorlds.FirstRun` in the editor's console. The Output Log shows `Moppet
 
 ## Your own world
 
-**From disk.** Keep the world as a [world folder](/docs/schema/folders) beside your project and open it with **Open World Folder**. **Open World File** opens an `.owworld` file, which **Download world file** on your world's page on onlyworlds.com gives you, and **Open World Export** the JSON file from the same page.
+**From disk.** Put the world beside your project and open it with one of three nodes:
+
+- **Open World File** opens an `.owworld` file: the one **Download world file** on your world's page on onlyworlds.com gives you, or one you saved on the create page there.
+- **Open World Folder** opens a [world folder](/docs/schema/folders).
+- **Open World Export** opens the JSON file from your world's page.
 
 **From onlyworlds.com.** A world's keys are on its page on [onlyworlds.com](https://www.onlyworlds.com/account/) ([Keys and PINs](/docs/getting-started/keys)).
 
 - A read key (`ow_r_`) reads, with no PIN. This is the key to ship in a game.
 - A write key (`ow_w_`) reads and writes, and a write also sends your PIN.
 
-The **Read Element** and **List Elements** nodes answer an element as JSON text; **Character From Json**, and its like for each type, turns that text into the same struct a folder gives. In C++, `OWFromJson` does.
+The **ReadElement** and **ListElements** nodes give an element as JSON text. **Character From Json**, and its like for each type, turns that text into the same struct you get from disk. In C++, `OWFromJson` does.
 
-Keep write keys out of a game you ship. A key in an asset, a config file or a Blueprint default is cooked into the package, where anyone with the build can read it, so read write credentials at run time.
+Never ship a write key in a game. A key in an asset, a config file or a Blueprint default is cooked into the package, where anyone with the build can read it, so load write credentials at run time and keep them out of the project.
+
+## Shipping your world
+
+In the editor your game reads a world from anywhere in the project. A packaged game holds only what you tell Unreal to include, so do this before you package:
+
+1. Move the world under `Content`, for example to `Content/Worlds/hyperion` or `Content/Worlds/hyperion.owworld`.
+2. In **Project Settings → Packaging**, under the advanced settings, add `Worlds` to **Additional Non-Asset Directories To Copy**. The setting with nearly the same name, **... to Package**, does not work here: it puts the files where the plugin cannot read them.
+3. Change the **Path** to `Content/Worlds/hyperion`. It works in the editor and in the packaged game.
+
+A file you download from your own world holds the elements you hid, too, so anyone who has the game could read them. Take out what a player must not find.
 
 ## What else it does
 
-- **Keeps a world current**: `UOWWorldCache` holds a world in the game, and `SyncWorld` brings in only what changed.
-- **Lets a player bring their own world**: `SignInWithOnlyWorlds` opens their browser, and the game gets a [token that reads worlds only](/docs/development/api/signin#a-token-that-reads-worlds-only). A player link works with no account.
-- **Writes back**, over the API and on disk. A world read from disk and written back unedited is the same, byte for byte.
-- **Reads a world's maps and links**: each Map with its Zones and Pins, and the world laid out as a graph.
+- **Keeps a world current**: `UOWWorldCache` holds a world in the game, and `SyncWorld` fetches only what changed.
+- **Lets a player bring their own world**: `SignInWithOnlyWorlds` opens their browser, and the game gets a [token that reads worlds only](/docs/development/api/signin#a-token-that-reads-worlds-only). A player link, which a world's owner makes for one Character, works with no account.
+- **Writes back**, over the API or to disk. A world read from disk and written back unedited is the same, byte for byte.
+- **Reads a world's Maps and links**: each Map with its Zones and Pins, and the world laid out as a graph.
 
 The [reference](https://github.com/OnlyWorlds/unreal-sdk/blob/main/docs/reference.md) has each of these in full.
