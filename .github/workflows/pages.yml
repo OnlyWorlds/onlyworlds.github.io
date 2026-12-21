@@ -132,6 +132,22 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
 
+  # After a push: the pages its commits touched, told to the search engines that take IndexNow. Never fails a deploy.
+  announce:
+    needs: deploy
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Pages this push changed, to IndexNow (report only)
+        env:
+          RANGE: ${{ github.event.before }}..${{ github.sha }}
+        run: node scripts/indexnow.mjs --range "$RANGE" || echo "::warning::IndexNow was not told about this push: the line above says why"
+
   # Every deploy from a push or a manual run is tagged docs-live-<date>-<run>, so a rollback is a
   # manual run of this workflow on the previous tag. Scheduled and schema-dist rebuilds are not tagged
   # (same source commit; only the generated element pages differ).
