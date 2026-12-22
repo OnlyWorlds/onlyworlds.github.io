@@ -9,6 +9,12 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-23
+
+- **[Atlas](/docs/tools/atlas#features) 1.126.0 draws a family tree.** Press **Family** on a Character's page: parents, brothers and sisters, and each marriage with its own children, read from the world's [family ties](/docs/schema/conventions#family-ties) by the TypeScript SDK's `familyTree`. Institutions are pink and Traits blue there now, as the standard draws them.
+- **The [OnlyWorlds mapper](/docs/tools): Pins on a pictured map, and a way into a place's own map.** A world's owner or co-builder places elements on a map with a picture as on a plan. A place that has a map of its own shows a small map icon and opens on a double press, the maps above it are a path at the top, and link lines stay hidden until you ask for them.
+- **[Obsidian plugin](/docs/tools/obsidian-plugin) 3.38.0: a world's Bases file opens on Recent**, cards of the 60 newest-changed notes, before the tables.
+
 ## 2026-12-22
 
 - **[Lantern](/docs/tools/lantern#signing-in): signing out of a shared phone takes everything with it.** **Sign out and remove your worlds from this phone** left a half-written Catch and a kept Sort behind; now nothing it kept for those worlds stays. **Save a copy** says how many hidden elements the file holds before it saves, since whoever opens it can read them.
