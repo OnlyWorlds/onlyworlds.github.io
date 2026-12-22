@@ -43,7 +43,7 @@ A world kept only in this browser asks for a copy once its first story is whole:
 
 ### One file
 
-**Download the whole world** saves the world as a single .zip: elements, pages, notes, charts and images. It leaves out the OnlyWorlds link and its key, and the record of which member and which tool last wrote each element, which a JSON export leaves out too. Atlas opens the file in any browser as a world of its own.
+**Download the whole world** saves the world as a single .zip: elements, pages, notes, charts and images. It leaves out the OnlyWorlds link and its key, and the record of which member and which tool last wrote each element, which a JSON export leaves out too. Hidden elements are in the file, marked hidden: whoever opens it can read them. Atlas opens the file in any browser as a world of its own.
 
 Atlas also opens a world file another tool saved as `.owworld`. Under any other name but `.json`, a file opens by what it holds.
 
@@ -96,7 +96,7 @@ Settings → OnlyWorlds → **Sign in with OnlyWorlds**: onlyworlds.com asks onc
 
 Signed in, your worlds on onlyworlds.com, your own and those shared with you, are listed under the first screen's buttons, and one click opens one.
 
-Atlas keeps a token for this browser, never your password. The token is listed on your account page, where you can take it back.
+Atlas keeps a token for this browser, never your password. The token is listed on your account page, where you can take it back. The keys Atlas made for your worlds go on working after that: for a lost computer, [end those too](/docs/getting-started/keys#keeping-credentials-safe).
 
 **Forget** in Settings and **Forget everything in this browser** take that token back on onlyworlds.com too, and say whether it was confirmed. A token you pasted in yourself is never revoked. Signing in again revokes the token Atlas made before, once the new one is kept.
 
@@ -107,6 +107,8 @@ Signed out, **Make online** and **New world on OnlyWorlds** start with Sign in w
 **Download a world from OnlyWorlds** takes a world's API key and PIN, downloads a full copy and keeps the two in sync. A key that can only read needs no PIN, and Atlas sends none beside it: the world opens to read (since 1.124.31). A mistyped PIN is called a wrong PIN, not a wrong key.
 
 **Open in Atlas** on a world's page on onlyworlds.com opens it here. Signed in, Atlas asks once and opens the world, or the copy you already have; signed out, it asks you to sign in first. Your own world opens without your PIN (since 1.125.0): Atlas asks for it at your first change, where the pill at the bottom says **Add PIN**, checks it with OnlyWorlds, and until then keeps what you changed and says the world does not save to OnlyWorlds yet.
+
+A linked world in a folder keeps its key in that folder's `world.json`, in plain text; your PIN is not there. Whoever gets the folder can read online what that key reads, for a world of your own [the whole of it](/docs/getting-started/keys#keeping-credentials-safe), so never commit or share the folder: share the [download](#one-file), which leaves the key out.
 
 ### When a key stops working
 

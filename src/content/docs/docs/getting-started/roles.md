@@ -29,11 +29,11 @@ Each AI has its own membership, called a seat, with its own key and, by default,
 
 ## Can I see what an AI wants to change first?
 
-Yes. With **AI seats propose, a person accepts** turned on in the world's settings, every AI's changes wait as [proposals](/docs/development/api/proposals) until the owner or a co-builder accepts or declines them.
+Yes. With **AI seats propose, a person accepts** turned on in the world's settings, an AI seat's change to something that exists waits as a [proposal](/docs/development/api/proposals) until the owner or a co-builder accepts or declines it. What the seat adds is there at once, marked as proposed until then. An AI that works with your own key, or a chat app that writes as you, is not held.
 
 ## Giving someone a role
 
-- **People**: invite them by email or with a link, choosing the role. [A team world](/docs/getting-started/team-world) walks through it.
+- **People**: invite them by email address or with a link, choosing the role. [A team world](/docs/getting-started/team-world) walks through it.
 - **Players**: a player link, for a friend with no account ([Let a friend in as a player](/docs/getting-started/secrets#let-a-friend-in-as-a-player)).
 - **An AI**: each person makes a seat for their own AI, or the owner makes an AI link ([A team world](/docs/getting-started/team-world)).
 

@@ -95,7 +95,7 @@ An element deleted on onlyworlds.com is never brought back without your word, ev
 
 The plugin can sign in to onlyworlds.com, so you do not need to copy a key per world.
 
-**With your browser** (on desktop, a phone or a tablet): run the **Sign in** command and choose **Sign in with your browser**. onlyworlds.com opens in your browser, asks once whether OnlyWorlds Builder may sign in as you, and on Continue the plugin is signed in, with no token to copy. On a phone the browser hands you back to Obsidian by a link, which also finishes the sign-in if Obsidian was closed meanwhile. Closing the dialog, Cancel, or five minutes without an answer ends the sign-in and keeps nothing, and a return link that doesn't carry the sign-in's own mark is ignored. Tested on Windows and Android; not yet tested on iOS, macOS and Linux.
+**With your browser** (on desktop, a phone or a tablet): run the **Sign in** command and choose **Sign in with your browser**. onlyworlds.com opens in your browser, asks whether OnlyWorlds Builder may sign in as you (at every sign-in), and on Continue the plugin is signed in, with no token to copy. On a phone the browser hands you back to Obsidian by a link, which also finishes the sign-in if Obsidian was closed meanwhile. Closing the dialog, Cancel, or five minutes without an answer ends the sign-in and keeps nothing, and a return link that doesn't carry the sign-in's own mark is ignored. Tested on Windows and Android; not yet tested on iOS, macOS and Linux.
 
 **With a token:**
 

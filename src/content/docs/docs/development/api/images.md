@@ -89,4 +89,9 @@ curl -s -X POST "{remove_url}" \
 - **1 GB of images per uploading account** (1,073,741,824 bytes) by default; an account's cap can be raised. Owner and legacy keys count against the owner, a member's key against the member, an AI seat against its sponsor. A full account gets `403` [`storage_full`](/api/errors/#storage_full) and no ticket. <!-- limit: image_account_bytes -->
 - When image upload is not configured on the server, the ticket route answers `503` [`media_unavailable`](/api/errors/#media_unavailable).
 
-Uploaded images are public to anyone with the link, even when the world is private. They stay until their uploader or the world's owner removes them, or the world is deleted.
+## Who can see an image
+
+Anyone who has its address, with no key: in a private world too, and when the element it belongs to is [hidden](/docs/development/api/hidden#what-the-mark-does-not-reach) or deleted. It stays until its uploader or the world's owner removes it, or the world is deleted.
+
+- **The bytes are kept as you send them.** A photo keeps what it carries, the place it was taken included. Strip that before you upload if it should not be public.
+- **The address is hard to guess** unless you name the image yourself: a name you choose with `X-Key` is as easy to guess as you make it.
