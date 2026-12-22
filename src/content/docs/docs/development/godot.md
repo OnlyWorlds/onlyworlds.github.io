@@ -41,7 +41,7 @@ Attach it to any node and run the scene. The Output panel shows `Moppetopia`, th
 
 A world's keys are on its page on [onlyworlds.com](https://www.onlyworlds.com/account/) ([Keys and PINs](/docs/getting-started/keys)).
 
-- A read key (`ow_r_`) reads, with no PIN. This is the key to ship in a game.
+- A read key (`ow_r_`) reads, with no PIN. If a game ships with a key, it is this kind, and one you made yourself also reads the elements you [hid](/docs/development/api/hidden). If you hid any, ship the world as a file instead ([A world on disk](#a-world-on-disk)).
 - A write key (`ow_w_`) reads and writes, and a write also sends your PIN, as `api_pin`.
 
 ```gdscript

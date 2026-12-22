@@ -10,7 +10,7 @@ A Charter answers one question for whoever comes in: **what may I do here?** Two
 ## Who reads it
 
 - **People.** On onlyworlds.com, the world's page shows the Charter first, under **About this world**, to its owner and to every member. Every member may read it whole, a guest included.
-- **AIs.** An AI that connects to the world is shown the Charter before it writes anything, and follows it as the house rules.
+- **AIs.** An AI that connects to the world is told to read the Charter first, and is meant to follow it as the house rules.
 - **Tools.** A tool that knows Charters shows the world's Charter first, then its Guide and Domains, and by default leaves the three out of its lists, counts and searches, which are about the world itself.
 
 ## What goes in it
@@ -45,7 +45,7 @@ The rules say what an AI does in the world, never how it connects to it. Its key
 **On onlyworlds.com** (since 2026-12-20, the world's owner):
 
 1. **Open Settings** on the world's page and find the **Charter** card.
-2. **Write it.** Give it a name (it starts as "Charter") and write the rules in the text box, up to 20,000 characters. An Object's address in the text makes that Object one of the Charter's skills, the first five.
+2. **Write it.** Give it a name (it starts as "Charter") and write the rules in the text box, up to 20,000 characters. An Object's address in the text makes that Object one of the Charter's how-to pages (the first five count).
 3. **Press Save.** The card makes the Law, its supertype `Charter` and the mark in one step, and everyone who opens the world reads it first from then on, unless it is hidden. Once the world has a Charter, the same card holds its name and text, and Save changes them.
 
 **In [Atlas](/docs/tools/atlas):**

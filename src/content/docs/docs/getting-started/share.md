@@ -27,7 +27,7 @@ So before you open a world, [hide](/docs/getting-started/secrets) what visitors 
 1. On the world's page on onlyworlds.com, open **Settings**, then the card **Who can see this world**.
 2. Press **View as the public** first: it shows the world exactly as a stranger will see it.
 3. Pick **Anyone can read it, with no account**.
-4. For a page, tick **Give it a public page at onlyworlds.com/w/…** and type an address: 3 to 40 lowercase letters, numbers and hyphens. The card says **Free** or **Taken** as you type.
+4. For a page, tick **Give it a public page at onlyworlds.com/w/…** and keep the address it suggests or type your own: 3 to 40 lowercase letters, numbers and hyphens. The card says **Free** or **Taken** as you type.
 5. Press **Save**.
 
 To close it again, pick **Only people you invite**. That closes the page too. Closing the page frees its address for someone else to use.

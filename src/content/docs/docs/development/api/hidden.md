@@ -24,7 +24,7 @@ The mark is a record beside the element, not a field. Hiding or unhiding leaves 
 
 ### A screen players see
 
-A tool that shows a world to its players reads it with each player's own credentials: their [sign-in](/docs/development/api/signin), which reads a world as their own membership, role and all, or a guest [seat](/docs/development/api/members#ai-seats) made for them. keel then leaves out what that player may not see on every read, so the tool needs no filter of its own. Never draw a player's screen from a key you minted: it reads every hidden element, and while [`hidden: true`](#the-hidden-flag) marks those bodies, nothing marks the links to them or what a guest's Character doesn't know, so filtering on the flag is not the player's view.
+A tool that shows a world to its players reads it with each player's own credentials: their [sign-in](/docs/development/api/signin), which reads a world as their own membership, role and all, or a guest [seat](/docs/development/api/members#ai-seats) made for them. The server then leaves out what that player may not see on every read, so the tool needs no filter of its own. Never draw a player's screen from a key you minted: it reads every hidden element, and while [`hidden: true`](#the-hidden-flag) marks those bodies, nothing marks the links to them or what a guest's Character doesn't know, so filtering on the flag is not the player's view.
 
 ### The hidden flag
 

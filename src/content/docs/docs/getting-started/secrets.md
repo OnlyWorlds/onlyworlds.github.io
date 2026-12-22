@@ -17,7 +17,7 @@ Only the owner and co-builders can hide or unhide an element.
 
 In [Atlas](/docs/tools/atlas#hidden-elements) you can mark an element hidden too; to unhide one that is online, use onlyworlds.com.
 
-A hidden element stays in the world, unchanged. The world's owner, its co-builders and the person who made it still see it. To everyone else it is as if it did not exist: not the element, not its name, not its fields, and the links and counts that would give it away leave it out too. It is also off the world's [public page](/docs/getting-started/share).
+A hidden element stays in the world, unchanged. The world's owner, its co-builders and the person who made it still see it. To everyone else it is as if it did not exist: not the element, not its name, not its fields, and the links and counts that would give it away leave it out too. It is also off the world's [public page](/docs/getting-started/share). A name you typed into another element's text stays there.
 
 Hiding applies to the whole element. If the players should know the harbourmaster, keep the harbourmaster visible and put the smuggling in an element of its own, a Collective for the ring or a Narrative for the secret, and hide that. Then read the harbourmaster's visible description and picture once more for anything that gives the twist away.
 
