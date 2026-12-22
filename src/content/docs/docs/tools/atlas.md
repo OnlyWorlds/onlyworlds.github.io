@@ -178,7 +178,7 @@ An invite link opened in Atlas joins you with your own OnlyWorlds account. A pla
 
 A link to open a world works once. If the download is cancelled, closed or cut off by a reload, the world stays in your list as not downloaded yet: selecting it downloads it with nothing more spent, or you can remove it.
 
-A link to a world whose owner has made it public on OnlyWorlds works with no account. Atlas asks first, in a card in the middle of the page (Open or Not now), then brings the world into this browser as a view-only copy: what its owner made public, with hidden elements and files left out, and nothing goes back to OnlyWorlds. If the world is yours, Sign in opens it as your own instead. The same link again opens the copy you already have, and says so if the world is no longer public.
+A link to a world whose owner has made it public on OnlyWorlds works with no account. Atlas asks first, in a card in the middle of the page (Open or Not now), then brings the world into this browser as a view-only copy: what its owner made public, with hidden elements and files left out, and nothing goes back to OnlyWorlds. When the link names one element, its name and texts show while the rest of the world downloads. If the world is yours, Sign in opens it as your own instead. The same link again opens the copy you already have, and says so if the world is no longer public.
 
 A link can also open a world straight into its writing room, on one chapter or scene or at the start, and it still lands there after you sign in on the way.
 

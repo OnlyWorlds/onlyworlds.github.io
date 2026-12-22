@@ -139,6 +139,9 @@ MAPPING USER CONCEPTS
   as a unit) or family (shared lineage)
 - A timeline -> events, grouped by a narrative
 - Noble houses -> family + institution
+- A family tree -> one relation per parent: supertype Kinship, subtype Parent,
+  actor the parent, characters the children. A marriage: Kinship / Marriage,
+  both people in characters
 
 Rule of thumb: if it has a name and matters, it is an element. Fields that do
 not exist should not be invented: custom data goes in extension fields named
@@ -412,6 +415,7 @@ Community: discord.gg/twCjqvVBwb
 SDK: 4.x (OwV2Client, v2 API)
 
 Changelog:
+- v15: how to write a family tree (Kinship relations).
 - v14: a group maps by how it holds together (institution, collective or
       family); the example tool filters by institution.
 - v13: upload tickets counted over the last 24 hours, 200 of each.

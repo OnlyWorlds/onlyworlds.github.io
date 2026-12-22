@@ -34,6 +34,24 @@ When the connection itself has content, make it a [Relation](/docs/schema/elemen
 
 If the Consul's ties to the Hegemony have a history and a span worth recording, they are a Relation; the Consul's current location is a link.
 
+## Family ties
+
+A Character's `family` names each [Family](/docs/schema/element_categories/family) they belong to, by blood or adoption. It does not say who their parents are. That is kept in [Relations](/docs/schema/element_categories/relation) with supertype `Kinship`, a convention that needs no field of its own:
+
+| `subtype` | `actor` | `characters` |
+| :--- | :--- | :--- |
+| `Parent` | The parent | The child or children |
+| `Marriage` | Left empty | The two people |
+| `Blood` | Not needed | People tied in another way, or in a way nobody knows exactly |
+
+- **Two parents are two Relations**, one for each. An adopted child is written the same way, and `background` tells which it is.
+- **There is no `Child`.** The one Relation says both, so every world writes it from the parent.
+- **A `Parent` is a fact in the world.** A parent who is only claimed or doubted goes in the text of a `Blood` Relation, so no family tree draws a rumour.
+- **A marriage has its span** in `start_date` and `end_date`, when they are known.
+- **Brothers and sisters are read, not written**: they share a parent. Where the world does not name the parents, a `Blood` Relation ties them.
+
+A tool that reads these takes `actor` and `characters` together, and does not count the parent among the children when `characters` names them too. `actor` is a Character, so a parent who is a [Creature](/docs/schema/element_categories/creature) cannot be written this way.
+
 ## Choosing between neighbouring element types
 
 The element type definitions draw these lines themselves:

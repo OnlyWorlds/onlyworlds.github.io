@@ -11,6 +11,8 @@ A Family is a group tied together by lineage, heritage or community.
 
 The tie is one that passes down: birth, marriage, adoption, or a descent its members claim (a clan, a noble house, a sworn kin-group). A group held together by place, work or circumstance is a [Collective](/docs/schema/element_categories/collective).
 
+**A convention for parents and marriages.** Who is whose parent, and who married whom, is kept in [Relations](/docs/schema/element_categories/relation) with supertype `Kinship`: [Family ties](/docs/schema/conventions#family-ties).
+
 Families interact with:
 
 - **Characters** (who are members, descendants or ancestors; a member is set on the Character, in its `family`, and an ancestor here, in `ancestors`)
