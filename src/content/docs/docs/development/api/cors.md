@@ -23,7 +23,7 @@ The site's own pages on onlyworlds.com are not the API and keep a short list of 
 A `503` [`server_busy`](/api/errors/#server_busy) also carries the CORS headers, so browser code can read its `Retry-After`.
 
 :::caution
-A key in browser code is visible to anyone who opens the page. If your world is [public](/docs/development/api/public#the-keyless-reads), ship no key: those reads need none and leave out what you hid. If you do ship a key, ship only an `ow_r_` read key, and know that one you made yourself also reads the elements you [hid](/docs/development/api/hidden). Keep write keys and PINs out of the page.
+A key in browser code is visible to anyone who opens the page. If your world is [public](/docs/development/api/public#the-keyless-reads), ship no key: those reads need none and leave out what you hid. If you do ship a key, ship only an `ow_r_` read key, and know that one you made yourself shows [the whole world](/docs/getting-started/keys#keeping-credentials-safe), what you hid and members' usernames included. Keep write keys and PINs out of the page.
 
 Any page may call the API, so the origin is no protection: the key decides what a request may do. See [Keeping credentials safe](/docs/getting-started/keys#keeping-credentials-safe).
 :::

@@ -41,7 +41,7 @@ The OnlyWorlds Builder is an Obsidian community plugin. Each element is a plain 
 5. Create or import worlds with the OnlyWorlds commands.
 6. Send edits to onlyworlds.com with Save element (the active note) or Upload world (the whole world), or write the world as a folder with Export as OnlyWorlds folder.
 
-A world on onlyworlds.com keeps its API key in its `World.md`, in plain text: the plugin reads it there to sync that world. A vault that is itself shared or synced somewhere public carries the key with it, and a key you made reads the whole world, [hidden elements](/docs/development/api/hidden) included. Keep such a vault private. If nothing in the world is hidden, a read key (`ow_r_`) will do: whoever finds it can read the world and change nothing.
+A world on onlyworlds.com keeps its API key in its `World.md`, in plain text: the plugin reads it there to sync that world. A vault that is itself shared or synced somewhere public carries the key with it, and a key you made reads the whole world, [hidden elements](/docs/development/api/hidden) included. Keep such a vault private. With a read key (`ow_r_`) in its place, whoever finds it reads just as much and can change nothing.
 
 ## Sync
 

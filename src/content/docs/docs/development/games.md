@@ -32,7 +32,7 @@ Fetch the world at build time and ship it inside the game. It works offline, nee
 
 The game reads the world from the API while it runs, so a new character or a rewritten place reaches players without a patch. Fetch the world once, then ask the [changes feed](/docs/development/api/changes) for what changed since your cursor, rather than fetching everything again.
 
-If the world is [public](/docs/development/api/public), the game needs no key: it reads the world by its id, as the public sees it, without the [hidden elements](/docs/development/api/hidden). Otherwise ship a read key (`ow_r_`), which cannot write and needs no PIN. A key inside a shipped game can be extracted, so assume your players can read all that it reads: with one you made, the whole world, hidden elements included. See [Keys and PINs](/docs/getting-started/keys).
+If the world is [public](/docs/development/api/public), the game needs no key: it reads the world by its id, as the public sees it, without the [hidden elements](/docs/development/api/hidden). If a game does ship a key, it is a read key (`ow_r_`), which cannot write and needs no PIN. A key inside a shipped game can be extracted, so assume your players can read all that it reads: with one you made, [the whole world](/docs/getting-started/keys#keeping-credentials-safe), hidden elements and members' usernames included. See [Keys and PINs](/docs/getting-started/keys).
 
 What a live read can count on:
 

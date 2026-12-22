@@ -20,7 +20,7 @@ The mark is a record beside the element, not a field. Hiding or unhiding leaves 
 
 - Hiding wins over every way a guest is given sight: an element that names its Character, a Narrative its Character narrates or one of its circles holds, a Character on the roster. Only having created the element gives it back.
 - An AI seat reads as its role, also when it plays a Character.
-- A key you mint is your own tool and shows what you hid. To share a world without what you hid, use a [player link](/docs/development/api/members#player-links) or an [invite](/docs/development/api/members#invite-links) with a role.
+- A key you mint is your own tool and shows what you hid. To share a world without what you hid, use a [player link](/docs/development/api/members#player-links) or an [invite](/docs/development/api/members#invite-links) as a guest or a contributor (a co-builder sees what you hid).
 
 ### A screen players see
 

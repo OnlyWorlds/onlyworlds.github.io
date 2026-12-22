@@ -44,7 +44,7 @@ Restart Claude Code to load it. Other coding agents (Cursor, Codex, Copilot and 
 
 ## With a key: the API or an SDK
 
-An assistant or agent given a world's key reads it over the [REST API](/docs/development/api-reference) or through the [npm](/docs/development/typescript) or [Python](/docs/development/python) package. A read-only key (`ow_r_`) needs no PIN and is the one to give a tool that only reads. Writes take an `ow_w_` key with the PIN, or an [AI seat](/docs/development/agents), which gives the agent its own key and secret to use in place of the PIN. Two demo keys read public sample worlds with no account: `0000000000` and `0000000001`.
+An assistant or agent given a world's key reads it over the [REST API](/docs/development/api-reference) or through the [npm](/docs/development/typescript) or [Python](/docs/development/python) package. A read-only key (`ow_r_`) needs no PIN and suits a tool that only reads. One you made shows the tool your whole world, what you [hid](/docs/development/api/hidden) included; for a tool you didn't write, [make it a seat](/docs/development/api/members#sharing-a-world) as a contributor. Writes take an `ow_w_` key with the PIN, or an [AI seat](/docs/development/agents), which gives the agent its own key and secret to use in place of the PIN. Two demo keys read public sample worlds with no account: `0000000000` and `0000000001`.
 
 ## Over MCP
 

@@ -182,8 +182,9 @@ KEEP CREDENTIALS SAFE
 - Browser apps: anything in the bundle is public. Build-time variables
   (VITE_*, NEXT_PUBLIC_*) are compiled into the bundle. A deployed or shared
   site reads a public world with no key (new OwV2Client({ world: '<id>' })), or
-  asks the user for credentials at runtime. A read key (ow_r_) in a bundle shows
-  every visitor what the owner hid, so ship one only when nothing is hidden.
+  asks the user for credentials at runtime. A read key (ow_r_) the owner made
+  shows every visitor the whole world: hidden elements, messages between
+  members and their usernames. Ship no key.
   A PIN never goes into a build.
 - Never paste credentials into chat logs or commit them.
 
@@ -411,8 +412,8 @@ SDK: npmjs.com/package/@onlyworlds/sdk
 The standard (schema): github.com/OnlyWorlds/OnlyWorlds
 Schema for tool builders (YAML, decoder, rulings): github.com/OnlyWorlds/schema-dist
 Toolkit (Claude Code plugin): github.com/OnlyWorlds/toolkit
-MCP server: https://www.onlyworlds.com/mcp (streamable HTTP; schema tools need
-  no key; setup: docs.onlyworlds.com/docs/development/mcp)
+MCP server: https://www.onlyworlds.com/mcp (streamable HTTP; every tool needs a
+  key or a sign-in; setup: docs.onlyworlds.com/docs/development/mcp)
 Tools: docs.onlyworlds.com/docs/tools
 Community: discord.gg/twCjqvVBwb
 
