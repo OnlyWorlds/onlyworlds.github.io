@@ -24,7 +24,7 @@ curl -s -X POST "https://www.onlyworlds.com/api/v2/location" \
 
 ## Upsert
 
-`PUT /api/v2/{type}/{id}` creates the element if absent and **replaces it whole** if present: fields left out are reset to empty. It returns `201` when it created and `200` when it replaced. The path decides the id; an `id` in the body is dropped. An id held by an element in another world is `409` [`id_conflict`](/api/errors/#id_conflict). A `PUT` that creates takes `hidden: true` as `POST` does; one that replaces ignores `hidden`.
+`PUT /api/v2/{type}/{id}` creates the element if absent and **replaces it whole** if present: fields left out are reset to empty. It returns `201` when it created and `200` when it replaced. The path decides the id; an `id` in the body is dropped. An id held by an element in another world is `409` [`id_conflict`](/api/errors/#id_conflict), and one whose element this world deleted is `409` [`id_deleted`](/api/errors/#id_deleted) unless you are the owner, a co-builder or whoever deleted it (the same on a `POST` and in `/bulk`, since 2026-12-23). A `PUT` that creates takes `hidden: true` as `POST` does; one that replaces ignores `hidden`.
 
 ## Partial update
 

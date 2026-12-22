@@ -206,6 +206,16 @@ A `POST`, a creating `PUT` or a `/bulk` item supplied an `id` another element al
 - **Common cause:** retrying a create with a client-minted UUID that already landed, reusing ids copied from another world, or minting the same id for two elements of different types.
 - **How to fix:** if the id exists in this world as this type, use `PUT /api/v2/{type}/{id}`, the upsert: `POST` only creates. If this world holds it as another type, `PUT` it as that type, or mint a new id. If it exists in another world, or a membership holds it, mint a new id. To retry a request that may have completed, send an `Idempotency-Key` header instead of posting again.
 
+### id_deleted
+
+**Type** `invalid_request` · **Status** `409`
+
+Since 2026-12-23. This world deleted the element with the `id` you sent, and your key may not put it back. The world's owner and its co-builders always can; so can whoever deleted it, the person or their own AI seat. From anyone else a `POST` with that id, a creating `PUT`, a `/bulk` item or the MCP server's `create_element` and `bulk_apply` writes nothing. `param` is `id`.
+
+- **Common cause:** a contributor's folder or tool still holds an element the owner deleted, and sends it again.
+- **How to fix:** leave the element out and go on, or ask one of the people who can put it back. Don't send it under a new id: that makes a copy of something that was deleted. In a `/bulk`, an item that links to the refused one is refused too, and the rest go as before.
+- **A guest never reads this code**, nor does a member the element was hidden from: both get the `404` an element they can't see gives.
+
 ### handover_refused
 
 **Type** `invalid_request` · **Status** `409` or `422`
