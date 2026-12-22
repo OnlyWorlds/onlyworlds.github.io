@@ -44,8 +44,9 @@ using UnityEngine;
 
 public class ReadWorld : MonoBehaviour
 {
-    // A read key (ow_r_) needs no PIN. A key in a build can be extracted from it,
-    // so ship only a read key, and only for a world your players may read.
+    // A read key (ow_r_) needs no PIN. A key in a build can be extracted from it, and one
+    // you made also reads what you hid. For a public world, set World to its id and leave
+    // ApiKey out: it reads as the public sees it, so a game you ship needs no key.
     [SerializeField] private string apiKey = "0000000001";
 
     private async void Start()
