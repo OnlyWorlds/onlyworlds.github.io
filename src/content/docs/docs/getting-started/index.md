@@ -30,11 +30,11 @@ Sign up at [onlyworlds.com](https://www.onlyworlds.com/accounts/signup/) and cre
 | `ow_r_…` | One world, read only; one you make shows [hidden elements](/docs/development/api/hidden) too | The key alone | Refused |
 | `ow_w_…` and `ow_s_…` | An [AI seat](/docs/getting-started/keys#ai-seat-keys)'s key and its seat secret | The key alone | The key, with the seat secret as the PIN |
 | 10-digit | The original world key, no longer issued | The key and the PIN when the world has one; the demo keys read with the key alone | The key and the PIN |
-| `ow_a_…` | An [account token](/docs/getting-started/keys#account-tokens), from signing in | A world you name with `world=<id>`, as you | Your account's own routes, never a world's elements |
+| `ow_a_…` | An [account token](/docs/getting-started/keys#account-tokens), from signing in | A world you name with `world=<id>`, as you | Your account's own routes, with no PIN: making keys and AI seats and sending messages as you among them |
 
 Each world key decides which world a request reads or writes, so you never send a world id. Older 10-digit keys still work. [Keys and PINs](/docs/getting-started/keys) covers each kind in full.
 
-Send the key as the `API-Key` header, and the PIN as `API-Pin`. The PIN is a 4-digit number (1000 to 9999) set on your account in [account settings](https://www.onlyworlds.com/account/settings), and it guards writes to every world you own; a member writes with their own account PIN.
+Send the key as the `API-Key` header, and the PIN as `API-Pin`. The PIN is a 4-digit number (1000 to 9999) set on your account in [account settings](https://www.onlyworlds.com/account/settings), and it guards writes made with your keys, in every world you own; a member writes with their own account PIN.
 
 ### 2. Read
 

@@ -3,7 +3,7 @@ title: Writes and bulk
 description: Creating, replacing, updating and deleting elements, retrying safely, writing many elements in one call, and updating the world itself.
 ---
 
-Writes take a write key (`ow_w_`, a legacy key, a member's or an AI seat's key) and the PIN in `API-Pin`. The PIN is a 4-digit number (1000 to 9999) set on your account in [account settings](https://www.onlyworlds.com/account/settings), and it guards writes to every world you own; a member writes with their own account PIN, and an AI seat sends its seat secret (`ow_s_…`) as `API-Pin`. A read key on a write route is `403` [`permission_error`](/api/errors/#permission_error). The key names the world, so a body never carries one.
+Writes take a write key (`ow_w_`, a legacy key, a member's or an AI seat's key) and the PIN in `API-Pin`. The PIN is a 4-digit number (1000 to 9999) set on your account in [account settings](https://www.onlyworlds.com/account/settings), and it guards writes made with your keys, in every world you own; a member writes with their own account PIN, and an AI seat sends its seat secret (`ow_s_…`) as `API-Pin`. A read key on a write route is `403` [`permission_error`](/api/errors/#permission_error). The key names the world, so a body never carries one.
 
 To try a write without an account, use the [practice world](/docs/getting-started/keys#the-practice-world): its key and PIN are published, anyone may write to it, and it goes back to the same copy every night.
 

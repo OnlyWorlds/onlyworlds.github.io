@@ -159,12 +159,15 @@ GET A KEY
    - ow_w_...  read + write
    - ow_r_...  read-only, needs no PIN. One the owner made also reads the
      elements they hid.
-   - ow_a_...  account token (Bearer on /api/v2/account/*): list worlds, mint keys.
+   - ow_a_...  account token (Bearer on /api/v2/account/*): list worlds, mint
+     keys, make AI seats, send messages as you. It asks for no PIN: keep it as
+     closely as a password.
    - Legacy 10-digit keys still work; new ones are no longer issued.
 3. The PIN: a 4-digit number (1000-9999) set on the account in account
-   settings (onlyworlds.com/account/settings); it guards writes to every world
-   the account owns. A member writes with their own account PIN; an AI seat
-   sends its seat secret (ow_s_...) as API-Pin. Prefixed keys read without it.
+   settings (onlyworlds.com/account/settings); it guards writes made with the
+   account's world keys, in every world it owns. A member writes with their own
+   account PIN; an AI seat sends its seat secret (ow_s_...) as API-Pin.
+   Prefixed keys read without it.
 
 No account yet? Demo keys read without a PIN and never write:
 0000000000 (Hyperion, the public example world) and 0000000001 (Moppetopia).

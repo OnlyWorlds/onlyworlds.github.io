@@ -41,7 +41,7 @@ A world's own delete you cannot undo yourself: a restore needs a world that stil
 
 ## Making a seat
 
-`POST /api/v2/account/worlds/{id}/seats` with an [account token](/docs/getting-started/keys), body:
+`POST /api/v2/account/worlds/{id}/seats` with an [account token](/docs/getting-started/keys#account-tokens) that can write, and [no PIN](/docs/getting-started/keys#the-pin), body:
 
 <!-- shape: POST /api/v2/account/worlds/{world_id}/seats request -->
 | Field | What it sets |
