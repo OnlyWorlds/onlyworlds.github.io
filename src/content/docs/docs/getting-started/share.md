@@ -43,7 +43,7 @@ Once the page is on, the same card has **Look of the page**, all of it optional:
 
 ## What visitors see
 
-- **The world's page**: its picture, name, hero line and description, then its elements by type, with your maps. A small world (up to twelve elements a visitor can read, and no map) opens on its story instead: its words, a drawing of how its elements link, and each element in turn.
+- **The world's page**: its picture, name, hero line and description, then its elements by type, the first four of each and a link to all of them, with your maps. A small world (up to twelve elements a visitor can read, and no map) opens on its story instead: its words, a drawing of how its elements link, and each element in turn.
 - **An element's page**: its picture, text, details and what it is connected to. The mark beside its name opens **View**, a card with the whole element, and **Open with**, to take it into a tool such as Atlas.
 - **The graph**: every public element as a point and every link as a line.
 
