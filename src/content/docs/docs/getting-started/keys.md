@@ -27,7 +27,7 @@ The header names are exactly `API-Key` and `API-Pin`. A world key alone determin
 - Legacy 10-digit keys still work. New ones are no longer issued: mint a prefixed key instead.
 - The one exception is your own act: the world page on onlyworlds.com can retire a world's legacy key for good. From then on it answers `401` [`invalid_credentials`](/api/errors/#invalid_credentials) on every way in (this API, the Classic API, MCP and the mobile app's sync routes), as an unknown key would. Demo keys can't be retired.
 - A new key is shown once, when it is minted. Key lists afterwards show only its last four characters. On onlyworlds.com the new key's box has **Copy instructions for your AI**: a message that has your AI write the key into its own `.env` file, say where, keep it out of version control, check the key and read the world's Charter when the check's answer names one; a write key's PIN line is left empty for you to type. The raw lines are under **Show the lines**.
-- An `ow_r_` key needs no second secret: whoever holds it reads. One you mint is your own tool and shows the whole world, what you [hid](/docs/development/api/hidden) included, so give it only to someone who may see all of it. To share a world without what you hid, use a [player link](/docs/development/api/members#player-links) (a friend reads as one Character, with no account) or an [invite](/docs/development/api/members#invite-links) with a role.
+- An `ow_r_` key needs no second secret: whoever holds it reads. One that you or a co-builder mints shows the whole world, [hidden elements](/docs/development/api/hidden) included, so give it only to someone who may see all of it. A write key (`ow_w_`) reads the same with no PIN, so guard it as closely. To share a world without what you hid, use a [player link](/docs/development/api/members#player-links) (a friend reads as one Character, with no account) or an [invite](/docs/development/api/members#invite-links) with a role.
 - Both the current API and the [Classic API](/docs/development/api/classic) accept prefixed and legacy keys.
 
 ## Demo keys
@@ -116,7 +116,7 @@ Message wording may change: branch on `code`, and use the message only to tell a
 
 ## Keeping credentials safe
 
-- A key and PIN in browser code are visible to anyone who opens the page. A page about a [public world](/docs/development/api/public) needs no key at all. Otherwise ship only an `ow_r_` read key of a world where you hid nothing, since a key you made also reads what you hid, or ask each visitor for their own credentials at runtime. See [CORS](/docs/development/api/cors).
+- A key and PIN in browser code are visible to anyone who opens the page. A page about a [public world](/docs/development/api/public) needs no key at all. Otherwise ship only an `ow_r_` read key of a world where you hid nothing, since a key you or a co-builder made also reads what is hidden, or ask each visitor for their own credentials at runtime. See [CORS](/docs/development/api/cors).
 - Keep keys and PINs in a `.env` file that git ignores, never in a commit or a chat.
 - An MCP client stores the `API-Key` and `API-Pin` headers in its own configuration as written. Use a key you can revoke on its own. See [MCP server](/docs/development/mcp).
 - An AI seat's key and secret are shown once, when the seat is made or joins; a lost one is replaced with a new key, never shown again. See [AI agents](/docs/development/agents).

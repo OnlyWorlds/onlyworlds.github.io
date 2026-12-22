@@ -32,12 +32,13 @@ Fetch the world at build time and ship it inside the game. It works offline, nee
 
 The game reads the world from the API while it runs, so a new character or a rewritten place reaches players without a patch. Fetch the world once, then ask the [changes feed](/docs/development/api/changes) for what changed since your cursor, rather than fetching everything again.
 
-A read key (`ow_r_`) is made for this: it reads, cannot write, and needs no PIN. A key inside a shipped game can be extracted, so assume your players can read the whole world, [hidden elements](/docs/development/api/hidden) included. See [Keys and PINs](/docs/getting-started/keys).
+If the world is [public](/docs/development/api/public), the game needs no key: it reads the world by its id, as the public sees it, without the [hidden elements](/docs/development/api/hidden). Otherwise ship a read key (`ow_r_`), which cannot write and needs no PIN. A key inside a shipped game can be extracted, so assume your players can read all that it reads: with one you made, the whole world, hidden elements included. See [Keys and PINs](/docs/getting-started/keys).
 
 What a live read can count on:
 
 - **It's free**, with no fee and no account tiers.
 - **300 requests a minute per key**, reads and writes together. Every copy of a game that ships the same key shares that key's 300; each reply's `RateLimit-Remaining` header says what is left, and over the budget the server answers `429` [`too_many_requests`](/api/errors/#too_many_requests) with a `Retry-After` header. See [Limits](/docs/development/api-reference#limits). <!-- limit: requests_per_minute -->
+- **60 requests a minute per address with no key**, so each player's connection has its own. <!-- limit: requests_per_minute_keyless -->
 - **Under load the server answers `503`** [`server_busy`](/api/errors/#server_busy) with a `Retry-After` header. Wait that long, then retry.
 - **Image uploads have a daily cap** per world.
 - **The API can be briefly unavailable**, and there is no uptime guarantee.

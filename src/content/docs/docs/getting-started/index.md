@@ -27,7 +27,7 @@ Sign up at [onlyworlds.com](https://www.onlyworlds.com/accounts/signup/) and cre
 | Key | What it is | Reads | Writes |
 | :--- | :--- | :--- | :--- |
 | `ow_w_…` | One world, read and write | The key alone | The key and your PIN |
-| `ow_r_…` | One world, read only, safe to share | The key alone | Refused |
+| `ow_r_…` | One world, read only; one you make shows [hidden elements](/docs/development/api/hidden) too | The key alone | Refused |
 | `ow_w_…` and `ow_s_…` | An [AI seat](/docs/getting-started/keys#ai-seat-keys)'s key and its seat secret | The key alone | The key, with the seat secret as the PIN |
 | 10-digit | The original world key, no longer issued | The key and the PIN when the world has one; the demo keys read with the key alone | The key and the PIN |
 | `ow_a_…` | An [account token](/docs/getting-started/keys#account-tokens), from signing in | A world you name with `world=<id>`, as you | Your account's own routes, never a world's elements |
