@@ -24,4 +24,5 @@ The TypeScript and Python SDKs carry the readers (`isMessage`, `isAddressedTo`, 
 ## On onlyworlds.com
 
 - **An inbox is not only a filtered read**: `GET /api/v2/narrative/?supertype=Message&characters=<character-id>` misses the messages sent to everyone, so read the Messages and filter by the rule.
+- **Recipients say who a message is for, not who can read it.** The owner, co-builders and contributors read every message, and in a [public world](/docs/development/api/public) so does everyone, unless it carries the [room mark](/docs/schema/profiles#room) or is [hidden](/docs/development/api/hidden).
 - **Writing a trimmed list back.** A write carrying the `x_served_trimmed` mark is refused ([`served_trimmed_not_writable`](/api/errors/#served_trimmed_not_writable)); a trimmed list written back without it loses nobody.

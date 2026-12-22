@@ -32,17 +32,17 @@ Every reader who still sees a hidden element gets `hidden: true` at the top leve
 
 ## What everyone else gets
 
-To a reader it is hidden from, a hidden element answers exactly as a missing one, byte for byte:
+To a reader it is hidden from, a read of a hidden element answers exactly as a missing one, byte for byte ([what the mark does not reach](#what-the-mark-does-not-reach) is below):
 
 - `GET /api/v2/{type}/{id}` is `404` [`not_found`](/api/errors/#not_found), never `410` [`gone`](/api/errors/#gone).
 - Lists, the `characters` filter, [search](/docs/development/api/reads#search), the [MCP server](/docs/development/mcp)'s tools and world index, and every count and `has_more` leave it out. Its [files](/docs/development/api/files) answer `404`.
-- Links to it are left out of every body the reader reads: a single link reads `null`, a multi link loses the id, and `?expand` has nothing to expand. The elements that carry those links do not change: their `change_seq` stays where it was.
+- Links to it are left out of every body the reader reads: a single link reads `null`, a multi link loses the id, and `?expand` has nothing to expand. A message or a lens that lost an id this way [says so](/docs/schema/fields) to a member, never whose. The elements that carry those links do not change: their `change_seq` stays where it was.
 - A hidden Character's id reads `null` on the [roster](/docs/development/api/members#the-roster) (`GET /api/v2/members`), on [`GET /api/v2/me`](/docs/development/api/members#who-am-i) and in the world's `owner_character` (`GET /api/v2/world`, and the join preview). That holds for the Character the reader's own member plays, too, unless that member created it. The world's `ETag` differs for a reader whose `owner_character` reads `null`, so a cached body does not outlive the hide.
 - A reader following [`/changes`](/docs/development/api/changes) is told in the feed: see [The feed](#the-feed).
 
 ## Writes that name it
 
-A write by a reader it is hidden from answers as it would for an id that does not exist:
+A write by a reader it is hidden from never touches the element and never returns it. A `PUT`, a `POST` or a `/bulk` item on a free id would create, so there the `404` does say that the id is in use:
 
 | Write | Answer |
 |:--|:--|
@@ -102,7 +102,7 @@ Deleting a hidden element deletes its mark with it, and deleting a world deletes
 
 ### Creating an element hidden
 
-A create can carry the mark (since 2026-10-23), so what a source kept private never shows, even for a moment, to a reader who cannot see hidden elements. Send `hidden: true` in the body of `POST /api/v2/{type}`, of a `PUT /api/v2/{type}/{id}` that creates, or of a [`/bulk`](/docs/development/api/writes#bulk) item that creates:
+A create can carry the mark (since 2026-10-23), so what a source kept private is hidden from its first moment. (One read can still meet it: a contributor's, already under way when a world's first hidden element is made.) Send `hidden: true` in the body of `POST /api/v2/{type}`, of a `PUT /api/v2/{type}/{id}` that creates, or of a [`/bulk`](/docs/development/api/writes#bulk) item that creates:
 
 ```bash
 curl -s -X POST "https://www.onlyworlds.com/api/v2/narrative" \
@@ -208,6 +208,10 @@ On onlyworlds.com, the owner's world page has a **View as** picker (me, a player
 ## What the mark does not reach
 
 - **Published share pages.** A page that already holds the element keeps showing it: unpublish the page, or republish it without the element.
+- **Its picture.** An uploaded image stays open to anyone who has its address. [Remove the image](/docs/development/api/images#removing-an-image) to close it; a cached copy can linger.
+- **Names and ids written elsewhere.** A name or an `ow://` address typed into another element's text stays there, and so does an id a tool keeps in an extension field (`x_…`).
+- **A file link already handed out.** It works until its [5 minutes](/docs/development/api/files#downloading-a-file) are over.
+- **A delete and a restore.** Deleting a hidden element drops its mark. A [restore](/docs/tools/onlyworlds-com#features) to a day before you hid it brings it back visible: hide it again.
 - **The owner's copies.** The owner's [export file](/docs/development/api/changes#the-export-file), the JSON download, carries hidden elements like any other, with nothing in the body to mark them. The `.owworld` world file marks each with `hidden: true`, as a [world folder](/docs/schema/folders) does. The owner's walk of `/changes` carries them too, each upsert with [`hidden: true`](#the-hidden-flag).
 
 On onlyworlds.com, the owner hides and unhides from the element's page: see [onlyworlds.com](/docs/tools/onlyworlds-com).

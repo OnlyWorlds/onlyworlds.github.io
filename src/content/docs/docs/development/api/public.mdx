@@ -10,6 +10,8 @@ A world's owner can open the world to everyone. Anyone can then read it with no 
 
 Opening a world never shows what its owner [hid](/docs/development/api/hidden). The public reads every element that is not hidden, not [still proposed](/docs/development/api/proposals#the-switch) and not part of a world's chat room (its [room elements](/docs/schema/profiles#room)), with its fields, links and pictures. The others are missing, and so are the links to them and their counts; a new element an AI seat proposed shows once a keeper settles it.
 
+**Messages between members** open with the world unless they carry the [room mark](/docs/schema/profiles#room). One without it is an ordinary Narrative, so the public reads it, whoever it is addressed to. Before you open the world, [hide](/docs/development/api/hidden) the ones the public should not read; contributors and players then lose them too.
+
 <PublicView />
 
 ## Turning it on
@@ -23,7 +25,7 @@ The owner turns it on in the **Settings** pane of the world's page on onlyworlds
    - **Anyone can read it, with no account**: "Through Atlas, the API and tools that read worlds. It has no page."
 4. Under the second, tick **Give it a public page at onlyworlds.com/w/…** and choose its address: it starts filled in from the world's name (since 2026-12-22), to change or keep. The card says **Free** or **Taken** as you type, and **Save** checks again. A world just saved from the home page offers this on its page's first card too, as **Make the page**.
 
-A public page is public reading with a face: ticking it turns public reading on in the same save, and choosing **Only people you invite** closes the page too ("This also closes the page."). Turning either off works at once ("Turn it off any time and the door closes at once."): no public answer is cached anywhere on the way.
+A public page is public reading with a face: ticking it turns public reading on in the same save, and choosing **Only people you invite** closes the page too ("This also closes the page."). Turning either off works at once ("Turn it off any time and the door closes at once."): no read of a world is cached on the way, though the [list of public worlds](#how-big-onlyworlds-is) may be, for up to an hour. What people already copied stays theirs.
 
 Signed in, you see your own world at that address. Add `?as=public` to see the page as a visitor does: the links to your world's other public pages keep that view (since 2026-12-22), and the line at the top, **Leave this view**, ends it.
 
@@ -46,11 +48,11 @@ While the page is on, the card has a second form, **Look of the page**, all of i
 | **Palette** | One of five: Midnight (black and cyan, the default), Daylight, Parchment, Brass or Dusk |
 | **Hero line** | One plain sentence under the world's name, at most 120 characters |
 | **Sections** | The order of the element types: number them. Every element type with something public shows, numbered or not; the numbers only order them (since 2026-12-19; before, a type left unticked was kept off the page). A number left empty keeps its type where the list shows it, and two equal numbers keep the list's order. Untouched, maps come first, then Characters, Locations and Zones. An element type with nothing public never shows. Pins and Markers are parts of a map, never a section; a Zone is a place in the world and has its section |
-| **Pinned element** | One element, shown in a card at the top, picked from a list by name: the elements the public reads, of every element type the page can show, as "Name (Element type)", sorted by name. A hidden element is never listed. A world with more than 300 such elements lists the first 300 by name and keeps a field for an element's id beside the list. A pinned element that is later hidden, deleted or still proposed drops off the page quietly, and the card tells the owner |
+| **Pinned element** | One element, shown in a card at the top, picked from a list by name: the elements the public reads, of every element type the page can show, as "Name (Element type)", sorted by name. A hidden element is never listed. A world with more than 300 such elements lists the first 300 by name and keeps a field for an element's id beside the list. A pinned element that is later hidden, deleted or still proposed drops off the page quietly, and the card tells the owner; its id stays in [`public_page`](#on-the-wire) |
 
 <PagePalettes />
 
-Search engines are kept off: every public page carries `noindex`, so a public world does not show up in search results. There is no setting to change that today.
+Every public page carries `noindex`, which asks search engines not to list it. There is no setting to change that today.
 
 ## What a visitor sees
 
@@ -86,7 +88,7 @@ A request with no `API-Key` header and `?world=<world id>` reads an open world a
 | GET | `/api/v2/search` ([Search](/docs/development/api/reads#search)) |
 | GET | `/api/v2/world` ([The world](/docs/development/api/reads#the-world)) |
 | GET | `/api/metadata/{type}/` and its sections, and the same under `/api/worldapi/metadata/` |
-| GET | `/api/v2/character/{id}/context` ([The draught](/docs/development/api/draught)): what the public may read about her, never her messages or the roster |
+| GET | `/api/v2/character/{id}/context` ([The draught](/docs/development/api/draught)): what the public may read about her, never the `messages` section or the roster. A message without the room mark is among the Narratives |
 
 ```bash
 curl -s "https://www.onlyworlds.com/api/v2/character?world=0695db52-5433-7332-8000-db7fe10da375&limit=5"
@@ -148,6 +150,6 @@ The [TypeScript SDK](/docs/development/typescript) reads a public world with no 
 |:--|:--|
 | `public_read` | `true` when the owner chose **Anyone can read it** |
 | `slug` | The page's address, `onlyworlds.com/w/<slug>`, or `null` while the page is off |
-| `public_page` | The page as the owner set it: `on`, `palette`, `hero`, `sections`, `pin`, and `index` (always `false`). Every key is present while the page is off |
+| `public_page` | The page as the owner set it: `on`, `palette`, `hero`, `sections`, `pin`, and `index` (always `false`). Every key is present while the page is off, and `pin` keeps the pinned element's id, to every reader, when that element is hidden |
 
 All three are the owner's to set on the world page and are read-only on the API: a `PATCH /api/v2/world` carrying any of them is `422` [`invalid_request`](/api/errors/#invalid_request), like any field it cannot write. A tool that writes a world body back strips them. No tool can open a world or give it a page.

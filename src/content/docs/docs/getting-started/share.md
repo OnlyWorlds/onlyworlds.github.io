@@ -8,7 +8,7 @@ A world on onlyworlds.com is private until its owner opens it. Opening it has tw
 - **Anyone can read it.** Even without a public page, anyone can read an open world through tools such as [Atlas](/docs/tools/atlas), with no account, and so can the [API](/docs/development/api/public#the-keyless-reads) and anything built on it.
 - **It has a public page.** Add one if you want a link you can send to readers: `onlyworlds.com/w/<address>`, an address you choose, a page anyone can open in a browser.
 
-Both are off for every world until you turn them on, and you can turn them off at any time; the door closes at once.
+Both are off for every world until you turn them on, and you can turn them off at any time. New reads stop at once; a copy someone already took stays theirs, and a page [published from Atlas](/docs/tools/atlas#published-pages) stays up until you unpublish it.
 
 ## What stays private
 
@@ -20,9 +20,14 @@ Opening a world never shows:
 - the list of members and who plays whom;
 - files attached to elements.
 
-One thing to look for: a guest who joined with an account has a Character that starts with their username as its name. Rename it or hide it if that should not be public.
+So before you open a world, [hide](/docs/getting-started/secrets) what visitors should not see. Four things are easy to miss:
 
-So before you open a world, [hide](/docs/getting-started/secrets) what visitors should not see. A secret kept for your players works the same way: a hidden element stays hidden from the public as it does from them.
+- **Messages.** A message sent outside the chat room opens with the world, whoever it was for.
+- **Guests' Characters.** A guest who joined with an account has a Character that starts with their username as its name. Rename it or hide it.
+- **Names in text.** The name of something hidden, typed into a visible element's text, stays there.
+- **Pictures.** An [uploaded picture](/docs/development/api/images#who-can-see-an-image) is open to anyone who has its address, whether the world is open or not.
+
+A secret kept for your players works the same way: a hidden element stays hidden from the public as it does from them.
 
 ## Turn it on
 
