@@ -423,7 +423,8 @@ SDK: 4.x (OwV2Client, v2 API)
 
 Changelog:
 - v15: how to write a family tree (Kinship relations); a public site reads a
-      public world with no key, since an owner's read key shows what they hid.
+      public world with no key, since an owner's read key shows the whole world;
+      an account token asks for no PIN; every MCP tool needs a key or a sign-in.
 - v14: a group maps by how it holds together (institution, collective or
       family); the example tool filters by institution.
 - v13: upload tickets counted over the last 24 hours, 200 of each.
