@@ -117,7 +117,7 @@ In the editor your game reads a world from anywhere in the project. A packaged g
 2. In **Project Settings → Packaging**, under the advanced settings, add `Worlds` to **Additional Non-Asset Directories To Copy**. The setting with nearly the same name, **... to Package**, does not work here: it puts the files where the plugin cannot read them.
 3. Change the **Path** to `Content/Worlds/hyperion`. It works in the editor and in the packaged game.
 
-A file you download from your own world holds the elements you hid, too, so anyone who has the game could read them. To leave them out, open the file with **Open World File**, call **Pack To File** on the world it gives you with **As Share** ticked, and ship the new file. Only the elements go: a link to one keeps its id, and a text that names one still does.
+A file you download from your own world holds the elements you hid, too, so anyone who has the game could read them. To leave them out, open the file with **Open World File**, call **Pack To File** on the world it gives you with **As Share** ticked, and ship the new file. Start from the `.owworld` file, not the JSON download: the JSON doesn't mark [hidden elements](/docs/development/api/hidden), so a file made from it still holds them, and nothing tells you. Only the elements go: a link to one keeps its id, and a text that names one still does.
 
 ## What else it does
 

@@ -80,6 +80,8 @@ var packed := world.pack("my-world", false, false)   # the last false leaves hid
 FileAccess.open("res://worlds/for-players.owworld", FileAccess.WRITE).store_buffer(packed.bytes)
 ```
 
+Start from the `.owworld` file, not the JSON download: the JSON doesn't mark [hidden elements](/docs/development/api/hidden), so a file made from it still holds them, and nothing tells you.
+
 Only the elements go: a link to one keeps its id, and a text that names one still does.
 
 On Windows, Godot itself cannot open a file named for a device, and its list is longer than the folder format's: `com0`, `lpt0`, and `com` or `lpt` with ¹, ² or ³ are allowed in a world and other tools write them. Since 0.21.0 `write_folder` refuses such a world whole, before its first write, instead of leaving half a folder, and `read_folder` names each file it could not open in `errors`. `OWWorld.engine_name_fault(path)` tells you in advance; on other systems these names are written.
