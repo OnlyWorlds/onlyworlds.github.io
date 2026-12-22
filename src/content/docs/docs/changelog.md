@@ -9,6 +9,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-22
+
+- **[onlyworlds.com](/docs/tools/onlyworlds-com#features): the world file you download says which elements you hid.** Each hidden element in the `.owworld` carries `hidden: true`, so a tool that opens the file can keep it from others: the [Foundry VTT](/docs/tools/foundry) module says how many of the pages it brings in are hidden ones, and the [Unreal](/docs/development/unreal#shipping-your-world) and [Godot](/docs/development/godot#a-world-on-disk) pages say how to ship a game's world file without them. The JSON download still does not say.
+
 ## 2026-12-21
 
 - **[Python](/docs/development/python#what-it-covers) [0.182.0](https://pypi.org/project/onlyworlds/0.182.0/): the words for a field and a link.** `link_phrase` says how a link reads from each of its ends ("born at", "birthplace of"), `field_label` gives a field's name as a person reads it, and `field_description` the schema's own sentence for it, with the TypeScript SDK's answers. [Link fields](/docs/development/api/links) names them for both languages.

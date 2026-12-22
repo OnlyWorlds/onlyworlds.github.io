@@ -25,7 +25,7 @@ It is made for Foundry 14. If you have the older **OnlyWorlds Export** module, r
 
 Your world now stands under **Compendium Packs**.
 
-**Your players cannot open it** until you let them, since a world can hold what they must not know. To show it, right-click it, choose **Configure Ownership** and set **Player** to **Observer**. That opens every page, hidden elements included.
+**Your players cannot open it** until you let them, since a world can hold what they must not know. To show it, right-click it, choose **Configure Ownership** and set **Player** to **Observer**. That opens every page, hidden elements included; the module says how many of the pages those are.
 
 **Your world changed?** Press the same button and choose the new file. Pages that changed are rewritten, and lose anything you wrote on them. Everything else stays as it is, your own pages always, and nothing is removed unless you tick it.
 
