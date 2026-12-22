@@ -41,7 +41,7 @@ export const KEEL_ROWS = [
   ['b7f62ef47c', 'left out: every changelog date is an anchor (a hash sign and the date; narrowed by keel on 2026-10-27, still met by an anchor in a link)'],
   ['f33a2c9b3e', 'taken: a room beside a date'],
   ['45944cff8a', 'taken: a spend figure (a sign before one bare digit, $1 in a regex or a shell line, a comma after it included, passes, as keel has it since 2026-12-16; a sign after a word character or another sign is no figure, as keel has it since 2026-10-27)'],
-  ['ab95b3c539', "left out: two of the Unity package's parts carry bay names; the narrower bay row is kept (keel's narrowed on 2026-10-27, the same verdict)"],
+  ['675efea8aa', "left out: two of the Unity package's parts carry bay names; the narrower bay row is kept (keel's narrowed on 2026-10-27, and on 2026-12-21 to pass Visual Studio, the same verdict)"],
   ['4340fc2d94', 'taken: the crew email'],
   ['79a7aa4df0', 'left out: the API pages tell a developer about loopback sign-in, a port included (keel narrowed the row to a literal with a port on 2026-12-01; the sign-in page still shows one)'],
   ['124283a4c2', "taken: the founder's own repository address"],
