@@ -106,4 +106,4 @@ The line between Character and Creature is agency, not species: an intelligent m
 
 ## On OnlyWorlds today
 
-[Tactical Tangle](https://tangle.onlyworlds.com) is a hoplite battle game in which your OnlyWorlds characters fight in the ranks of a phalanx. [Subs](https://subs.onlyworlds.com) is a convoy-escort game of the Second World War, in which one of your Characters captains the lead escort: you open a world you own from a link, sign in or connect it with its key, and the crossing is written back into that world as a record. Everything else built on OnlyWorlds is listed under [Tools](/docs/tools/).
+[Tactical Tangle](https://tangle.onlyworlds.com) is a hoplite battle game in which your OnlyWorlds characters fight in the ranks of a phalanx. [Subs](https://subs.onlyworlds.com) is a convoy-escort game of the Second World War, in which a Character captains the lead escort: a link to a public world's Character opens with no account, and in a world you own, signed in or connected with its key, you can save the crossing as a record. Everything else built on OnlyWorlds is listed under [Tools](/docs/tools/).

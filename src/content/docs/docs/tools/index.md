@@ -34,7 +34,7 @@ These tools all read and write the same world format, so a world can move betwee
 | Tool | What it does | Where |
 |---|---|---|
 | Tactical Tangle | A hoplite battle game where your OnlyWorlds characters fight in the ranks of a phalanx. | [tangle.onlyworlds.com](https://tangle.onlyworlds.com) |
-| Subs | A convoy-escort game of the Second World War: one of your Characters captains the lead escort, and the crossing is written back into the world as a record. | [subs.onlyworlds.com](https://subs.onlyworlds.com) |
+| Subs | A convoy-escort game of the Second World War: a Character of yours, or of any public world, captains the lead escort, and the crossing can be saved into a world of your own as a record. | [subs.onlyworlds.com](https://subs.onlyworlds.com) |
 | Windrose | Move through a world in the browser: its maps with their Pins and Zones, a card for every element, and an Index that searches them all. It opens on Sikelia, carries Moppetopia too, and [opens a world of your own](https://windrose.onlyworlds.com/?world=own) from the file you downloaded, with no account, or by signing in. It only reads. | [windrose.onlyworlds.com](https://windrose.onlyworlds.com) |
 | DCC Viewer | A parsed book series (Dungeon Crawler Carl) explored as a 3D world graph. | [dcc.onlyworlds.com](https://dcc.onlyworlds.com) |
 
