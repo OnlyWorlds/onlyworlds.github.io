@@ -37,7 +37,7 @@ What the AI reads goes to the app you connected, under that app's own terms.
 ## Things to ask
 
 - "Who is connected to the harbour, and how?"
-- "What is https://www.onlyworlds.com/w/moppetopia about, and who is in it?"
+- "Use OnlyWorlds: what is https://www.onlyworlds.com/w/moppetopia about, and who is in it?" Without the first two words an app may open the link as a web page, which shows only the first few elements of each type.
 - "Read these notes and tell me what in them doesn't fit my world."
 - With Read and write: "Here is what happened last session. Add the new people and places, and link them to what is already there."
 
