@@ -17,8 +17,10 @@ Opening a world never shows:
 - the elements you [hid](/docs/development/api/hidden), and every link and count that would reveal them;
 - changes an AI proposed that nobody has accepted yet;
 - the world's chat room;
-- who is a member and who plays whom;
+- the list of members and who plays whom;
 - files attached to elements.
+
+One thing to look for: a guest who joined with an account has a Character that starts with their username as its name. Rename it or hide it if that should not be public.
 
 So before you open a world, [hide](/docs/getting-started/secrets) what visitors should not see. A secret kept for your players works the same way: a hidden element stays hidden from the public as it does from them.
 
