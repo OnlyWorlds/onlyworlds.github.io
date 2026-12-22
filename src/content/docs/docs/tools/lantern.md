@@ -30,7 +30,7 @@ On Android, a long press on Lantern's icon offers **Catch**, to keep an idea in 
 
 Changes to an online world need your account's four-digit [PIN](/docs/getting-started/keys#the-pin). Lantern asks for it once for all your account's worlds and keeps it on this phone until you sign out. A member whose account has no PIN yet opens a shared world to read; **Read only · why** says where to set one and tries again.
 
-**Sign out** (Settings) keeps the worlds already on the phone. On a shared phone, **Sign out and remove your worlds from this phone** (the button counts them) takes your account's worlds off too; a second tap says what goes, unsent changes counted.
+**Sign out** (Settings) keeps the worlds already on the phone. On a shared phone, **Sign out and remove your worlds from this phone** (the button counts them) takes your account's worlds off too, with everything the phone kept for them, a half-written Catch included; a second tap says what goes, unsent changes counted.
 
 ## Your worlds
 
@@ -43,7 +43,7 @@ Changes to an online world need your account's four-digit [PIN](/docs/getting-st
 
 ### World files
 
-A world file is one `.zip` or `.owworld` holding a world folder, the way Atlas keeps a world. **Open a world file** (on Your worlds, or **I have a world file** on the first screen) opens one a friend sent as a world on this phone only; a damaged file is refused in plain words, never half opened. A world already on the phone is not opened twice. **Save a copy**, under a phone-only world, hands the file to the phone's share sheet (Save to Files, say) or downloads it. Hidden elements go with it, marked hidden. Atlas opens the copy too.
+A world file is one `.zip` or `.owworld` holding a world folder, the way Atlas keeps a world. **Open a world file** (on Your worlds, or **I have a world file** on the first screen) opens one a friend sent as a world on this phone only; a damaged file is refused in plain words, never half opened. A world already on the phone is not opened twice. **Save a copy**, under a phone-only world, hands the file to the phone's share sheet (Save to Files, say) or downloads it. Hidden elements go with it, marked hidden, and whoever opens the file can read them: Lantern says how many there are before it saves. Atlas opens the copy too.
 
 ## Catch and Unsorted
 
