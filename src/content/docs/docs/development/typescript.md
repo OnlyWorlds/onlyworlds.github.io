@@ -473,7 +473,7 @@ Colour marks a type's colour group and the icon marks the type. Always pair a co
 
 `linkFields(a, b)` (4.248.0) lists every link field that joins two types, from the standard's field table, for a tool that lets a person choose the link when they draw a line between two elements: each as `{ on, field, target, kind }`, first the fields on `a` that name a `b`, then those on `b` that name an `a`. One type twice lists each field once (`linkFields('location', 'location')` gives five), and which end it is written on is the tool's choice. A Pin's `element`, which names any type, is never listed. Two types that share no link field, or anything that is not one of the 22 type slugs, give an empty list. `dragField` stays the one link a drag writes; `linkFields` is the whole list to choose from.
 
-`linkPhrase(type, field)` (4.249.0) gives a short phrase for each end of a link field, for a tool that writes words on the line it draws: `out` reads from the element that holds the field, `back` from the element it names, and `side` is the one to show when a line has room for one, at the end it reads from. `linkPhrase('collective', 'characters')` gives `{ out: 'includes', back: 'part of', side: 'back', from: 'phrases' }`: "The Guild includes Old Brannoc", "Old Brannoc part of The Guild". The phrases come from the distribution's `phrases.json` (serial 159 on), which has a row for some fields; every other link field answers with its label on both ends, `side` `'out'` and `from` `'label'`, so every field `linkFields` lists has an answer. Anything that is not a link between two types (a base field, a Pin's `element`, a slug not as written) gives `undefined`. The phrases are presentation, not the standard: a tool may use its own words.
+`linkPhrase(type, field)` (4.249.0) gives a short phrase for each end of a link field, for a tool that writes words on the line it draws: `out` reads from the element that holds the field, `back` from the element it names, and `side` is the one to show when a line has room for one, at the end it reads from. `linkPhrase('collective', 'characters')` gives `{ out: 'includes', back: 'part of', side: 'back', from: 'phrases' }`: "The Guild includes Old Brannoc", "Old Brannoc part of The Guild". The phrases come from the distribution's `phrases.json`, which has a row for every link field of the standard (since 4.272.0; before it, most fields answered with their label). A link field the standard gains before its words are written answers with its label on both ends, `side` `'out'` and `from` `'label'`, so every field `linkFields` lists has an answer. Anything that is not a link between two types (a base field, a Pin's `element`, a slug not as written) gives `undefined`. The phrases are presentation, not the standard: a tool may use its own words.
 
 `PUBLIC_FIELDS` gives, per type, the fields onlyworlds.com shows on a known-of element (`known_of: true`) besides the base fields; every other field of such a stub reads unset.
 
@@ -494,7 +494,7 @@ The package also ships `SCHEMA.md` (every field and its meaning, generated) and 
 
 ## Reference
 
-Generated from the types of `@onlyworlds/sdk` 4.271.1, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
+Generated from the types of `@onlyworlds/sdk` 4.272.0, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
 
 ### Client options
 
@@ -592,7 +592,7 @@ Generated from the types of `@onlyworlds/sdk` 4.271.1, the version these docs pi
 
 ### Deprecated names
 
-Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.271.1. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
+Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.272.0. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
 
 | Name | Deprecated since | Leaves in | What its comment says |
 |---|---|---|---|
