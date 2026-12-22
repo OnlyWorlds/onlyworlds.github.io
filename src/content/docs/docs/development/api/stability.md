@@ -17,6 +17,7 @@ Read as a client:
 - **A removal comes with at least six months' notice.** The one change announced so far is a default that changes, and it was announced six months ahead.
 - **A security fix can come without notice, until 1.0.** The [changelog](https://www.onlyworlds.com/changelog) says so the day it ships.
 - **The Council's prices can change without notice, until 1.0**, and so can a stake's bounds and default. The [changelog](https://www.onlyworlds.com/changelog) says so the day they change; a client reads them as they stand at `GET /api/council/prices/`, with no key.
+- **The routes under `/api/sharing/` are not part of this API.** They are the site's own, kept for the pages Atlas publishes, and may change without notice (the document says so since 2026-12-22). To show a world to everyone, give it a [public page](/docs/development/api/public).
 - **No end date is announced for the old API.** The [Classic API](/docs/development/api/classic) is frozen and keeps answering; a removal would get the same notice.
 
 What a client may branch on, error codes and field names but never error messages, is under [Stability](/docs/development/api-reference#stability) on the API overview.
