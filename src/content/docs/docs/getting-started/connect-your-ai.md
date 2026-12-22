@@ -27,6 +27,7 @@ Your world needs to be on onlyworlds.com, in your account. If you have no world 
 ## What you choose
 
 - **Which worlds it sees**: every world you own or are a member of, or only the ones you tick. You can also let it into one world as an [AI seat](/docs/development/agents), a place of its own there: with Read and write, what it writes carries its own name and not yours.
+- **Public worlds**: it can also read any world whose owner [opened it to everyone](/docs/development/api/public), as any visitor does, and change nothing there. Give it the link of the world's page. An AI seat reads only its own world.
 - **Read only, or Read and write.** With Read only it can look things up and change nothing. Read and write asks for your account PIN, the 4 digits set in your [account settings](https://www.onlyworlds.com/account/settings#pin). If you have not set one yet, only Read only is offered.
 
 If you are not sure, start with Read only. You can connect it again later and choose Read and write.
@@ -36,6 +37,7 @@ What the AI reads goes to the app you connected, under that app's own terms.
 ## Things to ask
 
 - "Who is connected to the harbour, and how?"
+- "What is https://www.onlyworlds.com/w/moppetopia about, and who is in it?"
 - "Read these notes and tell me what in them doesn't fit my world."
 - With Read and write: "Here is what happened last session. Add the new people and places, and link them to what is already there."
 

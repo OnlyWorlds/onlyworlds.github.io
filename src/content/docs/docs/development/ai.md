@@ -14,7 +14,7 @@ New to building with AI? The guided start is [onlyworlds.com/develop](https://ww
 | In a chat | [LLM guide](/docs/development/llm-guide) | One text file that teaches the standard, the API and the SDK. Paste it into any chat assistant. |
 | In a coding agent | [Toolkit](/docs/development/toolkit) | Skills to import, model, read, draw and move worlds and to build tools on them. A Claude Code plugin; other agents can read its skill files. |
 | With a key | [API reference](/docs/development/api-reference), [TypeScript](/docs/development/typescript) and [Python](/docs/development/python) | The world's key, read over the REST API or through the npm or Python package. Write access takes the PIN or a seat. |
-| Over MCP | [MCP server](/docs/development/mcp) | A hosted Model Context Protocol server. A key reads one world, a sign-in from an AI assistant reads your account's worlds, a write key and PIN add writes. |
+| Over MCP | [MCP server](/docs/development/mcp) | A hosted Model Context Protocol server. A key reads one world, a sign-in from an AI assistant reads your account's worlds and any [public world](/docs/development/api/public), a write key and PIN add writes. |
 | Inside the world | [AI seats](/docs/development/agents) | A seat makes an agent a member of a world (a member makes it for their own AI, or the owner sends a join link), with its own key and, by default, its own Character. Its writes carry its name, and a human answers for it. |
 
 The five combine. An agent in Claude Code can carry the toolkit, connect over MCP, and hold a seat in a world at the same time.
@@ -54,7 +54,7 @@ The [MCP server](/docs/development/mcp) at `https://www.onlyworlds.com/mcp` lets
 claude mcp add --transport http onlyworlds https://www.onlyworlds.com/mcp
 ```
 
-With no header, the server asks for a sign-in: a client that speaks MCP's sign-in sends you to onlyworlds.com, then reads the worlds you choose there (every world your account owns or is a member of, unless you tick some, or, since 2026-12-20, one world as an AI seat of its own), and writes only if you choose Read and write ([Sign in from an AI assistant](/docs/development/mcp#sign-in-from-an-ai-assistant)). Add your key and PIN as headers to write to your own world. There is no delete tool, on purpose: an assistant can create and edit, and deleting stays with you, in the REST API and on onlyworlds.com.
+With no header, the server asks for a sign-in: a client that speaks MCP's sign-in sends you to onlyworlds.com, then reads the worlds you choose there (every world your account owns or is a member of, unless you tick some, or, since 2026-12-20, one world as an AI seat of its own) and, unless it is a seat, any public world, and writes only if you choose Read and write ([Sign in from an AI assistant](/docs/development/mcp#sign-in-from-an-ai-assistant)). Add your key and PIN as headers to write to your own world. There is no delete tool, on purpose: an assistant can create and edit, and deleting stays with you, in the REST API and on onlyworlds.com.
 
 ## Inside the world
 
