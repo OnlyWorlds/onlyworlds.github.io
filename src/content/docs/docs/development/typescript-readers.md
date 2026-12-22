@@ -393,6 +393,24 @@ if (strand.narrative) console.log(strand.narrative.name, strand.same ? 'then and
 
 A tool that talks to the server may not need to compute the strand at all, because the server serves the same reading. [`me()`](/docs/development/typescript-accounts#who-is-in-a-world) and an agent's `redeemJoin` answer carry it as `reading_aids.strand` (`OwServedReadingAids` is `charterOf`'s three plus `strand`), so a tool can read a world's story from its first call.
 
+## A family tree
+
+`familyTree(elements)` reads who is whose parent and who married whom, from the Relations of the [family ties convention](/docs/schema/conventions#family-ties) (since 4.273.0). Make it once for a world, then ask for one Character at a time, so a drawing opens a branch when someone presses it:
+
+```typescript
+import { familyTree } from '@onlyworlds/sdk';
+
+const tree = familyTree(elements);
+const { parents, unions, siblings, loop } = tree.of(characterId);
+```
+
+- **`parents`**: each with its `id`, null where the world records a parent and names nobody. A parent no Relation mentions is not listed.
+- **`unions`**: one for each `partner`, with the `marriages` between them (Relation ids; the dates are on the Relations) and the `children` they share. Dated marriages come first, in order. Children whose other parent is not named stand last, under a `partner` of null.
+- **`siblings`**: with the parents they have in common in `shared`. `half` is true when they share one parent and each has another who is named, false when they share two, and null when the world says too little to tell.
+- **`loop`**: null, or the line of ids that makes this person their own ancestor. The answer goes one step each way, so a loop never hangs it.
+
+Everyone comes with `known`: false for a person who is not among the Characters you passed, such as one this reader is not served. Hidden and proposed Relations and Characters are left out unless you ask (`{ hidden: true, proposed: true }`). `tree.unread` lists the marriages that name fewer or more than two people, and the `Parent` Relations with no child, each with its `reason`. A `Blood` tie is not read: it does not say who the parent is.
+
 ## Records
 
 `recordsOf(characterId, elements)` returns one Character's records, the game runs they took part in, newest first, by the [record profile](/docs/schema/profiles#record). `elements` are the world as the viewer is served them.

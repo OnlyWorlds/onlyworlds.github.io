@@ -116,7 +116,7 @@ Message wording may change: branch on `code`, and use the message only to tell a
 
 ## Keeping credentials safe
 
-- A key and PIN in browser code are visible to anyone who opens the page. Ship only an `ow_r_` read key in a public page, or ask each visitor for their own credentials at runtime. See [CORS](/docs/development/api/cors).
+- A key and PIN in browser code are visible to anyone who opens the page. A page about a [public world](/docs/development/api/public) needs no key at all. Otherwise ship only an `ow_r_` read key of a world where you hid nothing, since a key you made also reads what you hid, or ask each visitor for their own credentials at runtime. See [CORS](/docs/development/api/cors).
 - Keep keys and PINs in a `.env` file that git ignores, never in a commit or a chat.
 - An MCP client stores the `API-Key` and `API-Pin` headers in its own configuration as written. Use a key you can revoke on its own. See [MCP server](/docs/development/mcp).
 - An AI seat's key and secret are shown once, when the seat is made or joins; a lost one is replaced with a new key, never shown again. See [AI agents](/docs/development/agents).

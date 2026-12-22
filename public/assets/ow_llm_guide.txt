@@ -157,7 +157,8 @@ GET A KEY
 1. Sign up at onlyworlds.com and create a world (or use an existing one).
 2. Mint a key: onlyworlds.com/account -> your world -> API keys.
    - ow_w_...  read + write
-   - ow_r_...  read-only, needs no PIN. Use this in anything public.
+   - ow_r_...  read-only, needs no PIN. One the owner made also reads the
+     elements they hid.
    - ow_a_...  account token (Bearer on /api/v2/account/*): list worlds, mint keys.
    - Legacy 10-digit keys still work; new ones are no longer issued.
 3. The PIN: a 4-digit number (1000-9999) set on the account in account
@@ -177,7 +178,9 @@ KEEP CREDENTIALS SAFE
   to .gitignore BEFORE creating .env), and read them from the environment.
 - Browser apps: anything in the bundle is public. Build-time variables
   (VITE_*, NEXT_PUBLIC_*) are compiled into the bundle. A deployed or shared
-  site uses a read key (ow_r_) or asks the user for credentials at runtime.
+  site reads a public world with no key (new OwV2Client({ world: '<id>' })), or
+  asks the user for credentials at runtime. A read key (ow_r_) in a bundle shows
+  every visitor what the owner hid, so ship one only when nothing is hidden.
   A PIN never goes into a build.
 - Never paste credentials into chat logs or commit them.
 
@@ -391,7 +394,7 @@ plus localhost on any port.
 Cloudflare Pages: push to GitHub -> connect the repo -> build `npm run build`,
 output `dist`, Node 20+.
 
-Public site = read key (Part 3). If the site must write, ask each visitor for
+Public site = a public world and no key (Part 3). If the site must write, ask each visitor for
 their own key and PIN at runtime.
 
 ============================================================
@@ -415,7 +418,8 @@ Community: discord.gg/twCjqvVBwb
 SDK: 4.x (OwV2Client, v2 API)
 
 Changelog:
-- v15: how to write a family tree (Kinship relations).
+- v15: how to write a family tree (Kinship relations); a public site reads a
+      public world with no key, since an owner's read key shows what they hid.
 - v14: a group maps by how it holds together (institution, collective or
       family); the example tool filters by institution.
 - v13: upload tickets counted over the last 24 hours, 200 of each.
