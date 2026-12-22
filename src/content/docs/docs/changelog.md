@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-22
 
+- **[Obsidian plugin](/docs/tools/obsidian-plugin#sync) 3.37.0: where two elements share a name, a link opens the right one.** The plugin writes such a link with its note's path and shows the name. What it sends to onlyworlds.com is unchanged.
 - **[Toolkit](/docs/development/toolkit) [5.20.11](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.20.11): what an AI writes with the toolkit now says so.** An element it writes in your account world is recorded as written by `toolkit`, where it was only an AI's with no name, and a tool the toolkit builds for you gives its own name. When a team's first AI joins, the setup skill offers the world's owner to have what AIs write wait for a yes.
 - **[TypeScript](/docs/development/typescript-readers#open-with) [4.271.1](https://github.com/OnlyWorlds/sdk/releases/tag/v4.271.1) and [Python](/docs/development/python#what-it-covers) [0.183.0](https://pypi.org/project/onlyworlds/0.183.0/): Subs opens a public world with nobody signed in**, so in an Open with menu on a public page its row no longer asks for an account. Python's `without_author_fields` gives an element's body as a world file handed on carries it, without who wrote it.
 - **[Tools](/docs/tools): the OnlyWorlds mapper also makes plans.** Signed in, or with a write key, a world's owner or co-builder can make a map with no picture, place Pins on it and add elements. The page said it only reads.
