@@ -1,10 +1,10 @@
 {
   "source": "keel origin/main: elements/visibility.py (scoped, reads_tombstones), core/world_api.py (_public_world), web/urls.py, web/public_views.py, web/public_page.py, portal/world_graph.py",
-  "read_at": "e69b23ca",
+  "read_at": "75c16ee5",
   "removed": [
     {
       "key": "room",
-      "by": "core/room.py without_room",
+      "by": "core/room.py without_marked",
       "mark": "x_room_of"
     },
     {
