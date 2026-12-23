@@ -3,7 +3,7 @@ title: List your tool
 description: How a tool built on OnlyWorlds gets listed, what we read, and the free-core rule.
 ---
 
-Anyone can build a tool on OnlyWorlds now, with no sign-up: the [API](/docs/development/api-reference), the [SDKs](/docs/development/packages) and these docs are public. Being **listed** is a step further: we read your tool against seven lines, and its row in [the list](https://github.com/OnlyWorlds/tools/blob/master/tools.json) says what we read and when. Listed rows show on [onlyworlds.com/tools](https://www.onlyworlds.com/tools) with their listed date: in the tool's own card when the page already features it (matched by its URL), otherwise under Tools others build.
+Anyone can build a tool on OnlyWorlds now, with no sign-up: the [API](/docs/development/api-reference), the [SDKs](/docs/development/packages) and these docs are public. Being **listed** is a step further: we read your tool against seven lines, and its row in [the list](https://github.com/OnlyWorlds/tools/blob/master/tools.json) says what we read and when. The site's own directory, [onlyworlds.com/tools](https://www.onlyworlds.com/tools), opens the Overview of the tools (since 2026-12-23).
 
 **[Submit your tool](https://github.com/OnlyWorlds/tools/issues/new?template=list-a-tool.yml)**: a form on GitHub, public, like the answer it gets. Never put a key, a PIN or a world's data in it.
 
@@ -19,7 +19,7 @@ Each rung needs the one before it.
 
 ## What we read
 
-1. **It is what it says.** The URL serves the tool, and we can read its code: the source is public, or it is private and you give the maintainers read access to the repository, with one sentence on why it is private. A tool whose code we can't read is not listed; you can still build it on OnlyWorlds and offer it anywhere. Your row on onlyworlds.com/tools shows the source after the maker: a link when `source` in the list's `tools.json` is an https address, or "source: not public." followed by the row's `source_note`, the reason, when it has one.
+1. **It is what it says.** The URL serves the tool, and we can read its code: the source is public, or it is private and you give the maintainers read access to the repository, with one sentence on why it is private. A tool whose code we can't read is not listed; you can still build it on OnlyWorlds and offer it anywhere. Your row in the list's `tools.json` carries the source: `source`, an https address, or null with the reason in `source_note`.
 2. **Keys stay with the person.** The key and PIN someone gives your tool are kept on their device or in their own environment, never on your server.
 3. **It names itself.** Your writes send a client name (`X-OW-Client`, see [Writes](/docs/development/api/writes#agent-writes)), your own fields sit under an `x_<tool>_` prefix (Atlas keeps its older `atlas_`, which the server keeps as written), and folders you make carry the `producer` line.
 4. **It speaks the wire.** Your calls are ones the [API document](https://www.onlyworlds.com/api/docs) describes; a folder you write passes the folder lint; an `.owworld` file you write opens in the reference reader.
