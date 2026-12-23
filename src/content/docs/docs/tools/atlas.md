@@ -133,6 +133,8 @@ In a world someone shared with you, Atlas sends a change to the world's own deta
 
 If the owner lets you change the Character you play, which someone else made ([Members](/docs/development/api/members#roles)), Home and a strand offer its changes (since 1.125.72), and Atlas follows when the owner takes the right back or gives it again. Deleting that Character stays with the owner.
 
+Your copy can still hold an element that was deleted online. When you send it again and may not [put it back](/api/errors/#id_deleted), Atlas says it was deleted and who can: the owner, a co-builder or whoever deleted it (since 1.126.2). Your copy stays, and Atlas tries again only when you change it, press **Retry now** or open Atlas again.
+
 If the owner makes you a guest, your copy keeps everything you had and Atlas says so once. What you no longer see online stays as it is and stops syncing, your changes to it stay in your copy, and a bigger role later brings those elements back into sync. Settings → This world names your role and how many elements are kept.
 
 A page keeps its layout on the computer that built it, and OnlyWorlds holds its text. Opened anywhere else (a shared world, your own on a second device), the page shows that text, and adding to it there keeps it.
