@@ -12,7 +12,8 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 ## 2026-12-23
 
 - **[Atlas](/docs/tools/atlas#features) 1.126.0 draws a family tree.** Press **Family** on a Character's page: parents, brothers and sisters, and each marriage with its own children, read from the world's [family ties](/docs/schema/conventions#family-ties) by the TypeScript SDK's `familyTree`. Institutions are pink and Traits blue there now, as the standard draws them.
-- **The [OnlyWorlds mapper](/docs/tools): Pins on a pictured map, and a way into a place's own map.** A world's owner or co-builder places elements on a map with a picture as on a plan. A place that has a map of its own shows a small map icon and opens on a double press, the maps above it are a path at the top, and link lines stay hidden until you ask for them.
+- **The [OnlyWorlds mapper](/docs/tools): Pins on a pictured map, and a way into a Location's own map.** A world's owner or co-builder places elements on a map with a picture as on a plan. A Location that has a map of its own shows a small map icon and opens on a double press, the maps above it are a path at the top, and link lines stay hidden until you ask for them.
+- **[Atlas](/docs/tools/atlas#one-file) 1.126.1 says when a copy holds hidden elements.** Before it downloads a world, saves a JSON file or copies JSON, it says how many hidden elements the copy would hold, since whoever opens it can read them. Cancel makes no copy.
 - **[Obsidian plugin](/docs/tools/obsidian-plugin) 3.38.0: a world's Bases file opens on Recent**, cards of the 60 newest-changed notes, before the tables.
 
 ## 2026-12-22

@@ -43,7 +43,7 @@ A world kept only in this browser asks for a copy once its first story is whole:
 
 ### One file
 
-**Download the whole world** saves the world as a single .zip: elements, pages, notes, charts and images. It leaves out the OnlyWorlds link and its key, and the record of which member and which tool last wrote each element, which a JSON export leaves out too. Hidden elements are in the file, marked hidden: whoever opens it can read them. Atlas opens the file in any browser as a world of its own.
+**Download the whole world** saves the world as a single .zip: elements, pages, notes, charts and images. It leaves out the OnlyWorlds link and its key, and the record of which member and which tool last wrote each element, which a JSON export leaves out too. Hidden elements are in the file, marked hidden: whoever opens it can read them. Atlas says how many there are and asks before it makes this file, a saved JSON or a copied one (since 1.126.1). Atlas opens the file in any browser as a world of its own.
 
 Atlas also opens a world file another tool saved as `.owworld`. Under any other name but `.json`, a file opens by what it holds.
 
