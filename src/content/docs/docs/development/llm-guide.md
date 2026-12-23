@@ -7,7 +7,7 @@ The LLM guide is one plain-text file, written for AI assistants, that teaches th
 
 **The file**: [https://docs.onlyworlds.com/assets/ow_llm_guide.txt](https://docs.onlyworlds.com/assets/ow_llm_guide.txt)
 
-The guide is for people building their own tools. Someone who wants to build a world can go straight to [Atlas](/docs/tools/atlas), and someone working in Claude Code is better served by the [toolkit](/docs/development/toolkit), which the guide itself points to.
+The guide is for people building their own tools. Someone who wants to turn notes or a chat into a world is better served by [Atlas's own prompt](/docs/tools/#bring-in-your-notes), someone who wants to build one by hand can go straight to [Atlas](/docs/tools/atlas), and someone working in Claude Code is better served by the [toolkit](/docs/development/toolkit), which the guide itself points to.
 
 ## Using it in a chat
 

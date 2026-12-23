@@ -61,7 +61,7 @@ A world folder written by another tool opens in place. An element file in it tha
 
 When the browser or your disk will not list a world's files, Atlas leaves that world closed and says so, with a button to try again (since 1.125.102). Before that it could open empty, as if the world held nothing.
 
-Before you have a world, Other ways in → **Bring in a file, notes or JSON** opens the Data room. A world file opens as it is. OnlyWorlds JSON, such as the JSON an AI assistant makes from your notes, is reviewed first, then **Create world** makes a world from it.
+Before you have a world, Other ways in → **Bring in a file, notes or JSON** opens the Data room, and so does the link [atlas.onlyworlds.com/#/import](https://atlas.onlyworlds.com/#/import). **Copy our prompt** there gives you the words that have an AI assistant turn your notes into JSON Atlas reads. A world file opens as it is. OnlyWorlds JSON, such as the JSON an AI assistant makes from your notes, is reviewed first, then **Create world** makes a world from it.
 
 ## Features
 

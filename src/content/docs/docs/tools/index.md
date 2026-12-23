@@ -51,7 +51,7 @@ These tools all read and write the same world format, so a world can move betwee
 
 Three ways to turn notes you already have into a world, none of them needing code:
 
-- **An AI assistant, then Atlas.** Ask a chat assistant to turn your notes into OnlyWorlds JSON (give it the [LLM guide](/docs/development/llm-guide), or use [OnlyWorldsBot](/docs/development/ai#in-a-chat)), then in [Atlas](/docs/tools/atlas), before you have a world, **Other ways in → Bring in a file, notes or JSON**: you review what it read, and **Create world** makes the world.
+- **An AI assistant, then Atlas.** Open [atlas.onlyworlds.com/#/import](https://atlas.onlyworlds.com/#/import), which needs no account and no world yet, and press **Copy our prompt**. Paste it into any chat assistant with your notes, or with the story you have been telling there. Paste the JSON it gives back into the same page in Atlas and press **Load pasted JSON**: you review what it read, and **Create world** makes the world.
 - **The toolkit's `import`**, if you use Claude Code or another coding agent: it reads notes, a manuscript, PDFs or a wiki and writes a world folder Atlas opens ([Toolkit](/docs/development/toolkit#skills)).
 - **One note at a time, in [Lantern](/docs/tools/lantern#catch-and-unsorted)**: **Catch** keeps a note in a world, and **Sort your notes** has an AI propose the elements it makes.
 

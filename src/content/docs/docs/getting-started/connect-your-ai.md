@@ -15,7 +15,9 @@ Your world needs to be on onlyworlds.com, in your account. If you have no world 
 
 ## Connect ChatGPT or another AI app
 
-1. In the app's settings, add a custom connector. Some apps call it an MCP server. Whether you can add one depends on the app, your plan and your settings.
+**ChatGPT first, since it depends on your plan.** [OpenAI's help page](https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt-beta) (read 2026-12-23) gives custom MCP servers to Business, Enterprise and Edu accounts, in ChatGPT on the web and not on a phone. On another plan you may not find the setting at all; [a chat with no connection](#a-chat-with-no-connection) works on any.
+
+1. In the app's settings, add a custom connector. Some apps call it an MCP server.
 2. Give it exactly this address:
 
    ```
@@ -23,6 +25,17 @@ Your world needs to be on onlyworlds.com, in your account. If you have no world 
    ```
 
 3. onlyworlds.com opens. Sign in, and choose what the app may do.
+
+## A chat with no connection
+
+Any chat can work from a copy of your world, with nothing to connect:
+
+1. Open the world in [Atlas](https://atlas.onlyworlds.com), go to **Data**, then **Take out**, and press **Copy JSON**.
+2. Paste it into a new chat and say what you want: "This is my world. Carry on from breakfast."
+
+The chat reads what you pasted and nothing newer, and it writes nothing back. A large world is more than a chat can hold: under Take out you can choose which types to copy. The copy holds the elements you hid, so give it only to a chat you trust with them.
+
+The other way round, from a chat or your notes into a world, is [Bring in your notes](/docs/tools/#bring-in-your-notes).
 
 ## What you choose
 
