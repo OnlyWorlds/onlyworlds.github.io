@@ -5,7 +5,7 @@ description: "The OnlyWorlds SDK for Unreal: a C++ source plugin with a Blueprin
 
 The OnlyWorlds SDK for Unreal is a plugin that brings a world into your Unreal game, in Blueprints or C++. You can ship a world with your game, as a world folder or an `.owworld` file, or read it at run time over the [onlyworlds.com API](/docs/development/api-reference). For what a world gives a game, see [Games](/docs/development/games).
 
-The plugin is an early release (0.31.3); its [changelog](https://github.com/OnlyWorlds/unreal-sdk/blob/main/CHANGELOG.md) lists what each version changed. The source is at [OnlyWorlds/unreal-sdk](https://github.com/OnlyWorlds/unreal-sdk), and the [reference](https://github.com/OnlyWorlds/unreal-sdk/blob/main/docs/reference.md) covers every class and Blueprint node, with what each one refuses.
+The plugin is an early release (0.32.0); its [changelog](https://github.com/OnlyWorlds/unreal-sdk/blob/main/CHANGELOG.md) lists what each version changed. The source is at [OnlyWorlds/unreal-sdk](https://github.com/OnlyWorlds/unreal-sdk), and the [reference](https://github.com/OnlyWorlds/unreal-sdk/blob/main/docs/reference.md) covers every class and Blueprint node, with what each one refuses.
 
 ## Install
 
@@ -13,7 +13,7 @@ You need Unreal Engine 5.8 on Windows, and Visual Studio 2022 (17.14 or later) w
 
 Unreal compiles the plugin with your project, so the project must be a C++ project. If yours is Blueprint-only, add one empty C++ class (**Tools → New C++ Class**) to convert it; after that you can keep working in Blueprints.
 
-1. Download `onlyworlds-unreal-0.31.3.zip` from the repository's [Releases](https://github.com/OnlyWorlds/unreal-sdk/releases) page.
+1. Download `onlyworlds-unreal-0.32.0.zip` from the repository's [Releases](https://github.com/OnlyWorlds/unreal-sdk/releases) page.
 2. Unpack it into the `Plugins` folder beside your `.uproject`; make the folder if there is none. The plugin is then at `Plugins/OnlyWorlds/OnlyWorlds.uplugin`.
 3. Open the project. The first open takes a while, since Unreal compiles the plugin.
 4. Check that **OnlyWorlds** is enabled under **Edit → Plugins**.
