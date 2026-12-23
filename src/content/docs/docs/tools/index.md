@@ -55,6 +55,13 @@ Three ways to turn notes you already have into a world, none of them needing cod
 - **The toolkit's `import`**, if you use Claude Code or another coding agent: it reads notes, a manuscript, PDFs or a wiki and writes a world folder Atlas opens ([Toolkit](/docs/development/toolkit#skills)).
 - **One note at a time, in [Lantern](/docs/tools/lantern#catch-and-unsorted)**: **Catch** keeps a note in a world, and **Sort your notes** has an AI propose the elements it makes.
 
+**More than one batch.** A long document goes in better a few pages at a time. For the second batch, open the world you made, go to its **Data** room, paste there and choose **Merge into** and your world's name: the page can stand on a new world until you do. Atlas knows somebody again by the same name and the same element type, and links from the new batch find them. What it does with them is your choice:
+
+- **Keep mine** leaves everybody who is already there exactly as they are. Only new people and things come in, so anything the batch says about somebody already there is not added.
+- **Overwrite with imported** replaces each field the batch fills, lists of links included, and leaves the others. To add to somebody, give your chat what the world already says of them and ask for the whole field, old and new.
+
+Of contradictions, Atlas checks the dates: the ones worth a second look stand under **Loose threads** on the world's home. Two owners of one mill, or a man married to two sisters, come in as your notes have them, so ask your chat to list such things before it writes the JSON.
+
 Coming from another worldbuilding app? Today an export from Campfire, Kanka, LegendKeeper, Notion or World Anvil comes in through the toolkit or Python; there is no converter in the browser yet. With the [toolkit](/docs/development/toolkit#skills), ask your coding agent to import it ("import my World Anvil world"): its `carry` skill reads the export into a world folder Atlas opens. Without one, the Python package does the same with one command: [Import from other apps](/docs/development/python-import).
 
 For AI tooling see [AI agents](/docs/development/ai), the [MCP server](/docs/development/mcp) and the [Toolkit](/docs/development/toolkit).

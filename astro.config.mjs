@@ -222,6 +222,7 @@ export default defineConfig({
             'Start by goal (Markdown pages):',
             '',
             '- Write and keep a world: [Atlas](https://docs.onlyworlds.com/docs/tools/atlas.md), where a world is a folder of JSON files on your drive or in your browser',
+            '- Turn notes, a manuscript or a long chat you already have into a world: [Bring in your notes](https://docs.onlyworlds.com/docs/tools.md), pasted through any chat assistant, with no account and nothing installed',
             '- Carry a world on a phone and let a friend read it as their Character: [Lantern](https://docs.onlyworlds.com/docs/tools/lantern.md)',
             '- Share one world with a team, each person with their own AI: [A team world](https://docs.onlyworlds.com/docs/getting-started/team-world.md)',
             '- Build a tool or an app on a world: [Your first hour](https://docs.onlyworlds.com/docs/getting-started/first-hour.md)',
