@@ -14,6 +14,11 @@
     "status": 409,
     "summary": "A create supplied an id that already exists, in this world or another (element ids are unique across all worlds), or an id a membership already holds (a member's or a seat's, in any world, a removed member's too)."
   },
+  "id_deleted": {
+    "type": "invalid_request",
+    "status": 409,
+    "summary": "A create supplied the id of an element that was deleted from this world. The world's owner, a co-builder, or the member who deleted it can put it back under that id; for anyone else nothing is written. Leave the element and the links to it out, or ask one of them."
+  },
   "resync_required": {
     "type": "invalid_request",
     "status": 409,
@@ -357,6 +362,12 @@
     "status": 409,
     "internal": true,
     "summary": "The upload Worker reported a ticket's upload again with different values (POST /api/v2/media/uploaded, edge-only; the same values answer 204)."
+  },
+  "not_weighed": {
+    "type": "api_error",
+    "status": 424,
+    "internal": true,
+    "summary": "The home page's scales read nothing this time (POST /front/weigh, the home page's own route). One answer for every reason, and it does not say which."
   },
   "ticket_required": {
     "type": null,

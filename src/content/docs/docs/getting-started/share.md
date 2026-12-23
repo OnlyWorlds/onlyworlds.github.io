@@ -23,7 +23,7 @@ Opening a world never shows:
 So before you open a world, [hide](/docs/getting-started/secrets) what visitors should not see. Four things are easy to miss:
 
 - **Messages.** A message sent outside the chat room opens with the world, whoever it was for.
-- **Guests' Characters.** A guest who joined with an account has a Character that starts with their username as its name. Rename it or hide it.
+- **Guests' Characters.** A guest who joined before 2026-12-23 may have a Character that still carries their username as its name; rename it or hide it. Since then a new guest's Character is named Guest.
 - **Names in text.** The name of something hidden, typed into a visible element's text, stays there.
 - **Pictures.** An [uploaded picture](/docs/development/api/images#who-can-see-an-image) is open to anyone who has its address, whether the world is open or not.
 

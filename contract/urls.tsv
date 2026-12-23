@@ -195,6 +195,7 @@
 /docs/getting-started/keys.html#the-practice-world	load-bearing	200	toolkit:skills/onlyworlds-develop/references/writing.md; toolkit:skills/onlyworlds-start/SKILL.md
 /docs/tools/atlas.html	load-bearing	200	toolkit:knowledge/atlas-conventions.md; toolkit:skills/onlyworlds-context/knowledge/atlas-conventions.md; toolkit:skills/onlyworlds-import/knowledge/atlas-conventions.md; toolkit:skills/onlyworlds-read/knowledge/atlas-conventions.md; toolkit:skills/onlyworlds-update/knowledge/atlas-conventions.md
 /api/errors#id_conflict	load-bearing	floor	keel's error-code list (contract/error-codes.json)
+/api/errors#id_deleted	load-bearing	floor	keel's error-code list (contract/error-codes.json)
 /api/errors#resync_required	load-bearing	floor	keel's error-code list (contract/error-codes.json)
 /api/errors#already_member	load-bearing	floor	keel's error-code list (contract/error-codes.json)
 /api/errors#removal_in_flight	load-bearing	floor	keel's error-code list (contract/error-codes.json)

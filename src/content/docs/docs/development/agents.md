@@ -32,7 +32,7 @@ Each night a world changed, onlyworlds.com keeps a file of it for 90 days, and a
 
 - puts every element back as the file has it, deleted ones included, and deletes the ones made since
 - puts the world's settings back, its name included
-- leaves members, keys, seats, pages and proposals as they are, and what is hidden now stays hidden (one you hid and then deleted comes back [as it was that day](/docs/tools/onlyworlds-com#features))
+- leaves members, keys, seats, pages and proposals as they are, and never shows what you hid: what is hidden now stays hidden, and one you deleted while it was hidden [comes back hidden](/docs/tools/onlyworlds-com#features)
 - restores pictures and files only as links
 
 It keeps a file of the world as it is now first, so you can come back to it.

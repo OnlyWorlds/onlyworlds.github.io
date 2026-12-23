@@ -150,6 +150,6 @@ The [TypeScript SDK](/docs/development/typescript) reads a public world with no 
 |:--|:--|
 | `public_read` | `true` when the owner chose **Anyone can read it** |
 | `slug` | The page's address, `onlyworlds.com/w/<slug>`, or `null` while the page is off |
-| `public_page` | The page as the owner set it: `on`, `palette`, `hero`, `sections`, `pin`, and `index` (always `false`). Every key is present while the page is off, and `pin` keeps the pinned element's id, to every reader, when that element is hidden |
+| `public_page` | The page as the owner set it: `on`, `palette`, `hero`, `sections`, `pin`, and `index` (always `false`). Every key is present while the page is off, and `pin` is `null` to a reader who is not served the pinned element, such as a hidden one (since 2026-12-23) |
 
 All three are the owner's to set on the world page and are read-only on the API: a `PATCH /api/v2/world` carrying any of them is `422` [`invalid_request`](/api/errors/#invalid_request), like any field it cannot write. A tool that writes a world body back strips them. No tool can open a world or give it a page.

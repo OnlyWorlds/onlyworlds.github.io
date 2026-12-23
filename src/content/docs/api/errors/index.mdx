@@ -62,6 +62,7 @@ Each code belongs to one family, its `type`, and a family's codes do not share o
 | [`invalid_request`](#invalid_request) | `invalid_request` | `422` | The body or query is malformed: an unknown field or query parameter, a bad value, or a wrong-shaped payload; `param` names the culprit, or is null. |
 | [`invalid_link`](#invalid_link) | `invalid_request` | `400` | A link field names an element this world does not hold (nor a /bulk batch's surviving items), or one the caller may not link to: the two answer alike, `target_type` and `target_id` naming it. |
 | [`id_conflict`](#id_conflict) | `invalid_request` | `409` | A create supplied an id that already exists, in this world or another (element ids are unique across all worlds), or an id a membership already holds (a member's or a seat's, in any world, a removed member's too). |
+| [`id_deleted`](#id_deleted) | `invalid_request` | `409` | A create supplied the id of an element that was deleted from this world. The world's owner, a co-builder, or the member who deleted it can put it back under that id; for anyone else nothing is written. Leave the element and the links to it out, or ask one of them. |
 | [`resync_required`](#resync_required) | `invalid_request` | `409` | A guest's, or (with the hidden mark on) a contributor's, /changes cursor predates a change to what it can see, or is not this caller's cursor shape: pull again from since=0. With the hidden mark on, the envelope's `reason` says why: `role` (your own role or membership moved: keep what the new walk does not name) or `view` (what you may see moved: drop it). |
 | [`already_member`](#already_member) | `invalid_request` | `409` | The invite names someone who is already a member, or the accepting account already is one; the envelope's `world_id` names the world. A join code the caller's own account already used answers this too, so a lost answer is read by sending the code again. |
 | [`removal_in_flight`](#removal_in_flight) | `invalid_request` | `409` | A removal ticket for this image was issued less than 10 minutes ago and is not yet spent; use it, or retry after Retry-After. |
@@ -210,10 +211,10 @@ A `POST`, a creating `PUT` or a `/bulk` item supplied an `id` another element al
 
 **Type** `invalid_request` · **Status** `409`
 
-Since 2026-12-23. This world deleted the element with the `id` you sent, and your key may not put it back. The world's owner and its co-builders always can; so can whoever deleted it, the person or their own AI seat. From anyone else a `POST` with that id, a creating `PUT`, a `/bulk` item or the MCP server's `create_element` and `bulk_apply` writes nothing. `param` is `id`.
+Since 2026-12-23. This world deleted the element with the `id` you sent, and your key may not put it back. The world's owner and its co-builders always can; so can the member who deleted it, as themself or through their own AI seat. For an element that was hidden when it was deleted, only the very hand that deleted it can, the person or the seat. From anyone else a `POST` with that id, a creating `PUT`, a `/bulk` item or the MCP server's `create_element` and `bulk_apply` writes nothing. `param` is `id`.
 
 - **Common cause:** a contributor's folder or tool still holds an element the owner deleted, and sends it again.
-- **How to fix:** leave the element out and go on, or ask one of the people who can put it back. Don't send it under a new id: that makes a copy of something that was deleted. In a `/bulk`, an item that links to the refused one is refused too, and the rest go as before.
+- **How to fix:** leave the element and the links to it out and go on, or ask one of the people who can put it back. Don't send it under a new id: that makes a copy of something that was deleted. In a `/bulk`, an item that links to the refused one is refused too, and the rest go as before.
 - **A guest never reads this code**, nor does a member the element was hidden from: both get the `404` an element they can't see gives.
 
 ### handover_refused
@@ -612,7 +613,7 @@ A read of one element (`GET /api/v2/{type}/{id}`) named an element this world he
 ```
 
 - **Common cause:** a local copy, a link or a bookmark that still holds the id after someone deleted the element.
-- **How to fix:** drop the element from your copy. To learn of deletes as they happen, follow the [change feed](/docs/development/api/changes), which carries each as a tombstone. An id this world never held, one deleted in another world, a guest's read, an element [hidden](/docs/development/api/hidden) from the key and the Classic API still answer `404` [`not_found`](#not_found).
+- **How to fix:** drop the element from your copy. To learn of deletes as they happen, follow the [change feed](/docs/development/api/changes), which carries each as a tombstone. An id this world never held, one deleted in another world, a guest's read, an element [hidden](/docs/development/api/hidden) from the key, now or when it was deleted, and the Classic API still answer `404` [`not_found`](#not_found).
 
 ### rate_limited
 
