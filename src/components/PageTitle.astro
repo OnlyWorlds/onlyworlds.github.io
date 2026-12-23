@@ -1,0 +1,16 @@
+---
+// The page's title, with the page actions plugin's menu ("Copy Markdown, Open in ChatGPT, Open in Claude")
+// under it as the plugin's own override has it, but left out of the search index: indexed, those words made
+// nearly every page a hit for "ChatGPT". The plugin exports only its overrides, so its menu is taken by path.
+import DefaultPageTitle from '@astrojs/starlight/components/PageTitle.astro';
+import PageActions from '../../node_modules/starlight-page-actions/components/PageActions.astro';
+---
+
+<DefaultPageTitle />
+<div class="page-actions-unsearched" data-pagefind-ignore="all"><PageActions /></div>
+
+<style>
+  .page-actions-unsearched {
+    display: contents;
+  }
+</style>

@@ -63,6 +63,7 @@ export default defineConfig({
       // below 420px its three worlds move into the phone menu's footer.
       // The footer gains one line that names llms.txt, so a page read alone points at the site's index.
       components: {
+        PageTitle: './src/components/PageTitle.astro',
         SiteTitle: './src/components/SiteTitle.astro',
         MobileMenuFooter: './src/components/MobileMenuFooter.astro',
         Footer: './src/components/Footer.astro',
