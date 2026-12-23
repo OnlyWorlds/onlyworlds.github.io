@@ -58,7 +58,8 @@ function facts(show) {
     const file = `${mod.replace(/\./g, '/')}.py`;
     const mark = show(file).match(/^MARK = "([a-z_]+)"$/m)?.[1];
     if (!mark) throw new Error(`${file}: no MARK = "x_…" beside ${fname}`);
-    removed.push({ key: m[1], by: `${file} ${fname}`, mark });
+    // without_marked (the mark alone, whatever the supertype) is the same removal as without_room: one key
+    removed.push({ key: m[1] === 'marked' ? 'room' : m[1], by: `${file} ${fname}`, mark });
   }
   // The hidden mark: the branch ends by excluding `marked`, which scoped() sets before the branch to the ids the
   // world's hidden marks name for this type, asked inside the element's own statement (a subquery, not a list

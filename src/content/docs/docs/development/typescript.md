@@ -226,7 +226,7 @@ const packet = await client.draught(characterId, { components: ['self', 'events'
 const prompt = draughtText(packet); // plain text, ready for a prompt
 ```
 
-Call it as `draught(characterId, policy)`. The `policy` picks which sections to serve (`components`) and how many items each may hold (`budget`); the packet's `cut` counts, per section, the items that limit left out.
+Call it as `draught(characterId, policy)`. The `policy` picks which sections to serve (`components`) and how many items each may hold (`budget`); the packet's `cut` counts, per section, the items that limit left out, and the messages and proposed elements left out because you did not name `messages` or `proposed`.
 
 `draught(id, { compact: true })` leaves out the packet's empty sections and is typed `OwDraughtCompact` (`cut` optional); without `compact` the answer is the fixed `OwDraught`. (Versions before 4.69.0 have no `compact`.)
 

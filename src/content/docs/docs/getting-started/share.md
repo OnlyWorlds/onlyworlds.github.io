@@ -16,13 +16,13 @@ Opening a world never shows:
 
 - the elements you [hid](/docs/development/api/hidden), and every link and count that would reveal them;
 - changes an AI proposed that nobody has accepted yet;
-- the world's chat room;
+- the world's chat room, and the messages members send each other;
 - the list of members and who plays whom;
 - files attached to elements.
 
 So before you open a world, [hide](/docs/getting-started/secrets) what visitors should not see. Four things are easy to miss:
 
-- **Messages.** A message sent outside the chat room opens with the world, whoever it was for.
+- **Older messages.** Messages sent before 24 December 2026, and letters or messages saved as ordinary elements of the world, are public unless hidden. **Settings** says how many there are before you open the world.
 - **Guests' Characters.** A guest who joined before 2026-12-23 may have a Character that still carries their username as its name; rename it or hide it. Since then a new guest's Character is named Guest.
 - **Names in text.** The name of something hidden, typed into a visible element's text, stays there.
 - **Pictures.** An [uploaded picture](/docs/development/api/images#who-can-see-an-image) is open to anyone who has its address, whether the world is open or not.

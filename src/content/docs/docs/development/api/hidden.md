@@ -195,7 +195,7 @@ curl -s "https://www.onlyworlds.com/api/v2/character/?as=public" \
 |:--|:--|
 | A membership id of this world (a person, an AI seat or a player seat) | That member's own key, its own creations included. A co-builder's id sees hidden elements, as its key does |
 | A Character id of this world | A guest of that Character with no membership: what names it or it narrates, its circles, the roster. Nothing counts as its own creation |
-| `public` | Everything that is not hidden, not a room element and not still proposed: no creations, no grants |
+| `public` | Everything that is not hidden, carries no [room mark](/docs/schema/profiles#room) and is not still proposed: no creations, no grants |
 
 A membership id is tried first. The answer is what that reader's own key would get: links in the bodies, `?expand` and the `characters` filter follow the same reader.
 
