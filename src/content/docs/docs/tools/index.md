@@ -49,6 +49,8 @@ These tools all read and write the same world format, so a world can move betwee
 
 ## Bring in your notes
 
+**If your notes fit on a page or two, keep them there.** Put what must never change at the top (who is dead, who knows what) and give that page to your AI at the start of each session. A world helps when you can no longer find things in your notes, or when other people or other tools need to read them.
+
 Three ways to turn notes you already have into a world, none of them needing code:
 
 - **An AI assistant, then Atlas.** Open [atlas.onlyworlds.com/#/import](https://atlas.onlyworlds.com/#/import), which needs no account and no world yet, and press **Copy our prompt**. Paste it into any chat assistant with your notes, or with the story you have been telling there. Paste the JSON it gives back into the same page in Atlas and press **Load pasted JSON**: you review what it read, and **Create world** makes the world.
