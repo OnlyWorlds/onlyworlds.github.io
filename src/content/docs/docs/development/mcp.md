@@ -129,6 +129,15 @@ Every write tool takes an optional `world`. Signed in, it names the world to wri
 | `edit_links` | **`type`**, **`id`**, **`field`**: one multi-link field, `add` (UUIDs to link), `remove` (UUIDs to unlink), `if_match` (as for `update_element`), `world` | `{type, id, field, values}`, `values` being the field's whole array after the edit. The field's other links stay untouched. A seat's edit on a world that takes its writes as proposals answers `{proposed, proposal}`. |
 | `bulk_apply` | **`items`**: up to 1000 entries of `{"type": <slug>, "element": <payload>}`, `atomic` (false), `create_only` (false), `world` | `{errors, items}`, one outcome per item. An `element` with an `id` creates that element if absent and replaces it whole if present: every field and extension the item leaves out is cleared, so a change to some fields goes through `update_element`, and a change to a list through `edit_links`. One without an `id` creates, and may carry `hidden: true` as `create_element` takes it; items can link to each other. With `atomic` true, any failure rolls the whole batch back. With `create_only` true, an item with an `id` is only ever created: an id the world already holds fails that item with `id_conflict` and replaces nothing. A seat's item on an existing element, on a world that takes its writes as proposals, is `{status: 202, id, proposal}`. |
 
+#### When no answer comes
+
+A write whose answer was lost may still have landed. Each write tool's description says how to send it again (since 2026-12-23):
+
+- **`create_element`**: give the element an `id` of your own, and send the same call with that same `id`. A refusal because the id exists means the first one was written. Without an `id`, the second call makes a second element.
+- **`update_element`** and **`edit_links`**: send the same call again. It sets the same values, also over what anyone wrote in between; with the `if_match` you sent first, one that already landed is refused as `precondition_failed`, with the element as it now is.
+- **`bulk_apply`**: send the new elements again with the same ids and `create_only` true: those already written are refused, the rest are created. Send items that replace an element again without it.
+- **Where an AI seat's writes wait for review**, an update or a link edit sent again is proposed a second time.
+
 :::note
 There is no delete tool, by design. The MCP server creates and edits; deletion stays in the REST API and the portal, so an assistant cannot remove elements on its own. `bulk_apply` never removes an element either.
 :::
@@ -183,7 +192,7 @@ The server keeps weekly totals of what it answers, and nothing else: each tool c
 | Search | `search_elements` | `GET /api/v2/search`, the same search ([Reads](/docs/development/api/reads#search)) |
 | Change feed | `get_changes`: `since_cursor`, `after`, 25 entries per page by default | `GET /changes`: `since`, `after`, 500 per page by default |
 | Errors | A refusal from the API is the tool error's text: the same [error envelope](/api/errors/) as JSON, `{"error": {message, type, code, param, doc_url}}`, with `retry_after` (seconds) beside it on a `429` and `current` on a `412`. The server's own argument errors (an unknown type, a bad `limit`, no key) stay plain sentences | The [error envelope](/api/errors/) |
-| Retries | No `Idempotency-Key` | `Idempotency-Key` on `POST` and `/bulk` ([Writes](/docs/development/api/writes#idempotency)) |
+| Retries | No `Idempotency-Key`: [send it again by its id](#when-no-answer-comes) | `Idempotency-Key` on `POST` and `/bulk` ([Writes](/docs/development/api/writes#idempotency)) |
 | Dates | The number, and [`date_labels`](#dates-in-the-worlds-words) beside it where the World names its calendar | The number alone |
 | Delete | No tool | `DELETE /api/v2/{type}/{id}` |
 
