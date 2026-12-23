@@ -25,6 +25,8 @@ On Firefox and Safari a world lives in the browser, and that is a full home. Eit
 
 On Windows and Linux, Atlas also runs as a desktop app: [OnlyWorlds for Windows and Linux](https://atlas.onlyworlds.com/desktop), an early beta since 1.125.70, keeps your worlds as plain folders on your computer with no account. On 64-bit Windows it installs for your user alone. On 64-bit Linux it comes as a .deb for Ubuntu 22.04 or newer, or as an AppImage, which needs FUSE. It is not yet code-signed, so on Windows Microsoft Edge may stop the installer's download and Windows may warn the first time you open it; the app's page says how to get past each.
 
+On Windows, [Little Lens](/docs/tools/little-lens) has a tab beside Atlas in the app (since 1.127.0). It opens the folder world you have open in Atlas, read from your disk, with no account and nothing uploaded, and it works with the network off. What you typed in Atlas is saved first.
+
 ### Your first story
 
 A new world's Home asks for its first story, one question at a time: the story's name and text, then who it is about, what happens in it, where it happened, and whether they are still there. The main character can take a Born date and the location a Founded date.

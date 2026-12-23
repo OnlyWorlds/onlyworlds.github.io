@@ -27,6 +27,8 @@ The first screen offers:
 
 **Signing in** uses [Sign in with OnlyWorlds](/docs/development/api/signin), and works only at little-lens.onlyworlds.com. Little Lens keeps the sign-in in the page's memory and never stores it, so a reload asks you to sign in again. Signing out removes it from your account. If you close the browser instead, it ends by itself six hours after you signed in; until then you can remove it under Account settings on onlyworlds.com. Little Lens never makes keys on your account. Each world is read as your account sees it.
 
+**In the desktop app**: on Windows, [OnlyWorlds for Windows and Linux](https://atlas.onlyworlds.com/desktop) has Little Lens in a tab beside Atlas. It opens the folder world you have open there, read from your disk, with no account.
+
 **From another tool**: an **Open with** menu, such as the one on onlyworlds.com, links to `#/open/<world id>`, or to `#/open/<world id>/element/<element id>` for one element. A world on your signed-in list opens as yours; any other opens as a public world if it is one, and otherwise asks you to sign in and then brings you back to it.
 
 ## What it shows
