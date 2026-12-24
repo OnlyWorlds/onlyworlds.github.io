@@ -89,7 +89,7 @@ Undated rows rank by the latest date among the dated elements each links to, the
 
 ## Compact
 
-By default the packet keeps its fixed shape: every section is there, empty or not. **From 2027-05-02 the default becomes compact** (announced 2026-11-02): a caller that needs every section sends `compact=false` from now. `compact=true` (since 2026-10-23) leaves out every empty array section (`role`, `work`, `events`, `knowledge`, `sheet`, `recent`, `messages`, `room`, `proposed`, `roster`), `names` when it is empty and `cut` when nothing was cut. An absent section means nothing in it, never that it was not read: `policy.components` says what was read, and `policy.compact` which shape you got.
+By default the packet keeps its fixed shape: every section is there, empty or not. **From 2027-05-02 the default becomes compact** (announced 2026-11-02): a caller that needs every section sends `compact=false` from now. `compact=true` (since 2026-10-23) leaves out every empty array section (`role`, `work`, `events`, `knowledge`, `sheet`, `recent`, `messages`, `room`, `proposed`, `roster`), `names` when it is empty and `cut` when it is empty. An absent section means nothing in it, never that it was not read: `policy.components` says what was read, and `policy.compact` which shape you got.
 
 ```bash
 curl -s "https://www.onlyworlds.com/api/v2/character/{id}/context?compact=true" \

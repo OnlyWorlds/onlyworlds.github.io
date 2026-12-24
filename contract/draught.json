@@ -1,6 +1,6 @@
 {
   "source": "https://www.onlyworlds.com/api/v2/openapi.json: GET /api/v2/character/{id}/context, its query parameters and its answer (the Draught schema)",
-  "read_at": "2026-12-23",
+  "read_at": "2026-12-24",
   "route": "/api/v2/character/{id}/context",
   "summary": "A Character's context in one read (the draught)",
   "parameters": {
@@ -26,7 +26,7 @@
       "mode": null,
       "reader": "The rung this packet was built through: `public` (keyless, or an account with no access in the world), `owner`, a member's role, `seat` (an AI seat) or `player`. `mode` is what was asked; a client that says whose view it pasted reads this, never `mode`.",
       "policy": "The policy this packet was served under, every key resolved.",
-      "cut": "{section: how many items the budget dropped}; empty when nothing was cut (absent then, under compact). A non-empty cut means the serving is partial. `proposed` counts every proposed element (x_review_proposed) that reached her and the packet left out, the component unnamed or its budget spent: say it in the opening line of what you hand on. `messages`, where the policy does not name that component, counts the Messages to her or from her that no section holds: those that carry the room mark (x_room_of), and any whose section was not asked for. One sent to everyone is not among them.",
+      "cut": "{section: how many items the budget dropped}; `proposed` and `messages` also count what was not asked for (below). Empty when there is no count (absent then, under compact). The serving is partial when `cut` holds a key that `policy.components` names. `proposed` counts every proposed element (x_review_proposed) that reached her and the packet left out, the component unnamed or its budget spent: say it in the opening line of what you hand on. `messages`, where the policy does not name that component, counts the Messages to her or from her that no section holds: those that carry the room mark (x_room_of), and any whose section was not asked for. One sent to everyone is not among them.",
       "recent_cursor": "With `recent`: the changes feed's cursor where this read's walk ended (pass it as `since` next time); null with no since.",
       "recent_more": "With `recent`: true when the walk stopped before the feed's head (call again from recent_cursor).",
       "character": null,
