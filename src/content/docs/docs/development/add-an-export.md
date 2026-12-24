@@ -1,0 +1,117 @@
+---
+title: Add an export to your tool
+description: An "Export to OnlyWorlds" button for a tool you already have, in one page of code, with no server, no account and no build step.
+---
+
+You made a map editor, a name generator, a family tree drawer. Its users ask how to take what they made somewhere else. This page gives your tool a button that writes a **world file** (`.owworld`): one file that [Atlas](/docs/tools/atlas), the Obsidian plugin and the Unity, Godot and Unreal SDKs open. It runs in the page. Nothing is sent to a server, and neither you nor your users need an account.
+
+## The whole thing
+
+Save this as `index.html` and open it with a double click. It is a tool with two Locations on a map, an export, a button that opens the same world in Atlas, and an import.
+
+```html
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>My map maker</title>
+<button id="export">Export to OnlyWorlds</button>
+<button id="atlas">Open in Atlas</button>
+<label>Import from OnlyWorlds <input type="file" id="import" accept=".owworld,.zip"></label>
+<pre id="out"></pre>
+
+<script src="https://cdn.jsdelivr.net/npm/@onlyworlds/sdk@4/dist/world-file.global.js"></script>
+<script>
+  // Your tool's own data: a map drawn 800 by 600, y counted from the top.
+  let map = { title: 'The Teld Valley', width: 800, height: 600, places: [
+    { key: 1, name: 'Oste', kind: 'Village', notes: 'Sheep, and a bell that rings by itself.', x: 237, y: 158 },
+    { key: 2, name: 'Vessen', kind: 'Town', notes: 'River town. Market on fifth days.', x: 424, y: 266 },
+  ] };
+
+  function toWorldFile(map) {
+    map.worldId ??= crypto.randomUUID(); // keep it in your own save file: the next export is then the same world
+    const id = key => OnlyWorlds.elementIdFor(map.worldId, key);
+    const world = { id: map.worldId, name: map.title };
+    const elements = {
+      map: [{ id: id('map'), name: map.title, width: map.width, height: map.height }],
+      location: map.places.map(p => ({ id: id(`place:${p.key}`), name: p.name, supertype: p.kind, description: p.notes })),
+      pin: map.places.map(p => ({
+        id: id(`pin:${p.key}`), name: p.name, map: id('map'),
+        element_type: 'location', element_id: id(`place:${p.key}`),
+        x: Math.round(p.x), y: Math.round(map.height - p.y), // OnlyWorlds counts y from the bottom
+      })),
+    };
+    return OnlyWorlds.writeWorldFile(OnlyWorlds.worldFolderFiles(world, elements), 'my-map');
+  }
+
+  function fromWorldFile(bytes) {
+    const { world, files } = OnlyWorlds.readWorldFile(bytes); // throws, with a reason, on a file that is no world
+    const all = type => files.filter(f => f.path.startsWith(`elements/${type}/`) && f.path.endsWith('.json'))
+      .map(f => JSON.parse(new TextDecoder().decode(f.data)));
+    const board = all('map')[0], locations = new Map(all('location').map(l => [l.id, l]));
+    if (!board) throw new Error('This world has no Map.');
+    const places = all('pin').filter(p => p.map === board.id && locations.has(p.element_id)).map((p, i) => {
+      const l = locations.get(p.element_id);
+      return { key: i + 1, name: l.name, kind: l.supertype ?? '', notes: l.description ?? '', x: p.x, y: board.height - p.y };
+    });
+    return { title: board.name || world.name, width: board.width, height: board.height, places };
+  }
+
+  document.getElementById('export').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([toWorldFile(map)], { type: 'application/octet-stream' }));
+    a.download = `${map.title}.owworld`;
+    a.click();
+  };
+  document.getElementById('atlas').onclick = () => { // the world travels in the link itself, to no server
+    const binary = Array.from(toWorldFile(map), b => String.fromCharCode(b)).join('');
+    const text = btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+    if (text.length > 512000) return alert('This map is too big for a link: export the file, and open it in Atlas.');
+    window.open('https://atlas.onlyworlds.com/#/take/' + text);
+  };
+  document.getElementById('import').onchange = async e => {
+    map = fromWorldFile(new Uint8Array(await e.target.files[0].arrayBuffer()));
+    document.getElementById('out').textContent = JSON.stringify(map, null, 2);
+  };
+</script>
+</html>
+```
+
+The script puts one name on your page, `OnlyWorlds`, and needs nothing else (since SDK 4.279.0). To work with no network, [download the file](https://cdn.jsdelivr.net/npm/@onlyworlds/sdk@4/dist/world-file.global.js), put it beside your page and change the `src`.
+
+With a build step, `npm install @onlyworlds/sdk` gives the same functions: `writeWorldFile` and `readWorldFile` from `@onlyworlds/sdk`, `worldFolderFiles` from `@onlyworlds/sdk/convert`, `elementIdFor` from `@onlyworlds/sdk/folder` ([World files](/docs/development/typescript#world-files)). In Python: `write_folder` and `write_world_file` ([Python](/docs/development/python#what-it-covers)).
+
+## What your things become
+
+An element is an object with an `id`, a `name` and the [fields of its type](/docs/schema/fields). Give `worldFolderFiles` a list for each type you have:
+
+| In your tool | In the world |
+|---|---|
+| a town, a mountain, a room | a [Location](/docs/schema/element_categories/location); its kind goes in `supertype`, your notes in `description` |
+| where it stands on the map | a [Pin](/docs/schema/element_categories/pin) on a [Map](/docs/schema/element_categories/map). `x` and `y` are whole numbers from the **bottom** left |
+| a road, a river, a border | a [Zone](/docs/schema/element_categories/zone) with `shape` `line` or `polygon`, and one [Marker](/docs/schema/element_categories/marker) for each point, in `order`, its `zone` and `map` set |
+| a person | a [Character](/docs/schema/element_categories/character) |
+| a guild, a kingdom, a company | an [Institution](/docs/schema/element_categories/institution); a crowd or a band with no offices is a [Collective](/docs/schema/element_categories/collective) |
+| something only your tool knows | a key of your own that starts with `x_`, such as `x_hexwright: { terrain: 'hill' }`. Every tool keeps it, so it is there when the file comes back ([extension fields](/docs/schema/fields#extension-fields)) |
+
+A link is the other element's `id`, or a list of them. For anything else, the [22 types](/docs/schema) each have a page.
+
+A picture goes in `image_url`, as an address on the web. A picture that lives only in your page has no place in the format yet.
+
+## Keep one id
+
+`elementIdFor(worldId, key)` makes an element's id from a key of yours: the same key gives the same id every time. So your tool stores one thing, the world's id. Without it a second export is a new world, and a tool that has the first one takes everybody for somebody new. Choose keys that stay when a name changes: a row's number, never the name.
+
+## Reading a file back
+
+`readWorldFile` refuses a file that is no world, with the `reason` on the error. A world from another tool holds more than yours can show: Characters, Events, other maps. Say what you left out, and treat what you read as a map of your own. The example does: it takes no `worldId` from the file, so exporting again makes a new world and never writes a thinner copy over the one it came from.
+
+## Check it
+
+Press **Open in Atlas**: Atlas asks where the world should live and draws it. For every rule at once, unzip the file and run the checker on the folder in it:
+
+```bash
+pip install onlyworlds
+python -m onlyworlds.lint PATH/TO/WORLD-FOLDER
+```
+
+`0 problems` means the world follows the [folder format](/docs/schema/folders). When your button is live, [list your tool](/docs/development/list-your-tool): people look there for what their world opens in.
