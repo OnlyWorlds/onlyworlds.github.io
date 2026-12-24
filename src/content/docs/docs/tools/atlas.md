@@ -35,6 +35,8 @@ Each answer becomes a box joined to the one before. A step can wait (**Skip for 
 
 A short line above each box says where it can grow: the story in the writing room, the event on the timeline in Charts, the location on a map, the character on their own page.
 
+Under the story stands **Or start with one person** (since 1.129.0): type a name, press **Create**, and that Character's page opens. Once the world has a Location, each Character you make by hand is offered one, the one you last made or used, with **Another Location** beside it. **Stop offering Locations in this world** ends the offers there, and Settings turns them on again.
+
 A story that began outside Atlas, on onlyworlds.com or in a world file, may have no supertype, so no room in Atlas holds it yet. Its line then offers **Write it** in the writing room (since 1.125.100): a press sets the story's supertype to your first writing label, Book unless you renamed it, and opens it there. A story that has a supertype keeps it.
 
 Once the world holds more than this first story and its parts, Home shows **Picture** and **Strand** as tabs. On Picture the story and its parts stand first, in the same places every time.
@@ -63,7 +65,7 @@ A world folder written by another tool opens in place. An element file in it tha
 
 When the browser or your disk will not list a world's files, Atlas leaves that world closed and says so, with a button to try again (since 1.125.102). Before that it could open empty, as if the world held nothing.
 
-Before you have a world, Other ways in → **Bring in a file, notes or JSON** opens the Data room, and so does the link [atlas.onlyworlds.com/#/import](https://atlas.onlyworlds.com/#/import). **Copy our prompt** there gives you the words that have an AI assistant turn your notes into JSON Atlas reads. A world file opens as it is. OnlyWorlds JSON, such as the JSON an AI assistant makes from your notes, is reviewed first: each type's count opens into its names (since 1.128.0). Then **Create world** makes a world from it. An import with no world name and one Narrative gives the world that Narrative's name (since 1.128.0). For a second batch, into a world you already have, see [Bring in your notes](/docs/tools/#bring-in-your-notes).
+Before you have a world, Other ways in → **Bring in a file, notes or JSON** opens the Data room, and so does the link [atlas.onlyworlds.com/#/import](https://atlas.onlyworlds.com/#/import). **Copy our prompt** there gives you the words that have an AI assistant turn your notes into JSON Atlas reads. A world file opens as it is. OnlyWorlds JSON, such as the JSON an AI assistant makes from your notes, is reviewed first: each type's count opens into its names (since 1.128.0). Then **Create world** makes a world from it, or a press on a name under **Or add it to a world you have** opens that world with the same import ready (since 1.129.0). An import with no world name and one Narrative gives the world that Narrative's name (since 1.128.0). For a second batch, into a world you already have, see [Bring in your notes](/docs/tools/#bring-in-your-notes).
 
 ## Features
 
