@@ -65,7 +65,7 @@ A reader who has finished a chapter has then met:
 
 Everything else stays out, and so does a link from something met to something that is not.
 
-- **Something told and later taken back** is written as an [Event](/docs/schema/element_categories/event), as it was told, with no sign that it won't last. The chapter that takes it back holds a Narrative with supertype `Taken back` that names it in `events` (a Relation, in `relations`). A reader who has finished that chapter sees it as taken back; everybody before it sees it as told.
+- **Something told and later taken back** is written as an [Event](/docs/schema/element_categories/event), as it was told, with no sign that it won't last. The chapter that takes it back holds a Narrative with supertype `Taken back` that names it in `events` (a Relation, in `relations`). A reader who has finished that chapter sees it as taken back; everybody before it sees it as told. A campaign does the same, its sessions being Narratives in their order: the session in which it comes out that the mill was never his holds the `Taken back`. Only an Event or a Relation can be taken back, never a link: so an ownership that may turn out false is a Relation of its own, not a link on the owner.
 - **It hides elements, not words.** If a Character's `description` gives away the ending, every reader who has met them can read it there. Whoever writes the world keeps those clean.
 
 The whole rule for readers is the [reveal profile](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/reveal.md), with 58 small worlds to test one on; [TypeScript](/docs/development/typescript-readers#a-book-read-partway) and [Python](/docs/development/python) have it ready made.
