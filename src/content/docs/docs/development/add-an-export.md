@@ -106,6 +106,64 @@ Texts are Markdown. If yours hold HTML, take the tags out first. The world itsel
 
 A picture goes in `image_url`, as an address on the web. A picture that lives only in your page has no place in the format yet.
 
+## All of it in one small tool
+
+[Small valley](https://docs.onlyworlds.com/small-valley) makes a new valley at every press: hills, a river, a road, a wood, some villages, the people in them and one trouble between two of them. Rename somebody, drag a village, then press **Open in Atlas**: the whole valley stands there, with its links. It is one HTML file with no build step, under the MIT licence, so you can start your own tool from it.
+
+This is the part that turns the valley into a world. `v` is the tool's own data: its lists of villages, shapes and people, each with a `key` that never changes.
+
+```js
+/** Every list below is one type of element. A link is the other element's id. */
+function toWorld(v) {
+  // The same key gives the same id at every export, so a second export is the same world and not a new one.
+  const id = key => OnlyWorlds.elementIdFor(v.worldId, key);
+  const world = { id: v.worldId, name: v.title, description: `${v.trouble.title}. ${v.trouble.story}` };
+
+  const map = [{
+    id: id('map'), name: v.title, width: v.width, height: v.height,
+    background_color: '#f3ead4', atlas_map_style: 'ink', // Atlas draws the map in ink; other tools pass the key by
+    x_small_valley: { seed: v.seed },                    // a key of our own: every tool keeps it
+  }];
+
+  // A village is a Location, and a Pin says where it stands. y is counted from the bottom.
+  const location = v.places.map(p => ({ id: id(p.key), name: p.name, supertype: p.kind, description: p.notes }));
+  const pin = v.places.map(p => ({
+    id: id(`pin:${p.key}`), name: p.name, map: id('map'), element_type: 'location', element_id: id(p.key),
+    x: Math.round(p.x), y: Math.round(v.height - p.y),
+  }));
+
+  // A river, a road, hills and a wood are Zones: a line or a closed shape, its kind in `subtype`.
+  // Each point of one is a Marker, numbered in `order`.
+  const shapes = [...v.areas, v.river, roadOf(v)];
+  const zone = shapes.map(s => ({
+    id: id(s.key), name: s.name, shape: s.kind === 'river' || s.kind === 'road' ? 'line' : 'polygon', subtype: s.kind, description: s.notes ?? '',
+  }));
+  const marker = shapes.flatMap(s => s.points.map(([x, y], order) => ({
+    id: id(`${s.key}:${order}`), name: `${s.name} ${order + 1}`, map: id('map'), zone: id(s.key), order,
+    x: Math.round(x), y: Math.round(v.height - y),
+  })));
+
+  // Where somebody lives and what they belong to are links on the Character.
+  const institution = [{ id: id(v.group.key), name: v.group.name, description: v.group.notes }];
+  const character = v.people.map(p => ({
+    id: id(p.key), name: p.name, supertype: p.work, description: p.notes, location: id(p.home),
+    institutions: v.group.members.includes(p.key) ? [id(v.group.key)] : [],
+  }));
+
+  // What stands between two people is a Relation. Family ties have one written form, and family trees read it.
+  const name = key => v.people.find(p => p.key === key).name;
+  const relation = v.ties.map(t => t.kind === 'parent'
+    ? { id: id(t.key), name: `${name(t.from)}, parent of ${name(t.to[0])}`, supertype: 'Kinship', subtype: 'Parent', actor: id(t.from), characters: t.to.map(id) }
+    : { id: id(t.key), name: `${name(t.to[0])} and ${name(t.to[1])}`, supertype: 'Kinship', subtype: 'Marriage', characters: t.to.map(id) });
+  relation.push({
+    id: id('trouble'), name: v.trouble.title, supertype: 'Trouble', background: v.trouble.story,
+    actor: id(v.trouble.from), characters: v.trouble.to.map(id), locations: v.trouble.at.map(id),
+  });
+
+  return { world, elements: { map, location, pin, zone, marker, institution, character, relation } };
+}
+```
+
 ## Keep one id
 
 `elementIdFor(worldId, key)` makes an element's id from a key of yours: the same key gives the same id every time. So your tool stores one thing, the world's id. Without it a second export is a new world, and a tool that has the first one takes everybody for somebody new. Choose keys that stay when a name changes: a row's number, never the name.

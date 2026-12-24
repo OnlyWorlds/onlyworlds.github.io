@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small valley</title>
+<meta name="description" content="A new valley at every press: a river, a road, some villages, the people in them and one trouble. Take it with you as an OnlyWorlds world.">
+<!--
+  Small valley, one file, no build step. MIT, by OnlyWorlds: copy it, change it, keep it.
+
+  Part 1 makes a valley out of a number. It knows nothing of OnlyWorlds.
+  Part 2 turns the valley into a world. This is the part to read if you want an export in a tool of your own.
+  Part 3 draws it and listens to the page.
+
+  The page about part 2: https://docs.onlyworlds.com/docs/development/add-an-export
+-->
+<style>
+  :root { --paper: #f3ead4; --ink: #3a2e22; --text: #2b2a26; --muted: #6a675f; --line: #ded6c4; --page: #faf7f0; --accent: #0e7490; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.5 Lato, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; max-width: 1320px; margin: 0 auto; padding: 20px 24px; height: 100vh; min-height: 560px; }
+  #map { display: flex; align-items: center; justify-content: center; min-height: 0; }
+  svg { display: block; width: 100%; height: auto; max-height: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; user-select: none; -webkit-user-select: none; }
+  aside { display: flex; flex-direction: column; min-height: 0; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 18px 0 4px; }
+  p { margin: 0 0 8px; }
+  .muted { color: var(--muted); }
+  .presses { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+  button { font: inherit; font-size: 14px; min-height: 36px; padding: 0 11px; border-radius: 6px; cursor: pointer; border: 1px solid var(--accent); background: rgba(14, 116, 144, .08); color: var(--accent); }
+  button:hover { background: rgba(14, 116, 144, .16); }
+  button.first { background: var(--accent); color: #fff; font-weight: 700; }
+  button.first:hover { background: #155e75; }
+  button.quiet { background: none; border-color: var(--line); color: var(--text); }
+  button.quiet:hover { border-color: var(--muted); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #said { min-height: 21px; margin: 8px 0 0; font-size: 14px; }
+  #tell { flex: 1; overflow: auto; min-height: 0; padding: 0 4px 8px 2px; margin-top: 4px; border-top: 1px solid var(--line); }
+  #tell ul { list-style: none; margin: 0; padding: 0; }
+  #tell li { margin: 0 0 8px; }
+  button.name { all: unset; cursor: pointer; font-weight: 700; color: var(--accent); }
+  button.name:hover { text-decoration: underline; }
+  button.name:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  label { display: block; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+  input, textarea { display: block; width: 100%; font: inherit; color: var(--text); background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; margin-top: 3px; }
+  textarea { min-height: 92px; resize: vertical; }
+  footer { font-size: 13px; color: var(--muted); padding-top: 8px; }
+  a { color: var(--accent); }
+  .place { cursor: grab; }
+  .place text { font: italic 24px Georgia, 'Times New Roman', serif; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
+  .place .reach { fill: transparent; }
+  .place:hover .reach, .place.on .reach { fill: rgba(14, 116, 144, .13); }
+  .place:focus { outline: none; }
+  .place:focus-visible .reach { stroke: var(--accent); stroke-width: 3; }
+  .word { font: italic 20px Georgia, 'Times New Roman', serif; letter-spacing: 2px; opacity: .8; paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
+  @media (max-width: 860px) {
+    main { display: block; height: auto; padding: 14px 16px; }
+    #tell { overflow: visible; }
+    aside { margin-top: 14px; }
+    button { min-height: 44px; }
+    button.name { padding: 6px 0; }
+    .place text { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div id="map"></div>
+  <aside>
+    <h1 id="title"></h1>
+    <p class="muted">Press a name to read or change it. Drag a village to move it.</p>
+    <div class="presses">
+      <button class="first" id="atlas">Open in Atlas</button>
+      <button id="save">Save world file</button>
+      <button class="quiet" id="another">Another valley</button>
+    </div>
+    <p id="said" role="status"></p>
+    <div id="tell"></div>
+    <footer>One file, no AI, nothing sent. <a href="https://docs.onlyworlds.com/docs/development/add-an-export">How the export works</a></footer>
+  </aside>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@onlyworlds/sdk@4.279.1/dist/world-file.global.js"></script>
+<script>
+'use strict';
+// ============================================================ 1. A valley out of a number
+
+const WIDTH = 1200, HEIGHT = 800;
+
+/** The same number gives the same row of numbers from 0 to 1, on every computer. */
+function dice(seed) {
+  let a = seed >>> 0;
+  const roll = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const between = (lo, hi) => lo + roll() * (hi - lo);
+  /** `n` different ones of a list. */
+  const some = (list, n) => { const left = [...list]; return Array.from({ length: n }, () => left.splice(Math.floor(roll() * left.length), 1)[0]); };
+  return { roll, between, some, one: list => list[Math.floor(roll() * list.length)] };
+}
+
+const SOUNDS = [
+  [['Os', 'Ves', 'Tel', 'Har', 'Bren', 'Mar', 'Ul', 'Sor'], ['te', 'sen', 'wick', 'dal', 'low', 'mere', 'by', 'ley']],
+  [['Ka', 'Iri', 'To', 'Sela', 'Mo', 'Ane', 'Ru', 'Vi'], ['no', 'ma', 'ra', 'vell', 'sha', 'lun', 'dri', 'neth']],
+  [['Cas', 'Pont', 'Vau', 'Mir', 'Ser', 'Bel', 'Lor', 'Gen'], ['tor', 'ac', 'elle', 'ande', 'ois', 'ille', 'ane', 'ure']],
+  [['Grim', 'Stav', 'Holt', 'Skar', 'Ulv', 'Tor', 'Eld', 'Frey'], ['vik', 'heim', 'gard', 'nes', 'fell', 'stad', 'und', 'hult']],
+];
+const FIRST = ['Bettra', 'Corin', 'Dov', 'Elka', 'Fenna', 'Garrit', 'Hale', 'Ilse', 'Joss', 'Kettil', 'Marit', 'Nan', 'Odo', 'Pell', 'Roke', 'Sanna', 'Tamsin', 'Ulf', 'Vesna', 'Wim', 'Yorrin', 'Zella'];
+const LAST = ['Tarn', 'Hollin', 'Oster', 'Marrow', 'Pike', 'Sedge', 'Thrush', 'Vane', 'Wether', 'Alder', 'Croft', 'Rook'];
+const WORK = ['miller', 'innkeeper', 'shepherd', 'carter', 'beekeeper', 'schoolteacher', 'smith', 'gravedigger', 'midwife', 'roofer', 'ferry hand', 'cheesemaker'];
+const OF_A_VILLAGE = [
+  'The bell rings by itself in an east wind. People have stopped looking up.',
+  'Every house has two doors, and nobody uses the one on the road.',
+  'Market on fifth days. On the sixth they sell what was left to each other.',
+  'They bury their dead facing the river, to see who is coming.',
+  'The well is salt for one month of the year.',
+  'Known for a cheese it no longer makes.',
+  'The tax collector has not found it since the old road closed.',
+  'Half the roofs are blue, from one load of slate nobody will own up to.',
+  'A wall on three sides. They ran out of stone, or out of enemies.',
+  'The only street turns back on itself. Strangers leave the way they came.',
+  'More sheep than anyone has counted, and somebody has tried.',
+  'All its clocks were bought together, and are wrong together.',
+  'One chair outside the inn is kept free. Ask, and they talk about the weather.',
+  'The school has one pupil this year.',
+  'It stood a day upstream until the flood. They built it again and kept the name.',
+  'Nobody whistles here after dark.',
+];
+const OF_A_PERSON = [
+  'Counts everything twice and tells you the second number.',
+  'Left once, for a year. Came back with a different laugh.',
+  'Owes money in every house and is still asked in.',
+  'Has never been up the hill, and has opinions about it.',
+  'Can tell you who your grandmother should have married.',
+  'Keeps a list of favours, in pencil.',
+  'Talks to the dog in whole sentences and to people in halves.',
+  'Won the election nobody else stood in.',
+  'Sleeps badly, and knows who else does.',
+  'Has three keys and one lock.',
+  'Was paid to leave, and kept the money.',
+  'Sings in the wood, and stops when anyone comes.',
+  'The only one who has read the old charter. Says it is mostly about geese.',
+  'Never sits with their back to the river.',
+];
+// {a} and {b} are people, {p} and {q} their villages.
+const TROUBLE = [
+  ['Two tolls', '{a} takes a coin at one end of the bridge and {b} takes one at the other. Each has a letter that says the bridge is theirs. Both letters are in the same hand.'],
+  ['The mill stands still', 'The mill at {p} has not turned since harvest. {a} says the stone is cracked. {b} came past last week with fresh flour, and will not say where it was ground.'],
+  ['The boundary stone', 'The stone between {p} and {q} has moved forty paces. {a} measured it. {b} says it has always stood there, and that {a} measured from the wrong oak.'],
+  ['Somebody else’s coat', '{a} came home from {q} in a coat that belongs to somebody else. {b} knows whose it was, and has told everyone but {a}.'],
+  ['The dry well', '{a} sold {b} a well at {q}. By spring it was dry. There is water in it on the nights {a} stays over.'],
+  ['One vote', '{p} voted on a road through the wood, and it failed by one vote. {a} and {b} each say they know whose it was, and each names the other.'],
+  ['The light on the hill', 'There is a light on the hill above {p} every night. {a} says it is for {b}, who drowned. {b} is at the market in {q} every fifth day.'],
+  ['The bell rope', 'Somebody cut the bell rope at {p} on the night of the fire. {a} ran for the bell first. {b} was already standing under it.'],
+  ['The borrowed boat', '{a} lent {b} a boat for a day, eleven years ago. {b} has replaced every plank since, and wants to be paid before giving it back.'],
+];
+const GROUP = [
+  ['Wardens', 'They meet when the river rises. It has not risen in nine years, and they still meet.'],
+  ['Bridge Company', 'It owns the bridge, one cart and a debt older than both.'],
+  ['Burial Club', 'A coin a week from every house. Nobody has ever seen the book.'],
+  ['Ringers', 'Six ropes, five ringers. They leave the pause where the sixth should be.'],
+];
+
+const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+
+/** A closed shape round a point, a little uneven. */
+function blob(d, x, y, rx, ry, n = 13) {
+  return Array.from({ length: n }, (_, i) => { const t = i / n * 2 * Math.PI, r = d.between(.8, 1.12); return [x + Math.cos(t) * rx * r, y + Math.sin(t) * ry * r]; })
+    .map(([px, py]) => [Math.min(WIDTH - 12, Math.max(12, px)), Math.min(HEIGHT - 12, Math.max(12, py))]);
+}
+
+function makeValley(seed) {
+  const d = dice(seed);
+  const [starts, ends] = d.one(SOUNDS);
+  const used = new Set();
+  const named = () => { for (;;) { const n = d.one(starts) + d.one(ends); if (!used.has(n)) { used.add(n); return n; } } };
+
+  // The river: from the hills at the top to the lower edge.
+  const cx = d.between(430, 770), bend = d.between(60, 120), turn = d.between(0, 6.3), lean = d.between(-120, 120);
+  const riverX = y => cx + Math.sin(y / 135 + turn) * bend * (y / HEIGHT + .25) + lean * (y / HEIGHT - .4);
+  const river = { key: 'river', kind: 'river', name: 'the ' + named(), points: Array.from({ length: 16 }, (_, i) => { const y = 150 + i * (HEIGHT - 150) / 15; return [riverX(y), y]; }) };
+
+  // Four to six villages: the first at the bridge, the others where there is room.
+  const bridgeY = d.between(370, 520), bridge = { x: riverX(bridgeY), y: bridgeY };
+  const side = d.roll() < .5 ? -1 : 1;
+  const places = [{ key: 'village:0', x: bridge.x + side * 62, y: bridge.y - 26 }];
+  const want = 4 + Math.floor(d.roll() * 3);
+  for (let i = 0; i < 900 && places.length < want; i++) {
+    const p = { key: `village:${places.length}`, x: d.between(110, WIDTH - 130), y: d.between(255, HEIGHT - 75) };
+    if (places.every(o => far(o, p) > 175) && Math.abs(riverX(p.y) - p.x) > 75) places.push(p);
+  }
+  const facts = d.some(OF_A_VILLAGE, places.length);
+  places.forEach((p, i) => { p.name = named(); p.houses = 9 + Math.floor(d.roll() * 70); p.kind = p.houses > 55 ? 'Town' : p.houses > 22 ? 'Village' : 'Hamlet'; p.notes = `${p.houses} houses. ${facts[i]}`; });
+
+  // Hills along the top, a wood and perhaps a marsh, off the villages and the water.
+  const areas = [
+    { key: 'hills', kind: 'range', name: named() + ' Hills', notes: 'The river starts somewhere up there. Two people say they have seen where.', points: blob(d, WIDTH / 2, 92, 560, 78, 19) },
+  ];
+  for (const [key, kind, word, notes] of [['wood', 'forest', ' Wood', 'Cut on one side, never on the other.'], ['marsh', 'marsh', ' Moss', 'The path across it is moved every spring by whoever crosses first.']]) {
+    if (kind === 'marsh' && d.roll() < .45) continue;
+    for (let i = 0; i < 400; i++) {
+      const rx = d.between(95, 150), ry = d.between(65, 95), x = d.between(130, WIDTH - 130), y = d.between(270, HEIGHT - 135);
+      const clear = places.every(p => Math.abs(p.x - x) > rx + 62 || Math.abs(p.y - y) > ry + 52) && Math.abs(riverX(y) - x) > rx + 45 && areas.every(a => a.kind === 'range' || far({ x, y }, a.at) > 310);
+      if (clear) { areas.push({ key, kind, name: named() + word, notes, at: { x, y }, points: blob(d, x, y, rx, ry) }); break; }
+    }
+  }
+
+  // Who lives here: a parent and a child, a couple, and one or two more.
+  const first = d.some(FIRST, 6), last = d.some(LAST, 4), work = d.some(WORK, 6), lines = d.some(OF_A_PERSON, 6);
+  const surnames = [last[0], last[0], last[1], last[1], last[2], last[3]];
+  const homes = [0, 1, 1, 1, 2, 3].map(i => places[i % places.length].key);
+  const people = first.map((f, i) => ({ key: `person:${i}`, name: `${f} ${surnames[i]}`, home: homes[i], work: work[i], notes: lines[i] }));
+
+  const [word, about] = d.one(GROUP);
+  const group = { key: 'group', name: `${places[0].name} ${word}`, notes: about, home: places[0].key, members: [people[0].key, people[4].key] };
+
+  const [title, story] = d.one(TROUBLE), [a, b] = d.some([people[0], people[2], people[4], people[5]], 2);
+  const where = [...new Set([a.home, b.home])], place = key => places.find(p => p.key === key).name;
+  const q = where[1] ?? places.find(p => p.key !== where[0]).key;
+  const say = t => t.replaceAll('{a}', a.name.split(' ')[0]).replaceAll('{b}', b.name.split(' ')[0]).replaceAll('{p}', place(a.home)).replaceAll('{q}', place(q));
+
+  return {
+    seed, width: WIDTH, height: HEIGHT, title: `The ${river.name.slice(4)} Valley`,
+    river, bridge, areas, places, people, group,
+    ties: [
+      { key: 'tie:parent', kind: 'parent', from: people[0].key, to: [people[1].key] },
+      { key: 'tie:marriage', kind: 'marriage', to: [people[2].key, people[3].key] },
+    ],
+    trouble: { title, story: say(story), from: a.key, to: [b.key], at: [a.home, q] },
+  };
+}
+
+/** The shortest way from one point through all the others. */
+const shortest = (from, rest) => rest.length === 0 ? { way: [], long: 0 }
+  : rest.map(n => { const on = shortest(n, rest.filter(o => o !== n)); return { way: [n, ...on.way], long: far(from, n) + on.long }; }).reduce((a, b) => b.long < a.long ? b : a);
+
+/** The road goes through every village of one bank, over the bridge, and through every village of the other. */
+function roadOf(v) {
+  const bank = p => { const i = Math.max(1, v.river.points.findIndex(([, y]) => y >= p.y)), [a, b] = [v.river.points[i - 1], v.river.points[i]]; return p.x < a[0] + (b[0] - a[0]) * (p.y - a[1]) / (b[1] - a[1]); };
+  const west = v.places.filter(bank), east = v.places.filter(p => !bank(p));
+  const stops = [...shortest(v.bridge, west).way.reverse(), v.bridge, ...shortest(v.bridge, east).way];
+  const points = [];
+  stops.forEach((s, i) => {
+    const n = stops[i + 1];
+    points.push([s.x, s.y]);
+    if (n) points.push([(s.x + n.x) / 2 + (n.y - s.y) * .08, (s.y + n.y) / 2 - (n.x - s.x) * .08 * (i % 2 ? 1 : -1)]);
+  });
+  return { key: 'road', kind: 'road', name: 'the Low Road', points };
+}
+
+// ============================================================ 2. The valley as a world
+
+/** Every list below is one type of element. A link is the other element's id. */
+function toWorld(v) {
+  // The same key gives the same id at every export, so a second export is the same world and not a new one.
+  const id = key => OnlyWorlds.elementIdFor(v.worldId, key);
+  const world = { id: v.worldId, name: v.title, description: `${v.trouble.title}. ${v.trouble.story}` };
+
+  const map = [{
+    id: id('map'), name: v.title, width: v.width, height: v.height,
+    background_color: '#f3ead4', atlas_map_style: 'ink', // Atlas draws the map in ink; other tools pass the key by
+    x_small_valley: { seed: v.seed },                    // a key of our own: every tool keeps it
+  }];
+
+  // A village is a Location, and a Pin says where it stands. y is counted from the bottom.
+  const location = v.places.map(p => ({ id: id(p.key), name: p.name, supertype: p.kind, description: p.notes }));
+  const pin = v.places.map(p => ({
+    id: id(`pin:${p.key}`), name: p.name, map: id('map'), element_type: 'location', element_id: id(p.key),
+    x: Math.round(p.x), y: Math.round(v.height - p.y),
+  }));
+
+  // A river, a road, hills and a wood are Zones: a line or a closed shape, its kind in `subtype`.
+  // Each point of one is a Marker, numbered in `order`.
+  const shapes = [...v.areas, v.river, roadOf(v)];
+  const zone = shapes.map(s => ({
+    id: id(s.key), name: s.name, shape: s.kind === 'river' || s.kind === 'road' ? 'line' : 'polygon', subtype: s.kind, description: s.notes ?? '',
+  }));
+  const marker = shapes.flatMap(s => s.points.map(([x, y], order) => ({
+    id: id(`${s.key}:${order}`), name: `${s.name} ${order + 1}`, map: id('map'), zone: id(s.key), order,
+    x: Math.round(x), y: Math.round(v.height - y),
+  })));
+
+  // Where somebody lives and what they belong to are links on the Character.
+  const institution = [{ id: id(v.group.key), name: v.group.name, description: v.group.notes }];
+  const character = v.people.map(p => ({
+    id: id(p.key), name: p.name, supertype: p.work, description: p.notes, location: id(p.home),
+    institutions: v.group.members.includes(p.key) ? [id(v.group.key)] : [],
+  }));
+
+  // What stands between two people is a Relation. Family ties have one written form, and family trees read it.
+  const name = key => v.people.find(p => p.key === key).name;
+  const relation = v.ties.map(t => t.kind === 'parent'
+    ? { id: id(t.key), name: `${name(t.from)}, parent of ${name(t.to[0])}`, supertype: 'Kinship', subtype: 'Parent', actor: id(t.from), characters: t.to.map(id) }
+    : { id: id(t.key), name: `${name(t.to[0])} and ${name(t.to[1])}`, supertype: 'Kinship', subtype: 'Marriage', characters: t.to.map(id) });
+  relation.push({
+    id: id('trouble'), name: v.trouble.title, supertype: 'Trouble', background: v.trouble.story,
+    actor: id(v.trouble.from), characters: v.trouble.to.map(id), locations: v.trouble.at.map(id),
+  });
+
+  return { world, elements: { map, location, pin, zone, marker, institution, character, relation } };
+}
+
+function toWorldFile(v) {
+  const { world, elements } = toWorld(v);
+  return OnlyWorlds.writeWorldFile(OnlyWorlds.worldFolderFiles(world, elements), 'small-valley');
+}
+
+// ============================================================ 3. The page
+
+const $ = id => document.getElementById(id);
+const html = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const say = text => { $('said').textContent = text; };
+let valley, chosen = null;
+
+/** What the person changed is kept on this computer, with the world's id: the valley comes back as they left it. */
+const drawer = seed => `small-valley:${seed}`;
+function keep() {
+  const own = p => ({ name: p.name, notes: p.notes, x: p.x, y: p.y });
+  const kept = { worldId: valley.worldId, places: Object.fromEntries(valley.places.map(p => [p.key, own(p)])), people: Object.fromEntries(valley.people.map(p => [p.key, own(p)])) };
+  try { localStorage.setItem(drawer(valley.seed), JSON.stringify(kept)); } catch { /* a browser that keeps nothing: the valley lasts as long as the page */ }
+}
+function visit(seed) {
+  valley = makeValley(seed);
+  let kept = null;
+  try { kept = JSON.parse(localStorage.getItem(drawer(seed))); } catch { /* as above */ }
+  for (const list of ['places', 'people']) for (const p of valley[list]) Object.assign(p, kept?.[list]?.[p.key]);
+  valley.worldId = kept?.worldId ?? crypto.randomUUID();
+  if (!kept) keep();
+  chosen = null;
+  history.replaceState(null, '', `#${seed}`);
+  document.title = valley.title;
+  $('title').textContent = valley.title;
+  say(''); draw(); tell();
+}
+
+const path = (points, closed) => {
+  const at = i => closed ? points[(i + points.length) % points.length] : points[Math.max(0, Math.min(points.length - 1, i))];
+  let s = `M${at(0).map(n => n.toFixed(1))}`;
+  for (let i = 0; i < points.length - (closed ? 0 : 1); i++) {
+    const [a, b, c, e] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    s += `C${[b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]].map(n => n.toFixed(1))}`;
+  }
+  return closed ? s + 'Z' : s;
+};
+const inside = ([x, y], poly) => poly.reduce((is, [ax, ay], i) => { const [bx, by] = poly[(i + poly.length - 1) % poly.length]; return (ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax ? !is : is; }, false);
+
+/** Small marks strewn in a shape, upper ones first so that lower ones stand before them. */
+function strewn(d, points, gap, mark) {
+  const xs = points.map(p => p[0]), ys = points.map(p => p[1]), at = [];
+  for (let i = 0; i < 1500; i++) {
+    const p = { x: d.between(Math.min(...xs), Math.max(...xs)), y: d.between(Math.min(...ys), Math.max(...ys)) };
+    if (inside([p.x, p.y], points) && at.every(o => Math.hypot(o.x - p.x, (o.y - p.y) * 1.6) > gap)) at.push(p);
+  }
+  return at.sort((a, b) => a.y - b.y).map(p => mark(p.x, p.y, d)).join('');
+}
+const hill = (x, y, d) => { const w = d.between(26, 46), h = d.between(20, 42); return `<path d="M${x - w} ${y}Q${x - w * .4} ${y - h * .5} ${x} ${y - h}Q${x + w * .35} ${y - h * .45} ${x + w} ${y}" fill="#efe3c6" stroke="#5b4632" stroke-width="2"/><path d="M${x + 3} ${y - h + 6}l${w * .22} ${h * .5}M${x + w * .3} ${y - h * .55}l${w * .2} ${h * .38}M${x + w * .55} ${y - h * .32}l${w * .14} ${h * .24}" stroke="#5b4632" stroke-width="1.3" fill="none"/>`; };
+const tree = (x, y, d) => { const r = d.between(8, 12); return `<path d="M${x} ${y}v7" stroke="#5b4632" stroke-width="2"/><ellipse cx="${x}" cy="${y - r * .7}" rx="${r}" ry="${r * 1.1}" fill="#a9b083" stroke="#5a6239" stroke-width="1.6"/>`; };
+const reed = (x, y) => `<path d="M${x - 9} ${y}h18M${x - 4} ${y}v-9M${x} ${y}v-13M${x + 4} ${y}v-8" stroke="#6c7a63" stroke-width="1.6" fill="none"/>`;
+/** A tree or some grass on its own, wherever nothing else stands. */
+function meadow(v, d) {
+  const road = roadOf(v).points, onRoad = road.flatMap((a, i) => i ? [0, .25, .5, .75].map(t => [a[0] + (road[i - 1][0] - a[0]) * t, a[1] + (road[i - 1][1] - a[1]) * t, 30]) : []);
+  const taken = [...onRoad, ...v.places.map(p => [p.x, p.y, 78]), ...v.river.points.map(p => [...p, 46]), ...v.areas.filter(a => a.at).map(a => [a.at.x, a.at.y, 190])];
+  const all = [[70, 215], [v.width - 40, 215], [v.width - 40, v.height - 25], [70, v.height - 25]];
+  const grass = (x, y) => `<path d="M${x - 5} ${y}l-3 -7M${x} ${y}v-9M${x + 5} ${y}l3 -7" stroke="#8d8a5c" stroke-width="1.5" fill="none"/>`;
+  return strewn(d, all, 88, (x, y) => { // each its own dice, so that a village one drags changes no tree but those it stands on
+    const own = dice(x * y);
+    return taken.some(([a, b, r]) => Math.hypot(a - x, b - y) < r) ? '' : own.roll() < .38 ? tree(x, y, own) : grass(x, y);
+  });
+}
+function houses(p, d) {
+  const n = p.kind === 'Town' ? 9 : p.kind === 'Village' ? 6 : 3, at = [];
+  for (let i = 0; i < 200 && at.length < n; i++) { const h = { x: d.between(-30, 30), y: d.between(-15, 17) }; if (at.every(o => Math.abs(o.x - h.x) > 13 || Math.abs(o.y - h.y) > 12)) at.push(h); }
+  return at.sort((a, b) => a.y - b.y).map(h => `<path d="M${h.x - 6} ${h.y}v-7l6-6l6 6v7z" fill="#fbf5e6" stroke="#3a2e22" stroke-width="1.6"/><path d="M${h.x - 7.5} ${h.y - 6}l7.5-7.5l7.5 7.5" fill="none" stroke="#8c3f2b" stroke-width="2.6"/>`).join('');
+}
+
+function draw() {
+  const v = valley, d = dice(v.seed + 7), road = path(roadOf(v).points);
+  const area = kind => v.areas.find(a => a.kind === kind), middle = a => [a.points.reduce((s, p) => s + p[0], 0) / a.points.length, Math.max(...a.points.map(p => p[1]))];
+  const word = (a, fill, x = middle(a)[0]) => { const y = middle(a)[1]; return `<text class="word" x="${x}" y="${Math.min(v.height - 10, y + 22)}" text-anchor="middle" fill="${fill}">${html(a.name)}</text>`; };
+  // The river widens on its way. Its name stands along the lower half, never on its head.
+  const banks = [1, -1].map(side => v.river.points.map(([x, y], i, all) => { const [ax, ay] = all[Math.max(0, i - 1)], [bx, by] = all[Math.min(all.length - 1, i + 1)], l = Math.hypot(bx - ax, by - ay), w = side * (2 + i * .55); return [x + (by - ay) / l * w, y - (bx - ax) / l * w]; }));
+  const water = path(banks[0]) + path(banks[1].reverse()).replace('M', 'L') + 'Z';
+  const low = v.river.points.slice(7), along = path(low[0][0] > low.at(-1)[0] ? low.reverse() : low);
+  const wood = area('forest'), moss = area('marsh'), hills = area('range');
+  $('map').innerHTML = `<svg viewBox="0 0 ${v.width} ${v.height}" role="group" aria-label="Map of ${html(v.title)}">
+    <path d="${water}" fill="#c7d8d6" stroke="#5f7f88" stroke-width="2.4" stroke-linejoin="round"/>
+    ${strewn(d, hills.points, 46, hill)}${meadow(v, d)}
+    ${wood ? strewn(d, wood.points, 21, tree) + word(wood, '#5a6239') : ''}${moss ? strewn(d, moss.points, 34, reed) + word(moss, '#5d6b55') : ''}
+    <path d="${road}" fill="none" stroke="#f3ead4" stroke-width="8"/><path d="${road}" fill="none" stroke="#9a6b3f" stroke-width="3" stroke-dasharray="11 7" stroke-linecap="round"/>
+    <g transform="translate(${v.bridge.x} ${v.bridge.y})"><path d="M-17 -7h34v14h-34z" fill="#e3cfa6" stroke="#3a2e22" stroke-width="1.8"/><path d="M-9 -7v14M0 -7v14M9 -7v14" stroke="#3a2e22" stroke-width="1"/></g>
+    ${word(hills, '#5b4632', v.river.points[0][0] > v.width / 2 ? v.width * .24 : v.width * .76)}
+    <path id="flow" d="${along}" fill="none"/><text class="word" dy="-16" fill="#47666f"><textPath href="#flow" startOffset="50%" text-anchor="middle">${html(v.river.name)}</textPath></text>
+    ${v.places.map(p => `<g class="place${chosen === p.key ? ' on' : ''}" data-key="${p.key}" tabindex="0" role="button" aria-label="${html(p.name)}, ${p.kind.toLowerCase()}" transform="translate(${p.x} ${p.y})"><ellipse class="reach" rx="52" ry="40"/>${houses(p, dice(v.seed + p.houses))}<text y="44" text-anchor="middle">${html(p.name)}</text></g>`).join('')}
+  </svg>`;
+}
+
+const press = (key, name) => `<button class="name" data-key="${key}">${html(name)}</button>`;
+function tell() {
+  const v = valley, p = [...v.places, ...v.people].find(x => x.key === chosen);
+  if (!p) {
+    $('tell').innerHTML = `<h2>${html(v.trouble.title)}</h2><p>${html(v.trouble.story)}</p><h2>Who lives here</h2><ul>${v.people.map(x => `<li>${press(x.key, x.name)}, ${x.work}. ${html(x.notes)}</li>`).join('')}</ul><h2>${html(v.group.name)}</h2><p>${html(v.group.notes)}</p>`;
+    return;
+  }
+  const here = v.people.filter(x => x.home === p.key), home = v.places.find(x => x.key === p.home);
+  $('tell').innerHTML = `<label>Name<input id="name" value="${html(p.name)}" maxlength="80"></label><label>Notes<textarea id="notes">${html(p.notes)}</textarea></label>
+    ${home ? `<p style="margin-top:12px">${html(p.work[0].toUpperCase() + p.work.slice(1))} in ${press(home.key, home.name)}</p>` : here.length ? `<h2>Who lives here</h2><ul>${here.map(x => `<li>${press(x.key, x.name)}, ${x.work}</li>`).join('')}</ul>` : ''}
+    <p style="margin-top:12px"><button class="quiet" id="back">Back to the valley</button></p>`;
+  $('name').oninput = e => { p.name = e.target.value.trim() || 'Nameless'; keep(); draw(); };
+  $('notes').oninput = e => { p.notes = e.target.value; keep(); };
+}
+const choose = key => { chosen = key; draw(); tell(); };
+
+$('tell').onclick = e => { const b = e.target.closest('button'); if (!b) return; choose(b.id === 'back' ? null : b.dataset.key); $('tell').scrollTop = 0; };
+$('map').onkeydown = e => { const g = e.target.closest('.place'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choose(g.dataset.key); $('name').focus(); } };
+$('map').onpointerdown = e => {
+  const g = e.target.closest('.place'); if (!g || e.button) return;
+  const p = valley.places.find(x => x.key === g.dataset.key), scale = valley.width / $('map').firstElementChild.getBoundingClientRect().width;
+  const from = { x: e.clientX, y: e.clientY, px: p.x, py: p.y }; let moved = false;
+  const move = m => {
+    const dx = m.clientX - from.x, dy = m.clientY - from.y;
+    if (!moved && Math.hypot(dx, dy) < 6) return;
+    moved = true;
+    p.x = Math.min(valley.width - 50, Math.max(50, from.px + dx * scale)); p.y = Math.min(valley.height - 50, Math.max(50, from.py + dy * scale));
+    draw();
+  };
+  const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (moved) keep(); else choose(p.key); };
+  addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+};
+// A finger on a village moves the village, not the page.
+$('map').addEventListener('touchstart', e => { if (e.target.closest('.place')) e.preventDefault(); }, { passive: false });
+
+/** The script came from another site: say so when it did not. */
+const ready = () => typeof OnlyWorlds !== 'undefined' || (say('The export needs a script from cdn.jsdelivr.net, and it did not load. Check your connection and load the page again.'), false);
+$('save').onclick = () => {
+  if (!ready()) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([toWorldFile(valley)], { type: 'application/octet-stream' }));
+  a.download = `${valley.title}.owworld`;
+  a.click();
+  say(`Saved as ${a.download}.`);
+};
+$('atlas').onclick = () => { // the world travels in the link itself, to no server
+  if (!ready()) return;
+  const binary = Array.from(toWorldFile(valley), b => String.fromCharCode(b)).join('');
+  const text = btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+  if (text.length > 512000) return say('This valley is too big for a link. Save the file, and open it in Atlas.');
+  window.open('https://atlas.onlyworlds.com/#/take/' + text);
+};
+$('another').onclick = () => visit(1 + Math.floor(Math.random() * 999999));
+const asked = () => { const n = Number(location.hash.slice(1)); return Number.isInteger(n) && n > 0 && n < 1e9 ? n : null; };
+addEventListener('hashchange', () => { const n = asked(); if (n && n !== valley.seed) visit(n); });
+visit(asked() ?? 1 + Math.floor(Math.random() * 999999));
+</script>
+</body>
+</html>
