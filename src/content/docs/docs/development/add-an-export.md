@@ -94,7 +94,7 @@ An element is an object with an `id`, a `name` and the [fields of its type](/doc
 | a guild, a kingdom, a company | an [Institution](/docs/schema/element_categories/institution); a crowd or a band with no offices is a [Collective](/docs/schema/element_categories/collective) |
 | something only your tool knows | a key of your own that starts with `x_`, such as `x_hexwright: { terrain: 'hill' }`. Every tool keeps it, so it is there when the file comes back ([extension fields](/docs/schema/fields#extension-fields)) |
 
-Without `atlas_color`, Atlas draws every area in one colour. Write it when you first make the Zone and leave it alone after: the person may have picked another in Atlas since. With the kind in `subtype` they can also give the map a [style](/docs/tools/atlas#map-styles) there; it draws the ground as water unless an area has the kind `landmass`.
+Without `atlas_color`, Atlas draws every area in one colour. Write it when you first make the Zone and leave it alone after: the person may have picked another in Atlas since. With the kind in `subtype` they can also give the map a [style](/docs/tools/atlas#map-styles) there; it draws the ground as water unless the Map has a `background_color` of its own.
 
 A link is the other element's `id`, or a list of them. For anything else, the [22 types](/docs/schema) each have a page.
 
