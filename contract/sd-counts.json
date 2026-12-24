@@ -1,7 +1,7 @@
 {
-  "source": "schema-dist v0.34.1-dist.172: VERSION, profiles/*.fixture.json cases, fixtures/owworld/verdicts.json reasons",
+  "source": "schema-dist v0.34.1-dist.173: VERSION, profiles/*.fixture.json cases, fixtures/owworld/verdicts.json reasons",
   "read_at": "2026-12-24",
-  "tag": "v0.34.1-dist.172",
+  "tag": "v0.34.1-dist.173",
   "canonical": "00.34.01",
   "profiles": {
     "address": 238,
@@ -23,7 +23,8 @@
     "record": 47,
     "report": 38,
     "report-lines": 101,
-    "room": 49,
+    "reveal": 58,
+    "room": 52,
     "spine": 46,
     "strand": 42
   },
@@ -36,8 +37,8 @@
     "packet/state_cases": 11,
     "report/talk_cases": 9,
     "report/thread_cases": 29,
-    "room/hang_cases": 26,
-    "room/talk_cases": 13
+    "room/hang_cases": 30,
+    "room/talk_cases": 17
   },
   "owworld_reasons": 13
 }

@@ -53,6 +53,23 @@ A Character's `family` names each [Family](/docs/schema/element_categories/famil
 
 The whole rule for readers is the [family profile](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/family.md), with 24 small worlds to test one on; [TypeScript](/docs/development/typescript-readers#a-family-tree) and [Python](/docs/development/python) have it ready made. A tool that reads these takes `actor` and `characters` together, and does not count the parent among the children when `characters` names them too. `actor` is a Character, so a parent who is a [Creature](/docs/schema/element_categories/creature) cannot be written this way.
 
+## A book, read partway
+
+A book kept as a world holds its ending from the first day. A companion page for somebody at chapter nine should show them the people they have met, and nobody else. That needs no new field: the book is a [Narrative](/docs/schema/element_categories/narrative), and its parts, chapters and scenes are Narratives inside it, each with its `parent_narrative` and its `order`. Each links whom and what it tells of. A campaign or a serial is kept the same way.
+
+A reader who has finished a chapter has then met:
+
+- **the chapter itself, what is inside it, and every chapter before it.** The order counts within one parent, so each part of a book may number its chapters from 1. A chapter with no `order` comes neither before nor after the ones beside it, and nor do two with the same number;
+- **what those link**, in any link field;
+- **and the people of a Relation they have met**: its `actor` and its `characters`.
+
+Everything else stays out, and so does a link from something met to something that is not.
+
+- **Something told and later taken back** is written as an [Event](/docs/schema/element_categories/event), as it was told, with no sign that it won't last. The chapter that takes it back holds a Narrative with supertype `Taken back` that names it in `events` (a Relation, in `relations`). A reader who has finished that chapter sees it as taken back; everybody before it sees it as told.
+- **It hides elements, not words.** If a Character's `description` gives away the ending, every reader who has met them can read it there. Whoever writes the world keeps those clean.
+
+The whole rule for readers is the [reveal profile](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/reveal.md), with 58 small worlds to test one on; [TypeScript](/docs/development/typescript-readers#a-book-read-partway) and [Python](/docs/development/python) have it ready made.
+
 ## Choosing between neighbouring element types
 
 The element type definitions draw these lines themselves:

@@ -11,6 +11,8 @@ Narratives represent stories told in your world, and can involve the organizatio
 
 A Narrative's own dates are when it is told: `start_date` when it is first told or recorded, `end_date` when it stops being told. The time it is about lives on its `events`. A ballad first sung in year 900 about a war in year 400 has `start_date` 900 and lists the war's Events.
 
+A book's parts, chapters and scenes are Narratives inside one another, by `parent_narrative` and `order`. Kept that way, a tool can show the book's world to [somebody partway through it](/docs/schema/conventions#a-book-read-partway) without giving away the rest.
+
 Narratives are how stories are expressed in a world. They interact with:
 
 - **Events** (the actual happenings they group or reinterpret)

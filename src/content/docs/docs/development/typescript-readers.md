@@ -411,6 +411,25 @@ const { parents, unions, siblings, loop } = tree.of(characterId);
 
 Everyone comes with `known`: false for a person who is not among the Characters you passed, such as one this reader is not served. Hidden and proposed Relations and Characters are left out unless you ask (`{ hidden: true, proposed: true }`). `tree.unread` lists the marriages that name fewer or more than two people, and the `Parent` Relations with no child, each with its `reason`. A `Blood` tie is not read: it does not say who the parent is.
 
+## A book, read partway
+
+`reveal(elements)` reads what somebody partway through a book has met, by the convention for [a book, read partway](/docs/schema/conventions#a-book-read-partway) (since 4.278.0). Make it once for a world, then ask for the last chapter they have finished, never the one they are reading:
+
+```typescript
+import { reveal } from '@onlyworlds/sdk';
+
+const book = reveal(elements);
+const here = book.at(chapterId);
+if (here) console.log(here.elements.length, here.taken_back);
+```
+
+- **`elements`**: what may be shown, in the order you gave, each a copy without its links to what is still to come. A `parent_narrative` is kept.
+- **`met`**: every id met, one that is not among your elements included.
+- **`taken_back`**: ids that a later chapter, finished by now, says were never so. Show them as taken back.
+- **`left_out`**: each link that `elements` leaves out, as `{ from, field, to }`.
+
+The answer is null where there is no reading: no Narrative has the id, or it stands in its own ancestor. Then show nothing. The words in a field are as they were written, so a description that tells the ending still tells it. Hidden and proposed elements are left out unless you ask (`{ hidden: true, proposed: true }`), and room elements always are. A [Map](/docs/schema/element_categories/map) and its Pins are never met, since no chapter links them.
+
 ## Records
 
 `recordsOf(characterId, elements)` returns one Character's records, the game runs they took part in, newest first, by the [record profile](/docs/schema/profiles#record). `elements` are the world as the viewer is served them.
@@ -523,7 +542,7 @@ The text splits at every carriage return and line feed, and each line is trimmed
 
 ## Talks
 
-A line in a world's room that names an Object in its `objects` or a Construct in its `constructs` is in the talk on that element, whichever workshop session (a sitting, an Event with supertype `Sitting` in the room) it was said in ([room profile](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/room.md)). `talksOf(element)` (since 4.181.0) answers the talks a line is in, each `{ type: 'object' | 'construct', id }`; any element that is no line in the room (a Message without the mark, a board entry, a report) answers `[]`. Each id is read as written, its case and any space left on it included; an entry that is not a string, or is empty once trimmed, names nothing. `reportTalksOf(narrative)` answers the talks a report is shown with, its `objects` and `constructs` read the same way ([report profile](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/report.md)). Neither says which talk, if any, a report closed: the report alone cannot tell.
+A line in a world's room that names an Object in its `objects` or a Construct in its `constructs` is in the talk on that element, whichever workshop session (a sitting, an Event with supertype `Sitting` in the room) it was said in ([room profile](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/room.md)). `talksOf(element)` (since 4.181.0) answers the talks a line is in, each `{ type: 'object' | 'construct', id }`; any element that is no line in the room (a Message without the mark, one marked `letter` since 4.278.0, a board entry, a report) answers `[]`. Each id is read as written, its case and any space left on it included; an entry that is not a string, or is empty once trimmed, names nothing. `reportTalksOf(narrative)` answers the talks a report is shown with, its `objects` and `constructs` read the same way ([report profile](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/report.md)). Neither says which talk, if any, a report closed: the report alone cannot tell.
 
 ## Work items
 

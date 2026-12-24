@@ -404,6 +404,8 @@ The readers that turn a world you have read into what a tool shows have their ow
 - [Map space](/docs/development/typescript-readers#map-space): `mapSpace`
 - <a id="reading-aids"></a>[Reading aids](/docs/development/typescript-readers#reading-aids): `charterOf`, `domainsOf`, `isCharterElement`, `readingAidOf` and `designPartsOf`
 - <a id="the-strand"></a>[The strand](/docs/development/typescript-readers#the-strand): `strandOf`
+- [A family tree](/docs/development/typescript-readers#a-family-tree): `familyTree`
+- [A book, read partway](/docs/development/typescript-readers#a-book-read-partway): `reveal`
 - [Records](/docs/development/typescript-readers#records): `recordsOf` and `recordMarkOf`
 - <a id="messages"></a>[Messages](/docs/development/typescript-readers#messages): `isMessage`, `isAddressedTo`, `senderStatus`, `readMarkOf` and `unreadFor`
 - [Talks](/docs/development/typescript-readers#talks): `talksOf` and `reportTalksOf`
@@ -494,7 +496,7 @@ The package also ships `SCHEMA.md` (every field and its meaning, generated) and 
 
 ## Reference
 
-Generated from the types of `@onlyworlds/sdk` 4.277.0, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
+Generated from the types of `@onlyworlds/sdk` 4.278.0, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
 
 ### Client options
 
@@ -592,7 +594,7 @@ Generated from the types of `@onlyworlds/sdk` 4.277.0, the version these docs pi
 
 ### Deprecated names
 
-Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.277.0. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
+Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.278.0. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
 
 | Name | Deprecated since | Leaves in | What its comment says |
 |---|---|---|---|
