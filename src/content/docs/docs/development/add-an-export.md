@@ -3,7 +3,7 @@ title: Add an export to your tool
 description: An "Export to OnlyWorlds" button for a tool you already have, in one page of code, with no server, no account and no build step.
 ---
 
-You made a map editor, a name generator, a family tree drawer. Its users ask how to take what they made somewhere else. This page gives your tool a button that writes a **world file** (`.owworld`): one file that [Atlas](/docs/tools/atlas), the Obsidian plugin and the Unity, Godot and Unreal SDKs open. It runs in the page. Nothing is sent to a server, and neither you nor your users need an account.
+You made a map editor, a name generator, a family tree drawer. Its users ask how to take what they made somewhere else. This page gives your tool a button that writes a **world file** (`.owworld`): one file that [Atlas](/docs/tools/atlas) (our editor, in the browser), the Obsidian plugin and the Unity, Godot and Unreal SDKs open. It runs in the page. Nothing is sent to a server, and neither you nor your users need an account.
 
 ## The whole thing
 
@@ -40,11 +40,11 @@ Save this as `index.html` and open it with a double click. It is a tool with two
         x: Math.round(p.x), y: Math.round(map.height - p.y), // OnlyWorlds counts y from the bottom
       })),
     };
-    return OnlyWorlds.writeWorldFile(OnlyWorlds.worldFolderFiles(world, elements), 'my-map');
+    return OnlyWorlds.writeWorldFile(OnlyWorlds.worldFolderFiles(world, elements), 'my-map'); // the name of the folder inside the file
   }
 
   function fromWorldFile(bytes) {
-    const { world, files } = OnlyWorlds.readWorldFile(bytes); // throws, with a reason, on a file that is no world
+    const { world, files } = OnlyWorlds.readWorldFile(bytes); // throws, with a reason, when it isn't a world file
     const all = type => files.filter(f => f.path.startsWith(`elements/${type}/`) && f.path.endsWith('.json'))
       .map(f => JSON.parse(new TextDecoder().decode(f.data)));
     const board = all('map')[0], locations = new Map(all('location').map(l => [l.id, l]));
@@ -88,7 +88,7 @@ An element is an object with an `id`, a `name` and the [fields of its type](/doc
 |---|---|
 | a town, a mountain, a room | a [Location](/docs/schema/element_categories/location); its kind goes in `supertype`, your notes in `description` |
 | where it stands on the map | a [Pin](/docs/schema/element_categories/pin) on a [Map](/docs/schema/element_categories/map). `x` and `y` are whole numbers from the **bottom** left |
-| a road, a river, a border | a [Zone](/docs/schema/element_categories/zone) with `shape` `line` or `polygon`, and one [Marker](/docs/schema/element_categories/marker) for each point, in `order`, its `zone` and `map` set. Its kind goes in `subtype`: `road`, `river`, `border` |
+| a road, a river, a border | a [Zone](/docs/schema/element_categories/zone) with `shape` `line` or `polygon`, and one [Marker](/docs/schema/element_categories/marker) for each point, numbered from 0 in its field `order`, its `zone` and `map` set. Its kind goes in `subtype`: `road`, `river`, `border` |
 | a forest, a sea, a range of hills | the same kind of Zone, closed (`polygon`), with its kind in `subtype`: `sea`, `lake`, `forest`, `marsh`, `desert` or `range`. Any tool can read that. If your own colour matters, add `atlas_color: '#8fb58a'`, which Atlas draws |
 | a person | a [Character](/docs/schema/element_categories/character) |
 | a guild, a kingdom, a company | an [Institution](/docs/schema/element_categories/institution); a crowd or a band with no offices is a [Collective](/docs/schema/element_categories/collective). Who belongs is said on the Character, in `institutions`; since when, in a Relation ([Who held what, and when](/docs/schema/conventions#who-held-what-and-when)) |
@@ -96,11 +96,13 @@ An element is an object with an `id`, a `name` and the [fields of its type](/doc
 | who is whose parent, who married whom | a Relation too, in the form other tools draw a family tree from ([family ties](/docs/schema/conventions#family-ties)) |
 | something only your tool knows | a key of your own that starts with `x_`, such as `x_hexwright: { terrain: 'hill' }`. Every tool keeps it, so it is there when the file comes back ([extension fields](/docs/schema/fields#extension-fields)) |
 
-Without `atlas_color`, Atlas draws every area in one colour. Write it when you first make the Zone and leave it alone after: the person may have picked another in Atlas since. With the kind in `subtype` they can also give the map a [style](/docs/tools/atlas#map-styles) there; it draws the ground as water unless the Map has a `background_color` of its own.
+A Location's kind stands in `supertype` and a Zone's in `subtype`, because `subtype` is where Atlas's map styles look for what a Zone is.
+
+Without `atlas_color`, Atlas draws every area in one colour. Write it when you first make the Zone and leave it alone after: the person may have picked another in Atlas since. With the kind in `subtype` they can also give the map a [style](/docs/tools/atlas#map-styles) there. In a style, Atlas draws the ground as water unless the Map has a `background_color` of its own.
 
 A link is the other element's `id`, or a list of them. For anything else, the [22 types](/docs/schema) each have a page.
 
-Texts are Markdown. If yours hold HTML, take the tags out first. The world itself can say more than its name: its units and its calendar are fields of the first object, beside `id` and `name` ([Worlds](/docs/schema/worlds)).
+Texts are Markdown. If yours hold HTML, take the tags out first. The world itself can say more than its name: its units and its calendar are fields of `world`, beside `id` and `name` ([Worlds](/docs/schema/worlds)).
 
 A picture goes in `image_url`, as an address on the web. A picture that lives only in your page has no place in the format yet.
 
@@ -121,7 +123,7 @@ And two that have nothing to do with ids:
 
 ## Reading a file back
 
-`readWorldFile` refuses a file that is no world, with the `reason` on the error. A world from another tool holds more than yours can show: Characters, Events, other maps. Say what you left out, and treat what you read as a map of your own. The example does: it takes no `worldId` from the file, so exporting again makes a new world and never writes a thinner copy over the one it came from.
+`readWorldFile` refuses a file that isn't a world file, with the `reason` on the error. A world from another tool holds more than yours can show: Characters, Events, other maps. Say what you left out, and treat what you read as a map of your own. The example does: it takes no `worldId` from the file, so exporting again makes a new world and never writes a thinner copy over the one it came from.
 
 ## Check it
 

@@ -49,7 +49,7 @@ These tools all read and write the same world format, so a world can move betwee
 
 ## Bring in your notes
 
-**If your notes fit on a page or two, keep them there.** Put what must never change at the top (who is dead, who knows what) and give that page to your AI at the start of each session. A world helps when you can no longer find things in your notes, or when other people or other tools need to read them.
+**If your notes fit on a page or two, keep them there.** Put what must never change at the top (who is dead, who knows what) and give that page to your AI at the start of each session. A folder of notes can stay a folder too, if your AI can open it, as Claude Code can. Older notes in it will say things a later one has changed, so add this to your question: *When you have an answer, check whether anything else in the folder changes it.* You then get the old answer less often. A world helps when you can no longer find things in your notes, or when other people or other tools need to read them.
 
 Four ways to turn notes you already have into a world, none of them needing code:
 
