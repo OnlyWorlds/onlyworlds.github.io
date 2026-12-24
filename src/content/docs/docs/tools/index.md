@@ -58,7 +58,7 @@ Four ways to turn notes you already have into a world, none of them needing code
 - **The toolkit's `import`**, if you use Claude Code or another coding agent: it reads notes, a manuscript, PDFs or a wiki and writes a world folder Atlas opens ([Toolkit](/docs/development/toolkit#skills)).
 - **One note at a time, in [Lantern](/docs/tools/lantern#catch-and-unsorted)**: **Catch** keeps a note in a world, and **Sort your notes** has an AI propose the elements it makes.
 
-**More than one batch.** A long document goes in better a few pages at a time. For the second batch, open the world you made, go to its **Data** room and paste there. When the batch names somebody who is already in it, **Merge into** and your world's name is chosen for you. When it names nobody you have yet, or carries another world's name, the page can stand on **Create world**, which makes a second world: choose **Merge into** yourself.
+**More than one batch.** A long document goes in better a few pages at a time. For the second batch, open the world you made, go to its **Data** room and paste there: **Merge into** and your world's name is chosen for you. A batch that brings a world of its own along, under another name, stands on **Create world**, which makes a second world: then choose **Merge into** yourself.
 
 Atlas knows somebody again by the same name and the same element type, and links from the new batch find them. What it does with them is one choice for the whole batch:
 
