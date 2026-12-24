@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-24
 
+- **[Obsidian plugin](/docs/tools/obsidian-plugin) 3.38.3 names every damaged note.** **Upload world** and **Copy world** now also name one outside the type folders, which they left out without a word, and **Validate world** says which notes it could not read. In **Create element**, the Enter that accepts a word in Japanese, Chinese or Korean typing no longer sends the dialog.
 - **[Python](/docs/development/python#what-it-covers) 0.188.0 follows no link inside a world folder: check yours if you keep links there.** `read_folder` read what lay behind a symbolic link, or a junction on Windows. Now such a link is named in `folder.skipped`, and the files behind it are not in the world: put the files themselves in the folder. A folder swapped for a link while it was being read could also bring in text from outside the world; that is closed here and in [TypeScript](/docs/development/typescript#a-world-folder-as-the-source) 4.276.0, which never followed a link that stood there. Update both if other programs, or other people, can write in the folders you read.
 - **A world folder that changes while it is read** no longer fails either package: a file deleted meanwhile is left out, and one renamed is there once, under its new name.
 - **[TypeScript](/docs/development/typescript-accounts#a-world-on-the-account) 4.276.0: `createAccountWorld` takes an `idempotencyKey`**, so a create sent again after a lost answer makes no second world.
