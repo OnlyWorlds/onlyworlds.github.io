@@ -185,7 +185,7 @@ function makeValley(seed) {
   const places = [{ key: 'village:0', x: bridge.x + side * 62, y: bridge.y - 26 }];
   const want = 4 + Math.floor(d.roll() * 3);
   for (let i = 0; i < 900 && places.length < want; i++) {
-    const p = { key: `village:${places.length}`, x: d.between(110, WIDTH - 130), y: d.between(255, HEIGHT - 75) };
+    const p = { key: `village:${places.length}`, x: d.between(110, WIDTH - 130), y: d.between(255, HEIGHT - 115) }; // room below for the name, in Atlas too
     if (places.every(o => far(o, p) > 175) && Math.abs(riverX(p.y) - p.x) > 75) places.push(p);
   }
   const facts = d.some(OF_A_VILLAGE, places.length);
