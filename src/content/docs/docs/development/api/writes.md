@@ -26,6 +26,8 @@ curl -s -X POST "https://www.onlyworlds.com/api/v2/location" \
 
 `PUT /api/v2/{type}/{id}` creates the element if absent and **replaces it whole** if present: fields left out are reset to empty. The [room mark](/docs/schema/profiles#room), `x_room_of`, stays when the body does not name it (since 2026-12-23), so a tool that sends back only the fields it knows does not make a message public; send it empty to take it off. It returns `201` when it created and `200` when it replaced. The path decides the id; an `id` in the body is dropped. An id held by an element in another world is `409` [`id_conflict`](/api/errors/#id_conflict), and one whose element this world deleted is `409` [`id_deleted`](/api/errors/#id_deleted) unless you are the owner, a co-builder or whoever deleted it (the same on a `POST` and in `/bulk`, since 2026-12-23). A `PUT` that creates takes `hidden: true` as `POST` does; one that replaces ignores `hidden`.
 
+**A script that writes the same world at every run** undoes with a `PUT` what other people changed since. Send only what changed in your own source since the last run: the Python page has [a function that does it](/docs/development/python#fill-a-world-from-your-own-notes-again-and-again), and the same steps work in any language.
+
 ## Partial update
 
 `PATCH /api/v2/{type}/{id}` changes only the fields sent and returns `200` with the full element.
