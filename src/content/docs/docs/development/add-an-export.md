@@ -33,7 +33,7 @@ Save this as `index.html` and open it with a double click. It is a tool with two
     const world = { id: map.worldId, name: map.title };
     const elements = {
       map: [{ id: id('map'), name: map.title, width: map.width, height: map.height }],
-      location: map.places.map(p => ({ id: id(`place:${p.key}`), name: p.name, supertype: p.kind, description: p.notes })),
+      location: map.places.map(p => ({ id: id(`place:${p.key}`), name: p.name, supertype: p.kind ?? '', description: p.notes ?? '' })),
       pin: map.places.map(p => ({
         id: id(`pin:${p.key}`), name: p.name, map: id('map'),
         element_type: 'location', element_id: id(`place:${p.key}`),
@@ -108,11 +108,16 @@ A picture goes in `image_url`, as an address on the web. A picture that lives on
 
 `elementIdFor(worldId, key)` makes an element's id from a key of yours: the same key gives the same id every time. So your tool stores one thing, the world's id. Without it a second export is a new world, and a tool that has the first one takes everybody for somebody new. Choose keys that stay when a name changes: a row's number, never the name.
 
-Three things that go wrong in real tools:
+What goes wrong in real tools:
 
 - **Make the world's id when the map is made, not at the export,** if your tool saves as it goes: an id made at the export can miss the save.
 - **Never take it from your generator's own random numbers.** One seed can give the same id to different maps, and two worlds with one id are one world to every tool. `crypto.randomUUID()` takes no seed.
-- **`crypto.randomUUID()` needs https,** localhost or a page opened from disk. On a page served over plain http it is missing.
+- **`crypto.randomUUID()` needs https,** localhost or a page opened from disk. On a page served over plain http it is missing; `crypto.getRandomValues()` is there, to make one from.
+
+And two that have nothing to do with ids:
+
+- **A field with no value.** Leave the key out, or write `''`. `worldFolderFiles` refuses `undefined`, and the error names the element and the field.
+- **The script did not load,** because the reader is offline or something blocks the CDN. Ask `typeof OnlyWorlds === 'undefined'` before you use it, and say so instead of doing nothing.
 
 ## Reading a file back
 
