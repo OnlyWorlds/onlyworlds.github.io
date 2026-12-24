@@ -406,7 +406,7 @@ const { parents, unions, siblings, loop } = tree.of(characterId);
 
 - **`parents`**: each with its `id`, null where the world records a parent and names nobody. A parent no Relation mentions is not listed.
 - **`unions`**: one for each `partner`, with the `marriages` between them (Relation ids; the dates are on the Relations) and the `children` they share. Dated marriages come first, in order. Children whose other parent is not named stand last, under a `partner` of null.
-- **`siblings`**: with the parents they have in common in `shared`. `half` is true when they share one parent and each has another who is named, false when they share two, and null when the world says too little to tell.
+- **`siblings`**: with the parents they have in common in `shared`. `half` is false when they share two or more, true when they share exactly one, each has another, and every parent only one of them has is named, and null when the world says too little to tell. A parent nobody named counts as one (by the [family profile](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/family.md) since 4.277.0).
 - **`loop`**: null, or the line of ids that makes this person their own ancestor. The answer goes one step each way, so a loop never hangs it.
 
 Everyone comes with `known`: false for a person who is not among the Characters you passed, such as one this reader is not served. Hidden and proposed Relations and Characters are left out unless you ask (`{ hidden: true, proposed: true }`). `tree.unread` lists the marriages that name fewer or more than two people, and the `Parent` Relations with no child, each with its `reason`. A `Blood` tie is not read: it does not say who the parent is.

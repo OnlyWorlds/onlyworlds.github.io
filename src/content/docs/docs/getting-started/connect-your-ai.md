@@ -28,7 +28,15 @@ Your world needs to be on onlyworlds.com, in your account. If you have no world 
 
 ## A chat with no connection
 
-Any chat can work from a copy of your world, with nothing to connect:
+Any chat can work from a copy of your world, with nothing to connect.
+
+**Is there something newer in an older chat?** Bring that in first, since the copy holds only what Atlas holds. Do it before that chat is full, since the copy takes room in it too. Take the copy as in step 1 below, and send it to the older chat under these words:
+
+> This is my world as it stood when we started. Give me what's new or changed since, in the same form as this, so I can paste it back in. Only the new and changed bits.
+
+This works whether or not that chat was begun from a copy (tried with Claude, 2026-12-24). Paste its answer in the world's **Data** room and press **Load pasted JSON**. New people and events come in whichever choice you take. Where a text has changed, **Add to what's there** keeps yours and **Overwrite with imported** takes the chat's ([what each choice does](/docs/tools/#bring-in-your-notes)); read the chat's text over, since it can have something wrong.
+
+Then take a fresh copy for the new chat:
 
 1. Open the world in [Atlas](https://atlas.onlyworlds.com), go to **Data**, then **Take out**, and press **Copy JSON**.
 2. Paste it into a new chat and say what you want: "This is my world. Carry on from breakfast."

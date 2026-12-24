@@ -48,9 +48,10 @@ A Character's `family` names each [Family](/docs/schema/element_categories/famil
 - **There is no `Child`.** The one Relation says both, so every world writes it from the parent.
 - **A `Parent` is a fact in the world.** A parent who is only claimed or doubted goes in the text of a `Blood` Relation, so no family tree draws a rumour.
 - **A marriage has its span** in `start_date` and `end_date`, when they are known.
-- **Brothers and sisters are read, not written**: they share a parent. Where the world does not name the parents, a `Blood` Relation ties them.
+- **Brothers and sisters are read, not written**: they share a parent. Two shared parents make them whole. One makes them half, when each has another parent and all of those are named. Of any others the world does not tell.
+- **A parent nobody named** is a `Parent` Relation with `actor` left empty: a parent all its `characters` share. Where nobody knows even that, a `Blood` Relation ties them.
 
-A tool that reads these takes `actor` and `characters` together, and does not count the parent among the children when `characters` names them too. `actor` is a Character, so a parent who is a [Creature](/docs/schema/element_categories/creature) cannot be written this way.
+The whole rule for readers is the [family profile](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/family.md), with 24 small worlds to test one on; [TypeScript](/docs/development/typescript-readers#a-family-tree) and [Python](/docs/development/python) have it ready made. A tool that reads these takes `actor` and `characters` together, and does not count the parent among the children when `characters` names them too. `actor` is a Character, so a parent who is a [Creature](/docs/schema/element_categories/creature) cannot be written this way.
 
 ## Choosing between neighbouring element types
 

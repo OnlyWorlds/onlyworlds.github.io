@@ -11,7 +11,7 @@ A profile adds no type. Some give a meaning to an extra field an element or a wo
 
 When each rule arrived is in the [changelog](/docs/changelog) and in each profile's file in schema-dist; this page gives the rules as they stand.
 
-## All 20, by what they are for
+## All 21, by what they are for
 
 ### At a world's door
 
@@ -34,6 +34,7 @@ The work done on a world (chat, tasks, reports) can live in it as ordinary eleme
 
 - **[Lens](/docs/lenses)**: a saved way of reading a world (which things, how far out, how far back, how much) that every tool reads alike. It never shows a reader more than they may already see.
 - **[Calendar](#calendar)**: a world's own months, weeks, eras and leap days, so every tool says a date the same way. The dates stay plain numbers.
+- **[Family](/docs/schema/conventions#family-ties)**: who is whose parent and who married whom, written as Relations, and how a reader works out children, brothers and sisters from them.
 - **[Names](#names)**: a world's own words for the types, a Character shown as *Employee*, an Institution as *Team*. The data keeps the standard's names.
 - **[Map space](#map-space)**: how Maps, Zones, Markers and Pins become shapes and points to draw, and where a Map drawn inside another lies on it.
 - **[Layout](#default-layouts)**: three ways to draw a world nobody has laid out, each giving the same points in every tool.
