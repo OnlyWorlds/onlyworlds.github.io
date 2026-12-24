@@ -39,7 +39,7 @@ This works whether or not that chat was begun from a copy (tried with Claude, 20
 Then take a fresh copy for the new chat:
 
 1. Open the world in [Atlas](https://atlas.onlyworlds.com), go to **Data**, then **Take out**, and press **Copy JSON**.
-2. Paste it into a new chat and say what you want: "This is my world. Carry on from breakfast."
+2. Paste it into a new chat and say what you want: "This is my world. Carry on where we stopped."
 
 The chat reads what you pasted and nothing newer, and it writes nothing back. A large world is more than a chat can hold: under Take out you can choose which types to copy. The copy holds the elements you hid, so give it only to a chat you trust with them.
 
