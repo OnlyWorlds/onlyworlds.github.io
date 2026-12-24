@@ -30,11 +30,11 @@ Your world needs to be on onlyworlds.com, in your account. If you have no world 
 
 Any chat can work from a copy of your world, with nothing to connect.
 
-**Is there something newer in an older chat?** Bring that in first, since the copy holds only what Atlas holds. Do it before that chat is full, since the copy takes room in it too. Take the copy as in step 1 below, and send it to the older chat under these words:
+**Is there something newer in an older chat?** Bring that in first, since the copy holds only what Atlas holds. Open the world in [Atlas](https://atlas.onlyworlds.com) and go to **Data**. Under **Has a chat gone on with** your world, press **Copy the question for it** (since 1.131.0), and paste it into the older chat. The question carries your world as it stands, so that the chat can tell what is new. If you hid elements, Atlas says how many go along and asks first.
 
-> This is my world as it stood when we started. Give me what's new or changed since, in the same form as this, so I can paste it back in. Only the new and changed bits.
+That takes room, so do it before the chat is full. For one that nearly is, press **Copy it with the names alone**: that one leaves out what you hid, and its answer may leave something out.
 
-This works whether or not that chat was begun from a copy (tried with Claude, 2026-12-24). Paste its answer in the world's **Data** room and press **Load pasted JSON**. New people and events come in whichever choice you take. Where a text has changed, **Add to what's there** shows you both, yours and the chat's: read the chat's over, since it can have something wrong, and tick **Take the new one** where it is right ([what each choice does](/docs/tools/#bring-in-your-notes)). What you don't tick stays as you have it.
+Paste the chat's answer in the box below, on the same page, and press **Load pasted JSON**. New people and events come in whichever choice you take. Where a text has changed, **Add to what's there** shows you both, yours and the chat's: read the chat's over, since it can have something wrong, and tick **Take the new one** where it is right ([what each choice does](/docs/tools/#bring-in-your-notes)). What you don't tick stays as you have it.
 
 Then take a fresh copy for the new chat:
 

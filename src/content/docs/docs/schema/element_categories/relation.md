@@ -11,7 +11,7 @@ Relations are non-material and capture meaningful connections between world elem
 
 Every field is optional, `actor` included. A treaty between two Institutions is a Relation with both in `institutions` and no `actor`. Set `actor` only when one Character is the side the relation belongs to.
 
-Three conventions use Relations: `Tenure` keeps who held a [Title](/docs/schema/element_categories/title) when, `Membership` who belonged to a body when, and `Kinship` who is whose parent and who married whom ([Family ties](/docs/schema/conventions#family-ties)).
+Three conventions use Relations: `Tenure` keeps who held a [Title](/docs/schema/element_categories/title) when and `Membership` who belonged to an [Institution](/docs/schema/element_categories/institution) when ([Who held what, and when](/docs/schema/conventions#who-held-what-and-when)), and `Kinship` who is whose parent and who married whom ([Family ties](/docs/schema/conventions#family-ties)).
 
 Relations are special definitions between world elements. They interact with:
 

@@ -53,6 +53,22 @@ A Character's `family` names each [Family](/docs/schema/element_categories/famil
 
 The whole rule for readers is the [family profile](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/family.md), with 24 small worlds to test one on; [TypeScript](/docs/development/typescript-readers#a-family-tree) and [Python](/docs/development/python) have it ready made. A tool that reads these takes `actor` and `characters` together, and does not count the parent among the children when `characters` names them too. `actor` is a Character, so a parent who is a [Creature](/docs/schema/element_categories/creature) cannot be written this way.
 
+## Who held what, and when
+
+A Title's `holders` says who has it now, and a Character's `institutions` where they belong. Neither says since when, or who came before. That is kept in [Relations](/docs/schema/element_categories/relation), one for each time:
+
+| `supertype` | `actor` | The other side | `start_date`, `end_date` |
+| :--- | :--- | :--- | :--- |
+| `Tenure` | Who held it | The [Title](/docs/schema/element_categories/title), in `titles` | From when, until when |
+| `Membership` | Who belonged | The [Institution](/docs/schema/element_categories/institution), in `institutions` | From when, until when |
+
+- **An ending sets `end_date`** and removes nothing, so the world can still answer who was treasurer that spring.
+- **An office is a Title.** That she was in the guild is a `Membership`; that she was its treasurer is a Title, and a `Tenure`.
+- **Dates count in the world's own unit** ([Time and units](#time-and-units)). A world that counts in years cannot say which month.
+- **`actor` is one Character**, so a Title held by an Institution has no such form.
+
+On onlyworlds.com, the [draught](/docs/development/api/draught) reads both into a Character's role.
+
 ## A book, read partway
 
 A book kept as a world holds its ending from the first day. A companion page for somebody at chapter nine should show them the people they have met, and nobody else. That needs no new field: the book is a [Narrative](/docs/schema/element_categories/narrative), and its parts, chapters and scenes are Narratives inside it, each with its `parent_narrative` and its `order`. Each links whom and what it tells of. A campaign or a serial is kept the same way.
