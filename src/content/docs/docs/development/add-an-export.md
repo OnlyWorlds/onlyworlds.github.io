@@ -88,10 +88,13 @@ An element is an object with an `id`, a `name` and the [fields of its type](/doc
 |---|---|
 | a town, a mountain, a room | a [Location](/docs/schema/element_categories/location); its kind goes in `supertype`, your notes in `description` |
 | where it stands on the map | a [Pin](/docs/schema/element_categories/pin) on a [Map](/docs/schema/element_categories/map). `x` and `y` are whole numbers from the **bottom** left |
-| a road, a river, a border | a [Zone](/docs/schema/element_categories/zone) with `shape` `line` or `polygon`, and one [Marker](/docs/schema/element_categories/marker) for each point, in `order`, its `zone` and `map` set |
+| a road, a river, a border | a [Zone](/docs/schema/element_categories/zone) with `shape` `line` or `polygon`, and one [Marker](/docs/schema/element_categories/marker) for each point, in `order`, its `zone` and `map` set. Its kind goes in `subtype`: `road`, `river`, `border` |
+| a forest, a sea, a range of hills | the same kind of Zone, closed (`polygon`), with its kind in `subtype`: `sea`, `lake`, `forest`, `marsh`, `desert` or `range`. Any tool can read that. If your own colour matters, add `atlas_color: '#8fb58a'`, which Atlas draws |
 | a person | a [Character](/docs/schema/element_categories/character) |
 | a guild, a kingdom, a company | an [Institution](/docs/schema/element_categories/institution); a crowd or a band with no offices is a [Collective](/docs/schema/element_categories/collective) |
 | something only your tool knows | a key of your own that starts with `x_`, such as `x_hexwright: { terrain: 'hill' }`. Every tool keeps it, so it is there when the file comes back ([extension fields](/docs/schema/fields#extension-fields)) |
+
+Without `atlas_color`, Atlas draws every area in one colour. Write it when you first make the Zone and leave it alone after: the person may have picked another in Atlas since. With the kind in `subtype` they can also give the map a [style](/docs/tools/atlas#map-styles) there; it draws the ground as water unless an area has the kind `landmass`.
 
 A link is the other element's `id`, or a list of them. For anything else, the [22 types](/docs/schema) each have a page.
 
