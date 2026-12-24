@@ -26,7 +26,7 @@ Every error from the current API (`/api/v2/`, including `/bulk` and `/changes`) 
 |:--|:--|
 | `type` | The error family, one of a fixed set: `invalid_request`, `authentication_error`, `permission_error`, `not_found`, `rate_limited`, `idempotency_error`, `api_error`. It names the family only: one family holds codes with different statuses and different fixes |
 | `code` | The specific, stable identifier. Decide what to do from this, never from `type` |
-| `message` | Human-readable and safe to log or show. Its wording may change: do not parse it. A value of yours it quotes is cut at 64 characters, a path or a return address at 200, then `…` (since 2026-12-24) |
+| `message` | Human-readable and safe to log or show. Its wording may change: do not parse it. A type, field, parameter or id of yours it quotes is cut at 64 characters, then `…` (since 2026-12-24); a stale `If-Match` is still quoted whole |
 | `param` | The field or query parameter at fault, when there is one; otherwise `null`. A name longer than 64 characters is cut there, then `…` |
 | `doc_url` | This page, at the code's section (`#<code>`) |
 
