@@ -342,7 +342,7 @@ const page = await client.list('character', { limit: 50 });
 const found = await client.search('harbour');
 ```
 
-`entriesFromDirectory` reads `world.json`, `elements/` and the legacy `spatial/`. A folder holding one of them only in another case (`Elements/`) is collected as written, and the source then answers that the folder is not read, naming the name the format wants, as it does for a world file (since 4.231.2). A world file is a source too: `folderFetch(readWorldFile(bytes).files)`. In a browser or a desktop shell, build the same list of `{path, data}` from whatever opened the folder.
+`entriesFromDirectory` reads `world.json`, `elements/` and the legacy `spatial/`. A folder holding one of them only in another case (`Elements/`) is collected as written, and the source then answers that the folder is not read, naming the name the format wants, as it does for a world file (since 4.231.2). It reads through no link: a symbolic link, or a junction or mount point on Windows, that stands in the folder is passed over without a word, and since 4.276.0 one put there while it reads is not read through either. The path you give may itself be a link. A world file is a source too: `folderFetch(readWorldFile(bytes).files)`. In a browser or a desktop shell, build the same list of `{path, data}` from whatever opened the folder.
 
 It answers `getWorld` (the world file's fields, with the element counts worked out from the files), the lists with onlyworlds.com's filters, `limit`, `cursor`, `fields` and `expand` (and the same refusal for a filter it does not know), one element, `search`, and the health read, each as onlyworlds.com would answer it for the same world. The reader of a folder is its owner: hidden elements are served with their mark, the counts are the owner's, and `created_by=owner` means a file that names no maker.
 
@@ -494,7 +494,7 @@ The package also ships `SCHEMA.md` (every field and its meaning, generated) and 
 
 ## Reference
 
-Generated from the types of `@onlyworlds/sdk` 4.275.0, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
+Generated from the types of `@onlyworlds/sdk` 4.276.0, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
 
 ### Client options
 
@@ -574,7 +574,7 @@ Generated from the types of `@onlyworlds/sdk` 4.275.0, the version these docs pi
 | `withdrawProposal(type, id, pid)` | `DELETE /{type}/{id}/proposals/{pid}` | the proposer takes back its own undecided proposal, with any of its keys: the row goes. | `Promise<void>` |
 | `reviewNewElement(type, id, opts)` | `POST /{type}/{id}/review` | settle a new element written as proposed, one carrying `x_review_proposed` (the queue's `new_element` row). | `Promise<OwReviewed>` |
 | `listAccountWorlds()` | `GET /account/worlds` | every world the account owns or is a member of, with its keys by name and last four (a member sees only their own keys on a shared world). | `Promise<OwAccountWorld[]>` |
-| `createAccountWorld(opts)` | `POST /account/worlds` | make a world on the account, with its one write key. | `Promise<OwCreatedAccountWorld>` |
+| `createAccountWorld(opts)` | `POST /account/worlds` | make a world on the account, with its one write key. | `Promise<Omit<OwCreatedAccountWorld, 'key'> & { key?: string; }>` or `Promise<OwCreatedAccountWorld>` |
 | `mintWorldKey(worldId, opts?)` | `POST /account/worlds/{id}/keys` | mint a world key, `scope` `'write'` (the default) or `'read'`, `name` as the key list shows it (trimmed, at most 80 characters, else a 422; null or blank: no name). | `Promise<OwMintedKey>` |
 | `madeWorldKey(worldId, idempotencyKey, opts?)` | `GET /account/worlds/{worldId}/keys/made?key=` | the key a mintWorldKey call sent with this `idempotencyKey` made, as a row without the key itself (`OwWorldKeyRow`), or null when it made none. | `Promise<OwWorldKeyRow | null>` |
 | `revokeWorldKey(worldId, keyId, opts?)` | `DELETE /account/worlds/{worldId}/keys/{keyId}` | revoke a world key, by the `id` mintWorldKey returned: from then on it answers 401 `key_revoked`. | `Promise<void>` |
@@ -592,7 +592,7 @@ Generated from the types of `@onlyworlds/sdk` 4.275.0, the version these docs pi
 
 ### Deprecated names
 
-Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.275.0. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
+Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.276.0. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
 
 | Name | Deprecated since | Leaves in | What its comment says |
 |---|---|---|---|

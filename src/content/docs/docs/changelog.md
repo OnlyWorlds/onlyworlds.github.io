@@ -11,6 +11,9 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-24
 
+- **[Python](/docs/development/python#what-it-covers) 0.188.0 follows no link inside a world folder: check yours if you keep links there.** `read_folder` read what lay behind a symbolic link, or a junction on Windows. Now such a link is named in `folder.skipped`, and the files behind it are not in the world: put the files themselves in the folder. A folder swapped for a link while it was being read could also bring in text from outside the world; that is closed here and in [TypeScript](/docs/development/typescript#a-world-folder-as-the-source) 4.276.0, which never followed a link that stood there. Update both if other programs, or other people, can write in the folders you read.
+- **A world folder that changes while it is read** no longer fails either package: a file deleted meanwhile is left out, and one renamed is there once, under its new name.
+- **[TypeScript](/docs/development/typescript-accounts#a-world-on-the-account) 4.276.0: `createAccountWorld` takes an `idempotencyKey`**, so a create sent again after a lost answer makes no second world.
 - **The [OnlyWorlds mapper](/docs/tools/#bring-in-your-notes): a map from your own picture.** Drop a picture at [maps.onlyworlds.com](https://maps.onlyworlds.com), put names on it and draw regions, roads and borders, with no account. It stays in your browser until you save it to a world, where it is a [Map](/docs/schema/element_categories/map) with its [Pins](/docs/schema/element_categories/pin) and [Zones](/docs/schema/element_categories/zone), as your tool already reads them.
 - **[List your tool](/docs/development/list-your-tool): a listed tool by somebody else has its place on the Overview.** On onlyworlds.com it stands under its part, by its maker's name, with a link to its code and the day it was listed. No such tool is listed yet.
 
