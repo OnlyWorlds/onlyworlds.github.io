@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-24
 
+- **The [OnlyWorlds mapper](/docs/tools/#bring-in-your-notes): a map from your own picture.** Drop a picture at [maps.onlyworlds.com](https://maps.onlyworlds.com), put names on it and draw regions, roads and borders, with no account. It stays in your browser until you save it to a world, where it is a [Map](/docs/schema/element_categories/map) with its [Pins](/docs/schema/element_categories/pin) and [Zones](/docs/schema/element_categories/zone), as your tool already reads them.
 - **[List your tool](/docs/development/list-your-tool): a listed tool by somebody else has its place on the Overview.** On onlyworlds.com it stands under its part, by its maker's name, with a link to its code and the day it was listed. No such tool is listed yet.
 
 ## 2026-12-23
