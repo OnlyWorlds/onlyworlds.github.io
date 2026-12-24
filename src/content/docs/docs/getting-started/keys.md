@@ -39,6 +39,8 @@ The legacy keys `0000000000` to `0000000009` are reserved for demo worlds. They 
 | `0000000000` | Hyperion, the public example world | `GET /api/v2/character?fields=id,name` |
 | `0000000001` | Moppetopia | `GET /api/v2/character?name__icontains=admiral` |
 
+Moppetopia is also yours to [use in a game or a story of your own](/docs/development/games#a-world-you-may-use-moppetopia), published or sold.
+
 The rest of the range is not for public use; unassigned keys answer `401` [`invalid_credentials`](/api/errors/#invalid_credentials).
 
 ## The practice world
