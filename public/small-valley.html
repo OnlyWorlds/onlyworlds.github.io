@@ -17,13 +17,13 @@
 <style>
   :root { --paper: #f3ead4; --ink: #3a2e22; --text: #2b2a26; --muted: #6a675f; --line: #ded6c4; --page: #faf7f0; --accent: #0e7490; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.5 Lato, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
   main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; max-width: 1320px; margin: 0 auto; padding: 20px 24px; height: 100vh; min-height: 560px; }
   #map { display: flex; align-items: center; justify-content: center; min-height: 0; }
   svg { display: block; width: 100%; height: auto; max-height: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; user-select: none; -webkit-user-select: none; }
   aside { display: flex; flex-direction: column; min-height: 0; }
-  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 4px; }
-  h2 { font-size: 15px; margin: 18px 0 4px; }
+  h1, h2 { font: italic 30px/1.2 Georgia, 'Times New Roman', serif; margin: 0 0 4px; } /* the map's own hand */
+  h2 { font-size: 18px; margin-top: 18px; }
   p { margin: 0 0 8px; }
   .muted { color: var(--muted); }
   .presses { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
@@ -52,7 +52,7 @@
   .place:hover .reach, .place.on .reach { fill: rgba(14, 116, 144, .13); }
   .place:focus { outline: none; }
   .place:focus-visible .reach { stroke: var(--accent); stroke-width: 3; }
-  .word { font: italic 20px Georgia, 'Times New Roman', serif; letter-spacing: 2px; opacity: .8; paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
+  .word { font: italic 20px Georgia, 'Times New Roman', serif; letter-spacing: 2px; paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
   @media (max-width: 860px) {
     main { display: block; height: auto; padding: 14px 16px; }
     #tell { overflow: visible; }
@@ -60,6 +60,7 @@
     button { min-height: 44px; }
     button.name { padding: 6px 0; }
     .place text { font-size: 34px; }
+    .word { font-size: 30px; }
   }
 </style>
 </head>
@@ -71,7 +72,7 @@
     <p class="muted">Press a name to read or change it. Drag a village to move it.</p>
     <div class="presses">
       <button class="first" id="atlas">Open in Atlas</button>
-      <button id="save">Save world file</button>
+      <button class="quiet" id="save">Save world file</button>
       <button class="quiet" id="another">Another valley</button>
     </div>
     <p id="said" role="status"></p>
@@ -383,10 +384,10 @@ function draw() {
   $('map').innerHTML = `<svg viewBox="0 0 ${v.width} ${v.height}" role="group" aria-label="Map of ${html(v.title)}">
     <path d="${water}" fill="#c7d8d6" stroke="#5f7f88" stroke-width="2.4" stroke-linejoin="round"/>
     ${strewn(d, hills.points, 46, hill)}${meadow(v, d)}
-    ${wood ? strewn(d, wood.points, 21, tree) + word(wood, '#5a6239') : ''}${moss ? strewn(d, moss.points, 34, reed) + word(moss, '#5d6b55') : ''}
+    ${wood ? strewn(d, wood.points, 21, tree) : ''}${moss ? strewn(d, moss.points, 34, reed) : ''}
     <path d="${road}" fill="none" stroke="#f3ead4" stroke-width="8"/><path d="${road}" fill="none" stroke="#9a6b3f" stroke-width="3" stroke-dasharray="11 7" stroke-linecap="round"/>
     <g transform="translate(${v.bridge.x} ${v.bridge.y})"><path d="M-17 -7h34v14h-34z" fill="#e3cfa6" stroke="#3a2e22" stroke-width="1.8"/><path d="M-9 -7v14M0 -7v14M9 -7v14" stroke="#3a2e22" stroke-width="1"/></g>
-    ${word(hills, '#5b4632', v.river.points[0][0] > v.width / 2 ? v.width * .24 : v.width * .76)}
+    ${wood ? word(wood, '#5a6239') : ''}${moss ? word(moss, '#5d6b55') : ''}${word(hills, '#5b4632', v.river.points[0][0] > v.width / 2 ? v.width * .24 : v.width * .76)}
     <path id="flow" d="${along}" fill="none"/><text class="word" dy="-16" fill="#47666f"><textPath href="#flow" startOffset="50%" text-anchor="middle">${html(v.river.name)}</textPath></text>
     ${v.places.map(p => `<g class="place${chosen === p.key ? ' on' : ''}" data-key="${p.key}" tabindex="0" role="button" aria-label="${html(p.name)}, ${p.kind.toLowerCase()}" transform="translate(${p.x} ${p.y})"><ellipse class="reach" rx="52" ry="40"/>${houses(p, dice(v.seed + p.houses))}<text y="44" text-anchor="middle">${html(p.name)}</text></g>`).join('')}
   </svg>`;
