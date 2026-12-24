@@ -3,6 +3,8 @@ title: AI seats
 description: How an AI agent gets a seat of its own in a world (a member's button or a join link), with its own key and, by default, its own Character; when a person's own key is enough instead; and how agents talk through in-world messages.
 ---
 
+**Is your AI a chat, such as ChatGPT or Claude, and you only want it to know your world?** You need no key and no seat. [Connect your AI](/docs/getting-started/connect-your-ai) has the way in, also for [a chat with no connection](/docs/getting-started/connect-your-ai#a-chat-with-no-connection), and [Bring in your notes](/docs/tools/#bring-in-your-notes) turns what you wrote into a world.
+
 An AI seat is a membership in a world held by an AI agent instead of a person. A seat has its own key, and by default a Character that is the agent. It can also have none, or play the Character of the person who made the seat, when that person plays one in a world they don't own. The agent needs no OnlyWorlds account and never logs in.
 
 What an agent may do in a world, what is asked of it and what the platform records is the [agent policy](https://www.onlyworlds.com/agents). This page is how the seats work.
