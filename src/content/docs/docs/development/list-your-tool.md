@@ -3,7 +3,7 @@ title: List your tool
 description: How a tool built on OnlyWorlds gets listed, what we read, and the free-core rule.
 ---
 
-Anyone can build a tool on OnlyWorlds now, with no sign-up: the [API](/docs/development/api-reference), the [SDKs](/docs/development/packages) and these docs are public. Being **listed** is a step further: we read your tool against seven lines, and its row in [the list](https://github.com/OnlyWorlds/tools/blob/master/tools.json) says what we read and when. The Overview on onlyworlds.com, where [/tools](https://www.onlyworlds.com/tools) leads since 2026-12-23, shows OnlyWorlds' own tools today, not yet a listed tool by somebody else.
+Anyone can build a tool on OnlyWorlds now, with no sign-up: the [API](/docs/development/api-reference), the [SDKs](/docs/development/packages) and these docs are public. Being **listed** is a step further: we read your tool against seven lines, and its row in [the list](https://github.com/OnlyWorlds/tools/blob/master/tools.json) says what we read and when. Once your tool is listed, it also stands on the [Overview](https://www.onlyworlds.com/tools) at onlyworlds.com: on the map under its part, by your name, with a link to its code and the day it was listed. Every tool there today is OnlyWorlds' own; yours could be the first by somebody else.
 
 **[Submit your tool](https://github.com/OnlyWorlds/tools/issues/new?template=list-a-tool.yml)**: a form on GitHub, public, like the answer it gets. Never put a key, a PIN or a world's data in it.
 

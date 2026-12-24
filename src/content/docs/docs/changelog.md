@@ -9,6 +9,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-24
+
+- **[List your tool](/docs/development/list-your-tool): a listed tool by somebody else has its place on the Overview.** On onlyworlds.com it stands under its part, by its maker's name, with a link to its code and the day it was listed. No such tool is listed yet.
+
 ## 2026-12-23
 
 - **[Atlas](/docs/tools/atlas#create-a-world) 1.127.0 and 1.127.1: the desktop app shows your world in [Little Lens](/docs/tools/little-lens#ways-in) too.** On Windows, a tab beside Atlas opens the folder world you have open, read from your disk, with no account and nothing uploaded. A folder of thousands of files opens faster, and a network or cloud drive that stops answering no longer keeps a world in another folder from saving, or the app from starting.
