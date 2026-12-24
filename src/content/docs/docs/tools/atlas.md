@@ -19,7 +19,7 @@ Below them, **Watch how it works** is the guided tour, and **Other ways in** ope
 
 ### Create a world
 
-On desktop Chrome, Edge and Brave, a new world asks whether it goes in a folder on your drive, where your AI and other tools can work on it, or in this browser. A browser world can be moved to a folder later.
+On desktop Chrome, Edge and Brave, a new world asks whether it goes in a folder on your drive, where your AI and other tools can work on it, or in this browser. A browser world can be moved to a folder later. A world whose folder can't be found one day stays on your list, with a line that says why and **Try again** beside it (since 1.128.1). If you moved the folder, open it from where it is now: Atlas asks once, and the world comes back with its key and its settings.
 
 On Firefox and Safari a world lives in the browser, and that is a full home. Either way the world is plain JSON files you own, and Atlas works offline.
 

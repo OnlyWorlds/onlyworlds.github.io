@@ -14,6 +14,7 @@ The OnlyWorlds Builder is an Obsidian community plugin. Each element is a plain 
 ## Features
 
 - **Vault Integration.** Create and edit elements as Obsidian notes.
+- **Empty fields folded** (since 3.39.0). An element's note opens on what it says: its empty fields and its id sit behind one line, such as **31 empty fields**. Press it to see them all. Only the view changes; the file keeps every field. To turn it off, switch off **Fold empty fields** in the settings.
 - **Local-only worlds.** Build a world entirely in your vault, no account needed.
 - **Optional sync.** Connect a world to onlyworlds.com, or take a local-only world online later.
 - **Your account.** Sign in once, and Download world lists your onlyworlds.com worlds. Join a world with a link, or create one on your account (see [Your OnlyWorlds account](#your-onlyworlds-account)).
