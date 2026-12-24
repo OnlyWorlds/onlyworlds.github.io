@@ -62,11 +62,11 @@ Four ways to turn notes you already have into a world, none of them needing code
 
 Atlas knows somebody again by the same name and the same element type, and links from the new batch find them. What it does with them is one choice for the whole batch:
 
-- **Add to what's there**, the first choice, fills the fields that are empty and adds new links to the lists. Where your world and the batch both say something else, yours stays: the review counts those fields before you press **Merge into**, and names them when you press the count.
+- **Add to what's there**, the first choice, fills the fields that are empty and adds new links to the lists. Where your world and the batch both say something else, yours stays, unless you say otherwise: the review counts those fields, and a press on the count shows both texts, yours above and the new one below (since 1.130.0). Tick **Take the new one** where the new text is right, or press **Take all the new ones** and untick what is wrong. Nothing is written before you press **Merge into**.
 - **Keep mine** leaves everybody who is already there exactly as they are. Only new people and things come in, so anything the batch says about somebody already there is not added.
 - **Overwrite with imported** replaces each field the batch fills, lists of links included, and leaves the others.
 
-A text both of them have, such as a description, is never joined. To get old and new in one text, write it in Atlas yourself, or give your chat what the world already says and ask for the whole field.
+A text both of them have, such as a description, is never joined: you keep one or the other. To get old and new in one text, write it in Atlas yourself, or give your chat what the world already says and ask for the whole field.
 
 Of contradictions, Atlas checks the dates: the ones worth a second look stand under **Loose threads** on the world's home. Two owners of one mill, or a man married to two sisters, come in as your notes have them, so ask your chat to list such things before it writes the JSON.
 

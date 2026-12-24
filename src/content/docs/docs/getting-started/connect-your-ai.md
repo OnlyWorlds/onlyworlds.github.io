@@ -34,7 +34,7 @@ Any chat can work from a copy of your world, with nothing to connect.
 
 > This is my world as it stood when we started. Give me what's new or changed since, in the same form as this, so I can paste it back in. Only the new and changed bits.
 
-This works whether or not that chat was begun from a copy (tried with Claude, 2026-12-24). Paste its answer in the world's **Data** room and press **Load pasted JSON**. New people and events come in whichever choice you take. Where a text has changed, **Add to what's there** keeps yours and **Overwrite with imported** takes the chat's ([what each choice does](/docs/tools/#bring-in-your-notes)); read the chat's text over, since it can have something wrong.
+This works whether or not that chat was begun from a copy (tried with Claude, 2026-12-24). Paste its answer in the world's **Data** room and press **Load pasted JSON**. New people and events come in whichever choice you take. Where a text has changed, **Add to what's there** shows you both, yours and the chat's: read the chat's over, since it can have something wrong, and tick **Take the new one** where it is right ([what each choice does](/docs/tools/#bring-in-your-notes)). What you don't tick stays as you have it.
 
 Then take a fresh copy for the new chat:
 
