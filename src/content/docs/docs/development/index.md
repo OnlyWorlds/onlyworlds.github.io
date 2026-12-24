@@ -37,7 +37,7 @@ The interactive reference is at [onlyworlds.com/api/docs](https://www.onlyworlds
 | :--- | :--- |
 | [Packages](/docs/development/packages) | Which SDK fits, and calling the API without one |
 | [TypeScript](/docs/development/typescript) | Web apps and tools: a typed client and generated constants (`npm install @onlyworlds/sdk`) |
-| [Python](/docs/development/python) | Scripts and data pipelines |
+| [Python](/docs/development/python) | Scripts, bots and data pipelines, such as one that [fills a world from your notes](/docs/development/python#fill-a-world-from-your-own-notes-again-and-again) |
 | [Unity](/docs/development/unity) | Games: typed C# models and a client |
 
 To start a web tool from a page that already runs, use [World Starter](https://github.com/OnlyWorlds/event-starter), a template repository (MIT): plain TypeScript with Vite and the TypeScript SDK, no framework. Out of the box it reads the demo world Moppetopia, one element type at a time and one element with its links; paste a read key to read your own world. It only reads.

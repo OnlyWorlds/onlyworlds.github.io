@@ -106,6 +106,75 @@ print(Client(key, pin).get("character", element["id"])["description"])
 
 It prints `1 planned, 1 sent` and then `Edited on disk.` `export_world` writes only to a folder that does not exist yet, and a read-only key such as the demo key `0000000001` exports without a PIN. `log_path` is required: the log is what lets a rerun skip what already landed. A push creates and deletes nothing; what it does with a new file, an empty field or a hidden element is under [Push](#what-it-covers) below.
 
+## Fill a world from your own notes, again and again
+
+A script or a bot reads your notes and writes them as a world. Then the players change something in that world, and the next run must not undo it. So send only what changed in your **notes** since the last run, and never the whole world again. `fill` does that. It keeps what your notes said last time in a folder, `filled`:
+
+```python
+import os
+import shutil
+import uuid
+from pathlib import Path
+from typing import Any
+
+from onlyworlds import Client, push, read_folder, write_folder
+
+client = Client(os.environ["OW_API_KEY"], os.environ["OW_API_PIN"])
+world = client.get_world()
+
+
+def id_for(key: str) -> str:
+    """The same key of yours gives the same element at every run."""
+    return str(uuid.uuid5(uuid.UUID(world["id"]), key))
+
+
+def fill(elements: dict[str, list[dict[str, Any]]], state: Path = Path("filled")) -> tuple[int, int]:
+    """Bring the world up to date with `elements`, what your notes say now."""
+    last, now, log = state / "last", state / "now", state / "push.log"
+    shutil.rmtree(now, ignore_errors=True)  # left by a run that stopped halfway
+    log.unlink(missing_ok=True)  # a new log each run: push skips what its log says has landed
+    state.mkdir(exist_ok=True)
+    if not last.exists():
+        write_folder(last, {"id": world["id"], "name": world["name"]}, {})
+
+    known = read_folder(last).all_elements()
+    said = {e["id"]: (type, e) for type, each in elements.items() for e in each}
+    new = [{"type": type, "element": e} for id, (type, e) in said.items() if id not in known]
+    # what your notes no longer name stays in the world, and stays remembered here
+    everything = {id: (e.type, e.body) for id, e in known.items()} | said
+    by_type: dict[str, list[dict[str, Any]]] = {}
+    for type, e in everything.values():
+        by_type.setdefault(type, []).append(e)
+    write_folder(now, {"id": world["id"], "name": world["name"]}, by_type)
+
+    failed = []
+    if new:
+        answer = client.bulk(new, create_only=True)  # never replaces somebody who is there already
+        failed += [slot for slot in answer.items if slot["status"] not in (201, 409)]
+    result = push(last, now, client=client, log_path=log, allow_unmatched=True)
+    failed += [f for f in result.failed if f["code"] != 404]  # 404: somebody deleted it in the world
+    if failed or result.aborted:
+        raise RuntimeError(f"not finished, run it again: {result.aborted or failed}")
+    shutil.rmtree(last)
+    now.rename(last)
+    return len(new), result.ok
+
+
+print(fill({
+    "location": [{"id": id_for("mill"), "name": "The mill"}],
+    "character": [{"id": id_for("voss"), "name": "Garrick Voss", "description": "Owns the mill.", "location": id_for("mill")}],
+}))
+```
+
+With the practice world's key and PIN in the environment, as above, it prints `(2, 0)`: two created, none changed. Run it again and it prints `(0, 0)`. Change the description, and the next run sends that one field.
+
+- **What a player wrote stays**, in every field your notes leave alone. Where both changed the same field, your notes win. A list of links is one field.
+- **Whoever your notes no longer name stays in the world.** Somebody deleted there is not made again.
+- **Keep the `filled` folder.** Without it, the next run changes nobody who is already in the world. It creates only who is missing.
+- **Each run gets a new log.** `push` skips what its log says has landed. With one log for every run, a fact that changes and later changes back would stay wrong.
+
+This needs a world on onlyworlds.com. A [world file](/docs/schema/folders) you hand out is a copy, and what players change in it does not come back to you.
+
 ## Follow changes
 
 ```python

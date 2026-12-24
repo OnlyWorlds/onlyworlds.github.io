@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-24
 
+- **[Python](/docs/development/python#fill-a-world-from-your-own-notes-again-and-again): fill a world from your notes again and again, and keep what the players changed.** A bot that writes the whole world at every run undoes what others did in it. The new section has the code that sends only what changed in the notes since the last run.
 - **[Atlas](/docs/getting-started/connect-your-ai#a-chat-with-no-connection) 1.131.0 asks an older chat what is new.** When a chat has gone on with your world since you saved it, the world's **Data** room copies a question for it, with the world in it, so its answer comes back under the names you use. A shorter one, with the names alone, is for a chat that is nearly full. The page had you type that question yourself; now it says where to press.
 - **[Conventions](/docs/schema/conventions#who-held-what-and-when): who held what, and when.** The written form of a `Tenure` and a `Membership`, side by side: who held a Title, who belonged to an Institution, from when until when. `Membership` was named on the Relation page and had no table of its fields.
 - **[Moppetopia](/docs/development/games#a-world-you-may-use-moppetopia) is yours to use.** The example world is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) now: put its people in your own game, story or tool, change them, publish and sell it, and name it, "Moppetopia, by OnlyWorlds". Hyperion, the other demo world, stays for trying the API.
