@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-24
 
+- **[Python](/docs/development/python#export-to-okf) 0.190.2: an OKF export keeps every element.** Two elements of one type with the same name, or with names that hold no Latin letter, could end in one file when their ids were not UUIDs, and the later one replaced the earlier without a word. If your ids are your own, export again. The Notion door also keeps two attachments whose names differ only in case.
 - **[Bring in your notes](/docs/tools/#bring-in-your-notes) says when a folder of notes is enough**, and gives one sentence to add to a question, so an AI looks for a later note before it answers from an old one.
 - **[Atlas](/docs/tools/atlas#features) 1.132.0: a map and a family, begun by hand.** **Put a Location here** above a map lays out one Location after another, each found or made new where you press. In a family tree a parent, a spouse or a child who is not in your world yet is made in the same search, with the tie. Since 1.134.0 **New** stays on the type you last made with it, a Map aside, until you reload.
 - **[Atlas](/docs/tools/#bring-in-your-notes) 1.133.0: who is new, before you press.** The review of an import opens the new names too, and says when one sounds like somebody you have, such as "Radio room flask, you have: Tea flask". The choice **Keep mine** is called **Keep yours** now. 1.134.0 keeps the paragraphs of a world's description on its Home.
