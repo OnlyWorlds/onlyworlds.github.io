@@ -13,9 +13,17 @@ Your world needs to be on onlyworlds.com, in your account. If you have no world 
 2. onlyworlds.com opens. Sign in, and choose what Claude may do ([below](#what-you-choose)).
 3. Back in Claude, ask: "What is in my world?"
 
-## Connect ChatGPT or another AI app
+## Connect ChatGPT
 
-**ChatGPT first, since it depends on your plan.** [OpenAI's help page](https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt-beta) (read 2026-12-23) gives custom MCP servers to Business, Enterprise and Edu accounts, in ChatGPT on the web and not on a phone. On another plan you may not find the setting at all; [a chat with no connection](#a-chat-with-no-connection) works on any.
+1. Open [OnlyWorlds in ChatGPT's plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b1d053556508191a9acff06a2e64ee7), signed in to ChatGPT, and install it. You also find it under **Plugins** in ChatGPT's sidebar, by its name.
+2. onlyworlds.com opens. Sign in, and choose what ChatGPT may do ([below](#what-you-choose)).
+3. Back in ChatGPT, ask: "What worlds do I have on OnlyWorlds?"
+
+It is there since 2026-12-24, and tried that day on a Plus account. OpenAI [says](https://help.openai.com/en/articles/20001256) that using a plugin depends on your plan and your region. If you can't install it, [a chat with no connection](#a-chat-with-no-connection) works on any plan.
+
+<a id="connect-chatgpt-or-another-ai-app"></a>
+
+## Connect another AI app
 
 1. In the app's settings, add a custom connector. Some apps call it an MCP server.
 2. Give it exactly this address:
