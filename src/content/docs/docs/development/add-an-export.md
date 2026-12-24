@@ -76,7 +76,7 @@ Save this as `index.html` and open it with a double click. It is a tool with two
 </html>
 ```
 
-The script puts one name on your page, `OnlyWorlds`, and needs nothing else (since SDK 4.279.0). To work with no network, [download the file](https://cdn.jsdelivr.net/npm/@onlyworlds/sdk@4/dist/world-file.global.js), put it beside your page and change the `src`.
+The script puts one name on your page, `OnlyWorlds`, and needs nothing else (since SDK 4.279.0). To work with no network, [download the file](https://cdn.jsdelivr.net/npm/@onlyworlds/sdk@4/dist/world-file.global.js), put it beside your page and change the `src`. In a page you publish, write the exact version (`@4.279.0`) instead of `@4`, so the script changes only when you say so.
 
 With a build step, `npm install @onlyworlds/sdk` gives the same functions: `writeWorldFile` and `readWorldFile` from `@onlyworlds/sdk`, `worldFolderFiles` from `@onlyworlds/sdk/convert`, `elementIdFor` from `@onlyworlds/sdk/folder` ([World files](/docs/development/typescript#world-files)). In Python: `write_folder` and `write_world_file` ([Python](/docs/development/python#what-it-covers)).
 
@@ -92,17 +92,27 @@ An element is an object with an `id`, a `name` and the [fields of its type](/doc
 | a forest, a sea, a range of hills | the same kind of Zone, closed (`polygon`), with its kind in `subtype`: `sea`, `lake`, `forest`, `marsh`, `desert` or `range`. Any tool can read that. If your own colour matters, add `atlas_color: '#8fb58a'`, which Atlas draws |
 | a person | a [Character](/docs/schema/element_categories/character) |
 | a guild, a kingdom, a company | an [Institution](/docs/schema/element_categories/institution); a crowd or a band with no offices is a [Collective](/docs/schema/element_categories/collective) |
+| who runs or works in a building: a caretaker, a jailer | a [Relation](/docs/schema/element_categories/relation) with the person as `actor`, the Location in `locations`, and the tie in your own words in `supertype`. For an owner, see [Location](/docs/schema/element_categories/location) |
+| who is whose parent, who married whom | a Relation too, in the form other tools draw a family tree from ([family ties](/docs/schema/conventions#family-ties)) |
 | something only your tool knows | a key of your own that starts with `x_`, such as `x_hexwright: { terrain: 'hill' }`. Every tool keeps it, so it is there when the file comes back ([extension fields](/docs/schema/fields#extension-fields)) |
 
 Without `atlas_color`, Atlas draws every area in one colour. Write it when you first make the Zone and leave it alone after: the person may have picked another in Atlas since. With the kind in `subtype` they can also give the map a [style](/docs/tools/atlas#map-styles) there; it draws the ground as water unless the Map has a `background_color` of its own.
 
 A link is the other element's `id`, or a list of them. For anything else, the [22 types](/docs/schema) each have a page.
 
+Texts are Markdown. If yours hold HTML, take the tags out first. The world itself can say more than its name: its units and its calendar are fields of the first object, beside `id` and `name` ([Worlds](/docs/schema/worlds)).
+
 A picture goes in `image_url`, as an address on the web. A picture that lives only in your page has no place in the format yet.
 
 ## Keep one id
 
 `elementIdFor(worldId, key)` makes an element's id from a key of yours: the same key gives the same id every time. So your tool stores one thing, the world's id. Without it a second export is a new world, and a tool that has the first one takes everybody for somebody new. Choose keys that stay when a name changes: a row's number, never the name.
+
+Three things that go wrong in real tools:
+
+- **Make the world's id when the map is made, not at the export,** if your tool saves as it goes: an id made at the export can miss the save.
+- **Never take it from your generator's own random numbers.** One seed can give the same id to different maps, and two worlds with one id are one world to every tool. `crypto.randomUUID()` takes no seed.
+- **`crypto.randomUUID()` needs https,** localhost or a page opened from disk. On a page served over plain http it is missing.
 
 ## Reading a file back
 
