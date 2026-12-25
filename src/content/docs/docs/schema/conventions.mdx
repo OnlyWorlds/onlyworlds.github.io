@@ -92,8 +92,9 @@ Where a Character lives is a `Home` too, in [a form of its own](#where-a-charact
 A Character's `location` is where they are now. It never says that they live there: Mara may be at Low Ferry for a week and live at Mill Cottage. Where she lives is a [Relation](/docs/schema/element_categories/relation) with the supertype `Home`, the Character in `actor`, exactly one Location in `locations`, and `start_date` and `end_date` if the world knows them.
 
 - **Write one when somebody has said that they live there**, seen to arrive or only told ("she went to live there for good"). A stay is not a home.
-- **A move** sets `end_date` on the old one, removes nothing, and starts a new one, which may name the move's Event in `events`.
-- **A Character has one home at a time.** Of several that have not ended, the one with the latest `start_date` is it. If the dates do not settle it, the world does not say.
+- **A move, in a world with dates**, sets `end_date` on the old one and starts a new one with that day as its `start_date`. The new one may name the move's Event in `events`. Nothing is removed.
+- **A move, in a world without dates**, changes the one `Home` to the new Location and names the move's Event in its `events`. The Event keeps where they lived before. A second undated `Home` beside the first would leave the question open.
+- **Reading it**: a `Home` counts from its `start_date` on and is over from its `end_date` on, that day included, held against the world's `time_current`. A world with no `time_current` has every start behind it and every end too. If several count, the one with the latest `start_date` is their home; if the dates do not settle it, the world does not say.
 - **With no `Home`, the world does not say where they live.** A tool that shows a Character can say what it knows: "at Low Ferry, home not said".
 
 ## A book, read partway
