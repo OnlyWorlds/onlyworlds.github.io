@@ -11,6 +11,8 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-25
 
+- **[Atlas](/docs/tools/atlas#linking-a-world): what happens to a map's picture when a world goes online.** A picture kept in the world itself stays where it is, so the Map online has its Pins and nothing under them. The page now says so, and where you put the picture up: **Choose a picture**, on the Map's own page.
+- **[Atlas](/docs/tools/atlas#features) 1.140.0: a pin you have just placed on a touch screen says how to move it.** Settings, under **About**, now lists the licences of the code and fonts Atlas uses.
 - **[TypeScript](/docs/development/typescript) SDK 4.279.2 and [Python](/docs/development/python) 0.191.1 carry the licences of what others made in them**: Unicode's tables in both, and in the SDK the HTML standard's character names and fflate. Each package has a `THIRD-PARTY-NOTICES.txt`. If your tool ships a copy of the SDK's plain script, or shows a list of licences, take the new version. Nothing else changed.
 - **The [OnlyWorlds mapper](/docs/tools): more room for the map in a small window.** A Map's name is no longer broken inside a word when a card is open beside it, the bar over a layout in 3D is shorter, and names in 3D are readable over a dark picture.
 - **[Keys and PINs](/docs/getting-started/keys#account-tokens): a `scope` that is no text no longer mints a write key.** `0`, `false`, an empty list or an empty object was read as left out, so the key could write; each is a `422` now. Left out, `null` and `""` still mean write.

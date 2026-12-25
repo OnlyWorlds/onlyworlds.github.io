@@ -84,7 +84,7 @@ Before you have a world, Other ways in → **Bring in a file, notes or JSON** op
 - **Chart.** Place elements on a time axis by their dates, on your world's own calendar. Charts can be saved and added to published pages.
 - **Knowledge.** Track who knows what, per character or circle, and see the world as one of them knows it.
 - **Calendars.** Custom calendars as a display layer over world time. Atlas reads the calendar profile's version 2, so Gregorian leap years (every 4, not every 100, yet every 400) and calendars with no year 0 read exact, and the calendar builder keeps the keys it does not draw.
-- **On a phone.** Built for a bigger screen, Atlas holds together on a phone: a top bar with Home and Writing and the other rooms under ⋯, finger-sized buttons, each field's name above its value. On a touch screen help and the tour speak in taps, Writing has a button to find in the text, the sidebar has **Hide types**, and the chart zooms with two fingers, pans with one, and re-dates a tapped dot by sliding it. On a map a swipe moves the map, wherever it begins; to move a pin, hold it until a ring shows around it, then slide it (since 1.139.0). A map's drawing tools are finger-sized too, and inside a submap the way back up keeps its own row and the whole name of where it goes.
+- **On a phone.** Built for a bigger screen, Atlas holds together on a phone: a top bar with Home and Writing and the other rooms under ⋯, finger-sized buttons, each field's name above its value. On a touch screen help and the tour speak in taps, Writing has a button to find in the text, the sidebar has **Hide types**, and the chart zooms with two fingers, pans with one, and re-dates a tapped dot by sliding it. On a map a swipe moves the map, wherever it begins; to move a pin, hold it until a ring shows around it, then slide it (since 1.139.0); a pin you have just placed says so itself (since 1.140.0). Keep holding without sliding, and you see who is at that Location. A map's drawing tools are finger-sized too, and inside a submap the way back up keeps its own row and the whole name of where it goes.
 - **Light and dark.** Both themes across the whole app.
 
 ### Map styles
@@ -112,6 +112,8 @@ Atlas keeps a token for this browser, never your password. The token is listed o
 ### Linking a world
 
 Signed out, **Make online** and **New world on OnlyWorlds** start with Sign in with OnlyWorlds, and the world is then made on your account.
+
+**A picture kept in the world itself does not go online with it**, a Map's drawing or photo included: the Map arrives with its Pins and zones and nothing under them. Once the world is online, open the Map's own page in Atlas and press **Choose a picture** beside **Upload picture**. Anyone with its link can see an uploaded picture, even in a private world. A Map whose picture is a web address keeps it.
 
 **Download a world from OnlyWorlds** takes a world's API key and PIN, downloads a full copy and keeps the two in sync. A key that can only read needs no PIN, and Atlas sends none beside it: the world opens to read (since 1.124.31). A mistyped PIN is called a wrong PIN, not a wrong key.
 
