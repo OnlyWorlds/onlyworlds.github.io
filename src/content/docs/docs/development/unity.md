@@ -127,7 +127,7 @@ A cache is a world stored as an asset in your project. Fill it in the Editor, an
 void Start()
 {
     foreach (var c in world.All<OWCharacter>("character"))
-        Debug.Log($"{c.Name} lives in {world.Get<OWLocation>(c.Location)?.Name}");
+        Debug.Log($"{c.Name} is in {world.Get<OWLocation>(c.Location)?.Name}");
 }
 ```
 

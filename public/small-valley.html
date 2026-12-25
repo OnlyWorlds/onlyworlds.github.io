@@ -279,7 +279,7 @@ function toWorld(v) {
     x: Math.round(x), y: Math.round(v.height - y),
   })));
 
-  // Where somebody lives and what they belong to are links on the Character.
+  // Where somebody is now and what they belong to are links on the Character.
   const institution = [{ id: id(v.group.key), name: v.group.name, description: v.group.notes }];
   const character = v.people.map(p => ({
     id: id(p.key), name: p.name, supertype: p.work, description: p.notes, location: id(p.home),

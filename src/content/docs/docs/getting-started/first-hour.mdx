@@ -116,7 +116,7 @@ export OW_API_PIN=1234
 
 In Windows PowerShell, set each as `$env:OW_API_KEY = "ow_w_..."`.
 
-The example makes a Location and a Character who lives there. A link field holds the id of the element it points to. Then it changes the Character's description, reads the Character back, deletes both, and shows what a read of a deleted element answers.
+The example makes a Location and a Character who is there. A link field holds the id of the element it points to. Then it changes the Character's description, reads the Character back, deletes both, and shows what a read of a deleted element answers.
 
 <Tabs syncKey="lang">
 <TabItem label="TypeScript">
@@ -138,7 +138,7 @@ await writer.patch('character', keeper.id, { description: 'Keeps the harbour lam
 
 // read it back
 const again = await writer.get('character', keeper.id);
-console.log(again.name, 'lives at', again.location === harbour.id ? harbour.name : again.location);
+console.log(again.name, 'is at', again.location === harbour.id ? harbour.name : again.location);
 console.log(again.description);
 
 // delete both; a read of a deleted element answers 410 gone
@@ -173,7 +173,7 @@ writer.patch("character", keeper["id"], {"description": "Keeps the harbour lamps
 
 # read it back
 again = writer.get("character", keeper["id"])
-print(again["name"], "lives at", harbour["name"] if again["location"] == harbour["id"] else again["location"])
+print(again["name"], "is at", harbour["name"] if again["location"] == harbour["id"] else again["location"])
 print(again["description"])
 
 # delete both; a read of a deleted element answers 410 gone
@@ -218,7 +218,7 @@ It prints:
 
 ```
 made Wren the Lamplighter 01a1d4ef-8b76-73ea-828f-7f3c1b38fd8e
-Wren the Lamplighter lives at Saltmarsh Harbour
+Wren the Lamplighter is at Saltmarsh Harbour
 Keeps the harbour lamps lit.
 after the delete: 410 gone
 ```

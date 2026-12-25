@@ -90,7 +90,7 @@ An element is an object with an `id`, a `name` and the [fields of its type](/doc
 | where it stands on the map | a [Pin](/docs/schema/element_categories/pin) on a [Map](/docs/schema/element_categories/map). `x` and `y` are whole numbers from the **bottom** left |
 | a road, a river, a border | a [Zone](/docs/schema/element_categories/zone) with `shape` `line` or `polygon`, and one [Marker](/docs/schema/element_categories/marker) for each point, numbered from 0 in its field `order`, its `zone` and `map` set. Its kind goes in `subtype`: `road`, `river`, `border` |
 | a forest, a sea, a range of hills | the same kind of Zone, closed (`polygon`), with its kind in `subtype`: `sea`, `lake`, `forest`, `marsh`, `desert` or `range`. Any tool can read that. If your own colour matters, add `atlas_color: '#8fb58a'`, which Atlas draws |
-| a person | a [Character](/docs/schema/element_categories/character) |
+| a person | a [Character](/docs/schema/element_categories/character). Its `location` says where they are now; that they live there is a Relation of its own ([Where a Character lives](/docs/schema/conventions#where-a-character-lives)) |
 | a guild, a kingdom, a company | an [Institution](/docs/schema/element_categories/institution); a crowd or a band with no offices is a [Collective](/docs/schema/element_categories/collective). Who belongs is said on the Character, in `institutions`; since when, in a Relation ([Who held what, and when](/docs/schema/conventions#who-held-what-and-when)) |
 | who owns a building, runs it or works in it | a [Relation](/docs/schema/element_categories/relation) with the person as `actor` and the Location in `locations`. Its `supertype` is `Holding` for an owner and `Staff` for anyone who runs it or works there; your own word goes in `subtype`: `Owner`, `Caretaker`, `Jailer` ([the form](/docs/schema/conventions#who-owns-runs-or-works-in-a-location)) |
 | who is whose parent, who married whom | a Relation too, in the form other tools draw a family tree from ([family ties](/docs/schema/conventions#family-ties)) |
@@ -143,7 +143,7 @@ function toWorld(v) {
     x: Math.round(x), y: Math.round(v.height - y),
   })));
 
-  // Where somebody lives and what they belong to are links on the Character.
+  // Where somebody is now and what they belong to are links on the Character.
   const institution = [{ id: id(v.group.key), name: v.group.name, description: v.group.notes }];
   const character = v.people.map(p => ({
     id: id(p.key), name: p.name, supertype: p.work, description: p.notes, location: id(p.home),

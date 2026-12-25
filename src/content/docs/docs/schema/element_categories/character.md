@@ -11,6 +11,8 @@ A Character represents an individual with agency and the capacity to make choice
 
 Its own link fields point to: **Species, Traits and Abilities** (`species`, `traits`, `abilities`); **Languages and Objects** (`languages`, `objects`); **Locations** (`birthplace`, `location`); **Institutions and Families** (`institutions`, `family`); **other Characters** (`friends`, `rivals`). Other elements link to a Character from their side: an Event, Collective, Construct, Narrative, Relation or Title lists it in `characters`; a Relation names it as `actor`; a Title as one of its `holders`, a Family as one of its `ancestors`, a Location as one of its `founders`, a Construct as its `founder`, a Phenomenon as one of its `wielders`, and a Narrative as its `protagonist`, `antagonist` or `narrator`. A Family or an Institution has no field for its members: membership is set on the Character (`family`, `institutions`). Find those with a filter, e.g. `GET /api/v2/event?characters={id}`.
 
+`location` is where a Character is now. Where they live is a Relation with the supertype `Home` ([Where a Character lives](/docs/schema/conventions#where-a-character-lives)).
+
 They are distinct from:
 
 - **Creatures** (which lack reasoned choices or structured goals)  

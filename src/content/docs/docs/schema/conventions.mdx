@@ -79,11 +79,22 @@ A [Location](/docs/schema/element_categories/location) has no field for its owne
 | `Staff` | Who runs it or works there | The same | The tie's own word: `Caretaker`, `Jailer`, `Kitchen drudge` |
 | `Home` | Where an Institution is based | The Institution in `institutions`, no `actor` | None |
 
+Where a Character lives is a `Home` too, in [a form of its own](#where-a-character-lives).
+
 - **One Relation says one tie.** A guild with a hall and three warehouses has four of `Holding`, and one `Home` for the hall.
 - **Name it so the name says the whole tie**, such as "The guild owns the Mill". A tool that lists the Relation may show its name and nothing else.
 - **`start_date` and `end_date`** say since when and until when, if the world knows. An ending sets `end_date` and removes nothing.
 - **Who rules a Location** stays in its `primary_power` and `secondary_powers`.
 - **A post the world keeps as a thing of its own**, with its authority and whoever gave it, is a [Title](/docs/schema/element_categories/title). A jailer who is only the jailer of this one tower needs none.
+
+## Where a Character lives
+
+A Character's `location` is where they are now. It never says that they live there: Mara may be at Low Ferry for a week and live at Mill Cottage. Where she lives is a [Relation](/docs/schema/element_categories/relation) with the supertype `Home`, the Character in `actor`, exactly one Location in `locations`, and `start_date` and `end_date` if the world knows them.
+
+- **Write one when somebody has said that they live there**, seen to arrive or only told ("she went to live there for good"). A stay is not a home.
+- **A move** sets `end_date` on the old one, removes nothing, and starts a new one, which may name the move's Event in `events`.
+- **A Character has one home at a time.** Of several that have not ended, the one with the latest `start_date` is it. If the dates do not settle it, the world does not say.
+- **With no `Home`, the world does not say where they live.** A tool that shows a Character can say what it knows: "at Low Ferry, home not said".
 
 ## A book, read partway
 
