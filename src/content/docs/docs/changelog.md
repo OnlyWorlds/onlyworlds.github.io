@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-25
 
+- **[Bring in your notes](/docs/tools/#bring-in-your-notes): the last button in Atlas is Create world.** The page still called it Import.
 - **[World folders](/docs/schema/folders) says how a person opens one**: in Atlas, under **Other ways in**. The page told a tool how to read and write a folder, and nobody how to look at it.
 - **[Toolkit](/docs/development/toolkit) [5.23.1](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.23.1): an old session no longer reads as if it were still so.** The `update` skill tells an Event in the past, with its day. What holds from then on is written once, on the element it is about, and mended there when a later session ends it. Pages already in your world stay as they are.
 - **[Your first hour](/docs/getting-started/first-hour#4-your-own-world) says where a key of your own is made**: on the world's page, under **Access**, and that it is shown once.
