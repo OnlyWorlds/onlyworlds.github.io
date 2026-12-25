@@ -23,7 +23,7 @@ That export is a document, not data: it has no ids and no links. So each element
 
 The file names no module, so each element's type is read from its panels (Basic Information with a Place of Residence is a Character, Location Details a Location) and the report names that evidence. One that matches none becomes a Narrative with supertype `Article`.
 
-The description becomes `description`, and every panel value is kept as `x_campfire_<panel>_<label>`. A Place of Residence that names a Location in the same export becomes the Character's `location`.
+The description becomes `description`, and every panel value is kept as `x_campfire_<panel>_<label>`. A Place of Residence that names a Location in the same export becomes the Character's `location` and, since 0.191.0, a Relation with the supertype `Home` that says they live there ([Where a Character lives](/docs/schema/conventions#where-a-character-lives)).
 
 ## Kanka
 
