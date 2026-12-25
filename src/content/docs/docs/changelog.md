@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-25
 
+- **[Your first hour](/docs/getting-started/first-hour#4-your-own-world) says where a key of your own is made**: on the world's page, under **Access**, and that it is shown once.
 - **The [OnlyWorlds mapper](/docs/tools): on a touch screen, a swipe never carries a Pin off.** On [maps.onlyworlds.com](https://maps.onlyworlds.com), a swipe that began close beside a Pin could move it and save it, if you may change that map. If you used a map of yours there on a phone or a tablet, look whether its Pins stand where you put them. To move one, hold it until a ring shows, then drag.
 - **[Atlas](/docs/tools/atlas#getting-started): what your browser asks when you pick a folder.** It wants to know whether the site may edit the files in it, and the answer is yes: that is how Atlas saves. The page said nothing of it, so neither did an AI that sent somebody there.
 - **[Atlas](/docs/tools/atlas#features) 1.139.0: on a touch screen, a swipe never carries a pin off.** A swipe that began beside a pin could move the pin and save it. If you used a map in Atlas on a phone or a tablet, look whether your pins stand where you put them. To move one, hold it until a ring shows, then slide. A Location's page now begins with who is there.
