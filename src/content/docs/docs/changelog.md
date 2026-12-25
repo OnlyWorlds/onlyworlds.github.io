@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-25
 
+- **The [OnlyWorlds mapper](/docs/tools): more room for the map in a small window.** A Map's name is no longer broken inside a word when a card is open beside it, the bar over a layout in 3D is shorter, and names in 3D are readable over a dark picture.
 - **[Keys and PINs](/docs/getting-started/keys#account-tokens): a `scope` that is no text no longer mints a write key.** `0`, `false`, an empty list or an empty object was read as left out, so the key could write; each is a `422` now. Left out, `null` and `""` still mean write.
 - **[Pin](/docs/schema/element_categories/pin): `element_type` takes `null`.** A create or an upsert with `null` there makes a Pin that places nothing, where it answered an error before. On a `PATCH`, `null` for both keys takes the element off.
 - **A body or a value of the wrong kind is a `422`** where a few routes answered `500`: a `role` or a `scope` that is a list, an object or a number, and a body that is no JSON object at `PUT`, `PATCH` and an element's links route.
