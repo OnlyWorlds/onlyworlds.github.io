@@ -37,7 +37,7 @@ Each answer becomes a box joined to the one before. A step can wait (**Skip for 
 
 A short line above each box says where it can grow: the story in the writing room, the event on the timeline in Charts, the location on a map, the character on their own page.
 
-Under the story stands **Or start with one person** (since 1.129.0): type a name, press **Create**, and that Character's page opens. Once the world has a Location, each Character you make by hand is offered one, the one you last made or used, with **Another Location** beside it. **Stop offering Locations in this world** ends the offers there, and Settings turns them on again.
+Under the story stands **Or start with one person** (since 1.129.0): type a name, press **Create**, and that Character's page opens. Once the world has a Location, each Character you make by hand is offered one, the Location whose page you have open or else the one you last made or used, with **Another Location** beside it. **Stop offering Locations in this world** ends the offers there, and Settings turns them on again.
 
 A story that began outside Atlas, on onlyworlds.com or in a world file, may have no supertype, so no room in Atlas holds it yet. Its line then offers **Write it** in the writing room (since 1.125.100): a press sets the story's supertype to your first writing label, Book unless you renamed it, and opens it there. A story that has a supertype keeps it.
 
@@ -71,7 +71,7 @@ Before you have a world, Other ways in → **Bring in a file, notes or JSON** op
 
 ## Features
 
-- **Build and browse.** Every element type in an editor driven by the standard. Link fields are pickers, and every element lists what links to it. A description or other text field written in Markdown reads as headings, lists and tables (since 1.125.90), and so does a story (1.125.92); the editor shows the text as you wrote it.
+- **Build and browse.** Every element type in an editor driven by the standard. Link fields are pickers, and every element lists what links to it. A Location's page begins with who and what is there (since 1.139.0). A description or other text field written in Markdown reads as headings, lists and tables (since 1.125.90), and so does a story (1.125.92); the editor shows the text as you wrote it.
 - **Home.** A world's charter, its guide and its domains come first, each a link. They stay out of the element list, the counts, Search and Charts, so the world reads as its story. A world's charter is the newest one marked as its charter, and its owner or a co-builder sees **Mark as this world's charter** on an unmarked one's page.
 - **Write.** Books, chapters and scenes (you set the tier names). Names in your prose become links with a click, and the find bar's **Link to element…** links every match at once. The words stay yours.
 - **Web.** Any element's connections as a small graph, including everything that links to it. An element waiting for review or hidden on OnlyWorlds gets a dotted ring and the word beside its name.
@@ -82,7 +82,7 @@ Before you have a world, Other ways in → **Bring in a file, notes or JSON** op
 - **Chart.** Place elements on a time axis by their dates, on your world's own calendar. Charts can be saved and added to published pages.
 - **Knowledge.** Track who knows what, per character or circle, and see the world as one of them knows it.
 - **Calendars.** Custom calendars as a display layer over world time. Atlas reads the calendar profile's version 2, so Gregorian leap years (every 4, not every 100, yet every 400) and calendars with no year 0 read exact, and the calendar builder keeps the keys it does not draw.
-- **On a phone.** Built for a bigger screen, Atlas holds together on a phone: a top bar with Home and Writing and the other rooms under ⋯, finger-sized buttons, each field's name above its value. On a touch screen help and the tour speak in taps, Writing has a button to find in the text, the sidebar has **Hide types**, and the chart zooms with two fingers, pans with one, and re-dates a tapped dot by sliding it. A map's drawing tools are finger-sized too, and inside a submap the way back up keeps its own row and the whole name of where it goes.
+- **On a phone.** Built for a bigger screen, Atlas holds together on a phone: a top bar with Home and Writing and the other rooms under ⋯, finger-sized buttons, each field's name above its value. On a touch screen help and the tour speak in taps, Writing has a button to find in the text, the sidebar has **Hide types**, and the chart zooms with two fingers, pans with one, and re-dates a tapped dot by sliding it. On a map a swipe moves the map, wherever it begins; to move a pin, hold it until a ring shows around it, then slide it (since 1.139.0). A map's drawing tools are finger-sized too, and inside a submap the way back up keeps its own row and the whole name of where it goes.
 - **Light and dark.** Both themes across the whole app.
 
 ### Map styles
