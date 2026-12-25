@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-25
 
+- **[Toolkit](/docs/development/toolkit) [5.23.1](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.23.1): an old session no longer reads as if it were still so.** The `update` skill tells an Event in the past, with its day. What holds from then on is written once, on the element it is about, and mended there when a later session ends it. Pages already in your world stay as they are.
 - **[Your first hour](/docs/getting-started/first-hour#4-your-own-world) says where a key of your own is made**: on the world's page, under **Access**, and that it is shown once.
 - **The [OnlyWorlds mapper](/docs/tools): on a touch screen, a swipe never carries a Pin off.** On [maps.onlyworlds.com](https://maps.onlyworlds.com), a swipe that began close beside a Pin could move it and save it, if you may change that map. If you used a map of yours there on a phone or a tablet, look whether its Pins stand where you put them. To move one, hold it until a ring shows, then drag.
 - **[Atlas](/docs/tools/atlas#getting-started): what your browser asks when you pick a folder.** It wants to know whether the site may edit the files in it, and the answer is yes: that is how Atlas saves. The page said nothing of it, so neither did an AI that sent somebody there.
