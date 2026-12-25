@@ -28,13 +28,21 @@ A world is the top-level container for elements, representing a complete setting
 | `time_basic_unit` | string | No | The unit every date counts in (e.g. `"Year"` or `"Day"`) |
 | `time_range_min` | integer | No | Earliest tracked time point |
 | `time_range_max` | integer | No | Latest tracked time point |
-| `time_range_current` | integer | No | The world's now, its current time point, as the API names it. The standard's YAML and a [world folder](/docs/schema/folders#worldjson) name it `time_current`. |
+| `time_range_current` | integer | No | [The world's now](#the-worlds-now), its current time point, as the API names it. The standard's YAML and a [world folder](/docs/schema/folders#worldjson) name it `time_current`. |
 
 Element fields that hold a moment, such as a Character's `birth_date` or an Event's `start_date`, are integers in the world's time units.
 
 <TimeLadder />
 
 A world's own calendar, its months, leap days and eras, is the [`atlas_calendar`](/docs/schema/profiles#calendar) profile: it names points on this line and changes no date.
+
+### The world's now
+
+A world says when it is with one number: `time_range_current` over the API, `time_current` in a world folder. **A 0 there says nothing.** It is the default, so a world whose owner never set it holds a 0, and so do a value left out and `null`. A tool then has no now to measure from: a year count or a view "up to today" leaves nothing out, and shows no date as the present.
+
+A world whose years run through 0 cannot say that it stands in that one year. A date somebody asks for is that date, 0 included.
+
+The SDK's [`worldNow(world)`](/docs/development/typescript-readers#world-calendars) and the Python package's `calendar.world_now(world)` read it from either spelling.
 
 ### Timeline examples
 

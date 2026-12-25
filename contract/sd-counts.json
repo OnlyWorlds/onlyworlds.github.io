@@ -1,7 +1,7 @@
 {
-  "source": "schema-dist v0.34.1-dist.173: VERSION, profiles/*.fixture.json cases, fixtures/owworld/verdicts.json reasons",
-  "read_at": "2026-12-24",
-  "tag": "v0.34.1-dist.173",
+  "source": "schema-dist v0.34.1-dist.174: VERSION, profiles/*.fixture.json cases, fixtures/owworld/verdicts.json reasons",
+  "read_at": "2026-12-25",
+  "tag": "v0.34.1-dist.174",
   "canonical": "00.34.01",
   "profiles": {
     "address": 238,
@@ -14,7 +14,8 @@
     "landing": 33,
     "layout": 17,
     "layout-by-links-3d": 117,
-    "lens": 256,
+    "lens": 259,
+    "location-ties": 79,
     "map-space": 46,
     "markdown": 214,
     "message": 132,
@@ -29,6 +30,7 @@
     "strand": 42
   },
   "case_lists": {
+    "calendar/world_now_cases": 16,
     "charter/design_cases": 19,
     "map-space/down_cases": 28,
     "map-space/frame_cases": 66,

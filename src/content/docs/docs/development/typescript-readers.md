@@ -558,6 +558,8 @@ An element an AI seat wrote as [proposed](/docs/development/api/proposals) follo
 
 A world's time is an integer line: the world's now (`time_range_current`) and an Event's `start_date` are points on it. A calendar names those points with months, days and eras.
 
+`worldNow(world)` (since 4.280.0) gives the world's now, or `null` where the world does not say. It takes the body of `GET /world` and a folder's `world.json` alike, and reads [a 0 as not said](/docs/schema/worlds#the-worlds-now). A lens and the graph reader measure from the same answer.
+
 A world's calendars sit on elements (a Construct by convention), each in an `atlas_calendar` field; a calendar is found by that field, never by its supertype. The field belongs to [Atlas](/docs/tools/atlas), the main OnlyWorlds workspace, which reads it with the same calendar code as the SDK: read it, never write it.
 
 The Python package's LegendKeeper import also writes one, from a source calendar, by Atlas's rules.
