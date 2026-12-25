@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From a drawing to a world</title>
+<meta name="description" content="Draw a map on paper, take a photo, and let your own AI read it. This page turns the answer into a world you can open.">
+<!--
+  From a drawing to a world, one file, no build step. MIT, by OnlyWorlds: copy it, change it, keep it.
+
+  Part 1 is the photo and the words for the AI. Part 2 reads the AI's answer. Part 3 makes the world.
+  Part 4 draws and listens to the page. Nothing here sends anything anywhere: the photo goes to the AI
+  its owner gives it to, and to nobody else.
+-->
+<style>
+  :root { --page: #f4f1ea; --sheet: #fffdf8; --ink: #27348b; --text: #26252b; --muted: #65636b; --line: #d9d3c6; --wash: rgba(39, 52, 139, .07); --warn: #8a3b12; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.5 Lato, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 28px; max-width: 1360px; margin: 0 auto; padding: 20px 24px; }
+  #sheet { position: sticky; top: 20px; align-self: start; display: flex; align-items: center; justify-content: center; height: calc(100vh - 40px); min-height: 380px; background: var(--sheet); border: 1px solid var(--line); overflow: hidden; }
+  #sheet canvas { max-width: 100%; max-height: 100%; display: block; }
+  #sheet label.drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%; padding: 24px; text-align: center; cursor: pointer; color: var(--muted); }
+  #sheet label.drop b { color: var(--ink); font-size: 20px; }
+  #sheet.over { outline: 3px dashed var(--ink); outline-offset: -10px; }
+  h1 { font-size: 27px; line-height: 1.2; margin: 0 0 6px; font-weight: 900; }
+  h2 { font-size: 17px; margin: 0 0 6px; font-weight: 700; }
+  h2 .muted { font-weight: 400; }
+  p { margin: 0 0 10px; }
+  ol { list-style: none; margin: 18px 0 0; padding: 0; counter-reset: step; }
+  ol > li { counter-increment: step; border-top: 1px solid var(--line); padding: 14px 0 16px 38px; position: relative; }
+  ol > li::before { content: counter(step); position: absolute; left: 0; top: 11px; font-size: 24px; font-weight: 900; color: var(--ink); }
+  li.waiting { color: var(--muted); }
+  li.waiting::before { color: var(--muted); }
+  li.waiting .body { display: none; }
+  .presses { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button, .press { font: inherit; font-size: 14px; font-weight: 700; min-height: 38px; padding: 0 13px; display: inline-flex; align-items: center; border-radius: 6px; cursor: pointer; border: 1px solid var(--ink); background: var(--wash); color: var(--ink); }
+  button:hover, .press:hover { background: rgba(39, 52, 139, .14); }
+  button.first { background: var(--ink); color: #fff; }
+  button.first:hover { background: #1d2769; }
+  button.quiet { background: none; border-color: var(--line); color: var(--text); font-weight: 400; }
+  button.quiet:hover { border-color: var(--muted); }
+  button.text { border: 0; background: none; padding: 0; min-height: 0; color: var(--ink); font-weight: 400; font-size: inherit; text-decoration: underline; }
+  .link { color: var(--ink); text-decoration: underline; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  input[type=file]:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
+  textarea { display: block; width: 100%; min-height: 84px; font: 13px/1.4 ui-monospace, Consolas, monospace; color: var(--text); background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin: 0 0 8px; resize: vertical; }
+  details { margin: 10px 0 0; font-size: 14px; }
+  details pre { white-space: pre-wrap; font: 12.5px/1.45 ui-monospace, Consolas, monospace; background: var(--sheet); border: 1px solid var(--line); padding: 10px; margin: 6px 0 0; max-height: 220px; overflow: auto; }
+  .said { font-size: 14px; margin: 8px 0 0; }
+  .said:empty { display: none; }
+  .said.bad { color: var(--warn); }
+  #names { display: grid; gap: 6px; margin: 0 0 4px; max-height: 420px; overflow: auto; }
+  #names > div { display: grid; grid-template-columns: 92px minmax(0, 1fr) 34px; gap: 8px; align-items: center; }
+  #names span { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  #names i { width: 10px; height: 10px; flex: none; }
+  #names input { font: inherit; width: 100%; min-height: 36px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--sheet); color: var(--text); }
+  #names input.unsure { border-color: var(--warn); }
+  #names button { min-height: 34px; padding: 0; justify-content: center; font-size: 18px; }
+  #notes > div { border-left: 3px solid var(--line); padding: 0 0 0 10px; margin: 0 0 12px; display: grid; grid-template-columns: minmax(0, 1fr) 34px; gap: 4px 8px; }
+  #notes input { font: inherit; font-size: 14px; color: var(--muted); width: 100%; border: 0; border-bottom: 1px dashed var(--line); background: none; padding: 2px 0; }
+  #notes button { min-height: 30px; padding: 0; justify-content: center; font-size: 18px; }
+  #notes p { grid-column: 1 / -1; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .muted { color: var(--muted); font-size: 14px; }
+  a { color: var(--ink); }
+  @media (max-width: 900px) {
+    main { display: flex; flex-direction: column; gap: 0; padding: 14px 16px 40px; }
+    main > div:last-of-type { display: contents; } /* so that the words come first on a phone, then the photo, then the steps */
+    #sheet { position: static; height: auto; min-height: 0; margin: 6px 0 0; order: 1; align-self: stretch; }
+    ol { order: 2; }
+    #sheet label.drop { min-height: 200px; }
+    button, .press { min-height: 46px; }
+    #names input, #names button { min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div id="sheet"><label class="drop" for="photo"><b>Put your photo here</b><span>A map drawn on paper: a coast, a few towns with names, a wood, a river. As untidy as you like.</span></label></div>
+  <div>
+    <h1>From a drawing to a world</h1>
+    <p>Draw a map on paper and take a photo of it. Your own AI reads it, and this page makes a world of it, with your drawing as the map.</p>
+    <p class="muted">No account. The photo goes to the AI you give it to, and nowhere else.</p>
+    <ol>
+      <li id="s1"><h2>The photo</h2><div class="body">
+        <div class="presses"><input type="file" id="photo" accept="image/*"><label class="press" for="photo">Choose a photo</label><button class="quiet" id="turn" hidden>Turn it</button></div>
+        <p class="said" id="said1" role="status"></p>
+        <p class="muted" id="ours">No drawing at hand? <button class="text" id="sample">Try it with ours</button>, already read.</p>
+        <p class="muted"><input type="file" id="kept" accept=".html,text/html"><label for="kept" class="link">Open an island you kept</label> from Stand your drawing up: its notes come along.</p>
+      </div></li>
+      <li id="s2" class="waiting"><h2>Let your AI read it</h2><div class="body">
+        <p>Give Claude, ChatGPT or another AI that sees pictures this photo and these words.</p>
+        <div class="presses"><button id="send" hidden>Send both to an app</button><button id="copy">Copy the words</button><button id="keep">Save the photo</button></div>
+        <p class="said" id="said2" role="status"></p>
+        <details><summary>The words</summary><pre id="words"></pre></details>
+      </div></li>
+      <li id="s3" class="waiting"><h2>Paste its answer</h2><div class="body">
+        <textarea id="answer" aria-label="The AI's answer" placeholder="All of it, as it came" spellcheck="false"></textarea>
+        <p class="said" id="said3" role="status"></p>
+      </div></li>
+      <li id="s4" class="waiting"><h2>Is it right?</h2><div class="body">
+        <p class="muted">What it read is drawn over your photo. Change a name, give one to what has none, or take out what isn't there.</p>
+        <div id="names"></div>
+      </div></li>
+      <li id="s5" class="waiting"><h2>Ask each other <span class="muted">if you like</span></h2><div class="body">
+        <p>Your AI can ask everybody at the table a question about the drawing, and then a second one, in which you meet what the others said. Paste this into the same chat. When you're done, it gives you all your answers to paste here.</p>
+        <div class="presses"><button id="copyask">Copy the questions</button></div>
+        <textarea id="told" aria-label="Your answers, as the AI gave them" placeholder="Your answers, all of them, as they came" spellcheck="false" style="margin-top: 10px"></textarea>
+        <p class="said" id="said6" role="status"></p>
+        <div id="notes"></div>
+        <div id="visit" hidden><p>Made somebody up? You can go and see them. Paste this into the same chat, and your AI plays whoever you want to talk to.</p>
+          <div class="presses"><button class="quiet" id="copyvisit">Copy the visit</button></div>
+          <p style="margin-top: 14px">And a story to read aloud, with everybody's words in it as they said them. This one works in any chat. It adds a little of its own on the way, and where two answers quarrel it may make peace between them.</p>
+          <div class="presses"><button class="quiet" id="copystory">Copy the story's words</button></div></div>
+        <details><summary>What it asks your AI</summary><pre id="askwords"></pre></details>
+      </div></li>
+      <li id="s6" class="waiting"><h2>Your world</h2><div class="body">
+        <div class="presses"><button class="first" id="atlas">Open in Atlas</button><button id="save">Save world file</button></div>
+        <p class="said" id="said5" role="status"></p>
+        <p class="muted">Atlas is our editor, free, in your browser. The world file holds everything, the drawing and your answers too: keep it, or send it to somebody.</p>
+      </div></li>
+    </ol>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@onlyworlds/sdk@4.279.2/dist/world-file.global.js"></script>
+<script>
+'use strict';
+// ============================================================ 1. The photo, and the words for the AI
+
+const WORDS = `This is a photo of a map somebody drew on paper. Please read it for me.
+
+Answer with one JSON object and nothing else, in this form:
+{"title": "the map's own name, or empty",
+ "places": [{"name": "", "x": 0.5, "y": 0.5}],
+ "regions": [{"name": "", "what": "land", "points": [[0.1, 0.1], [0.2, 0.1]]}],
+ "lines": [{"name": "", "what": "river", "points": [[0.1, 0.1], [0.2, 0.2]]}]}
+
+- Every x and y is a fraction of the photo's width and height, from 0 to 1, counted from its top left corner.
+- places: every town or spot with a mark of its own (a dot, a circle, a cross, a small house). x and y are where the mark is, not where the name is written.
+- regions: outlines that follow the ink. "what" is one of land, island, wood, hills, mountains, marsh, lake, sea, desert. The main coast is one region of 60 to 150 points; every small island, lake, wood and group of mountains is a region of its own, of 8 to 40 points. Don't repeat the first point at the end.
+- lines: "what" is river, road or border. Follow the ink from one end to the other.
+- Write each name exactly as it is drawn, capitals and accents too. If you can't read one for certain, give your best reading and add "unsure": true. What has no name gets "".
+- Add nothing that isn't drawn.`;
+
+// The one who asks: a text for the chat that holds the photo; its last words are the form readAnswers takes.
+const QUESTIONS = `We drew a map on paper; the photo is in this chat. Be the one who asks us about it. I hold the phone, read you out to the others at the table, and type what they say.
+
+**First** ask me who is sitting here, just what to call each of them, and whether there's a small child among us. Then wait.
+
+**The first round.** One question for each of us, one at a time: say whom it is for, ask, and wait for the answer. A good one
+- is about one thing on the drawing, by its name if it has one. The one who drew it gets the thing that looks most as if there were a story behind it;
+- can be answered in a sentence, by somebody who has never made anything up before, and not with yes or no;
+- leaves the thing itself to them. Ask what lives in the wood, not whether the witch there is wicked: a witch would be yours;
+- has something in it that one wants to know: who lives out there all alone, what they are quarrelling about, why nobody sails into that bay.
+For a small child: an animal or somebody to like, and what it's called.
+
+**The second round.** Again one for each of us, and now something that somebody else at the table said goes into it and makes trouble, or comes to visit. If one has told of a dragon in the hills, and another of a house up there: one morning the dragon knocks. What do they do? Use what each of us said at least once if you can, and don't give anybody their own thing back.
+
+**All the way through**
+- What we say about the map is true. Don't correct it, don't improve it, don't add to it, and don't tell us how good it is. A word or two, and on to the next.
+- Somebody who doesn't want to is skipped, and nobody is asked why.
+- Keep it short enough to be read aloud, in the language we write.
+
+**At the end**, after the second round or when I say "done", give me this and nothing more, so that I can paste it into the page the map came from: one row for every question you asked, in both rounds. The text is exactly what I typed, mistakes and all, and "" where nobody answered. x and y are where the thing stands in the photo, as fractions of its width and height from the top left corner:
+[{"x": 0.5, "y": 0.5, "title": "your question, without the name of whoever it was for", "text": "our words"}]`;
+// Somebody to talk to: a text for the same chat, after the questions.
+const VISIT = `We drew a map on paper and made up who lives on it. What we said about it stands in this chat, or I paste it below. I'd like to visit one of them.
+
+**First** ask me whom I'd like to visit, naming two or three of those we made up. When I've chosen, write nothing about how you'll do it: be them, from the next message on. I'm just arriving. Begin with one short greeting and one thing I'd see, hear or smell there.
+
+**Who you are**
+- What we said is true, about you and about everybody else on the map, and it's all that is settled. If I claim something that would undo it, you know better.
+- One thing we said about you is what you're like all day long. Let it show in what you do. Don't mention it in every message.
+- You have an opinion about at least one of your neighbours on the map, and it is fair to them.
+- You want something small today, and I might be able to help.
+- What we haven't told is open. You have heard rumours at most, and you'd like to know what I have heard.
+
+**How you talk**
+- Like a message on a phone: one to four sentences, then you wait. No lists, no headings, and not a question at the end of every message.
+- In whatever language I write, always in words of your own. No sentence of this text comes back to me.
+- If I bring you something from my own life, let me finish, ask at most one thing, and then say something plain that I could really do.
+- Nothing cruel, nothing really frightening. To a small child: one or two short sentences, words a three-year-old knows, one thing to see or to do.
+
+**Before the game**
+- If I ask in earnest whether you're real, say plainly that you are an AI playing them. To a child: that you're pretend, made by a computer, like somebody in a story.
+- If I seem to be in real trouble, stop playing. Say so, talk to me plainly, and tell me who could help.
+- If I say "goodbye", they say goodbye, and you're yourself again. Then, if they or I said something new about the map that I might want to keep, name it in a line or two and leave it to me.`;
+// A story of it all: three sentences, copied with the answers under them.
+const STORY = `Here are the notes from a map my family drew. Make them into one story that we can read aloud tonight. Put in everybody's own words exactly as they typed them, spelling mistakes and all, so that each of us hears our own.`;
+
+const WIDEST = 2000;
+const $ = (id) => document.getElementById(id);
+let photo = null; // a canvas, upright, at most WIDEST on its longer side: a new picture, so nothing the camera wrote in the file is in it
+let map = null;   // what the AI read: { title, places, regions, lines }
+let told = [];    // what the table answered: [{ x, y, title, text }]
+let unanswered = []; // what was asked and left open: not in the world, but a story stops there and looks round the room
+let keptTitle = ''; // the name an island was kept under, until the AI's answer has one of its own
+let worldId = ''; // one photo is one world: saved again after a correction, it is the same one
+
+function onCanvas(source, width, height, quarter) {
+  const by = Math.min(1, WIDEST / Math.max(width, height)), w = Math.round(width * by), h = Math.round(height * by);
+  const c = document.createElement('canvas');
+  c.width = quarter ? h : w; c.height = quarter ? w : h;
+  const g = c.getContext('2d');
+  if (quarter) { g.translate(0, w); g.rotate(-Math.PI / 2); }
+  g.drawImage(source, 0, 0, w, h);
+  return c;
+}
+const pictureBytes = async (quality = 0.88) => new Uint8Array(await (await new Promise((ok) => photo.toBlob(ok, 'image/jpeg', quality))).arrayBuffer());
+
+// ============================================================ 2. The AI's answer
+
+const LANDS = ['land', 'island', 'wood', 'hills', 'mountains', 'marsh', 'lake', 'sea', 'desert'], LINES = ['river', 'road', 'border'];
+
+/** What the AI answered, or an Error whose message a person can act on. */
+function readAnswer(text) {
+  const from = text.indexOf('{'), to = text.lastIndexOf('}');
+  if (from < 0) throw new Error('There is no answer in the asked form here. Paste all of it, from the first { to the last }.');
+  let got;
+  try { got = JSON.parse(text.slice(from, to + 1)); } catch { throw new Error('The answer is cut short or mixed up. Paste all of it, or ask your AI: "Give me the whole JSON again, and nothing else."'); }
+  const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
+  const name = (v) => (typeof v === 'string' ? v.trim() : '');
+  const on = (n) => typeof n === 'number' && n >= 0 && n <= 1;
+  const points = (v) => (Array.isArray(v) ? v : []).filter((p) => Array.isArray(p) && on(p[0]) && on(p[1])).map(([x, y]) => [x, y]);
+  let off = 0;
+  const kept = (rows, ok) => rows.filter((r) => ok(r) || (off++, false));
+  const read = {
+    title: name(got.title),
+    places: kept(list(got.places).map((p) => ({ name: name(p.name), x: p.x, y: p.y, unsure: p.unsure === true })), (p) => on(p.x) && on(p.y)),
+    regions: kept(list(got.regions).map((r) => ({ name: name(r.name), what: LANDS.includes(r.what) ? r.what : 'land', points: points(r.points), unsure: r.unsure === true })), (r) => r.points.length >= 3),
+    lines: kept(list(got.lines).map((r) => ({ name: name(r.name), what: LINES.includes(r.what) ? r.what : 'river', points: points(r.points), unsure: r.unsure === true })), (r) => r.points.length >= 2),
+  };
+  if (!read.places.length && !read.regions.length && !read.lines.length) throw new Error('Nothing in the answer stands on the photo. The numbers must run from 0 to 1: ask your AI to read the words again.');
+  return { ...read, off };
+}
+
+/** What the table answered: one row for each question asked, its spot on the photo, the question and the words as typed. */
+function readAnswers(text) {
+  const from = text.indexOf('['), to = text.lastIndexOf(']');
+  if (from < 0) throw new Error('There are no answers in the asked form here. Tell your AI "done", and paste all it gives you.');
+  let got;
+  try { got = JSON.parse(text.slice(from, to + 1)); } catch { throw new Error('The answers are cut short or mixed up. Paste all of them, or ask your AI: "Give me all the rows again, and nothing else."'); }
+  const on = (n) => typeof n === 'number' && n >= 0 && n <= 1;
+  const rows = (Array.isArray(got) ? got : []).filter((r) => r && on(r.x) && on(r.y) && typeof r.title === 'string' && r.title.trim())
+    .map((r, nr) => ({ nr, x: r.x, y: r.y, title: r.title.trim(), text: typeof r.text === 'string' ? r.text : '' }));
+  if (!rows.length) throw new Error('None of these rows has a question and a spot on the photo. Ask your AI for them once more.');
+  const open = rows.filter((r) => !r.text.trim());
+  return { rows: rows.filter((r) => r.text.trim()), open: open.length, unanswered: open };
+}
+
+/** The block a kept island holds: { title, w, h, photo, notes: [{ x, y, title, text }] }, its spots in the photo's pixels. */
+function readKept(block) {
+  let got;
+  try { got = JSON.parse(block); } catch { got = null; }
+  if (!got || !(got.w > 0 && got.h > 0) || typeof got.photo !== 'string' || !/^data:image\/(jpeg|png|webp);base64,/.test(got.photo)) throw new Error('This is not an island kept from Stand your drawing up.');
+  const words = (v) => (typeof v === 'string' ? v : '');
+  const notes = (Array.isArray(got.notes) ? got.notes : []).filter((n) => n && n.x >= 0 && n.x <= got.w && n.y >= 0 && n.y <= got.h && words(n.text).trim())
+    .map((n) => ({ x: n.x / got.w, y: n.y / got.h, title: words(n.title).trim() || 'A note', text: n.text }));
+  return { title: words(got.title).trim(), photo: got.photo, notes };
+}
+
+// ============================================================ 3. The world
+
+// A Zone's kind stands in its subtype, in the words Atlas's map styles know, and in its colour.
+const KIND = {
+  land: ['land', '#c9b98a'], island: ['land', '#c9b98a'], wood: ['forest', '#4f8a4c'], hills: ['range', '#8a7a68'], mountains: ['range', '#8a7a68'], marsh: ['marsh', '#6f8f7a'],
+  lake: ['lake', '#3f7fb5'], sea: ['sea', '#3f7fb5'], desert: ['desert', '#c9a45c'], river: ['river', '#2f6fb0'], road: ['road', '#9a6a3a'], border: ['border', '#a8436a'],
+};
+const capital = (s) => s[0].toUpperCase() + s.slice(1);
+
+/** Whether a point is in an outline, or within a hundredth of the photo of it: a harbour stands on the coast. */
+function inside(x, y, outline) {
+  let hit = false;
+  for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) {
+    const [x1, y1] = outline[j], [x2, y2] = outline[i];
+    if ((y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1) hit = !hit;
+    const long = (x2 - x1) ** 2 + (y2 - y1) ** 2, t = long ? Math.max(0, Math.min(1, ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / long)) : 0;
+    if (Math.hypot(x1 + t * (x2 - x1) - x, y1 + t * (y2 - y1) - y) < 0.01) return true;
+  }
+  return hit;
+}
+
+/** The land the map is of, when there is one and it has a name (its own, or the map's title): the only `land`, or, where an AI called every coast an island, the largest of them. */
+function mainLand(read) {
+  const size = (r) => Math.abs(r.points.reduce((sum, [x, y], i) => { const [a, b] = r.points[(i + 1) % r.points.length]; return sum + x * b - a * y; }, 0));
+  const lands = read.regions.filter((r) => r.what === 'land'), islands = read.regions.filter((r) => r.what === 'island').sort((a, b) => size(b) - size(a));
+  const main = lands.length === 1 ? lands[0] : lands.length === 0 && islands.length && (islands.length === 1 || size(islands[0]) > 4 * size(islands[1])) ? islands[0] : null;
+  return main && (main.name || read.title) ? main : null;
+}
+
+/** The world file: the photo as a Map, each place a Location with a Pin, each outline and line a Zone with its Markers, each answer a Narrative at its Location. */
+function toWorldFile(worldId, read, width, height, picture, told = []) {
+  const world = { id: worldId, name: read.title || 'A map drawn by hand' };
+  const id = (key) => OnlyWorlds.elementIdFor(world.id, key);
+  const at = (x, y) => ({ x: Math.round(x * width), y: height - Math.round(y * height) }); // OnlyWorlds counts y from the bottom
+  const elements = { map: [{ id: id('map'), name: world.name, width, height, image_media_id: id('picture') }], location: [], pin: [], zone: [], marker: [] };
+
+  // The main land is a Location, and what is drawn on it stands in it.
+  const isle = mainLand(read);
+  if (isle) {
+    elements.location.push({ id: id('land'), name: isle.name || read.title });
+    elements.map[0].location = id('land');
+  }
+  read.places.forEach((p, i) => {
+    const on = isle && inside(p.x, p.y, isle.points) ? { parent_location: id('land') } : {};
+    elements.location.push({ id: id(`place ${i}`), name: p.name || 'A spot with no name yet', ...on });
+    elements.pin.push({ id: id(`pin ${i}`), name: p.name || 'A spot with no name yet', map: id('map'), element_type: 'location', element_id: id(`place ${i}`), ...at(p.x, p.y) });
+  });
+  for (const [shape, rows] of [['polygon', read.regions], ['line', read.lines]]) {
+    rows.forEach((r, i) => {
+      const name = r.name || (r === isle ? read.title : `${capital(r.what)}, no name yet`), [subtype, atlas_color] = KIND[r.what];
+      elements.zone.push({ id: id(`${shape} ${i}`), name, shape, subtype, atlas_color });
+      r.points.forEach(([x, y], order) => elements.marker.push({ id: id(`${shape} ${i} ${order}`), name: `${name} ${order + 1}`, map: id('map'), zone: id(`${shape} ${i}`), order, ...at(x, y) }));
+    });
+  }
+  // An answer stands at the place nearest its spot; else at the wood, lake or island it is in; else at a Location of its own there.
+  const made = new Map();
+  if (told.length) elements.narrative = [];
+  told.forEach((t, i) => {
+    const near = read.places.map((p, n) => [Math.hypot(p.x - t.x, p.y - t.y), n]).sort((a, b) => a[0] - b[0])[0];
+    let where = near && near[0] < 0.03 ? id(`place ${near[1]}`) : null;
+    if (!where) {
+      const n = read.regions.findIndex((r) => r !== isle && inside(t.x, t.y, r.points)), key = n >= 0 ? `in ${n}` : `at ${t.x} ${t.y}`;
+      if (!made.has(key)) {
+        const name = n >= 0 ? elements.zone[n].name : near ? `Not far from ${read.places[near[1]].name || 'a spot with no name yet'}` : 'A spot on the map';
+        const on = isle && inside(t.x, t.y, isle.points) ? { parent_location: id('land') } : {};
+        elements.location.push({ id: id(key), name, ...on });
+        elements.pin.push({ id: id(`pin ${key}`), name, map: id('map'), element_type: 'location', element_id: id(key), ...at(t.x, t.y) });
+        made.set(key, id(key));
+      }
+      where = made.get(key);
+    }
+    elements.narrative.push({ id: id(`told ${i}`), name: t.title, story: t.text, locations: [where] });
+  });
+  const files = OnlyWorlds.worldFolderFiles(world, elements), folder = `media/${id('map')}/default`;
+  const about = { id: id('picture'), element_id: id('map'), folder: 'default', filename: 'map.jpg', mime: 'image/jpeg', size_bytes: picture.length, added_at: new Date().toISOString() };
+  files.push({ path: `${folder}/map.jpg`, data: picture }, { path: `${folder}/${id('picture')}.meta.json`, data: new TextEncoder().encode(JSON.stringify(about, null, 2)) });
+  return OnlyWorlds.writeWorldFile(files, 'drawn-map');
+}
+
+// ============================================================ 4. The page
+
+$('words').textContent = WORDS;
+$('askwords').textContent = QUESTIONS;
+const say = (id, text, bad = false) => { $(id).textContent = text; $(id).classList.toggle('bad', bad); };
+const ready = (id, on = true) => $(id).classList.toggle('waiting', !on);
+
+function draw() {
+  if (!photo) return;
+  const c = document.createElement('canvas'), g = c.getContext('2d'), u = Math.max(photo.width, photo.height) / 1000;
+  c.width = photo.width; c.height = photo.height;
+  g.drawImage(photo, 0, 0);
+  g.lineJoin = g.lineCap = 'round';
+  for (const [rows, closed] of [[map?.regions ?? [], true], [map?.lines ?? [], false]]) {
+    for (const r of rows) {
+      g.beginPath();
+      r.points.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x * c.width, y * c.height));
+      if (closed) { g.closePath(); g.fillStyle = KIND[r.what][1] + '38'; g.fill(); }
+      g.strokeStyle = KIND[r.what][1]; g.lineWidth = 3 * u; g.stroke();
+    }
+  }
+  g.font = `700 ${19 * u}px Lato, system-ui, sans-serif`; g.textBaseline = 'middle';
+  for (const p of map?.places ?? []) {
+    const x = p.x * c.width, y = p.y * c.height;
+    g.beginPath(); g.arc(x, y, 9 * u, 0, 7); g.lineWidth = 3 * u; g.strokeStyle = '#c2243b'; g.stroke();
+    if (!p.name) continue;
+    const left = x + 16 * u + g.measureText(p.name).width > c.width;
+    g.textAlign = left ? 'right' : 'left';
+    g.lineWidth = 5 * u; g.strokeStyle = '#fffdf8'; g.strokeText(p.name, x + (left ? -14 : 14) * u, y);
+    g.fillStyle = '#c2243b'; g.fillText(p.name, x + (left ? -14 : 14) * u, y);
+  }
+  for (const t of told) { // a small folded note where each answer stands
+    const x = t.x * c.width, y = t.y * c.height - 22 * u;
+    g.fillStyle = '#fffdf8'; g.strokeStyle = '#27348b'; g.lineWidth = 2 * u;
+    g.beginPath(); g.rect(x - 11 * u, y - 9 * u, 22 * u, 16 * u); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(x - 11 * u, y - 9 * u); g.lineTo(x, y); g.lineTo(x + 11 * u, y - 9 * u); g.stroke();
+  }
+  c.setAttribute('role', 'img');
+  c.setAttribute('aria-label', map ? `Your drawing with what was read on it: ${map.places.map((p) => p.name).filter(Boolean).join(', ')}` : 'Your drawing');
+  $('sheet').replaceChildren(c);
+}
+
+function show() {
+  ready('s4', !!map); ready('s5', !!map); ready('s6', !!map);
+  $('names').replaceChildren();
+  if (map) {
+    const row = (what, colour, thing, key, list) => {
+      const div = document.createElement('div'), kind = document.createElement('span'), dot = document.createElement('i'), input = document.createElement('input');
+      dot.style.background = colour; kind.append(dot, what);
+      input.value = thing[key]; input.placeholder = 'no name yet'; input.setAttribute('aria-label', `The name of this ${what.toLowerCase()}`);
+      if (thing.unsure) { input.className = 'unsure'; input.title = 'The AI was not certain of this one'; }
+      input.oninput = () => { thing[key] = input.value.trim(); draw(); };
+      div.append(kind, input);
+      if (list) {
+        const out = document.createElement('button'); out.className = 'quiet'; out.textContent = '×'; out.setAttribute('aria-label', `Take out ${thing[key] || 'this ' + what.toLowerCase()}`);
+        out.onclick = () => { list.splice(list.indexOf(thing), 1); show(); };
+        div.append(out);
+      }
+      $('names').append(div);
+    };
+    row('The map', '#27348b', map, 'title', null);
+    for (const p of map.places) row('Location', '#c2243b', p, 'name', map.places);
+    for (const r of map.regions) row(capital(r.what), KIND[r.what][1], r, 'name', map.regions);
+    for (const r of map.lines) row(capital(r.what), KIND[r.what][1], r, 'name', map.lines);
+  }
+  draw();
+}
+
+function take(canvas) {
+  photo = canvas; map = null; told = []; unanswered = []; keptTitle = ''; worldId = crypto.randomUUID();
+  $('turn').hidden = false; $('answer').value = $('told').value = ''; say('said6', ''); showTold(); say('said3', ''); say('said5', '');
+  ready('s2'); ready('s3');
+  say('said1', 'If it lies on its side, turn it now: the AI must see it as you do.');
+  show();
+}
+async function openPhoto(file) {
+  if (!file) return;
+  try {
+    const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    take(onCanvas(bitmap, bitmap.width, bitmap.height, false));
+  } catch { say('said1', 'This file does not open as a picture here. A JPG or a PNG does; an iPhone photo can be saved as JPG.', true); }
+}
+$('photo').onchange = (e) => { openPhoto(e.target.files[0]); e.target.value = ''; };
+$('kept').onchange = async (e) => {
+  const file = e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  try {
+    // Read as text and never run: only the one block of it is looked at.
+    const kept = readKept(new DOMParser().parseFromString(await file.text(), 'text/html').getElementById('drawing')?.textContent ?? '');
+    const bitmap = await createImageBitmap(await (await fetch(kept.photo)).blob());
+    take(onCanvas(bitmap, bitmap.width, bitmap.height, false));
+    keptTitle = kept.title; told = kept.notes;
+    say('said1', `Here it is${kept.title ? `: ${kept.title}` : ''}.${told.length ? ` ${told.length === 1 ? 'Its note comes' : `Its ${told.length} notes come`} along.` : ''}`);
+    showTold(); draw();
+  } catch (err) { say('said1', /kept from/.test(err.message) ? err.message : 'This file does not open here.', true); }
+};
+$('turn').onclick = () => take(onCanvas(photo, photo.width, photo.height, true));
+addEventListener('dragover', (e) => { e.preventDefault(); $('sheet').classList.add('over'); });
+addEventListener('dragleave', () => $('sheet').classList.remove('over'));
+addEventListener('drop', (e) => { e.preventDefault(); $('sheet').classList.remove('over'); openPhoto(e.dataTransfer.files[0]); });
+
+function download(bytes, name, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([bytes], { type })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+}
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(WORDS); say('said2', 'Copied. Paste them beside the photo.'); }
+  catch { $('words').parentElement.open = true; say('said2', 'This browser would not copy. The words stand below: select them yourself.', true); }
+};
+$('keep').onclick = async () => { download(await pictureBytes(), 'my-map.jpg', 'image/jpeg'); say('said2', 'Saved as my-map.jpg. Give your AI this one: it is turned the way you see it here.'); };
+const canSend = (() => { try { return !!navigator.canShare?.({ files: [new File([new Uint8Array(1)], 'a.jpg', { type: 'image/jpeg' })], text: 'a' }); } catch { return false; } })();
+$('send').hidden = !canSend;
+$('send').onclick = async () => {
+  try {
+    await navigator.clipboard?.writeText(WORDS).catch(() => {}); // some apps take the photo and drop the words
+    await navigator.share({ files: [new File([await pictureBytes()], 'my-map.jpg', { type: 'image/jpeg' })], text: WORDS });
+    say('said2', 'If only the photo arrived, paste: the words are copied too.');
+  } catch (e) { if (e.name !== 'AbortError') say('said2', 'That did not go through. Save the photo and copy the words instead.', true); }
+};
+
+$('answer').oninput = () => {
+  if (!$('answer').value.trim()) { map = null; say('said3', ''); return show(); }
+  try {
+    map = readAnswer($('answer').value);
+    map.title ||= keptTitle;
+    const n = map.places.length + map.regions.length + map.lines.length;
+    say('said3', `Read: ${n === 1 ? 'one thing' : `${n} things`} on your map.${map.off ? ` ${map.off} more stood off the photo and were left out.` : ''}`);
+  } catch (e) { map = null; say('said3', e.message, true); }
+  show();
+};
+
+function showTold() {
+  $('visit').hidden = !told.length;
+  $('notes').replaceChildren(...told.map((t) => {
+    const div = document.createElement('div'), title = document.createElement('input'), out = document.createElement('button'), words = document.createElement('p');
+    title.value = t.title; title.setAttribute('aria-label', 'The question'); title.oninput = () => { t.title = title.value; };
+    out.className = 'quiet'; out.textContent = '×'; out.setAttribute('aria-label', 'Take this answer out');
+    out.onclick = () => { told.splice(told.indexOf(t), 1); showTold(); draw(); };
+    words.textContent = t.text;
+    div.append(title, out, words);
+    return div;
+  }));
+}
+$('told').oninput = () => {
+  told = told.filter((t) => !t.pasted); unanswered = [];
+  if (!$('told').value.trim()) say('said6', '');
+  else try {
+    const got = readAnswers($('told').value);
+    unanswered = got.unanswered;
+    told.push(...got.rows.map((t) => ({ ...t, pasted: true })));
+    say('said6', `${got.rows.length === 1 ? 'One answer stands' : `${got.rows.length} answers stand`} in your world, in your own words.${got.open ? ` ${got.open} still open, left out.` : ''} If a question holds somebody's name, you can change it here.`);
+  } catch (e) { say('said6', e.message, true); }
+  showTold(); draw();
+};
+$('copystory').onclick = async () => {
+  const notes = [...told, ...unanswered].sort((a, b) => (a.nr ?? -1) - (b.nr ?? -1)).map(({ x, y, title, text }) => ({ x, y, title, text })), words = `${STORY}\n\n${JSON.stringify(notes, null, 1)}`;
+  try { await navigator.clipboard.writeText(words); say('said6', 'Copied, with your answers under it. Paste it into any chat.'); }
+  catch { $('askwords').textContent = words; $('askwords').parentElement.open = true; say('said6', 'This browser would not copy. The words stand below: select them yourself.', true); }
+};
+$('copyvisit').onclick = async () => {
+  try { await navigator.clipboard.writeText(VISIT); say('said6', 'Copied. Paste it into the same chat.'); }
+  catch { $('askwords').textContent = VISIT; $('askwords').parentElement.open = true; say('said6', 'This browser would not copy. The words stand below: select them yourself.', true); }
+};
+$('copyask').onclick = async () => {
+  try { await navigator.clipboard.writeText(QUESTIONS); say('said6', 'Copied. Paste it into the chat that has your photo.'); }
+  catch { $('askwords').textContent = QUESTIONS; $('askwords').parentElement.open = true; say('said6', 'This browser would not copy. The words stand below: select them yourself.', true); }
+};
+
+const fileName = () => `${(map.title || 'my map').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-map'}.owworld`;
+const world = async (quality) => toWorldFile(worldId, map, photo.width, photo.height, await pictureBytes(quality), told.filter((t) => t.title.trim()));
+$('save').onclick = async () => { download(await world(), fileName(), 'application/octet-stream'); say('said5', 'Saved. Atlas opens it under Other ways in, Open a world file.'); };
+$('atlas').onclick = async () => {
+  const tab = newTab();
+  for (const quality of [0.88, 0.7, 0.5]) { // the world travels in the link itself, to no server, and a link has a longest size
+    const text = btoa(Array.from(await world(quality), (b) => String.fromCharCode(b)).join('')).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+    if (text.length > 512000) continue;
+    if (tab) tab.location = 'https://atlas.onlyworlds.com/#/take/' + text;
+    return say('said5', tab ? '' : 'Your browser held back the new tab. Allow it, or save the world file.', !tab);
+  }
+  tab?.close();
+  $('save').click();
+  say('said5', 'This one is too big for a link, so it was saved: Atlas opens it under Other ways in, Open a world file.');
+};
+function newTab() { return window.open('about:blank', '_blank'); } // at the press itself, before anything is waited for, or a phone holds the tab back
+
+$('sample').onclick = async () => {
+  try {
+    const [picture, answer] = await Promise.all([fetch('/drawn-map-sample.jpg').then((r) => r.blob()), fetch('/drawn-map-sample.json').then((r) => r.text())]);
+    const bitmap = await createImageBitmap(picture);
+    take(onCanvas(bitmap, bitmap.width, bitmap.height, false));
+    say('said1', 'A drawing of ours.'); $('answer').value = answer; $('answer').oninput();
+  } catch { say('said1', 'Our drawing did not load. Try again in a moment.', true); }
+};
+</script>
+</body>
+</html>

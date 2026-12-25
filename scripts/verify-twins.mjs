@@ -23,6 +23,7 @@ const DIST = i >= 0 ? argv[i + 1] : join(ROOT, 'dist');
 const NO_TWIN = new Map([
   ['404.html', 'the not-found page: nothing to read'],
   ['small-valley.html', 'an example tool, not a text: the page that explains it, /docs/development/add-an-export, has its twin'],
+  ['drawn-map.html', 'a tool, not a text'],
 ]);
 
 if (!existsSync(DIST)) { console.log(`verify-twins: BLIND: no ${DIST} (run npm run build first)`); process.exit(2); }
