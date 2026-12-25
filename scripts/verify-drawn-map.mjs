@@ -79,8 +79,18 @@ for (const [what, answer] of WORLDS) {
     if (what.startsWith('every') && isle?.name !== 'Big') say(`the land is ${isle?.name}`);
   } catch (e) { say(e.message); }
 }
+// Saved again after something is taken out, everything else keeps its id: the world somebody already opened is the same one.
+{
+  const ids = (read, told) => { const client = new OwV2Client({ fetch: folderFetch(readWorldFile(new Uint8Array(toWorldFile(ID, read, W, H, picture, told))).files) }); return Promise.all(['location', 'pin', 'zone', 'marker', 'narrative'].map(async (t) => (await client.list(t, { limit: 1000 })).data.map((el) => `${t} ${el.id} ${el.name}`))).then((x) => x.flat()); };
+  const read = readAnswer(text('public/drawn-map-sample.json')), told = [...readKept(JSON.stringify({ title: '', w: 10, h: 10, photo: 'data:image/jpeg;base64,AA==', notes: [{ x: 1, y: 9, title: 'One kept', text: 'x' }] })).notes, ...readAnswers(JSON.stringify(TABLE)).rows];
+  const before = new Set(await ids(read, told));
+  if (before.size !== new Set([...before].map((s) => s.split(' ')[1])).size) problems.push('two elements share an id');
+  const rest = { ...read, places: read.places.slice(1), regions: read.regions.filter((r) => r.what === 'land' || r !== read.regions.find((x) => x.what !== 'land')), lines: read.lines.slice(1) };
+  const moved = (await ids(rest, told.slice(1))).filter((s) => !before.has(s) && !/ Not far from | A spot on the map$/.test(s));
+  if (moved.length) problems.push(`after something is taken out, ${moved.length} others change their id: ${moved[0]}`);
+}
 const kept = readKept(JSON.stringify({ title: ' Fox Island ', w: 1400, h: 1050, photo: 'data:image/jpeg;base64,AA==', pen: 1, notes: [{ x: 700, y: 105, title: '', text: 'a <b>fox</b> ' }, { x: 9000, y: 1, title: 'off', text: 'x' }, { x: 1, y: 1, title: 'empty', text: ' ' }] }));
-if (JSON.stringify([kept.title, kept.notes]) !== JSON.stringify(['Fox Island', [{ x: 0.5, y: 0.1, title: 'A note', text: 'a <b>fox</b> ' }]])) problems.push(`a kept island is read as ${JSON.stringify([kept.title, kept.notes])}`);
+if (JSON.stringify([kept.title, kept.notes]) !== JSON.stringify(['Fox Island', [{ nr: 0, kept: true, x: 0.5, y: 0.1, title: 'A note', text: 'a <b>fox</b> ' }]])) problems.push(`a kept island is read as ${JSON.stringify([kept.title, kept.notes])}`);
 const REFUSED = [
   [readKept, '', /not an island/], [readKept, '{"w":10,"h":10,"photo":"https://example.com/a.jpg","notes":[]}', /not an island/],
   [readAnswer, 'I can see a lovely map!', /no answer/], [readAnswer, '{"places":[{"na', /cut short/], [readAnswer, '{"places":[{"name":"A","x":512,"y":300}]}', /from 0 to 1/], [readAnswer, '{"title":"x"}', /Nothing/],

@@ -58,6 +58,7 @@
   #names input { font: inherit; width: 100%; min-height: 36px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--sheet); color: var(--text); }
   #names input.unsure { border-color: var(--warn); }
   #names button { min-height: 34px; padding: 0; justify-content: center; font-size: 18px; }
+  #notes:not(:empty) { margin-top: 12px; }
   #notes > div { border-left: 3px solid var(--line); padding: 0 0 0 10px; margin: 0 0 12px; display: grid; grid-template-columns: minmax(0, 1fr) 34px; gap: 4px 8px; }
   #notes input { font: inherit; font-size: 14px; color: var(--muted); width: 100%; border: 0; border-bottom: 1px dashed var(--line); background: none; padding: 2px 0; }
   #notes button { min-height: 30px; padding: 0; justify-content: center; font-size: 18px; }
@@ -224,13 +225,13 @@ function readAnswer(text) {
   const name = (v) => (typeof v === 'string' ? v.trim() : '');
   const on = (n) => typeof n === 'number' && n >= 0 && n <= 1;
   const points = (v) => (Array.isArray(v) ? v : []).filter((p) => Array.isArray(p) && on(p[0]) && on(p[1])).map(([x, y]) => [x, y]);
-  let off = 0;
+  let off = 0; // nr is the thing's place in the answer: its ids are made from it, so they stay its own when another is taken out
   const kept = (rows, ok) => rows.filter((r) => ok(r) || (off++, false));
   const read = {
     title: name(got.title),
-    places: kept(list(got.places).map((p) => ({ name: name(p.name), x: p.x, y: p.y, unsure: p.unsure === true })), (p) => on(p.x) && on(p.y)),
-    regions: kept(list(got.regions).map((r) => ({ name: name(r.name), what: LANDS.includes(r.what) ? r.what : 'land', points: points(r.points), unsure: r.unsure === true })), (r) => r.points.length >= 3),
-    lines: kept(list(got.lines).map((r) => ({ name: name(r.name), what: LINES.includes(r.what) ? r.what : 'river', points: points(r.points), unsure: r.unsure === true })), (r) => r.points.length >= 2),
+    places: kept(list(got.places).map((p, nr) => ({ nr, name: name(p.name), x: p.x, y: p.y, unsure: p.unsure === true })), (p) => on(p.x) && on(p.y)),
+    regions: kept(list(got.regions).map((r, nr) => ({ nr, name: name(r.name), what: LANDS.includes(r.what) ? r.what : 'land', points: points(r.points), unsure: r.unsure === true })), (r) => r.points.length >= 3),
+    lines: kept(list(got.lines).map((r, nr) => ({ nr, name: name(r.name), what: LINES.includes(r.what) ? r.what : 'river', points: points(r.points), unsure: r.unsure === true })), (r) => r.points.length >= 2),
   };
   if (!read.places.length && !read.regions.length && !read.lines.length) throw new Error('Nothing in the answer stands on the photo. The numbers must run from 0 to 1: ask your AI to read the words again.');
   return { ...read, off };
@@ -257,7 +258,7 @@ function readKept(block) {
   if (!got || !(got.w > 0 && got.h > 0) || typeof got.photo !== 'string' || !/^data:image\/(jpeg|png|webp);base64,/.test(got.photo)) throw new Error('This is not an island kept from Stand your drawing up.');
   const words = (v) => (typeof v === 'string' ? v : '');
   const notes = (Array.isArray(got.notes) ? got.notes : []).filter((n) => n && n.x >= 0 && n.x <= got.w && n.y >= 0 && n.y <= got.h && words(n.text).trim())
-    .map((n) => ({ x: n.x / got.w, y: n.y / got.h, title: words(n.title).trim() || 'A note', text: n.text }));
+    .map((n, nr) => ({ nr, kept: true, x: n.x / got.w, y: n.y / got.h, title: words(n.title).trim() || 'A note', text: n.text }));
   return { title: words(got.title).trim(), photo: got.photo, notes };
 }
 
@@ -303,26 +304,26 @@ function toWorldFile(worldId, read, width, height, picture, told = []) {
     elements.location.push({ id: id('land'), name: isle.name || read.title });
     elements.map[0].location = id('land');
   }
-  read.places.forEach((p, i) => {
+  read.places.forEach((p) => {
     const on = isle && inside(p.x, p.y, isle.points) ? { parent_location: id('land') } : {};
-    elements.location.push({ id: id(`place ${i}`), name: p.name || 'A spot with no name yet', ...on });
-    elements.pin.push({ id: id(`pin ${i}`), name: p.name || 'A spot with no name yet', map: id('map'), element_type: 'location', element_id: id(`place ${i}`), ...at(p.x, p.y) });
+    elements.location.push({ id: id(`place ${p.nr}`), name: p.name || 'A spot with no name yet', ...on });
+    elements.pin.push({ id: id(`pin ${p.nr}`), name: p.name || 'A spot with no name yet', map: id('map'), element_type: 'location', element_id: id(`place ${p.nr}`), ...at(p.x, p.y) });
   });
   for (const [shape, rows] of [['polygon', read.regions], ['line', read.lines]]) {
-    rows.forEach((r, i) => {
+    rows.forEach((r) => {
       const name = r.name || (r === isle ? read.title : `${capital(r.what)}, no name yet`), [subtype, atlas_color] = KIND[r.what];
-      elements.zone.push({ id: id(`${shape} ${i}`), name, shape, subtype, atlas_color });
-      r.points.forEach(([x, y], order) => elements.marker.push({ id: id(`${shape} ${i} ${order}`), name: `${name} ${order + 1}`, map: id('map'), zone: id(`${shape} ${i}`), order, ...at(x, y) }));
+      elements.zone.push({ id: id(`${shape} ${r.nr}`), name, shape, subtype, atlas_color });
+      r.points.forEach(([x, y], order) => elements.marker.push({ id: id(`${shape} ${r.nr} ${order}`), name: `${name} ${order + 1}`, map: id('map'), zone: id(`${shape} ${r.nr}`), order, ...at(x, y) }));
     });
   }
   // An answer stands at the place nearest its spot; else at the wood, lake or island it is in; else at a Location of its own there.
   const made = new Map();
   if (told.length) elements.narrative = [];
-  told.forEach((t, i) => {
+  told.forEach((t) => {
     const near = read.places.map((p, n) => [Math.hypot(p.x - t.x, p.y - t.y), n]).sort((a, b) => a[0] - b[0])[0];
-    let where = near && near[0] < 0.03 ? id(`place ${near[1]}`) : null;
+    let where = near && near[0] < 0.03 ? id(`place ${read.places[near[1]].nr}`) : null;
     if (!where) {
-      const n = read.regions.findIndex((r) => r !== isle && inside(t.x, t.y, r.points)), key = n >= 0 ? `in ${n}` : `at ${t.x} ${t.y}`;
+      const n = read.regions.findIndex((r) => r !== isle && inside(t.x, t.y, r.points)), key = n >= 0 ? `in ${read.regions[n].nr}` : `at ${t.x} ${t.y}`;
       if (!made.has(key)) {
         const name = n >= 0 ? elements.zone[n].name : near ? `Not far from ${read.places[near[1]].name || 'a spot with no name yet'}` : 'A spot on the map';
         const on = isle && inside(t.x, t.y, isle.points) ? { parent_location: id('land') } : {};
@@ -332,7 +333,7 @@ function toWorldFile(worldId, read, width, height, picture, told = []) {
       }
       where = made.get(key);
     }
-    elements.narrative.push({ id: id(`told ${i}`), name: t.title, story: t.text, locations: [where] });
+    elements.narrative.push({ id: id(`${t.kept ? 'kept' : 'told'} ${t.nr}`), name: t.title, story: t.text, locations: [where] });
   });
   const files = OnlyWorlds.worldFolderFiles(world, elements), folder = `media/${id('map')}/default`;
   const about = { id: id('picture'), element_id: id('map'), folder: 'default', filename: 'map.jpg', mime: 'image/jpeg', size_bytes: picture.length, added_at: new Date().toISOString() };
@@ -496,7 +497,7 @@ $('told').oninput = () => {
   showTold(); draw();
 };
 $('copystory').onclick = async () => {
-  const notes = [...told, ...unanswered].sort((a, b) => (a.nr ?? -1) - (b.nr ?? -1)).map(({ x, y, title, text }) => ({ x, y, title, text })), words = `${STORY}\n\n${JSON.stringify(notes, null, 1)}`;
+  const notes = [...told, ...unanswered].sort((a, b) => (a.kept ? -1 : a.nr) - (b.kept ? -1 : b.nr)).map(({ x, y, title, text }) => ({ x, y, title, text })), words = `${STORY}\n\n${JSON.stringify(notes, null, 1)}`;
   try { await navigator.clipboard.writeText(words); say('said6', 'Copied, with your answers under it. Paste it into any chat.'); }
   catch { $('askwords').textContent = words; $('askwords').parentElement.open = true; say('said6', 'This browser would not copy. The words stand below: select them yourself.', true); }
 };
