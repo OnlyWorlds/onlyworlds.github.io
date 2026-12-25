@@ -76,7 +76,7 @@ Save this as `index.html` and open it with a double click. It is a tool with two
 </html>
 ```
 
-The script puts one name on your page, `OnlyWorlds`, and needs nothing else (since SDK 4.279.0). To work with no network, [download the file](https://cdn.jsdelivr.net/npm/@onlyworlds/sdk@4/dist/world-file.global.js), put it beside your page and change the `src`. In a page you publish, write the exact version (`@4.279.0`) instead of `@4`, so the script changes only when you say so.
+The script puts one name on your page, `OnlyWorlds`, and needs nothing else (since SDK 4.279.0). To work with no network, [download the file](https://cdn.jsdelivr.net/npm/@onlyworlds/sdk@4/dist/world-file.global.js), put it beside your page and change the `src`. In a page you publish, write the exact version (`@4.279.2`) instead of `@4`, so the script changes only when you say so. If you pass a copy on with your tool, leave the comment at its top in: it holds the licences of what others made in it.
 
 With a build step, `npm install @onlyworlds/sdk` gives the same functions: `writeWorldFile` and `readWorldFile` from `@onlyworlds/sdk`, `worldFolderFiles` from `@onlyworlds/sdk/convert`, `elementIdFor` from `@onlyworlds/sdk/folder` ([World files](/docs/development/typescript#world-files)). In Python: `write_folder` and `write_world_file` ([Python](/docs/development/python#what-it-covers)).
 
