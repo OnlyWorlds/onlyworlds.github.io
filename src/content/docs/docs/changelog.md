@@ -9,6 +9,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-25
+
+- **[Writes](/docs/development/api/writes#only-if-unchanged): an `If-Match` that is no `change_seq` is a `422`.** A number of more than 19 digits used to answer `412`, with all of it said back, or a `500` when it was very long. Send the element's `change_seq` as you read it and nothing changes for you: a stale one is still a `412` with the element as it is now.
+
 ## 2026-12-24
 
 - **[Atlas](/docs/tools/atlas#linking-a-world) 1.137.0: an old copy no longer deletes newer work.** Bring back an older copy of a linked world, and a delete that had waited in it went out at the first sync, whatever had been written on OnlyWorlds since. Now what still stands there comes back into your copy, and Atlas says so.
