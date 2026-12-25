@@ -91,16 +91,17 @@
       <li id="s1"><h2>The photo</h2><div class="body">
         <div class="presses"><input type="file" id="photo" accept="image/*"><label class="press next" id="choose" for="photo">Choose a photo</label><button id="turn" hidden>Turn it</button></div>
         <p class="said" id="said1" role="status"></p>
-        <p class="muted" id="ours">No drawing at hand? <button class="text" id="sample">Try it with ours</button>, already read.</p>
+        <p class="muted" id="ours">No drawing at hand? <button class="text" id="sample">Try it with a map of ours</button>.</p>
         <p class="muted" id="fromkept" hidden><input type="file" id="kept" accept=".html,text/html"><label for="kept" class="link">Open an island you kept</label> from Stand your drawing up: its notes come along.</p>
       </div></li>
       <li id="s2" class="waiting"><h2>Let your AI read it</h2><div class="body">
-        <p>Give Claude, ChatGPT or another AI that sees pictures this photo and these words.</p>
-        <div class="presses"><button id="send" hidden>Send both to an app</button><button id="copy">Copy the words</button><button id="keep">Save the photo</button></div>
+        <p>Give Claude, ChatGPT or another AI that sees pictures two things: our instructions, and this copy of your photo. The copy is turned the way you see it here, so that everything lands in its right spot.</p>
+        <div class="presses"><button id="send" hidden>Send both to an app</button><button id="copy">Copy the instructions</button><button id="keep">Save this copy</button></div>
         <p class="said" id="said2" role="status"></p>
-        <details><summary>The words</summary><pre id="words"></pre></details>
+        <details><summary>The instructions</summary><pre id="words"></pre></details>
       </div></li>
       <li id="s3" class="waiting"><h2>Paste its answer</h2><div class="body">
+        <p>Your AI replies with a block of code that begins with <b>{</b>. That is how it should be: copy the whole reply and paste it here.</p>
         <textarea id="answer" aria-label="The AI's answer" placeholder="All of it, as it came" spellcheck="false"></textarea>
         <p class="said" id="said3" role="status"></p>
       </div></li>
@@ -109,21 +110,21 @@
         <div id="names"></div>
       </div></li>
       <li id="s5" class="waiting"><h2>Ask each other <span class="muted">if you like</span></h2><div class="body">
-        <p>Your AI can ask everybody at the table a question about the drawing, and then a second one, about what somebody else said. Paste this into the same chat. When you're done, it gives you all your answers to paste here.</p>
-        <div class="presses"><button id="copyask">Copy the questions</button></div>
+        <p>Your AI can ask everybody at the table a question about the drawing, and then a second one, about what somebody else said. Paste this game into the same chat. When you've had enough, tell your AI <b>done</b>, and paste what it gives you here.</p>
+        <div class="presses"><button id="copyask">Copy the question game</button></div>
         <textarea id="told" aria-label="Your answers, as the AI gave them" placeholder="Your answers, all of them, as they came" spellcheck="false" style="margin-top: 10px"></textarea>
         <p class="said" id="said6" role="status"></p>
         <div id="notes"></div>
         <div id="visit" hidden><p>Made somebody up? You can go and see them. Paste this into the same chat, and your AI plays whoever you want to talk to.</p>
-          <div class="presses"><button id="copyvisit">Copy the visit</button></div>
-          <p style="margin-top: 14px">And a story to read aloud, with everybody's words in it as they said them. This one works in any chat. It adds a little of its own on the way, and where two answers quarrel it may make peace between them.</p>
-          <div class="presses"><button id="copystory">Copy the story's words</button></div></div>
+          <div class="presses"><button id="copyvisit">Copy the visiting game</button></div>
+          <p style="margin-top: 14px">And a story to read aloud, with everybody's words in it as they said them. This one works in any chat. It adds a little of its own on the way, and where two answers don't agree it may make peace between them.</p>
+          <div class="presses"><button id="copystory">Copy the story instructions</button></div></div>
         <details><summary>What it asks your AI</summary><pre id="askwords"></pre></details>
       </div></li>
       <li id="s6" class="waiting"><h2>Your world</h2><div class="body">
         <div class="presses"><button id="atlas">Open in Atlas</button><button id="save">Save world file</button></div>
         <p class="said" id="said5" role="status"></p>
-        <p class="muted">Atlas is our editor, free, in your browser. The world file holds everything, the drawing and your answers too: keep it, or send it to somebody. Taken online from Atlas, the drawing needs <a href="/docs/tools/atlas#linking-a-world">one press more</a>.</p>
+        <p class="muted">In Atlas you look round your world and go on building it: free, in your browser, no account. The world file holds everything, the drawing and your answers too: keep it, or send it to somebody. If you put the world on the internet from Atlas one day, the drawing goes up with <a href="/docs/tools/atlas#linking-a-world">a press of its own</a>.</p>
       </div></li>
     </ol>
   </div>
@@ -222,7 +223,7 @@ const LANDS = ['land', 'island', 'wood', 'hills', 'mountains', 'marsh', 'lake', 
 /** What the AI answered, or an Error whose message a person can act on. */
 function readAnswer(text) {
   const from = text.indexOf('{'), to = text.lastIndexOf('}');
-  if (from < 0) throw new Error('There is no answer in the asked form here. Paste all of it, from the first { to the last }.');
+  if (from < 0) throw new Error('This doesn\'t look like the AI\'s block of code yet. Copy its whole reply, from the first { to the last }.');
   let got;
   try { got = JSON.parse(text.slice(from, to + 1)); } catch { throw new Error('The answer is cut short or mixed up. Paste all of it, or ask your AI: "Give me the whole JSON again, and nothing else."'); }
   const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
@@ -237,7 +238,7 @@ function readAnswer(text) {
     regions: kept(list(got.regions).map((r, nr) => ({ nr, name: name(r.name), what: LANDS.includes(r.what) ? r.what : 'land', points: points(r.points), unsure: r.unsure === true })), (r) => r.points.length >= 3),
     lines: kept(list(got.lines).map((r, nr) => ({ nr, name: name(r.name), what: LINES.includes(r.what) ? r.what : 'river', points: points(r.points), unsure: r.unsure === true })), (r) => r.points.length >= 2),
   };
-  if (!read.places.length && !read.regions.length && !read.lines.length) throw new Error('Nothing in the answer stands on the photo. The numbers must run from 0 to 1: ask your AI to read the words again.');
+  if (!read.places.length && !read.regions.length && !read.lines.length) throw new Error('Nothing in the answer stands on the photo. The numbers must run from 0 to 1: ask your AI to read the instructions again.');
   return { ...read, off };
 }
 
@@ -485,10 +486,10 @@ function download(bytes, name, type) {
   setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
 }
 $('copy').onclick = async () => {
-  try { await navigator.clipboard.writeText(WORDS); given.add('words'); next(); say('said2', 'Copied. Paste them beside the photo.'); }
-  catch { $('words').parentElement.open = true; say('said2', 'This browser would not copy. The words stand below: select them yourself.', true); }
+  try { await navigator.clipboard.writeText(WORDS); given.add('words'); next(); say('said2', 'Copied. Paste them into a chat with your AI, and add the photo.'); }
+  catch { $('words').parentElement.open = true; say('said2', 'This browser would not copy. It stands below: select it yourself.', true); }
 };
-$('keep').onclick = async () => { download(await pictureBytes(), 'my-map.jpg', 'image/jpeg'); given.add('photo'); next(); say('said2', 'Saved as my-map.jpg. Give your AI this one: it is turned the way you see it here.'); };
+$('keep').onclick = async () => { download(await pictureBytes(), 'my-map.jpg', 'image/jpeg'); given.add('photo'); next(); say('said2', 'Saved as my-map.jpg. This is the one to give your AI.'); };
 const canSend = (() => { try { return !!navigator.canShare?.({ files: [new File([new Uint8Array(1)], 'a.jpg', { type: 'image/jpeg' })], text: 'a' }); } catch { return false; } })();
 $('send').hidden = !canSend;
 $('send').onclick = async () => {
@@ -496,8 +497,8 @@ $('send').onclick = async () => {
     await navigator.clipboard?.writeText(WORDS).catch(() => {}); // some apps take the photo and drop the words
     await navigator.share({ files: [new File([await pictureBytes()], 'my-map.jpg', { type: 'image/jpeg' })], text: WORDS });
     given = new Set(['words', 'photo']); next();
-    say('said2', 'If only the photo arrived, paste: the words are copied too.');
-  } catch (e) { if (e.name !== 'AbortError') say('said2', 'That did not go through. Save the photo and copy the words instead.', true); }
+    say('said2', 'If only the photo arrived, paste: the instructions are copied too.');
+  } catch (e) { if (e.name !== 'AbortError') say('said2', 'That did not go through. Save the copy and copy the instructions instead.', true); }
 };
 
 $('answer').oninput = () => {
@@ -540,15 +541,15 @@ $('told').oninput = () => {
 $('copystory').onclick = async () => {
   const notes = [...told, ...unanswered].sort((a, b) => (a.kept ? -1 : a.nr) - (b.kept ? -1 : b.nr)).map(({ x, y, title, text }) => ({ x, y, title, text })), words = `${STORY}\n\n${JSON.stringify(notes, null, 1)}`;
   try { await navigator.clipboard.writeText(words); say('said6', 'Copied, with your answers under it. Paste it into any chat.'); }
-  catch { $('askwords').textContent = words; $('askwords').parentElement.open = true; say('said6', 'This browser would not copy. The words stand below: select them yourself.', true); }
+  catch { $('askwords').textContent = words; $('askwords').parentElement.open = true; say('said6', 'This browser would not copy. It stands below: select it yourself.', true); }
 };
 $('copyvisit').onclick = async () => {
   try { await navigator.clipboard.writeText(VISIT); say('said6', 'Copied. Paste it into the same chat.'); }
-  catch { $('askwords').textContent = VISIT; $('askwords').parentElement.open = true; say('said6', 'This browser would not copy. The words stand below: select them yourself.', true); }
+  catch { $('askwords').textContent = VISIT; $('askwords').parentElement.open = true; say('said6', 'This browser would not copy. It stands below: select it yourself.', true); }
 };
 $('copyask').onclick = async () => {
   try { await navigator.clipboard.writeText(QUESTIONS); say('said6', 'Copied. Paste it into the chat that has your photo.'); }
-  catch { $('askwords').textContent = QUESTIONS; $('askwords').parentElement.open = true; say('said6', 'This browser would not copy. The words stand below: select them yourself.', true); }
+  catch { $('askwords').textContent = QUESTIONS; $('askwords').parentElement.open = true; say('said6', 'This browser would not copy. It stands below: select it yourself.', true); }
 };
 
 const fileName = () => `${(map.title || 'my map').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-map'}.owworld`;

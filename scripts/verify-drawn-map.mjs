@@ -93,7 +93,7 @@ const kept = readKept(JSON.stringify({ title: ' Fox Island ', w: 1400, h: 1050, 
 if (JSON.stringify([kept.title, kept.notes]) !== JSON.stringify(['Fox Island', [{ nr: 0, kept: true, x: 0.5, y: 0.1, title: 'A note', text: 'a <b>fox</b> ' }]])) problems.push(`a kept island is read as ${JSON.stringify([kept.title, kept.notes])}`);
 const REFUSED = [
   [readKept, '', /not an island/], [readKept, '{"w":10,"h":10,"photo":"https://example.com/a.jpg","notes":[]}', /not an island/],
-  [readAnswer, 'I can see a lovely map!', /no answer/], [readAnswer, '{"places":[{"na', /cut short/], [readAnswer, '{"places":[{"name":"A","x":512,"y":300}]}', /from 0 to 1/], [readAnswer, '{"title":"x"}', /Nothing/],
+  [readAnswer, 'I can see a lovely map!', /block of code/], [readAnswer, '{"places":[{"na', /cut short/], [readAnswer, '{"places":[{"name":"A","x":512,"y":300}]}', /from 0 to 1/], [readAnswer, '{"title":"x"}', /Nothing/],
   [readAnswers, 'Done!', /no answers/], [readAnswers, '[{"x":0.1,', /cut short/], [readAnswers, '[{"x":4,"y":0.1,"title":"q","text":"a"}]', /None/],
 ];
 for (const [reader, answer, why] of REFUSED) try { reader(answer); problems.push(`${reader.name} takes ${JSON.stringify(answer)}`); } catch (e) { if (!why.test(e.message)) problems.push(`${reader.name} says of ${JSON.stringify(answer)}: ${e.message}`); }
