@@ -15,6 +15,8 @@ Institutions are executive structures of meaning in a world. They interact with:
 - **Zones, Objects, and Creatures** (what they define or control)
 - **Laws and Constructs** (what they enforce, create or utilize)
 
+Where an Institution is based is a Relation with the supertype `Home`, the Institution in `institutions` and the Location in `locations` ([the form](/docs/schema/conventions#who-owns-runs-or-works-in-a-location)).
+
 They are distinct from:
 
 - **Collectives** (informal groups that act as a unit, with no offices or rules of their own)

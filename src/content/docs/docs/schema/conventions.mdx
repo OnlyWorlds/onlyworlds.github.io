@@ -69,6 +69,22 @@ A Title's `holders` says who has it now, and a Character's `institutions` where 
 
 On onlyworlds.com, the [draught](/docs/development/api/draught) reads both into a Character's role.
 
+## Who owns, runs or works in a Location
+
+A [Location](/docs/schema/element_categories/location) has no field for its owner, its caretaker or the people who work there, nor an [Institution](/docs/schema/element_categories/institution) for where it is based. Each is a [Relation](/docs/schema/element_categories/relation) with exactly one Location in `locations`, and its `supertype` says which of three ties it is:
+
+| `supertype` | Says | The other side | `subtype` |
+| :--- | :--- | :--- | :--- |
+| `Holding` | Who owns or holds it | A Character in `actor`, or an Institution in `institutions` with no `actor` | The tie's own word: `Owner`, `Tenant` |
+| `Staff` | Who runs it or works there | The same | The tie's own word: `Caretaker`, `Jailer`, `Kitchen drudge` |
+| `Home` | Where an Institution is based | The Institution in `institutions`, no `actor` | None |
+
+- **One Relation says one tie.** A guild with a hall and three warehouses has four of `Holding`, and one `Home` for the hall.
+- **`start_date` and `end_date`** say since when and until when, if the world knows. An ending sets `end_date` and removes nothing.
+- **A person has no `Home`.** A Character's `location` already says where they are.
+- **Who rules a Location** stays in its `primary_power` and `secondary_powers`.
+- **A post the world keeps as a thing of its own**, with its authority and whoever gave it, is a [Title](/docs/schema/element_categories/title). A jailer who is only the jailer of this one tower needs none.
+
 ## A book, read partway
 
 A book kept as a world holds its ending from the first day. A companion page for somebody at chapter nine should show them the people they have met, and nobody else. That needs no new field: the book is a [Narrative](/docs/schema/element_categories/narrative), and its parts, chapters and scenes are Narratives inside it, each with its `parent_narrative` and its `order`. Each links whom and what it tells of. A campaign or a serial is kept the same way.
