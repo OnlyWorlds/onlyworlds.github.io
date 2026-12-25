@@ -556,7 +556,8 @@ if (!flag('--no-links')) {
     for (const [, version, date] of drops) {
       if (date < SINCE || live === null || !live.includes(version)) continue;
       read++;
-      const lined = lines.some((l) => l.includes('/docs/tools/atlas') && l.includes(version))
+      // A line about Atlas may link the page the change is on instead: it then opens with Atlas's name.
+      const lined = lines.some((l) => (l.includes('/docs/tools/atlas') || l.startsWith('- **[Atlas](')) && l.includes(version))
         || ranges.some(([a, b]) => a <= num(version) && num(version) <= b);
       if (!lined && !marked(`atlas ${version}`)) {
         bad(`releases: atlas ${version} (${date}) has no changelog line linking /docs/tools/atlas with ${version}, and no marker`);

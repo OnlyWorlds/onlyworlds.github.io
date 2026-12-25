@@ -111,9 +111,9 @@ function keelDiffs(s) {
   // `resource` and `scope` are the hosted MCP door's (RFC 8707 and its one read scope), optional and no part of a
   // tool's sign-in, so the figure leaves them out by name; each must still be in keel's tuple, or the exclusion is stale.
   const HOSTED_ONLY = ['resource', 'scope'];
-  const params = tuple(signin, '_PARAMS');
-  for (const h of HOSTED_ONLY) if (!params?.includes(h)) diffs.push(`accounts/signin.py _PARAMS: the hosted door's ${h} is gone; drop it from HOSTED_ONLY`);
-  want('accounts/signin.py _PARAMS', params?.filter((n) => !HOSTED_ONLY.includes(n)) ?? null, s.authorize.params);
+  const params = tuple(signin, 'REQUEST_PARAMS');
+  for (const h of HOSTED_ONLY) if (!params?.includes(h)) diffs.push(`accounts/signin.py REQUEST_PARAMS: the hosted door's ${h} is gone; drop it from HOSTED_ONLY`);
+  want('accounts/signin.py REQUEST_PARAMS', params?.filter((n) => !HOSTED_ONLY.includes(n)) ?? null, s.authorize.params);
   want('accounts/signin.py: the one method validate_authorize takes', signin.match(/if method != "([^"]+)":\s*\n\s*raise Refusal/)?.[1], s.authorize.method);
   want('accounts/signin.py CODE_SECONDS', Number(signin.match(/^CODE_SECONDS\s*=\s*(\d+)/m)?.[1]), s.token.code_seconds);
   // the 302 back with a code and its state, the Cancel's error, the refusal's page status

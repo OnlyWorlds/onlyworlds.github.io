@@ -23,7 +23,7 @@ If the game writes into a player's world, the rules under [Write back](#write-ba
 
 You need a cast for a game jam, and no time to write one? Take [Moppetopia](https://www.onlyworlds.com/w/moppetopia), the example world of these docs: felt sailors, a space station with a bar in it, an old war its people tell in different ways. **You may use it in your own game, story or tool, change it, publish it and sell it.** It is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): name it where your players can find it, "Moppetopia, by OnlyWorlds", with a link to that licence, and say so if you changed it.
 
-Its demo key `0000000001` reads it with no account ([an example](/docs/schema/example)). It gives you people, places, friendships and secrets. The puzzle, the rules and the ending are yours to write.
+Its demo key `0000000001` reads it with no account ([an example](/docs/schema/example)). It gives you Characters, Locations, friendships and secrets. The puzzle, the rules and the ending are yours to write.
 
 This is about Moppetopia only. A world that anyone can read is still its owner's: ask them before you publish what they wrote. Hyperion, the other demo world, is made from the opening of Dan Simmons's novel and is there to try the API on, not to publish.
 

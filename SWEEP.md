@@ -21,9 +21,9 @@ The docs state facts that other people's work changes: the API, the MCP server, 
 5. **Walk the living map of sharing** (the maintainer's map of every sharing route, kept outside this repository; its check runs with `--write`). A DRIFT (a row names a route keel no longer has) is fixed in the map's `rows.json` before the stamp. Its findings (a sharing route with no row, a route nothing classifies, a row with no walk or no control, a walk older than two weeks) are the sweep's walking list: re-walk what the docs' pages lean on, and route the rest to the row's owner.
 6. **Stamp it below** and report the sweep in one line: what was stale, what was fixed, what is open.
 
-**Last swept**: 2026-12-22 12:04 (Kael). Stale: 17, one blind: Atlas 1.125.105 to 1.125.120 (one changelog line, and a sentence on Joining from a link), and one false link, an address written with an ellipsis, which the link check now passes over. Blind: the public view's reader, behind the platform's code, mended; its snapshot was right. Everything else that moved since 12-18 had been followed as it shipped. The 442 lines added since then were read by a second reader: thirteen sentences put right on twelve pages, the worst that a read key the owner made was called the key to ship in a game with no word that it reads what the owner hid. The living map: no DRIFT; the talk address still not walked, two Atlas doors last walked 12-07.
+**Last swept**: 2026-12-25 10:26 (Kael). Stale: 10, one blind. The toolkit's 5.24.0, out during the sweep (a changelog line and a sentence on its page); a word on Atlas 1.139.1; three small Atlas releases no page speaks of, marked. Four Atlas releases had their line on another page, which the check now takes. The sign-in reader and the public view's reader had lost keel's code behind renamed names: mended, both snapshots right. What else moved since 12-22 had been followed as it shipped.
 
-Before it: 2026-12-18 08:02, stale 6; Atlas 1.125.94 to 1.125.98 and one false link.
+Before it: 2026-12-22 12:04, stale 17, one blind; Atlas 1.125.105 to 1.125.120 and one false link.
 
 ## The terms (one place)
 

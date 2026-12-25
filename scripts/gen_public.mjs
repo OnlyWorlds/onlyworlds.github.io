@@ -94,7 +94,7 @@ function facts(show) {
   // The closed door (keel since 2026-11-02): a signed-in reader gets the 404 page, a signed-out one the
   // sign-in redirect back to the same address.
   const closed = views.match(/\ndef _closed\(request\):[\s\S]*?(?=\ndef )/)?.[0] ?? '';
-  if (!/\n {4}if _signed_in\(request\):\n {8}return _none\((?:_leave\(request\))?\)\n/.test(closed)) throw new Error('web/public_views.py: _closed no longer answers _none() to a signed-in reader');
+  if (!/\n {4}if _signed_in\(request\):\n {8}return _none\((?:_leave\(request(?:, miss=True)?\))?\)\n/.test(closed)) throw new Error('web/public_views.py: _closed no longer answers _none() to a signed-in reader');
   const signedOut = /\n {4}r = redirect_to_login\(request\.get_full_path\(\)\)\n[\s\S]*\n {4}return r\n/.test(closed) ? 'redirect to sign-in, back to the same address' : null;
   if (!signedOut) throw new Error('web/public_views.py: _closed no longer sends a signed-out reader to sign in');
   const wf = views.match(/\ndef _world_for\(addr\):[\s\S]*?(?=\ndef )/)?.[0] ?? '';
@@ -106,8 +106,8 @@ function facts(show) {
     || (/ident = _world_id_in\(addr\)/.test(wf) && /return uuid\.UUID\(addr\) if is_id_form\(addr\) else None/.test(idIn));
   if (!opens || !readsId || !/if ident is not None:\n\s+return pages\.filter\(id=ident\)\.first\(\)\n\s+return pages\.filter\(public_slug=addr\)\.first\(\)/.test(wf)) throw new Error('web/public_views.py: _world_for no longer reads the address as an id first, then as the page\'s address');
   const noneStatus = Number(views.match(/\ndef _none\([^)]*\):\n(?: {4}\"\"\"[\s\S]*?\"\"\"\n)? {4}return _answer\([^\n]*status=(\d+)\)/)?.[1]);
-  const goneStatus = Number(views.match(/\ndef _gone\(world(?:, links)?\):[\s\S]*?status=(\d+)\)/)?.[1]);
-  const elemMisses = [...(views.match(/\ndef element_page\([\s\S]*$/)?.[0] ?? '').matchAll(/return _gone\(world(?:, reader_links)?\)/g)].length;
+  const goneStatus = Number(views.match(/\ndef _gone\((?:request, )?world(?:, links)?\):[\s\S]*?status=(\d+)\)/)?.[1]);
+  const elemMisses = [...(views.match(/\ndef element_page\([\s\S]*$/)?.[0] ?? '').matchAll(/return _gone\((?:request, )?world(?:, reader_links)?\)/g)].length;
   const ppage = show('web/public_page.py');
   const none = ppage.match(/<main class="none"><h1>([^<]+)<\/h1><p>([^<]+)<\/p>/);
   const gone = ppage.match(/^GONE = "([^"]+)"$/m)?.[1];
