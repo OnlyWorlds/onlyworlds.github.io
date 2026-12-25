@@ -17,6 +17,8 @@ No signup is needed to start. The first screen leads with **Create a world**, an
 
 Below them, **Watch how it works** is the guided tour, and **Other ways in** opens a world folder you have, downloads a world from OnlyWorlds, views a shared world, opens a world file or brings in notes or JSON.
 
+**When you pick a folder, your browser asks a question of its own**: whether atlas.onlyworlds.com may edit the files in it. Say yes (the button reads **Allow** or **Save changes**): that is how Atlas saves your world, and without it the folder does not open. It may ask again on a later visit. A browser does not hand out the top of Desktop, Documents or Downloads: pick a folder inside one of them.
+
 ### Create a world
 
 If you have notes or a file already, press **Bring them in** under the name: the name you typed comes along (since 1.138.0).
