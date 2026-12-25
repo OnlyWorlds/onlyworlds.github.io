@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-25
 
+- **[From a drawing to a world](/docs/tools/#bring-in-your-notes): a photo of a map drawn on paper becomes a world.** [The page](https://docs.onlyworlds.com/drawn-map) needs no account and sends your photo nowhere: your own AI reads the photo, and the page draws what it read over your drawing, for you to put right. Everybody at the table can answer a question about it, and the answers stand in the world in their own words. It is one file under the MIT licence, made with the SDK's plain script: copy it and change it.
 - **[Atlas](/docs/tools/atlas#linking-a-world): what happens to a map's picture when a world goes online.** A picture kept in the world itself stays where it is, so the Map online has its Pins and nothing under them. The page now says so, and where you put the picture up: **Choose a picture**, on the Map's own page.
 - **[Atlas](/docs/tools/atlas#features) 1.140.0: a pin you have just placed on a touch screen says how to move it.** Settings, under **About**, now lists the licences of the code and fonts Atlas uses.
 - **[TypeScript](/docs/development/typescript) SDK 4.279.2 and [Python](/docs/development/python) 0.191.1 carry the licences of what others made in them**: Unicode's tables in both, and in the SDK the HTML standard's character names and fflate. Each package has a `THIRD-PARTY-NOTICES.txt`. If your tool ships a copy of the SDK's plain script, or shows a list of licences, take the new version. Nothing else changed.

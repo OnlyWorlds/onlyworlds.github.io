@@ -13,14 +13,15 @@
   its owner gives it to, and to nobody else.
 -->
 <style>
-  :root { --page: #f4f1ea; --sheet: #fffdf8; --ink: #27348b; --text: #26252b; --muted: #65636b; --line: #d9d3c6; --wash: rgba(39, 52, 139, .07); --warn: #8a3b12; }
+  :root { --page: #f4f1ea; --sheet: #fffdf8; --ink: #27348b; --text: #26252b; --muted: #65636b; --line: #d9d3c6; --warn: #8a3b12; }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.5 Lato, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
   main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 28px; max-width: 1360px; margin: 0 auto; padding: 20px 24px; }
   #sheet { position: sticky; top: 20px; align-self: start; display: flex; align-items: center; justify-content: center; height: calc(100vh - 40px); min-height: 380px; background: var(--sheet); border: 1px solid var(--line); overflow: hidden; }
   #sheet canvas { max-width: 100%; max-height: 100%; display: block; }
-  #sheet label.drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%; padding: 24px; text-align: center; cursor: pointer; color: var(--muted); }
+  #sheet label.drop { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 24px; text-align: center; cursor: pointer; color: var(--text); background: linear-gradient(rgba(255, 253, 248, .6), rgba(255, 253, 248, .6)), url(/drawn-map-sample.jpg) center / contain no-repeat; }
+  #sheet label.drop > span { display: grid; gap: 6px; max-width: 340px; padding: 14px 18px; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; }
   #sheet label.drop b { color: var(--ink); font-size: 20px; }
   #sheet.over { outline: 3px dashed var(--ink); outline-offset: -10px; }
   h1 { font-size: 27px; line-height: 1.2; margin: 0 0 6px; font-weight: 900; }
@@ -33,13 +34,11 @@
   li.waiting { color: var(--muted); }
   li.waiting::before { color: var(--muted); }
   li.waiting .body { display: none; }
-  .presses { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  button, .press { font: inherit; font-size: 14px; font-weight: 700; min-height: 38px; padding: 0 13px; display: inline-flex; align-items: center; border-radius: 6px; cursor: pointer; border: 1px solid var(--ink); background: var(--wash); color: var(--ink); }
-  button:hover, .press:hover { background: rgba(39, 52, 139, .14); }
-  button.first { background: var(--ink); color: #fff; }
-  button.first:hover { background: #1d2769; }
-  button.quiet { background: none; border-color: var(--line); color: var(--text); font-weight: 400; }
-  button.quiet:hover { border-color: var(--muted); }
+  .presses { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  button, .press { font: inherit; font-size: 14px; font-weight: 700; min-height: 38px; padding: 0 13px; display: inline-flex; align-items: center; border-radius: 6px; cursor: pointer; border: 1px solid var(--line); background: var(--sheet); color: var(--text); }
+  button:hover, .press:hover { border-color: var(--muted); }
+  .next, .next:hover { background: var(--ink); border-color: var(--ink); color: #fff; } /* one at a time: what to press now */
+  .next:hover { background: #1d2769; }
   button.text { border: 0; background: none; padding: 0; min-height: 0; color: var(--ink); font-weight: 400; font-size: inherit; text-decoration: underline; }
   .link { color: var(--ink); text-decoration: underline; cursor: pointer; }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -60,7 +59,7 @@
   #names button { min-height: 34px; padding: 0; justify-content: center; font-size: 18px; }
   #notes:not(:empty) { margin-top: 12px; }
   #notes > div { border-left: 3px solid var(--line); padding: 0 0 0 10px; margin: 0 0 12px; display: grid; grid-template-columns: minmax(0, 1fr) 34px; gap: 4px 8px; }
-  #notes input { font: inherit; font-size: 14px; color: var(--muted); width: 100%; border: 0; border-bottom: 1px dashed var(--line); background: none; padding: 2px 0; }
+  #notes textarea { font: inherit; font-size: 14px; line-height: 1.4; color: var(--muted); min-height: 0; margin: 0; border: 0; border-bottom: 1px dashed var(--line); border-radius: 0; background: none; padding: 2px 0; resize: none; overflow: hidden; }
   #notes button { min-height: 30px; padding: 0; justify-content: center; font-size: 18px; }
   #notes p { grid-column: 1 / -1; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
   .muted { color: var(--muted); font-size: 14px; }
@@ -70,7 +69,12 @@
     main > div:last-of-type { display: contents; } /* so that the words come first on a phone, then the photo, then the steps */
     #sheet { position: static; height: auto; min-height: 0; margin: 6px 0 0; order: 1; align-self: stretch; }
     ol { order: 2; }
-    #sheet label.drop { min-height: 200px; }
+    #sheet label.drop { height: auto; aspect-ratio: 4 / 3; padding: 10px; align-items: end; }
+    #sheet label.drop > span { padding: 6px 14px; gap: 0; }
+    #sheet label.drop > span > span { display: none; } /* the drawing says it */
+    #names input { scroll-margin: calc(34vh + 12px) 0 12px; }
+    #s4 #sheet { position: sticky; top: 0; z-index: 2; height: 34vh; margin: 0 0 12px -38px; }
+    #names { max-height: none; }
     button, .press { min-height: 46px; }
     #names input, #names button { min-height: 44px; }
   }
@@ -78,17 +82,17 @@
 </head>
 <body>
 <main>
-  <div id="sheet"><label class="drop" for="photo"><b>Put your photo here</b><span>A map drawn on paper: a coast, a few towns with names, a wood, a river. As untidy as you like.</span></label></div>
+  <div id="sheet"><label class="drop" for="photo"><span><b>Put your photo here</b><span>A map drawn on paper, like this one of ours: a coast, a few towns with names, a wood, a river.</span>As untidy as you like.</span></label></div>
   <div>
     <h1>From a drawing to a world</h1>
     <p>Draw a map on paper and take a photo of it. Your own AI reads it, and this page makes a world of it, with your drawing as the map.</p>
     <p class="muted">No account. The photo goes to the AI you give it to, and nowhere else.</p>
     <ol>
       <li id="s1"><h2>The photo</h2><div class="body">
-        <div class="presses"><input type="file" id="photo" accept="image/*"><label class="press" for="photo">Choose a photo</label><button class="quiet" id="turn" hidden>Turn it</button></div>
+        <div class="presses"><input type="file" id="photo" accept="image/*"><label class="press next" id="choose" for="photo">Choose a photo</label><button id="turn" hidden>Turn it</button></div>
         <p class="said" id="said1" role="status"></p>
         <p class="muted" id="ours">No drawing at hand? <button class="text" id="sample">Try it with ours</button>, already read.</p>
-        <p class="muted"><input type="file" id="kept" accept=".html,text/html"><label for="kept" class="link">Open an island you kept</label> from Stand your drawing up: its notes come along.</p>
+        <p class="muted" id="fromkept" hidden><input type="file" id="kept" accept=".html,text/html"><label for="kept" class="link">Open an island you kept</label> from Stand your drawing up: its notes come along.</p>
       </div></li>
       <li id="s2" class="waiting"><h2>Let your AI read it</h2><div class="body">
         <p>Give Claude, ChatGPT or another AI that sees pictures this photo and these words.</p>
@@ -101,25 +105,25 @@
         <p class="said" id="said3" role="status"></p>
       </div></li>
       <li id="s4" class="waiting"><h2>Is it right?</h2><div class="body">
-        <p class="muted">What it read is drawn over your photo. Change a name, give one to what has none, or take out what isn't there.</p>
+        <p class="muted">What it read is drawn over your photo; touch a line here, or a ring there, to see which is which. Change a name, give one to what has none, or take out what isn't there.</p>
         <div id="names"></div>
       </div></li>
       <li id="s5" class="waiting"><h2>Ask each other <span class="muted">if you like</span></h2><div class="body">
-        <p>Your AI can ask everybody at the table a question about the drawing, and then a second one, in which you meet what the others said. Paste this into the same chat. When you're done, it gives you all your answers to paste here.</p>
+        <p>Your AI can ask everybody at the table a question about the drawing, and then a second one, about what somebody else said. Paste this into the same chat. When you're done, it gives you all your answers to paste here.</p>
         <div class="presses"><button id="copyask">Copy the questions</button></div>
         <textarea id="told" aria-label="Your answers, as the AI gave them" placeholder="Your answers, all of them, as they came" spellcheck="false" style="margin-top: 10px"></textarea>
         <p class="said" id="said6" role="status"></p>
         <div id="notes"></div>
         <div id="visit" hidden><p>Made somebody up? You can go and see them. Paste this into the same chat, and your AI plays whoever you want to talk to.</p>
-          <div class="presses"><button class="quiet" id="copyvisit">Copy the visit</button></div>
+          <div class="presses"><button id="copyvisit">Copy the visit</button></div>
           <p style="margin-top: 14px">And a story to read aloud, with everybody's words in it as they said them. This one works in any chat. It adds a little of its own on the way, and where two answers quarrel it may make peace between them.</p>
-          <div class="presses"><button class="quiet" id="copystory">Copy the story's words</button></div></div>
+          <div class="presses"><button id="copystory">Copy the story's words</button></div></div>
         <details><summary>What it asks your AI</summary><pre id="askwords"></pre></details>
       </div></li>
       <li id="s6" class="waiting"><h2>Your world</h2><div class="body">
-        <div class="presses"><button class="first" id="atlas">Open in Atlas</button><button id="save">Save world file</button></div>
+        <div class="presses"><button id="atlas">Open in Atlas</button><button id="save">Save world file</button></div>
         <p class="said" id="said5" role="status"></p>
-        <p class="muted">Atlas is our editor, free, in your browser. The world file holds everything, the drawing and your answers too: keep it, or send it to somebody.</p>
+        <p class="muted">Atlas is our editor, free, in your browser. The world file holds everything, the drawing and your answers too: keep it, or send it to somebody. Taken online from Atlas, the drawing needs <a href="/docs/tools/atlas#linking-a-world">one press more</a>.</p>
       </div></li>
     </ol>
   </div>
@@ -344,33 +348,43 @@ function toWorldFile(worldId, read, width, height, picture, told = []) {
 // ============================================================ 4. The page
 
 $('words').textContent = WORDS;
+$('fromkept').hidden = location.hash !== '#fromkept'; // only for somebody sent here by the page that keeps such islands
 $('askwords').textContent = QUESTIONS;
 const say = (id, text, bad = false) => { $(id).textContent = text; $(id).classList.toggle('bad', bad); };
 const ready = (id, on = true) => $(id).classList.toggle('waiting', !on);
+let given = new Set(); // which of the two, the words and the photo, are on their way to the AI
+function next() {
+  const now = !photo ? 'choose' : map ? 'atlas' : canSend && !given.size ? 'send' : !given.has('words') ? 'copy' : !given.has('photo') ? 'keep' : '';
+  for (const id of ['choose', 'send', 'copy', 'keep', 'atlas']) $(id).classList.toggle('next', id === now);
+}
 
+const board = document.createElement('canvas');
+let lit = null; // the thing whose row or ring is touched: its name stands on the drawing, everybody else's is only as they wrote it
+let typed = null; // the row being typed in: it lights again when the pointer leaves another
+const light = (thing) => { if (lit !== thing) { lit = thing; draw(); } };
 function draw() {
   if (!photo) return;
-  const c = document.createElement('canvas'), g = c.getContext('2d'), u = Math.max(photo.width, photo.height) / 1000;
+  const c = board, g = c.getContext('2d'), u = Math.max(photo.width, photo.height) / 1000;
   c.width = photo.width; c.height = photo.height;
   g.drawImage(photo, 0, 0);
   g.lineJoin = g.lineCap = 'round';
+  const label = (name, x, y, colour) => {
+    const left = x + 18 * u + g.measureText(name).width > c.width;
+    g.textAlign = left ? 'right' : 'left';
+    g.lineWidth = 7 * u; g.strokeStyle = '#fffdf8'; g.strokeText(name, x + (left ? -16 : 16) * u, y);
+    g.fillStyle = colour; g.fillText(name, x + (left ? -16 : 16) * u, y);
+  };
+  g.font = `700 ${24 * u}px Lato, system-ui, sans-serif`; g.textBaseline = 'middle';
   for (const [rows, closed] of [[map?.regions ?? [], true], [map?.lines ?? [], false]]) {
     for (const r of rows) {
       g.beginPath();
       r.points.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x * c.width, y * c.height));
-      if (closed) { g.closePath(); g.fillStyle = KIND[r.what][1] + '38'; g.fill(); }
-      g.strokeStyle = KIND[r.what][1]; g.lineWidth = 3 * u; g.stroke();
+      if (closed) { g.closePath(); g.fillStyle = KIND[r.what][1] + (r === lit ? '66' : '38'); g.fill(); }
+      g.strokeStyle = KIND[r.what][1]; g.lineWidth = (r === lit ? 7 : 3) * u; g.stroke();
     }
   }
-  g.font = `700 ${19 * u}px Lato, system-ui, sans-serif`; g.textBaseline = 'middle';
   for (const p of map?.places ?? []) {
-    const x = p.x * c.width, y = p.y * c.height;
-    g.beginPath(); g.arc(x, y, 9 * u, 0, 7); g.lineWidth = 3 * u; g.strokeStyle = '#c2243b'; g.stroke();
-    if (!p.name) continue;
-    const left = x + 16 * u + g.measureText(p.name).width > c.width;
-    g.textAlign = left ? 'right' : 'left';
-    g.lineWidth = 5 * u; g.strokeStyle = '#fffdf8'; g.strokeText(p.name, x + (left ? -14 : 14) * u, y);
-    g.fillStyle = '#c2243b'; g.fillText(p.name, x + (left ? -14 : 14) * u, y);
+    g.beginPath(); g.arc(p.x * c.width, p.y * c.height, (p === lit ? 13 : 9) * u, 0, 7); g.lineWidth = (p === lit ? 5 : 3) * u; g.strokeStyle = '#c2243b'; g.stroke();
   }
   for (const t of told) { // a small folded note where each answer stands
     const x = t.x * c.width, y = t.y * c.height - 22 * u;
@@ -378,11 +392,29 @@ function draw() {
     g.beginPath(); g.rect(x - 11 * u, y - 9 * u, 22 * u, 16 * u); g.fill(); g.stroke();
     g.beginPath(); g.moveTo(x - 11 * u, y - 9 * u); g.lineTo(x, y); g.lineTo(x + 11 * u, y - 9 * u); g.stroke();
   }
+  if (lit?.name) {
+    const [x, y] = lit.points ? lit.points[Math.floor(lit.points.length / 2)] : [lit.x, lit.y];
+    label(lit.name, x * c.width, y * c.height, lit.points ? '#26252b' : '#c2243b');
+  }
   c.setAttribute('role', 'img');
   c.setAttribute('aria-label', map ? `Your drawing with what was read on it: ${map.places.map((p) => p.name).filter(Boolean).join(', ')}` : 'Your drawing');
-  $('sheet').replaceChildren(c);
+  if (c.parentNode !== $('sheet')) $('sheet').replaceChildren(c);
 }
+for (const type of ['pointermove', 'pointerdown']) board.addEventListener(type, (e) => { // the ring under the finger, or none
+  const r = board.getBoundingClientRect(), far = (p) => Math.hypot(r.left + p.x * r.width - e.clientX, r.top + p.y * r.height - e.clientY);
+  const near = [...(map?.places ?? [])].sort((a, b) => far(a) - far(b))[0];
+  light(near && far(near) < 24 ? near : typed);
+});
+board.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') light(typed); });
 
+const narrow = matchMedia('(max-width: 900px)');
+function place() { // the words in step 3 stay where the eye is, whatever moves above them
+  const step = $('s3'), was = step.getBoundingClientRect().top, sheet = $('sheet');
+  if (narrow.matches && map) $('names').before(sheet); else document.querySelector('main').prepend(sheet);
+  const by = step.getBoundingClientRect().top - was;
+  if (by && scrollY) scrollBy(0, by);
+}
+narrow.onchange = place;
 function show() {
   ready('s4', !!map); ready('s5', !!map); ready('s6', !!map);
   $('names').replaceChildren();
@@ -395,8 +427,13 @@ function show() {
       input.oninput = () => { thing[key] = input.value.trim(); draw(); };
       div.append(kind, input);
       if (list) {
-        const out = document.createElement('button'); out.className = 'quiet'; out.textContent = '×'; out.setAttribute('aria-label', `Take out ${thing[key] || 'this ' + what.toLowerCase()}`);
-        out.onclick = () => { list.splice(list.indexOf(thing), 1); show(); };
+        div.onpointerenter = div.onpointerdown = () => light(thing); input.onfocus = () => { typed = thing; light(thing); input.scrollIntoView({ block: 'nearest' }); };
+        div.onpointerleave = (e) => { if (e.pointerType === 'mouse') light(typed); };
+        input.onblur = () => { typed = null; if (lit === thing) light(null); };
+      }
+      if (list) {
+        const out = document.createElement('button'); out.textContent = '×'; out.setAttribute('aria-label', `Take out ${thing[key] || 'this ' + what.toLowerCase()}`);
+        out.onclick = () => { list.splice(list.indexOf(thing), 1); lit = null; show(); };
         div.append(out);
       }
       $('names').append(div);
@@ -406,11 +443,11 @@ function show() {
     for (const r of map.regions) row(capital(r.what), KIND[r.what][1], r, 'name', map.regions);
     for (const r of map.lines) row(capital(r.what), KIND[r.what][1], r, 'name', map.lines);
   }
-  draw();
+  place(); next(); grow(); draw();
 }
 
 function take(canvas) {
-  photo = canvas; map = null; told = []; unanswered = []; keptTitle = ''; worldId = crypto.randomUUID();
+  photo = canvas; map = null; told = []; unanswered = []; keptTitle = ''; worldId = crypto.randomUUID(); given = new Set(); lit = typed = null;
   $('turn').hidden = false; $('answer').value = $('told').value = ''; say('said6', ''); showTold(); say('said3', ''); say('said5', '');
   ready('s2'); ready('s3');
   say('said1', 'If it lies on its side, turn it now: the AI must see it as you do.');
@@ -448,16 +485,17 @@ function download(bytes, name, type) {
   setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
 }
 $('copy').onclick = async () => {
-  try { await navigator.clipboard.writeText(WORDS); say('said2', 'Copied. Paste them beside the photo.'); }
+  try { await navigator.clipboard.writeText(WORDS); given.add('words'); next(); say('said2', 'Copied. Paste them beside the photo.'); }
   catch { $('words').parentElement.open = true; say('said2', 'This browser would not copy. The words stand below: select them yourself.', true); }
 };
-$('keep').onclick = async () => { download(await pictureBytes(), 'my-map.jpg', 'image/jpeg'); say('said2', 'Saved as my-map.jpg. Give your AI this one: it is turned the way you see it here.'); };
+$('keep').onclick = async () => { download(await pictureBytes(), 'my-map.jpg', 'image/jpeg'); given.add('photo'); next(); say('said2', 'Saved as my-map.jpg. Give your AI this one: it is turned the way you see it here.'); };
 const canSend = (() => { try { return !!navigator.canShare?.({ files: [new File([new Uint8Array(1)], 'a.jpg', { type: 'image/jpeg' })], text: 'a' }); } catch { return false; } })();
 $('send').hidden = !canSend;
 $('send').onclick = async () => {
   try {
     await navigator.clipboard?.writeText(WORDS).catch(() => {}); // some apps take the photo and drop the words
     await navigator.share({ files: [new File([await pictureBytes()], 'my-map.jpg', { type: 'image/jpeg' })], text: WORDS });
+    given = new Set(['words', 'photo']); next();
     say('said2', 'If only the photo arrived, paste: the words are copied too.');
   } catch (e) { if (e.name !== 'AbortError') say('said2', 'That did not go through. Save the photo and copy the words instead.', true); }
 };
@@ -476,15 +514,18 @@ $('answer').oninput = () => {
 function showTold() {
   $('visit').hidden = !told.length;
   $('notes').replaceChildren(...told.map((t) => {
-    const div = document.createElement('div'), title = document.createElement('input'), out = document.createElement('button'), words = document.createElement('p');
-    title.value = t.title; title.setAttribute('aria-label', 'The question'); title.oninput = () => { t.title = title.value; };
-    out.className = 'quiet'; out.textContent = '×'; out.setAttribute('aria-label', 'Take this answer out');
+    const div = document.createElement('div'), title = document.createElement('textarea'), out = document.createElement('button'), words = document.createElement('p');
+    title.rows = 1; title.value = t.title; title.setAttribute('aria-label', 'The question'); title.oninput = () => { t.title = title.value.replace(/\s+/g, ' '); grow(); };
+    out.textContent = '×'; out.setAttribute('aria-label', 'Take this answer out');
     out.onclick = () => { told.splice(told.indexOf(t), 1); showTold(); draw(); };
     words.textContent = t.text;
     div.append(title, out, words);
     return div;
   }));
+  grow();
 }
+function grow() { for (const q of $('notes').querySelectorAll('textarea')) { q.style.height = 'auto'; if (q.scrollHeight) q.style.height = `${q.scrollHeight + 1}px`; } }
+addEventListener('resize', grow);
 $('told').oninput = () => {
   told = told.filter((t) => !t.pasted); unanswered = [];
   if (!$('told').value.trim()) say('said6', '');
