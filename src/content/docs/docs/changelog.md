@@ -11,6 +11,9 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-25
 
+- **[Keys and PINs](/docs/getting-started/keys#account-tokens): a `scope` that is no text no longer mints a write key.** `0`, `false`, an empty list or an empty object was read as left out, so the key could write; each is a `422` now. Left out, `null` and `""` still mean write.
+- **[Pin](/docs/schema/element_categories/pin): `element_type` takes `null`.** A create or an upsert with `null` there makes a Pin that places nothing, where it answered an error before. On a `PATCH`, `null` for both keys takes the element off.
+- **A body or a value of the wrong kind is a `422`** where a few routes answered `500`: a `role` or a `scope` that is a list, an object or a number, and a body that is no JSON object at `PUT`, `PATCH` and an element's links route.
 - **[Bring in your notes](/docs/tools/#bring-in-your-notes): the last button in Atlas is Create world.** The page still called it Import.
 - **[World folders](/docs/schema/folders) says how a person opens one**: in Atlas, under **Other ways in**. The page told a tool how to read and write a folder, and nobody how to look at it.
 - **[Toolkit](/docs/development/toolkit) [5.23.1](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.23.1): an old session no longer reads as if it were still so.** The `update` skill tells an Event in the past, with its day. What holds from then on is written once, on the element it is about, and mended there when a later session ends it. Pages already in your world stay as they are.

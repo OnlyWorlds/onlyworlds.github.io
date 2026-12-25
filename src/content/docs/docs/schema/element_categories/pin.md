@@ -18,7 +18,7 @@ They are distinct from:
 
 - **Markers** (which define a Zone on a Map)
 
-The element a Pin places is the standard's one generic link, `element`, which the API carries as two keys, `element_type` and `element_id`, set together or not at all. While a Pin places nothing, `element_type` reads as an empty string.
+The element a Pin places is the standard's one generic link, `element`, which the API carries as two keys, `element_type` and `element_id`, set together or not at all. While a Pin places nothing, `element_type` reads as an empty string. To take the element off a Pin, `PATCH` it with both keys as `null`; one of the two alone is a `422`.
 
 <!-- generated:fields (scripts/gen_elements.py rewrites everything below this line) -->
 
