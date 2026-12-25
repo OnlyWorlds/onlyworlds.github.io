@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-25
 
+- **[The draught](/docs/development/api/draught#the-horizon): a world whose now was never set no longer cuts what is dated after the year 0.** onlyworlds.com reads a 0 there as "not said", in a Character's context, in a lens and on the world's own page.
 - **[TypeScript](/docs/development/typescript-readers#who-lives-holds-and-works-where) SDK 4.281.0 and [Python](/docs/development/python) 0.193.0: who lives at a Location, who holds it and who works there.** `locationTies(world, elements)` and `location_ties(world, elements)` read a world's `Home`, `Holding` and `Staff` Relations as they stand at the world's now. A home the world does not say is `null`, never a guess from where somebody is.
 - **[Atlas](/docs/tools/atlas#linking-a-world) 1.141.0: a map drawn on paper can go online with its picture.** **Make online** now asks about each Map's own picture and leaves it here unless you tick it. If your world is online already and its Map has nothing under its Pins, press **Put it online** on the Map's page.
 - **[Worlds](/docs/schema/worlds#the-worlds-now): a 0 as a world's now says nothing.** It is the default, so a world whose owner never set it holds a 0. A tool that took it for a date hid everything dated after the year 0. If your tool compares dates with `time_range_current` or `time_current`, read a 0 as "not said".
