@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-25
 
+- **[Atlas](/docs/tools/atlas#linking-a-world) 1.141.0: a map drawn on paper can go online with its picture.** **Make online** now asks about each Map's own picture and leaves it here unless you tick it. If your world is online already and its Map has nothing under its Pins, press **Put it online** on the Map's page.
 - **[Worlds](/docs/schema/worlds#the-worlds-now): a 0 as a world's now says nothing.** It is the default, so a world whose owner never set it holds a 0. A tool that took it for a date hid everything dated after the year 0. If your tool compares dates with `time_range_current` or `time_current`, read a 0 as "not said".
 - **[TypeScript](/docs/development/typescript-readers#world-calendars) SDK 4.280.0 and [Python](/docs/development/python) 0.192.0: `worldNow(world)` and `calendar.world_now(world)`** read it for you, and a lens in such a world no longer leaves out what is dated after 0.
 - **[Conventions](/docs/schema/conventions#who-owns-runs-or-works-in-a-location): who lives at a Location, who holds it and who works there is a written rule with test cases** (schema-dist serial 174, the Location ties profile). What to write has not changed. Neither package reads these ties yet.

@@ -113,7 +113,7 @@ Atlas keeps a token for this browser, never your password. The token is listed o
 
 Signed out, **Make online** and **New world on OnlyWorlds** start with Sign in with OnlyWorlds, and the world is then made on your account.
 
-**A picture kept in the world itself does not go online with it**, a Map's drawing or photo included: the Map arrives with its Pins and zones and nothing under them. Once the world is online, open the Map's own page in Atlas and press **Choose a picture** beside **Upload picture**. Anyone with its link can see an uploaded picture, even in a private world. A Map whose picture is a web address keeps it.
+**A Map's picture that is kept in the world itself goes online only if you say so** (since 1.141.0), a drawing or a photo included. **Make online** asks about it by the Map's name, and the box is empty until you tick it: anyone with its link can see an uploaded picture, even in a private world. If you leave it out, the Map arrives with its Pins and zones and nothing under them. For a world that is online already, press **Put it online** on the Map's own page, beside its local image. A Map whose picture is a web address keeps it.
 
 **Download a world from OnlyWorlds** takes a world's API key and PIN, downloads a full copy and keeps the two in sync. A key that can only read needs no PIN, and Atlas sends none beside it: the world opens to read (since 1.124.31). A mistyped PIN is called a wrong PIN, not a wrong key.
 
