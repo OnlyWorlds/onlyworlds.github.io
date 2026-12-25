@@ -79,7 +79,7 @@ A [Location](/docs/schema/element_categories/location) has no field for its owne
 | `Staff` | Who runs it or works there | The same | The tie's own word: `Caretaker`, `Jailer`, `Kitchen drudge` |
 | `Home` | Where an Institution is based | The Institution in `institutions`, no `actor` | None |
 
-Where a Character lives is a `Home` too, in [a form of its own](#where-a-character-lives). The rule for a tool that reads all three, with its test cases, is the [Location ties profile](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/location-ties.md).
+Where a Character lives is a `Home` too, in [a form of its own](#where-a-character-lives). The rule for a tool that reads all three, with its test cases, is the [Location ties profile](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/location-ties.md); the [SDK](/docs/development/typescript-readers#who-lives-holds-and-works-where) and the [Python package](/docs/development/python) read it for you.
 
 - **One Relation says one tie.** A guild with a hall and three warehouses has four of `Holding`, and one `Home` for the hall.
 - **Name it so the name says the whole tie**, such as "The guild owns the Mill". A tool that lists the Relation may show its name and nothing else.

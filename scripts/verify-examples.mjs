@@ -64,6 +64,7 @@ const CONTEXT = {
   hits: `${SDK}.OwLookupHit<${SDK}.OwElement>[]`,
   worldId: 'string',
   chapterId: 'string',
+  locationId: 'string',
   characterId: 'string',
   code: 'string',
   email: 'string',

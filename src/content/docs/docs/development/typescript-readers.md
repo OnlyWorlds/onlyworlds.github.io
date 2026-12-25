@@ -411,6 +411,22 @@ const { parents, unions, siblings, loop } = tree.of(characterId);
 
 Everyone comes with `known`: false for a person who is not among the Characters you passed, such as one this reader is not served. Hidden and proposed Relations and Characters are left out unless you ask (`{ hidden: true, proposed: true }`). `tree.unread` lists the marriages that name fewer or more than two people, and the `Parent` Relations with no child, each with its `reason`. A `Blood` tie is not read: it does not say who the parent is.
 
+## Who lives, holds and works where
+
+`locationTies(world, elements)` reads who lives at a Location, who holds it and who works there, by the convention for [who owns, runs or works in a Location](/docs/schema/conventions#who-owns-runs-or-works-in-a-location) (since 4.281.0). Make it once for a world, then ask:
+
+```typescript
+import { locationTies } from '@onlyworlds/sdk';
+
+const ties = locationTies(world, elements);
+ties.homeOf(characterId);     // a Location's id, or null: the world does not say
+ties.atHome(locationId);      // the Characters who live there and the Institutions based there
+ties.holdersOf(locationId);   // [{ id, word: 'Owner' }]
+ties.staffOf(locationId);     // [{ id, word: 'Caretaker' }]
+```
+
+`world` is the World's own keys (what `GET /world` returns, `world.json` in a folder), and the ties are read as they stand at [the world's now](/docs/schema/worlds#the-worlds-now). `basesOf(institutionId)` gives where an Institution is based, `holdingsOf(id)` and `worksAt(id)` ask from the other side, and `ties.ties` lists every tie that counts, each with its Relation. A Character has one home at a time, and where the dates do not settle which, the answer is null. Never fill it in from `location`: that is where they are now. Hidden and proposed Relations are left out unless you ask (`{ hidden: true, proposed: true }`).
+
 ## A book, read partway
 
 `reveal(elements)` reads what somebody partway through a book has met, by the convention for [a book, read partway](/docs/schema/conventions#a-book-read-partway) (since 4.278.0). Make it once for a world, then ask for the last chapter they have finished, never the one they are reading:
