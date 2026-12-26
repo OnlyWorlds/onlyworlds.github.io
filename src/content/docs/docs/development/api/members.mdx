@@ -198,6 +198,10 @@ The code is the part after `#`; a URL fragment is never sent to a server, so it 
 
 An invite link for people can let in up to 50 accounts: set Uses when you make it (`max_uses`, 1 to 50, on the [link routes](#managing-members)), and each person joins once with the role you chose. The link stops working when every use is taken, it expires, or you revoke it; who already joined stays. {/* limit: link_max_uses */}
 
+### Coming back
+
+When a membership ends, because the owner removed the person or because they left, the ways in that were sent before end for that person too (since 2026-12-26). An invite link made before answers them the same `404` as any bad code, though it still works for everyone else, and an email invitation sent before is no longer among their invites. To come back they need a new one: a link made since, or the same address invited again, which counts from then. So removing someone holds without revoking a link that others still need.
+
 A client can do the same two steps itself:
 
 | Method | Route | What it does |
@@ -315,7 +319,7 @@ Invites and memberships are managed in the [account portal](https://www.onlyworl
 | POST | `/api/v2/account/worlds/{world_id}/seats/{seat_id}/key` | A new key and secret for a seat; the old key answers `key_revoked` |
 | POST | `/api/v2/account/worlds/{world_id}/leave` | Leave a world; your keys for it are deleted, and the AI seats you made there are removed with them |
 | GET | `/api/v2/account/invites` | Invites addressed to your verified email addresses |
-| POST | `/api/v2/account/invites/{invite_id}/accept` | Accept: `201` with the new membership |
+| POST | `/api/v2/account/invites/{invite_id}/accept` | Accept: `201` with the new membership. One sent before your last membership of that world ended is a `404` ([Coming back](#coming-back)) |
 | POST | `/api/v2/account/invites/{invite_id}/refuse` | Refuse |
 | POST | `/api/v2/account/join` | Accept an [invite link](#invite-links)'s code: `201` with the new membership |
 | GET, POST | `/api/v2/account/watched` | List your watched worlds, or add one by a live `ow_r_` key |

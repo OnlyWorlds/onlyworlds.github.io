@@ -53,12 +53,14 @@ Everyone shares this key. Every night at 03:00 UTC the world goes back to the sa
 
 The practice world is a copy of Moppetopia under its own ids. Read examples use the [demo key](#demo-keys) on the real Moppetopia, and write examples use this key, so an id you read in one world is not found in the other. The key is the world's owner key, so it reads and writes everything in it, and `GET /api/v2/me` with it answers the world `Practice`. It does not reach past the world: in the Council it is refused, as below.
 
-It differs from your own world in five ways, each refused or limited by the real error:
+It differs from your own world in seven ways, each refused or limited by the real error:
 
 - **No files, no hosted pictures, no published pages and no members.** Uploading a file or an [image](/docs/development/api/images) is refused with `403`, and so is [publishing a page](/docs/tools/atlas#published-pages): a hosted picture or a page has a public address, which the nightly reset does not take back. An element's `image_url` still takes any public address. The world takes no invites or seats either. For any of these, [make your own world](https://www.onlyworlds.com/account/).
+- **What came with it stays.** An element of the copy can be changed like any other, and is put back at night, but not deleted (since 2026-12-26): `403` [`permission_error`](/api/errors/#permission_error). Delete the ones you made.
 - **At most 2,000 elements.** A create past that is refused until the next reset.
 - **60 requests a minute per address**, not a key's 300, so that one person's loop never uses up the shared key for everyone else. Over the limit is `429` [`too_many_requests`](/api/errors/#too_many_requests), with `Retry-After`. <!-- limit: requests_per_minute requests_per_minute_keyless -->
 - **A wrong PIN never locks the key.** It answers `401` [`invalid_credentials`](/api/errors/#invalid_credentials) with `param` `API-Pin`, as it does everywhere, but here the failures are never counted toward a lockout.
+- **While it resets, a write waits.** For the moment after 03:00 UTC in which the world goes back to its copy, a write is answered `429` [`rate_limited`](/api/errors/#rate_limited) with `Retry-After` and nothing is written (since 2026-12-26). Reads go on.
 - **No part in the [Council](/docs/tools/council).** A motion, a vote, an endorsement, a delegate or a dispatch sent with this key and its PIN is refused with `403`, in the Council's own answer ("The practice world cannot act in the council"), as a demo key is. The PIN is checked first, so a wrong one answers as on any world.
 
 ## The PIN
