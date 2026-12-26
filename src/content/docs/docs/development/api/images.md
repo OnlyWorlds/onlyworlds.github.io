@@ -7,7 +7,7 @@ An element's or the world's `image_url` takes any URL. To host the image on Only
 
 ## 1. Get a ticket
 
-`POST /api/v2/media/ticket` with a write key and its PIN, and no body. Owner, legacy, member and AI seat keys all work.
+`POST /api/v2/media/ticket` with a write key and its PIN, and no body. Owner, legacy, member and AI seat keys all work. The [practice world](/docs/getting-started/keys#the-practice-world)'s key does not: that world hosts no pictures, and both tickets on this page answer it `403` [`permission_error`](/api/errors/#permission_error).
 
 ```bash
 curl -s -X POST "https://www.onlyworlds.com/api/v2/media/ticket" \

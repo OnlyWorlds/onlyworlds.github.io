@@ -55,7 +55,7 @@ The practice world is a copy of Moppetopia under its own ids. Read examples use 
 
 It differs from your own world in five ways, each refused or limited by the real error:
 
-- **No files and no members.** A file upload is refused with `403`, and the world takes no invites or seats. For those, [make your own world](https://www.onlyworlds.com/account/).
+- **No files, no hosted pictures, no published pages and no members.** Uploading a file or an [image](/docs/development/api/images) is refused with `403`, and so is [publishing a page](/docs/tools/atlas#published-pages): a hosted picture or a page has a public address, which the nightly reset does not take back. An element's `image_url` still takes any public address. The world takes no invites or seats either. For any of these, [make your own world](https://www.onlyworlds.com/account/).
 - **At most 2,000 elements.** A create past that is refused until the next reset.
 - **60 requests a minute per address**, not a key's 300, so that one person's loop never uses up the shared key for everyone else. Over the limit is `429` [`too_many_requests`](/api/errors/#too_many_requests), with `Retry-After`. <!-- limit: requests_per_minute requests_per_minute_keyless -->
 - **A wrong PIN never locks the key.** It answers `401` [`invalid_credentials`](/api/errors/#invalid_credentials) with `param` `API-Pin`, as it does everywhere, but here the failures are never counted toward a lockout.

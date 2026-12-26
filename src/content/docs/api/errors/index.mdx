@@ -492,7 +492,7 @@ An [AI door token](/docs/development/ai#the-ai-door-a-use-by-name) called a use 
 
 The credential is valid but lacks the scope for this route.
 
-- **Common cause:** a read key (`ow_r_…`) on a write route: create, update, delete, link operations, bulk, or an image ticket. Also a file added to the [practice world](/docs/getting-started/keys#the-practice-world), which takes no files ("The practice world takes no files.").
+- **Common cause:** a read key (`ow_r_…`) on a write route: create, update, delete, link operations, bulk, or an image ticket. Also a file added to the [practice world](/docs/getting-started/keys#the-practice-world), which takes no files ("The practice world takes no files."), hosts no pictures and publishes no pages.
 - **How to fix:** use a write key (`ow_w_…`, or a legacy key) for writes. A `403` means the key is genuine and cannot do this; a `401` [`invalid_credentials`](#invalid_credentials) means the key itself is not accepted.
 
 ### not_author
