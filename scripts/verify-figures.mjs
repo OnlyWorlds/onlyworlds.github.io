@@ -1679,7 +1679,7 @@ for (const s of sets) {
   const defSays = low(strip(s.html.match(/class="ow-dr-def[^"]*"[^>]*>([\s\S]*?)<\/span>\s*<\/div>/)?.[1] ?? '')).replace(/^default /, '');
   if (!defSays || (!d && !src.includes(defSays))) bad(`${s.param}'s default reads "${defSays}", which is not on the page's source`);
 }
-if (!/\btime_range_current\b/.test(P.as_of?.description ?? '') || !sets.find((s) => s.param === 'as_of')?.text.includes('time_range_current')) bad('as_of\'s default is not the document\'s time_range_current');
+if (!/\bdefault the world's now\b/.test(P.as_of?.description ?? '') || !sets.find((s) => s.param === 'as_of')?.text.includes("the world's now, time_range_current")) bad('as_of\'s default is not the document\'s: the world\'s now, time_range_current');
 
 // The figure's other words: each a phrase of the page's source, and in the built figure; the
 // caption's first sentence is the document's.

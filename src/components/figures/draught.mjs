@@ -62,7 +62,7 @@ export function draughtView(snap) {
   if (!keys.lenses || !P.lens) throw new Error('draught: the packet has no lenses or the route no lens parameter');
   // the policy: every query parameter but the reader's world
   const settings = Object.entries(P).filter(([k]) => !READER.includes(k)).map(([k, p]) => ({ param: k, values: valuesOf(p.schema), default: p.schema.default ?? null }));
-  if (!P.as_of?.description?.includes("default the world's time_range_current")) throw new Error('draught: as_of no longer defaults to the world\'s time_range_current');
+  if (!P.as_of?.description?.includes("default the world's now, and no horizon when the world does not say when it is")) throw new Error('draught: as_of no longer defaults to the world\'s now');
   if (P.lens?.schema?.default !== undefined || P.since?.schema?.default !== undefined || P.components?.schema?.default !== undefined) throw new Error('draught: components, since or lens has a default in the document the figure does not draw');
   for (const s of settings) if (!(s.param in NOTES)) throw new Error(`draught: the route takes ${s.param}, which the figure has no words for`);
   return {
@@ -100,7 +100,7 @@ const NOTES = {
 // The defaults the document gives in words, not as a schema default; in the page's words.
 const DEFAULTS = {
   components: (c, data) => `every one but ${list(data.off.map((o) => c(o.section)))}`,
-  as_of: (c) => `the world's ${c('time_range_current')}`,
+  as_of: (c) => `the world's now, ${c('time_range_current')}`,
   since: (c) => `none: ${c('recent')} is empty`,
   lens: () => 'none',
 };
