@@ -94,6 +94,7 @@ A Character's `location` is where they are now. It never says that they live the
 - **Write one when somebody has said that they live there**, seen to arrive or only told ("she went to live there for good"). A stay is not a home.
 - **A move, in a world with dates**, sets `end_date` on the old one and starts a new one with that day as its `start_date`. The new one may name the move's Event in `events`. Nothing is removed.
 - **A move, in a world without dates**, changes the one `Home` to the new Location and names the move's Event in its `events`. The Event keeps where they lived before. A second undated `Home` beside the first would leave the question open.
+- **A second house**, a summer house say, is a [`Holding`](#who-owns-runs-or-works-in-a-location) and not a second `Home`. Of two `Home`s that count at once, a tool takes the one with the later start, or says that the world does not say.
 - **Reading it**: a `Home` counts from its `start_date` on and is over from its `end_date` on, that day included, held against [the world's now](/docs/schema/worlds#the-worlds-now). A world that says no now has every start behind it and every end too. If several count, the one with the latest `start_date` is their home; if the dates do not settle it, the world does not say.
 - **With no `Home`, the world does not say where they live.** A tool that shows a Character can say what it knows: "at Low Ferry, home not said".
 
