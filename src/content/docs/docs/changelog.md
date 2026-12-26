@@ -9,6 +9,11 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-26
+
+- **[A world's download](/docs/development/api/changes#the-export-file): what a reader does with a type it does not know.** It leaves that group out whole, names it, and reads the rest, so a new type in the standard never locks anybody out of their world. A file whose `elements` is not an object is refused. If your tool reads the download, check it against both.
+- **[TypeScript](/docs/development/typescript#world-files) SDK 4.282.0 and [Python](/docs/development/python) 0.194.0 follow it.** `worldFolderFiles` takes `onLeftOut` and calls it for each group it leaves out; without it, such a group is still refused. Python's `write_folder` raised a `ValueError` there: now it writes the rest, warns, and names the group in the report's `left_out`. And `read_folder` says so when a folder's `world.json` is really a whole download, which it read as an empty world.
+
 ## 2026-12-25
 
 - **[The draught](/docs/development/api/draught#the-horizon): a world whose now was never set no longer cuts what is dated after the year 0.** onlyworlds.com reads a 0 there as "not said", in a Character's context, in a lens and on the world's own page.

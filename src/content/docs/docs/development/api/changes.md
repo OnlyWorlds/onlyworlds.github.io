@@ -198,6 +198,9 @@ The world page's **Download JSON** button (Access, **This world as a file**; the
 - `world.id` is the world's identity: an importer should keep it rather than mint a new one.
 - `world` is the World whole (since 2026-10-23): every key [`GET /api/v2/world`](/docs/development/api/reads#the-world) serves but `counts` (the file's own arrays are the count), its description, time settings, units, switches, `slug` and `public_page` included, beside `source` and `exported_as`. A file from before carries the id, the name, the dates and the provenance lines only.
 - `schema_version` is the version of the standard the elements follow (the value `X-OW-Schema-Version` carries); it is information, not a gate. Files from before 2026-10-18 carry `0.30.00` there. Readers ignore keys they do not know.
+- A group under `elements` whose key is not a type your reader knows is left out whole and named to the person, and the rest is read; its elements are never read as another type. A reader that has no way to name it refuses the file. Otherwise the day the standard gains a type, everybody with an older reader would be locked out of their whole world.
+- A file whose `elements` is missing, or is not an object, is not this format: refuse it, and write nothing.
+- In code, hand `world` and `elements` over as they are: `worldFolderFiles(world, elements, { onLeftOut })` in the [TypeScript SDK](/docs/development/typescript#world-files) (since 4.282.0) and `write_folder(root, world, elements)` in the [Python package](/docs/development/python) (since 0.194.0) make a world folder of them, and follow both rules.
 - `world.source` and `world.exported_as` are the [folder format's provenance lines](/docs/schema/folders#worldjson): where the file came from, and that it is the owner's whole world. A tool that writes the file out as a folder carries both into `world.json` as they are. A file without them predates 2026-10-20.
 
 ## Restores in the feed
