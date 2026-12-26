@@ -229,6 +229,16 @@ points; // [{ map, x: 120, y: 80 }, { map: its parent's id, x, y }, ...]
 stop; // 'top' once the walk reached a Map with no parent_map
 ```
 
+`downOf(map, from, point, maps)` (since 4.285.0, rule 15) goes the other way: a point on the Map whose id is `from`, said in the pixels of `map`, a Map below it. Use it when somebody taps a region and you open the town at that spot, or to draw on a town's Map a road whose Markers stand on the region's. The answer has the same four keys: `points` starts with the point as given and ends on `map`, and `stop` is `null`. When `map` does not lie below `from`, `stop` says where the walk ended and the point stands alone, never brought part of the way.
+
+```typescript
+import { downOf } from '@onlyworlds/sdk';
+
+const [region, town] = elements.filter((e) => e.type === 'map');
+const down = downOf(town, region.id, [2346, 3043], [region, town]);
+const spot = down.stop === null ? down.points.at(-1) : null; // { map: town.id, x, y }, or no way down
+```
+
 ### The Pins one viewer knows
 
 A map drawn as one Character sees it shows a Pin only when that Character knows what the Pin places. `pinsKnownTo(pins, served)` (since 4.200.0) answers which Pins those are. `served` is the elements as that viewer was served them, and the function reads nothing else, so the map cannot show a viewer more than the world told them. It answers `{ known, unknown, out }`, all three always present:
