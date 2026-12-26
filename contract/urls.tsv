@@ -210,6 +210,7 @@
 /api/errors#not_a_lens	load-bearing	floor	keel's error-code list (contract/error-codes.json)
 /api/errors#lens_is_template	load-bearing	floor	keel's error-code list (contract/error-codes.json)
 /api/errors#lens_hidden	load-bearing	floor	keel's error-code list (contract/error-codes.json)
+/api/errors#too_many_lenses	load-bearing	floor	keel's error-code list (contract/error-codes.json)
 /api/errors#character_played	load-bearing	floor	keel's error-code list (contract/error-codes.json)
 /api/errors#known_of_not_writable	load-bearing	floor	keel's error-code list (contract/error-codes.json)
 /api/errors#served_trimmed_not_writable	load-bearing	floor	keel's error-code list (contract/error-codes.json)

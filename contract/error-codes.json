@@ -84,6 +84,11 @@
     "status": 422,
     "summary": "A seat chose a hidden lens (`param` lenses): a seat's lenses are on the members list every reader of the world reads, so a hidden one can never be chosen. Unhide it first."
   },
+  "too_many_lenses": {
+    "type": "invalid_request",
+    "status": 422,
+    "summary": "A draught named a lens (`param` lens) that, with the lenses linked under it, is more than one reading enters (`lenses_per_reading` in info.x-ow-limits). Nothing is read. Name one of the lenses it links instead, or have it link fewer."
+  },
   "character_played": {
     "type": "invalid_request",
     "status": 422,

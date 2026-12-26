@@ -76,6 +76,7 @@ Each code belongs to one family, its `type`, and a family's codes do not share o
 | [`not_a_lens`](#not_a_lens) | `invalid_request` | `422` | A seat chose a Construct that is no lens (`param` lenses): a lens is a Construct with supertype Lens (the lens profile, profiles/lens.md). |
 | [`lens_is_template`](#lens_is_template) | `invalid_request` | `422` | A seat chose a template (`param` lenses): a lens with subtype Template reads nothing until it is copied and pointed. Choose a lens with anchors. |
 | [`lens_hidden`](#lens_hidden) | `invalid_request` | `422` | A seat chose a hidden lens (`param` lenses): a seat's lenses are on the members list every reader of the world reads, so a hidden one can never be chosen. Unhide it first. |
+| [`too_many_lenses`](#too_many_lenses) | `invalid_request` | `422` | A draught named a lens (`param` lens) that, with the lenses linked under it, is more than one reading enters (`lenses_per_reading` in info.x-ow-limits). Nothing is read. Name one of the lenses it links instead, or have it link fewer. |
 | [`character_played`](#character_played) | `invalid_request` | `422` | A delete named a Character someone plays on the roster: the world's owner_character or a live member's Character (`param` id); the message says who, never by email or username. Nothing was deleted. Re-point that member to another Character, or remove the member, then delete. |
 | [`known_of_not_writable`](#known_of_not_writable) | `invalid_request` | `422` | A write body carried `known_of` (`param` known_of): that key marks a stub, an element the reader knows of but does not see whole, and is never written. A stub sent back would blank every field it leaves out: drop `known_of` and send only the fields you mean to change. |
 | [`served_trimmed_not_writable`](#served_trimmed_not_writable) | `invalid_request` | `422` | A write body carried `x_served_trimmed` (`param` x_served_trimmed): the server adds that key to a message it serves with recipients or a sender hidden from the reader, and to a lens it serves with an anchor hidden from the reader, and it is never written. Drop it and send only the fields you mean to change. |
@@ -292,6 +293,14 @@ A key below co-builder (a contributor's or a guest's, a person's or an AI seat's
 The proposer already has five open proposals on this element, or fifty in this world. Lapsed rows do not count. {/* limit: proposals_open_per_element proposals_open_per_world */}
 
 - **How to fix:** wait for a keeper to decide the open rows, or withdraw one of your own (`DELETE .../proposals/{pid}`).
+
+### too_many_lenses
+
+**Type** `invalid_request` · **Status** `422`
+
+A [draught](/docs/development/api/draught) named a lens in `lens` that, with the lenses linked under it, is more than one reading takes: 5, itself among them. Nothing was read. `param` is `lens`. {/* limit: lenses_per_reading */}
+
+- **How to fix:** name one of the lenses it links instead, or have it link fewer ([How many lenses are read](/docs/development/api/lenses#how-many-lenses-are-read)).
 
 ### field_not_visible
 
