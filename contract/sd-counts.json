@@ -1,7 +1,7 @@
 {
-  "source": "schema-dist v0.34.1-dist.174: VERSION, profiles/*.fixture.json cases, fixtures/owworld/verdicts.json reasons",
-  "read_at": "2026-12-25",
-  "tag": "v0.34.1-dist.174",
+  "source": "schema-dist v0.34.1-dist.175: VERSION, profiles/*.fixture.json cases, fixtures/owworld/verdicts.json reasons",
+  "read_at": "2026-12-26",
+  "tag": "v0.34.1-dist.175",
   "canonical": "00.34.01",
   "profiles": {
     "address": 238,
@@ -27,7 +27,7 @@
     "reveal": 58,
     "room": 52,
     "spine": 46,
-    "strand": 42
+    "strand": 87
   },
   "case_lists": {
     "calendar/world_now_cases": 16,

@@ -16,7 +16,7 @@ When each rule arrived is in the [changelog](/docs/changelog) and in each profil
 ### At a world's door
 
 - **[Charter](#charter)**: the house rules (what the world is for, what an AI may and may not do), where to start, and the world's main places, shown first to whoever enters, a person or an AI.
-- **[Strand](#strand)**: one story the world is about, small enough to hold in one look: the story, one happening in it and where it took place, its hero, and where the hero is now.
+- **[Strand](#strand)**: what the world is about, small enough to hold in one look: a story or something that happened, a Character and a Location, and how they belong together.
 - **[Landing](#landing)**: a world's first picture: its most-linked Characters, and for a small world its gaps first (an element linked to nothing, a place nobody is in), each an invitation to add more.
 
 ### A world people and their AIs work in
@@ -73,7 +73,32 @@ Since serial 166 a Construct that carries a [calendar](#calendar) may hold the k
 
 ### Strand
 
-**[`x_strand`](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/strand.md)**: a world in miniature, one story small enough to hold in one look, named on the World. The value is an object of three ids, `{"narrative": …, "event": …, "location": …}`: a Narrative (the story), one of the Events in its `events` (the happening) and one of the Locations in that Event's `locations` (where it happened). The hero is the story's `protagonist` and where the hero is now is the hero's `location`, so five slots rest on four links the standard already has. Only the story is required: `event` and `location` may be null or absent, a strand begun whose other slots are the next thing to make. Any other shape of the value is no mark: an empty string in any of the three members, the story's included, or a number or an object in `event` or `location`. No reader trims a member: a string of white space alone, or an id with a space on it, is a string that names no element, so its slot is empty. A reader answers the five slots as one reader sees the world, plus whether then and now are the same place; a slot it cannot fill stays empty, never filled from another, and an empty slot is the next thing to make, not an error. The TypeScript and Python SDKs read it as `strandOf` / `strand_of` (4.119.0, 0.97.0; the strand begun 4.120.0, 0.98.0), and the front door's selection as `charterOf` / `charter_of` (4.100.0, 0.82.0).
+**[`x_strand`](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/strand.md)**: a world in miniature, small enough to hold in one look, named on the World: a story or something that happened, a Character and a Location. A person chooses the three, and a world may begin with any one of them (since serial 175):
+
+```json
+{ "narrative": "…", "character": "…", "location": "…" }
+{ "event": "…", "character": "…", "location": "…" }
+{ "character": "…", "location": null }
+{ "character": null, "location": "…" }
+```
+
+The member `character` tells the form: a mark that has it, `null` included, is a strand of three, so a tool always writes it. The opener is a Narrative or an Event, never both; with both set, the Narrative is read. Each member is an id, null or absent, and at least one is an id.
+
+A reader fills a slot with the element the mark names, when it is of its kind and that reader can see it. **No link is asked for**: the Character is the one somebody chose, whoever the story's `protagonist` is. `now` is that Character's `location`, and `same` says whether that is the strand's Location. How the three belong together is `ties`, a list of `{from, field, to}` read off the links the elements have:
+
+| From | Field | To |
+|:--|:--|:--|
+| Narrative | `protagonist`, `antagonist`, `narrator`, `characters` | Character |
+| Event | `characters` | Character |
+| Character | `location`, `birthplace` | Location |
+| Location | `founders` | Character |
+| Narrative, Event | `locations` | Location |
+
+An empty `ties` means that nothing links them yet: the next thing to say, not a reason to hide one.
+
+**The older form, a strand of five**, has no member `character`: `{"narrative": …, "event": …, "location": …}`, a Narrative, one of the Events in its `events` and one of the Locations in that Event's `locations`. Only the story is required. It hangs off its story: the Character is the story's `protagonist`, a slot whose link is gone is empty, and the answer has no `ties`. Such a mark is read as it always was, and stays until a person chooses otherwise. A tool that knows only this form carries a strand of three untouched; of one begun with a story it shows the story and its `protagonist`, who can be somebody else than the Character chosen.
+
+In both forms, any other shape of the value is no mark: an empty string, a number or an object in any member. No reader trims a member: a string of white space alone, or an id with a space on it, is a string that names no element, so its slot is empty. A slot a reader cannot fill stays empty, never filled from another, and an empty slot is the next thing to make, not an error. The TypeScript and Python SDKs read both forms as `strandOf` / `strand_of` (4.119.0, 0.97.0; the strand of three 4.284.0, 0.195.0), and the front door's selection as `charterOf` / `charter_of` (4.100.0, 0.82.0).
 
 ### Room
 
@@ -152,5 +177,5 @@ Like the import map, this profile adds no field: it says how a world folder beco
 
 - **[`x_charter_of`](#charter)**: the front door ([`front_door`](/docs/development/api/members#the-front-door)) names the Charter the profile selects, the newest marked Charter, and serves the three aids as [`reading_aids`](/docs/development/api/members#reading-aids).
 - **[`x_names`](#names)**: onlyworlds.com stores it on the World since 2026-10-23.
-- **[`x_strand`](#strand)**: onlyworlds.com stores it on the World and serves it only to a reader who can see the story it names (a story known only by name counts), so a guest or a stranger who cannot gets no key; the owner and co-builders read it as stored (since 2026-10-31). The front door serves the reading itself: [`reading_aids.strand`](/docs/development/api/members#reading-aids) on `GET /me` and an agent's join reply holds the six slots as the key reads the world, all of them `null` when there is no strand in its view. The world page's Overview draws it after the Charter, Start here and the Domains, an empty slot as "Not yet". The owner can set it on the site too (since 2026-12-16): on the owner's own page of a Narrative, the card "The story this world is about" makes that Narrative the story, writing the whole mark with the story alone (`event` and `location` null), or undoes it, which removes the key. The card is not offered on a proposed Narrative, a Message or a room's element, and it is not offered under view as. An element at an id the strand names (its `narrative`, `event` or `location`) is created only by the world's owner or a co-builder (since 2026-12-11): anyone else's create of that id answers `409` [`id_conflict`](/api/errors/#id_conflict), which does not say what holds the id; an element that exists is changed and deleted as before.
+- **[`x_strand`](#strand)**: onlyworlds.com stores it on the World, and the owner and co-builders read it as stored (since 2026-10-31). Everybody else is served a strand of three member by member (since 2026-12-26): a `character` or `location` they cannot see is `null`, a `narrative` or `event` they cannot see is left out, and with nothing left there is no key, so an empty slot may be an element that reader cannot see. A strand of five is served whole to a reader who can see the story it names (a story known only by name counts), and to nobody else. The front door serves the reading itself: [`reading_aids.strand`](/docs/development/api/members#reading-aids) on `GET /me` and an agent's join reply holds the slots as the key reads the world, with `ties` beside them for a strand of three, and all of them `null` when there is no strand in its view. The world page's Overview draws it after the Charter, Start here and the Domains, an empty slot as "Not yet". The owner can set it on the site too (since 2026-12-16): on the owner's own page of a Narrative, the card "The story this world is about" makes that Narrative the story, writing the whole mark with the story alone (`event` and `location` null), or undoes it, which removes the key. Where the world has a strand of three, the card changes only its opener: the story takes the place of the story or Event there, the Character and the Location stay, and undoing removes the key only when neither is left (since 2026-12-26). The card is not offered on a proposed Narrative, a Message or a room's element, and it is not offered under view as. An element at an id the strand names (its `narrative`, `event`, `character` or `location`) is created only by the world's owner or a co-builder (since 2026-12-11): anyone else's create of that id answers `409` [`id_conflict`](/api/errors/#id_conflict), which does not say what holds the id; an element that exists is changed and deleted as before.
 - **[`x_calendar`](#calendar)**: onlyworlds.com stores it on the World and serves it only to a reader who may read the calendar it names; anyone else gets no key (since 2026-11-26). The MCP server words a date by it, in [`date_labels`](/docs/development/mcp#dates-in-the-worlds-words). An element at the id it names is created only by the world's owner or a co-builder: anyone else's create of that id answers `409` [`id_conflict`](/api/errors/#id_conflict), which does not say what holds the id.

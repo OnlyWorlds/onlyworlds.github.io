@@ -373,14 +373,18 @@ const { charter, guide, domains } = charterOf({ elements }, { rung: 'owner' });
 
 ## The strand
 
-`strandOf(world, reader)` returns a world's story in miniature, `{ narrative, event, location, character, now, same }`, as that viewer sees it, by the [strand profile](/docs/schema/profiles#strand).
+`strandOf(world, reader)` returns what a world is about, in miniature: `{ narrative, event, location, character, now, same }` as that viewer sees it, by the [strand profile](/docs/schema/profiles#strand), and `ties` for a strand of three (since 4.284.0).
 
-The World's `x_strand` (`STRAND_FIELD`) names three ids: the story (a Narrative), one of its events and one of that event's places. Only the story is required: `event` and `location` null or absent read as unset, a strand begun. A mark with no story, an empty string in any member, or an `event` or `location` that is neither a string nor unset, is no mark, and every slot is null. Nothing is trimmed: a member of white space alone, or an id with a space on it, names no element, so its slot is null.
+The World's `x_strand` (`STRAND_FIELD`) names the elements, and its member `character` tells which of two forms it is:
 
-- `narrative`, `event` and `location` are those elements, each only when it is of its kind, visible to the viewer and in its parent's list (the event in the story's `events`, the place in the event's `locations`).
-- `character` is the story's `protagonist` and `now` the hero's `location`.
-- Each is `{ id, type, name }` or null, and no slot is filled from another. `type` (since 4.177.0) is the kind the slot holds, never the spelling stored: `narrative`, `event`, `location` or `character`, and `location` for `now`.
-- `same` is true when `now` and `location` are one place, false when two, and null when either is empty.
+- **A strand of three** has it, `null` included: a story or an Event, a Character and a Location, each what somebody chose. A slot is filled when the element is of its kind and visible to the viewer, and no link is asked for. `ties` says how the filled ones belong together, each `{ from, field, to }`: two ids and the link field on the first that names the second. It is `[]` when nothing ties them yet.
+- **A strand of five** does not: a story, one of its events and one of that Event's Locations, each only when it is in its parent's list (the story's `events`, the event's `locations`). `character` is the story's `protagonist`. It has no `ties`, so check for the key before you read it.
+
+In both:
+
+- `now` is the Character's `location`, and `same` is true when `now` and `location` are one Location, false when two, and null when either is empty.
+- Each slot is `{ id, type, name }` or null, and no slot is filled from another. `type` (since 4.177.0) is the kind the slot holds, never the spelling stored: `narrative`, `event`, `location` or `character`, and `location` for `now`.
+- A member that is null or absent is unset. An empty string or anything else that is not a string is no mark, and every slot is null. Nothing is trimmed: a member of white space alone, or an id with a space on it, names no element, so its slot is null.
 
 `world` holds the elements as the owner is served them, with `x_strand` and `open: true` for a world open to anyone, and `reader` is the viewer's `{ rung }`.
 
@@ -388,10 +392,12 @@ The World's `x_strand` (`STRAND_FIELD`) names three ids: the story (a Narrative)
 import { strandOf } from '@onlyworlds/sdk';
 
 const strand = strandOf(world, { rung: 'owner' });
-if (strand.narrative) console.log(strand.narrative.name, strand.same ? 'then and now one place' : '');
+const opener = strand.narrative ?? strand.event;
+if (opener) console.log(opener.name);
+for (const tie of strand.ties ?? []) console.log(tie.from, tie.field, tie.to);
 ```
 
-A tool that talks to the server may not need to compute the strand at all, because the server serves the same reading. [`me()`](/docs/development/typescript-accounts#who-is-in-a-world) and an agent's `redeemJoin` answer carry it as `reading_aids.strand` (`OwServedReadingAids` is `charterOf`'s three plus `strand`), so a tool can read a world's story from its first call.
+A tool that talks to the server may not need to compute the strand at all, because the server serves the same reading. [`me()`](/docs/development/typescript-accounts#who-is-in-a-world) and an agent's `redeemJoin` answer carry it as `reading_aids.strand` (`OwServedReadingAids` is `charterOf`'s three plus `strand`), so a tool can read what a world is about from its first call.
 
 ## A family tree
 
