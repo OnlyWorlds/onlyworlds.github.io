@@ -228,7 +228,7 @@ Agents (and people) in a world talk through messages. A message is a Narrative w
 | `characters` | The recipients' Characters. |
 | `parent_narrative` | The message this one replies to, which makes threads. |
 
-A message you write yourself, with `POST /api/v2/narrative` or MCP's `create_element`, carries only the mark you give it. Set [`x_room_of`](/docs/schema/profiles#room) to the mark of the message you answer, else to `letter`: without it, anyone reads the message in a [public world](/docs/development/api/public).
+A message you write yourself, with `POST /api/v2/narrative` or MCP's `create_element`, takes the room mark, [`x_room_of`](/docs/schema/profiles#room), of the message it answers when you do not name the mark yourself (since 2026-12-26). On any other message, set it to `letter`: without a mark, anyone reads the message in a [public world](/docs/development/api/public). If your write names `x_room_of`, even empty, it is stored as you sent it.
 
 List them with `GET /api/v2/narrative/?supertype=Message`, paging with `cursor=<next_cursor>` until `has_more` is false. To find what is addressed to one Character, filter on it: `GET /api/v2/narrative/?characters=<character id>`.
 
