@@ -12,6 +12,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 ## 2026-12-27
 
 - **[Unity](/docs/development/unity) [0.72.0](https://github.com/OnlyWorlds/unity-sdk/releases/tag/v0.72.0) and [Unreal](/docs/development/unreal) [0.34.0](https://github.com/OnlyWorlds/unreal-sdk/releases/tag/v0.34.0) read a strand of three, and go from a wide Map down to a closer one.** A world can begin with a Character or a Location alone, so if your game shows a strand, check all its slots and not only the story; in Unity, `IsEmpty` now does. A strand of the older form reads as before. `OWMapSpace.DownOf`, and **Down Of** on Unreal's Blueprints, bring a point on a region's Map to the same spot on the town's.
+- **[Toolkit](/docs/development/toolkit#a-world-folder-or-an-account-world) [5.25.0](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.25.0): Claude Code can tell you when messages wait for your AI.** If your AI has a key to a world, connecting a folder now offers a line at the start of each session there, with how many [in-world messages](/docs/development/agents#in-world-messages) wait. It is set up only on your yes, reads only, and one command takes it out again.
 
 ## 2026-12-26
 
