@@ -1,11 +1,11 @@
 ---
 title: Import from other apps
-description: "The onlyworlds Python package's importers: Campfire, Kanka, LegendKeeper, Notion and World Anvil, each read into a world folder."
+description: "The onlyworlds Python package's importers: Campfire, CartoVox, Kanka, LegendKeeper, Notion and World Anvil, each read into a world folder."
 ---
 
-The [`onlyworlds` Python package](/docs/development/python) brings a world in from five other worldbuilding apps: Campfire, Kanka, LegendKeeper, Notion and World Anvil. Each importer is a command (`python -m onlyworlds.<app>`) and a Python function, and each writes a [world folder](/docs/schema/folders) and a report of what it read.
+The [`onlyworlds` Python package](/docs/development/python) brings a world in from six other worldbuilding apps: Campfire, CartoVox, Kanka, LegendKeeper, Notion and World Anvil. Each importer is a command (`python -m onlyworlds.<app>`) and a Python function, and each writes a [world folder](/docs/schema/folders) and a report of what it read.
 
-Install the package first ([Install](/docs/development/python#install)). If you use a coding agent, the [toolkit](/docs/development/toolkit)'s `carry` skill also brings in an export from these apps.
+Install the package first ([Install](/docs/development/python#install)). If you use a coding agent, the [toolkit](/docs/development/toolkit)'s `carry` skill also brings in an export from these apps, CartoVox apart.
 
 **One source, one world.** Every importer makes the world's id and each element's id from the source itself, so importing the same source again gives the same ids. onlyworlds.com refuses an id another world already holds, so one source goes online as one world: a second world made from the same source is refused.
 
@@ -24,6 +24,30 @@ That export is a document, not data: it has no ids and no links. So each element
 The file names no module, so each element's type is read from its panels (Basic Information with a Place of Residence is a Character, Location Details a Location) and the report names that evidence. One that matches none becomes a Narrative with supertype `Article`.
 
 The description becomes `description`, and every panel value is kept as `x_campfire_<panel>_<label>`. A Place of Residence that names a Location in the same export becomes the Character's `location` and, since 0.191.0, a Relation with the supertype `Home` that says they live there ([Where a Character lives](/docs/schema/conventions#where-a-character-lives)).
+
+## CartoVox
+
+Reads the project backup from [CartoVox](https://cartovox.org) (Export, Complete project backup) into a world folder, with no AI and no account. Since 0.198.0.
+
+```bash
+python -m onlyworlds.cartovox MY-WORLD.cartovox OUT-DIR [--plan]
+```
+
+From Python: `import_cartovox`.
+
+CartoVox simulates a planet and fills it with towns, realms and peoples, and you write your own world into it. **The importer brings what you wrote, and what your words name.** A town or a realm that an entry of yours links, names in a field or applies to comes along with its name and `x_cartovox_generated: true`, and none of the text CartoVox wrote for it. Everything else CartoVox made stays behind, and the report counts it by kind.
+
+**What becomes what.** CartoVox's kind of entry decides the element type: a place is a Location, a faction or a faith an Institution, magic a Construct, a creature a Species, an item an Object, a note a Narrative. Character pages, imported pages, dated events and story pins come over too, and a tie you drew becomes a Relation. A field with no home in the type stays under `x_cartovox_fields`, as you wrote it.
+
+**Names.** CartoVox links by name, so a name becomes a link only when it can mean one thing. Your own page comes before a town of the same name, and a realm you renamed is found by its old name too. The report lists each name that matched nothing, or more than one thing.
+
+**Secrets.** A `> [!secret]` block leaves the visible text and becomes a hidden Narrative of its own; what is marked hidden or for the game master comes with `hidden: true`. The report counts them and prints none of their text.
+
+**The map.** Each element with a position gets a Pin on one Map of the globe, which has no picture yet.
+
+**What stays in your backup.** Books, pictures and the shapes on the map; the report names each book with its chapters and words.
+
+**How far it was tried.** On one real world, made in CartoVox 1.3.1. Some things that world did not hold (a spouse, a story idea, a stance between two realms, a page marked hidden) were tried only on backups made by hand. A backup of another `schema_version` than 1 is refused.
 
 ## Kanka
 
