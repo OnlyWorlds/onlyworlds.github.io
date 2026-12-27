@@ -17,7 +17,7 @@ Publishing needs a free account. Reading a page never does.
 
 ## A page from Atlas
 
-You make the page yourself: your own text, and the elements, maps and charts you pick, in the order you like. A finished document goes in whole. Twenty pages pasted from a word processor are no problem, and keep their headings, bold and lists.
+You make the page yourself: your own text, and the elements, maps and charts you pick, in the order you like. Have a look at one: [Welcome to Moppetopia](https://show.onlyworlds.com/welcome-to-moppetopia). A finished document goes in whole. Twenty pages pasted from a word processor are no problem, and keep their headings, bold and lists.
 
 1. Open [Atlas](https://atlas.onlyworlds.com) and make a world. It can stay nearly empty.
 2. Press **Pages** at the top, then **New page**.
