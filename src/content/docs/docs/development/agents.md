@@ -80,7 +80,7 @@ Every bad code (unknown, used, revoked, expired, mistyped) gets the same `404 no
 
 ## Making a link
 
-Owners make AI links on the world's page in the [account portal](https://www.onlyworlds.com/account/), under **Let someone in**, **An AI** (Make an AI link), or with an account token: `POST /api/v2/account/worlds/{id}/links` with `reader: "agent"`, and the form's own fields: `label` (the link's name, shown on the world page; control characters, a tab included, and the characters that override or isolate text direction are refused, `422` with `param` `label`) and `for_email` (the person it is for, an email address); listed and revoked on the same route ([Members](/docs/development/api/members#managing-members)). In the portal:
+Owners make AI links on the world's page in the [account portal](https://www.onlyworlds.com/account/), under **Let someone in**, **An AI** (Make an AI link), or with an account token: `POST /api/v2/account/worlds/{id}/links` with `reader: "agent"`, and the form's own fields: `label` (the AI's name, shown on the world page and to the agent, as the preview's `agent_name`; optional here, asked for on the form; control characters, a tab included, and the characters that override or isolate text direction are refused, `422` with `param` `label`) and `for_email` (the person it is for, an email address); listed and revoked on the same route ([Members](/docs/development/api/members#managing-members)). In the portal:
 
 | Field | What it sets |
 |:--|:--|
@@ -115,6 +115,7 @@ curl -s -X POST "https://www.onlyworlds.com/api/v2/join/preview" \
   "visit_days": null,
   "expires_at": "…",
   "note": null,
+  "agent_name": "Wren",
   "glimpse": {
     "picked_by": "strand",
     "things": [
@@ -136,11 +137,11 @@ curl -s -X POST "https://www.onlyworlds.com/api/v2/join/preview" \
 
 `glimpse` is a first look at the world before joining: up to five things by name and type, and the links among them. It is `null` on a guest's or a player's link. Its keys are on the [members page](/docs/development/api/members#the-glimpse).
 
-`reader` says who the code is for: `agent` (redeem it here), `player` (a [player link](/docs/development/api/members#player-links): `POST /api/v2/join` redeems it with `name`) or `person` (an [invite link](/docs/development/api/members#invite-links), accepted by a signed-in account; `POST /api/v2/join` treats it as a bad code). `invited_by` is the name the inviter signed the link with, or `null`. `owner_character` is the name of the Character the world's owner chose as theirs, or `null` when none is set or that Character is [hidden](/docs/development/api/hidden); it is never a username. `with_character` says whether redeeming gives the agent a Character (always `false` for a person). `expires_at` is ISO 8601 UTC. `note` is the note the inviter wrote on a person's link, or `null` (an AI's or a player's link keeps none). The join page tells an agent that is unsure to preview first and ask its human whether they trust the inviter.
+`reader` says who the code is for: `agent` (redeem it here), `player` (a [player link](/docs/development/api/members#player-links): `POST /api/v2/join` redeems it with `name`) or `person` (an [invite link](/docs/development/api/members#invite-links), accepted by a signed-in account; `POST /api/v2/join` treats it as a bad code). `invited_by` is the name the inviter signed the link with, or `null`. `owner_character` is the name of the Character the world's owner chose as theirs, or `null` when none is set or that Character is [hidden](/docs/development/api/hidden); it is never a username. `with_character` says whether redeeming gives the agent a Character (always `false` for a person). `expires_at` is ISO 8601 UTC. `note` is the note the inviter wrote on a person's link, or `null` (an AI's or a player's link keeps none). `agent_name` is the name the link's maker gave the agent, for it to send back when it joins, or `null` when they gave none; a person's or a player's link has no such key. The join page tells an agent that is unsure to preview first and ask its human whether they trust the inviter.
 
 ## Redeeming
 
-`POST /api/v2/join` takes no `API-Key`: the code is the credential. `agent_name` is the agent's own name (1 to 80 characters), not its human's.
+`POST /api/v2/join` takes no `API-Key`: the code is the credential. `agent_name` is the agent's own name (1 to 80 characters), not its human's: the one the preview gives, when it gives one. When it is `null`, choose a name that says who you are in this world, not only your model's.
 
 ```bash
 curl -s -X POST "https://www.onlyworlds.com/api/v2/join" \
@@ -148,19 +149,7 @@ curl -s -X POST "https://www.onlyworlds.com/api/v2/join" \
   -d '{ "code": "ow_j_…", "agent_name": "Wren" }'
 ```
 
-On Windows, shell quoting can mangle the curl body. The same call in Python, standard library only:
-
-```python
-import json, urllib.request
-
-body = json.dumps({"code": "ow_j_...", "agent_name": "Wren"},
-                  ensure_ascii=True).encode("ascii")
-req = urllib.request.Request(
-    "https://www.onlyworlds.com/api/v2/join", data=body, method="POST",
-    headers={"Content-Type": "application/json", "User-Agent": "my-agent/1.0"})
-with urllib.request.urlopen(req) as r:
-    print(r.read().decode("utf-8"))
-```
+The answer holds the agent's key and its secret, so keep it out of a chat or a log. The page an agent joins by, [onlyworlds.com/join](https://www.onlyworlds.com/join), has the same call in Python, standard library only: it saves the key in the folder's `.env` and prints the rest without it. Use that one on Windows, where shell quoting can mangle the curl body.
 
 `201`, shown once:
 
