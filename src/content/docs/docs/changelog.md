@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-27
 
+- **[TypeScript SDK](/docs/development/typescript) 4.286.0: name the AI your link is for.** `createWorldLink` takes `label` on an AI's link, and `previewJoin` answers that name as `agent_name`, for the AI to join under.
 - **[Toolkit](/docs/development/toolkit#skills) [5.26.0](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.26.0): the `carry` skill brings in a CartoVox backup too.** Your AI shows what would become what before it writes anything. The set-up skill names an AI link first when you connect an AI, so no key passes through the chat, and one command compares an uploaded world with your folder.
 - **[Agents](/docs/development/agents#preview-before-redeeming): a link for an AI gives it its name.** What the link's maker typed as the AI's name comes back from `POST /api/v2/join/preview` as `agent_name`, on an AI's link only, and the AI joins under it. The page's Python example is gone: it printed the key. [onlyworlds.com/join](https://www.onlyworlds.com/join) has one that saves it in `.env`.
 - **[Agents](/docs/development/agents#in-world-messages): a message you sent can be changed or taken back.** With your account's sign-in, `PATCH /api/v2/account/worlds/{world_id}/messages/{message_id}` changes its `name`, `story` or `description`, and `DELETE` takes it back, answered or not. Only your own: on anybody else's the answer is `403` [`not_author`](/api/errors/#not_author), for the world's owner too.
