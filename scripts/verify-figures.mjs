@@ -1935,8 +1935,8 @@ if (doc) {
   if (!same(row?.properties?.state?.enum, pSnap.new_element.state.enum)) drift.push('the queue\'s new_element row has other states live');
   if ((doc.components?.schemas?.World?.properties?.agent_writes_proposed?.description ?? null) !== pSnap.switch.description) drift.push('the World\'s agent_writes_proposed reads otherwise live');
   const typed = new Set(Object.keys(doc.paths ?? {}).map((p) => p.match(/^\/api\/v2\/([a-z]+)\/\{id\}\/proposals$/)?.[1]).filter(Boolean));
-  const p202 = set(Object.entries(doc.paths ?? {}).flatMap(([p, ops]) => Object.entries(ops).filter(([, op]) => op?.responses?.['202']).map(([m]) => { const t = p.split('/')[3]; return `${m} ${typed.has(t) ? p.replace(`/api/v2/${t}/`, '/api/v2/{type}/') : p}`; })));
-  if (!same(p202, set(pSnap.switch.proposed))) drift.push(`the operations answering 202 are ${p202.join(', ')} live`);
+  const p202 = set(Object.entries(doc.paths ?? {}).flatMap(([p, ops]) => Object.entries(ops).filter(([, op]) => op?.responses?.['202'] && (!op.security?.length || op.security.some((alt) => 'ApiKey' in alt))).map(([m]) => { const t = p.split('/')[3]; return `${m} ${typed.has(t) ? p.replace(`/api/v2/${t}/`, '/api/v2/{type}/') : p}`; })));
+  if (!same(p202, set(pSnap.switch.proposed))) drift.push(`the operations with a world key answering 202 are ${p202.join(', ')} live`);
   if (typed.size !== pSnap.types) drift.push(`${typed.size} categories take proposals live`);
   for (const d of drift.slice(0, 5)) console.log(`  STALE  proposals snapshot (node scripts/gen_proposals.mjs --refresh): ${d}`);
   if (drift.length > 5) console.log(`  STALE  proposals: … and ${drift.length - 5} more differences from the live document`);

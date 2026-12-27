@@ -82,10 +82,12 @@ function snapshotOf(doc) {
   if (!ne?.properties?.state?.enum) throw new Error('the queue has no new_element row with states');
   const sw = doc.components?.schemas?.World?.properties?.agent_writes_proposed;
   if (!sw?.description) throw new Error('the World has no agent_writes_proposed');
-  // every operation that answers 202, as {type} when it is on every category
+  // every operation that answers 202, as {type} when it is on every category. The switch turns an AI seat's writes alone,
+  // and a seat writes with a world key: an operation that takes no ApiKey (a person changing their own message) is none of them.
   const accepted = new Map();
   for (const [p, ops] of Object.entries(doc.paths)) for (const [m, op] of Object.entries(ops)) {
     if (!op?.responses?.['202']) continue;
+    if (op.security?.length && !op.security.some((alt) => 'ApiKey' in alt)) continue;
     const t = p.match(/^\/api\/v2\/([a-z]+)\//)?.[1];
     const key = `${m} ${types.includes(t) ? p.replace(`/api/v2/${t}/`, '/api/v2/{type}/') : p}`;
     accepted.set(key, (accepted.get(key) ?? 0) + 1);

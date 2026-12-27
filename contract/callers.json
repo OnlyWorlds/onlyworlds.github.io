@@ -1,6 +1,6 @@
 {
   "source": "https://www.onlyworlds.com/api/v2/openapi.json: each operation's security, and the security schemes",
-  "read_at": "2026-12-12",
+  "read_at": "2026-12-27",
   "schemes": {"AccountToken":{"scheme":"bearer","type":"http"},"AiToken":{"scheme":"bearer","type":"http"},"ApiKey":{"in":"header","name":"API-Key","type":"apiKey"},"ApiPin":{"in":"header","name":"API-Pin","type":"apiKey"},"SessionToken":{"in":"header","name":"X-Session-Token","type":"apiKey"}},
   "operations": [
     ["GET","/api/v2/ability",[["ApiKey"],["ApiKey","ApiPin"],["AccountToken"],[]]],
@@ -64,6 +64,8 @@
     ["DELETE","/api/v2/account/worlds/{world_id}/members/{member_id}",[["AccountToken"],["SessionToken"]]],
     ["PATCH","/api/v2/account/worlds/{world_id}/members/{member_id}",[["AccountToken"],["SessionToken"]]],
     ["POST","/api/v2/account/worlds/{world_id}/messages",[["AccountToken"],["SessionToken"]]],
+    ["DELETE","/api/v2/account/worlds/{world_id}/messages/{message_id}",[["AccountToken"],["SessionToken"]]],
+    ["PATCH","/api/v2/account/worlds/{world_id}/messages/{message_id}",[["AccountToken"],["SessionToken"]]],
     ["POST","/api/v2/account/worlds/{world_id}/read",[["AccountToken"],["SessionToken"]]],
     ["GET","/api/v2/account/worlds/{world_id}/seats",[["AccountToken"],["SessionToken"]]],
     ["POST","/api/v2/account/worlds/{world_id}/seats",[["AccountToken"],["SessionToken"]]],
