@@ -7,39 +7,39 @@ Nobody sees your world until you share it.
 
 | You want | Use |
 |---|---|
-| people to read a text you wrote, or a page you laid out | [A page from Atlas](#a-page-from-atlas) |
-| anyone to look around in the whole world | [A public page](#a-public-page) |
-| your players to read it without your secrets | [A player link](#a-player-link) |
-| somebody to write it with you | [An invitation](#an-invitation) |
-| the whole world as one file | [The world file](#the-world-file) |
+| people to read a document, or a page you put together | [A page from Atlas](#a-page-from-atlas) |
+| anyone to browse the whole world | [A public page](#a-public-page) |
+| your players to read it without seeing your secrets | [A player link](#a-player-link) |
+| someone to edit it with you | [An invitation](#an-invitation) |
+| to back up or send the whole world as one file | [The world file](#the-world-file) |
 
 Publishing needs a free account. Reading a page never does.
 
 ## A page from Atlas
 
-You make the page yourself: your own text, and the elements, maps and charts you pick, in the order you like. Have a look at one: [Welcome to Moppetopia](https://show.onlyworlds.com/welcome-to-moppetopia). A finished document goes in whole. Twenty pages pasted from a word processor are no problem, and keep their headings, bold and lists.
+Build the page yourself: your own text, plus any Characters, Locations, maps or charts you pick, in whatever order you like. You can paste a finished document straight in. Twenty pages from a word processor paste cleanly and keep their headings, bold and lists. See an example: [Welcome to Moppetopia](https://show.onlyworlds.com/welcome-to-moppetopia).
 
-1. Open [Atlas](https://atlas.onlyworlds.com) and make a world. It can stay nearly empty.
+1. Open [Atlas](https://atlas.onlyworlds.com) and create a world. You don't need to fill it out first.
 2. Press **Pages** at the top, then **New page**.
-3. Press **+ Text** and paste or write.
-4. Put the world online once, with **Make online** in the world's settings.
-5. Press **Publish**. The page gets a link.
+3. Press **+ Text** and paste your document, or start writing.
+4. Put the world online with **Make online** in the world's settings. This is where you need the account. The world itself stays private.
+5. Press **Publish** to get a link you can share.
 
-Readers get one page to scroll, on a computer or a phone. There is no table of contents yet. The page stays as you published it until you press **Republish**, and **Revoke** takes it down.
+Readers get a single page to scroll, on a computer or a phone. There is no table of contents yet. Your page stays as you published it until you press **Republish**, and **Revoke** takes it down.
 
 More on pages: [Atlas](/docs/tools/atlas#published-pages).
 
 ## A public page
 
-The whole world at an address of its own, onlyworlds.com/w/ and a name you choose. Every Character, Location and story has a page there, linked to the others. It always shows the world as it is now, without what you hid. Have a look at our example, [Moppetopia](https://www.onlyworlds.com/w/moppetopia).
+Your whole world gets its own web address: `onlyworlds.com/w/` and a name you choose. Every Character, Location, Event and so on has its own page there, linked to the others. It always shows your world as it is now, and leaves out anything you hid. See an example: [Moppetopia](https://www.onlyworlds.com/w/moppetopia).
 
-To turn it on, open your world on onlyworlds.com, then **Settings**, then **Who can see this world**. The steps, its look and what stays private: [A world's public page](/docs/getting-started/public-page).
+To turn it on, open your world on onlyworlds.com, then **Settings**, then **Who can see this world**. For the steps, the look you can give it and what stays private, see [A world's public page](/docs/getting-started/public-page).
 
-A world anyone can read also opens in Atlas, as a copy to look through.
+Anyone can also open a public world in Atlas, as a copy they can browse without changing yours.
 
 ## A player link
 
-One player reads the world as one Character, and sees what concerns that Character. They need no account and can change nothing.
+Give a player a link that opens the world as one Character and shows them only that Character's part of it. They don't need an account and can't edit anything.
 
 Open your world on onlyworlds.com, then **Access**, **Let someone in**, **Players at a table**. Or in Atlas: **Settings**, **This world**, **Invite someone**.
 
@@ -47,10 +47,10 @@ How to keep a twist from them: [Secrets and what players see](/docs/getting-star
 
 ## An invitation
 
-For somebody with an account of their own. You choose what they may do: a **guest** reads what concerns their Character, a **contributor** adds elements and changes their own, a **co-builder** changes everything. [Roles](/docs/getting-started/roles) has the rest.
+Invite someone who has an OnlyWorlds account, or will make one, and pick their role. A **guest** reads their Character's part of the world, a **contributor** adds to it and edits what they added, and a **co-builder** can edit everything. See [Roles](/docs/getting-started/roles) for the rest.
 
-Open your world on onlyworlds.com, then **Access**, **Let someone in**, **A person**. An AI gets its invitation on the same card. **Invite someone** in Atlas makes one for a contributor.
+Open your world on onlyworlds.com, then **Access**, **Let someone in**, **A person**. You can invite an AI assistant from the same card. In Atlas, **Invite someone** makes an invitation for a contributor.
 
 ## The world file
 
-One `.owworld` file with everything in it, what you hid too. Give it to somebody who may know your secrets, or keep it as a copy. Open your world on onlyworlds.com, then **Access**, and press **Download world file**. [Atlas](/docs/tools/atlas) and the [Obsidian plugin](/docs/tools/obsidian-plugin) open it, and so do the packages for game engines.
+One `.owworld` file with everything in it, including anything you hid. Keep it as a backup, or send it to someone you trust with your secrets. Open your world on onlyworlds.com, then **Access**, and press **Download world file**. [Atlas](/docs/tools/atlas), the [Obsidian plugin](/docs/tools/obsidian-plugin) and our packages for game engines open it.
