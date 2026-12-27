@@ -5,7 +5,7 @@ description: "The onlyworlds Python package's importers: Campfire, CartoVox, Kan
 
 The [`onlyworlds` Python package](/docs/development/python) brings a world in from six other worldbuilding apps: Campfire, CartoVox, Kanka, LegendKeeper, Notion and World Anvil. Each importer is a command (`python -m onlyworlds.<app>`) and a Python function, and each writes a [world folder](/docs/schema/folders) and a report of what it read.
 
-Install the package first ([Install](/docs/development/python#install)). If you use a coding agent, the [toolkit](/docs/development/toolkit)'s `carry` skill also brings in an export from these apps, CartoVox apart.
+Install the package first ([Install](/docs/development/python#install)). If you use a coding agent, the [toolkit](/docs/development/toolkit)'s `carry` skill also brings in an export from these apps (CartoVox since 5.26.0).
 
 **One source, one world.** Every importer makes the world's id and each element's id from the source itself, so importing the same source again gives the same ids. onlyworlds.com refuses an id another world already holds, so one source goes online as one world: a second world made from the same source is refused.
 

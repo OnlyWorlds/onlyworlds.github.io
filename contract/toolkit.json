@@ -1,7 +1,7 @@
 {
   "source": "github.com/OnlyWorlds/toolkit at its newest release tag: the frontmatter name of each skills/*/SKILL.md and agents/*.md",
-  "tag": "v5.25.0",
-  "commit": "f86129edea3b53fa210f964525b50e417384010f",
+  "tag": "v5.26.0",
+  "commit": "e369429e5a34861147dabdd9b4d746c99ba0b2a0",
   "read_at": "2026-12-27",
   "skills": ["onlyworlds-carry","onlyworlds-context","onlyworlds-council","onlyworlds-develop","onlyworlds-draw","onlyworlds-import","onlyworlds-model","onlyworlds-read","onlyworlds-setup","onlyworlds-start","onlyworlds-update"],
   "agents": ["ow-agent"]
