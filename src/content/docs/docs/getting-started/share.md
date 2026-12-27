@@ -25,7 +25,7 @@ Build the page yourself: your own text, plus any Characters, Locations, maps or 
 4. Put the world online with **Make online** in the world's settings. This is where you need the account. The world itself stays private.
 5. Press **Publish** to get a link you can share.
 
-Readers get a single page to scroll, on a computer or a phone. There is no table of contents yet. Your page stays as you published it until you press **Republish**, and **Revoke** takes it down.
+Readers get a single page to scroll, on a computer or a phone. A long page gets a table of contents from its headings, and each chapter has a link of its own. Your page stays as you published it until you press **Republish**, and **Revoke** takes it down.
 
 More on pages: [Atlas](/docs/tools/atlas#published-pages).
 

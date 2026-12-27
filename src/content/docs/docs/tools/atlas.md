@@ -173,7 +173,7 @@ Sharing is [forward-only](/docs/development/api/members#sharing-a-world).
 
 ### Published pages
 
-Publish read-only pages of your world to send to anyone. Publishing needs an account and a world on onlyworlds.com: a world kept only in the browser or in a folder is made online first (Publish offers Make online). Each world can have 20 published pages at a time.
+Publish read-only pages of your world to send to anyone. Publishing needs an account and a world on onlyworlds.com: a world kept only in the browser or in a folder is made online first (Publish offers Make online). Each world can have 20 published pages at a time. A long page shows a table of contents made from its headings, and every heading in it has a link of its own, so you can send someone straight to chapter nine (since 27 December 2026, for pages published before that too).
 
 Since 1.125.93 a published page's cards and pop-ups draw the Markdown their text holds, as Atlas's own element view does. A link there to another element on the page is a link too (since 1.125.95): it jumps to that element's card, or opens its pop-up when it has none. A link to an element that is hidden or not on the page shows as its words alone, and so does any link to an element in a page's heading, which leaves the element's address out (since 1.125.94). A scene written in the writing room is published as the lines you typed, so dialogue that opens with a dash stays dialogue (since 1.125.96). A page published before one of these takes it when you publish it again.
 
