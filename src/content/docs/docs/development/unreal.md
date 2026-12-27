@@ -5,7 +5,7 @@ description: "The OnlyWorlds SDK for Unreal: a C++ source plugin with a Blueprin
 
 The OnlyWorlds SDK for Unreal is a plugin that brings a world into your Unreal game, in Blueprints or C++. You can ship a world with your game, as a world folder or an `.owworld` file, or read it at run time over the [onlyworlds.com API](/docs/development/api-reference). For what a world gives a game, see [Games](/docs/development/games).
 
-The plugin is an early release (0.33.0); its [changelog](https://github.com/OnlyWorlds/unreal-sdk/blob/main/CHANGELOG.md) lists what each version changed. The source is at [OnlyWorlds/unreal-sdk](https://github.com/OnlyWorlds/unreal-sdk), and the [reference](https://github.com/OnlyWorlds/unreal-sdk/blob/main/docs/reference.md) covers every class and Blueprint node, with what each one refuses.
+The plugin is an early release (0.34.0); its [changelog](https://github.com/OnlyWorlds/unreal-sdk/blob/main/CHANGELOG.md) lists what each version changed. The source is at [OnlyWorlds/unreal-sdk](https://github.com/OnlyWorlds/unreal-sdk), and the [reference](https://github.com/OnlyWorlds/unreal-sdk/blob/main/docs/reference.md) covers every class and Blueprint node, with what each one refuses.
 
 ## Install
 
@@ -13,7 +13,7 @@ You need Unreal Engine 5.8 on Windows, and Visual Studio 2022 (17.14 or later) w
 
 Unreal compiles the plugin with your project, so the project must be a C++ project. If yours is Blueprint-only, add one empty C++ class (**Tools → New C++ Class**) to convert it; after that you can keep working in Blueprints.
 
-1. Download `onlyworlds-unreal-0.33.0.zip` from the repository's [Releases](https://github.com/OnlyWorlds/unreal-sdk/releases) page.
+1. Download `onlyworlds-unreal-0.34.0.zip` from the repository's [Releases](https://github.com/OnlyWorlds/unreal-sdk/releases) page.
 2. Unpack it into the `Plugins` folder beside your `.uproject`; make the folder if there is none. The plugin is then at `Plugins/OnlyWorlds/OnlyWorlds.uplugin`.
 3. Open the project. The first open takes a while, since Unreal compiles the plugin.
 4. Check that **OnlyWorlds** is enabled under **Edit → Plugins**.
@@ -125,6 +125,7 @@ A file you download from your own world holds the elements you hid, too, so anyo
 - **Keeps a world current**: `UOWWorldCache` holds a world in the game, and `SyncWorld` fetches only what changed.
 - **Lets a player bring their own world**: `SignInWithOnlyWorlds` opens their browser, and the game gets a [token that reads worlds only](/docs/development/api/signin#a-token-that-reads-worlds-only). A player link, which a world's owner makes for one Character, works with no account.
 - **Writes back**, over the API or to disk. A world read from disk and written back unedited is the same, byte for byte.
-- **Reads a world's Maps and links**: each Map with its Zones and Pins, and the world laid out as a graph.
+- **Reads a world's Maps and links**: each Map with its Zones and Pins, and the world laid out as a graph. Since 0.34.0 **Down Of** says a point on a Map in the pixels of a Map below it, so a tap on a region can open the town at that spot.
+- **Reads a world's strand**, what the world is about in a few elements, since 0.34.0 also as a [strand of three](/docs/schema/profiles#strand). A world can begin with a Character or a Location alone, so check every slot, not only the story, before you call a strand empty.
 
 The [reference](https://github.com/OnlyWorlds/unreal-sdk/blob/main/docs/reference.md) has each of these in full.

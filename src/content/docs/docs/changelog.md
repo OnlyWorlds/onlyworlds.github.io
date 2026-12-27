@@ -9,6 +9,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-27
+
+- **[Unity](/docs/development/unity) [0.72.0](https://github.com/OnlyWorlds/unity-sdk/releases/tag/v0.72.0) and [Unreal](/docs/development/unreal) [0.34.0](https://github.com/OnlyWorlds/unreal-sdk/releases/tag/v0.34.0) read a strand of three, and go from a wide Map down to a closer one.** A world can begin with a Character or a Location alone, so if your game shows a strand, check all its slots and not only the story; in Unity, `IsEmpty` now does. A strand of the older form reads as before. `OWMapSpace.DownOf`, and **Down Of** on Unreal's Blueprints, bring a point on a region's Map to the same spot on the town's.
+
 ## 2026-12-26
 
 - **[Godot](/docs/development/godot) [0.32.0](https://github.com/OnlyWorlds/godot-sdk/releases/tag/v0.32.0) reads a strand of three.** A world can begin with a Character or a Location alone, so if your game shows a strand, check all its slots and not only the story. A strand of the older form reads as before.
