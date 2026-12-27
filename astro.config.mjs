@@ -88,6 +88,7 @@ export default defineConfig({
             { slug: 'docs/getting-started/team-world' },
             { slug: 'docs/getting-started/charters' },
             { slug: 'docs/getting-started/share' },
+            { slug: 'docs/getting-started/public-page' },
             { slug: 'docs/getting-started/secrets' },
             { slug: 'docs/getting-started/roles' },
             { slug: 'docs/development' },
