@@ -9,6 +9,11 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-28
+
+- **[MCP server](/docs/development/api/hidden#through-the-mcp-server): an AI can hide an element that is already saved, and show it again.** `update_element` takes `hidden`: `true` hides, with a new text or without one, and `false` unhides in a call of its own. Only the owner's key and a co-builder's may. `hidden: true` in a `bulk_apply` item now hides an element it replaces, where it was ignored before. A search, the world index and an element's files mark what is hidden from other readers.
+- **[Upsert](/docs/development/api/writes#upsert): a `PUT` that keeps meeting other writes of the same element answers `503`.** It has then written nothing: wait for `Retry-After` and send it again. The code is [`server_busy`](/api/errors/#server_busy).
+
 ## 2026-12-27
 
 - **[Share or publish a world](/docs/getting-started/share): every way in one short page.** A page from Atlas, where a finished document goes in whole; a public page; a player link; an invitation; the world file. What the page held before about opening a world to everyone is on [A world's public page](/docs/getting-started/public-page).

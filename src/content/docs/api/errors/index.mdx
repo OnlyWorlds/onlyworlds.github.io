@@ -704,7 +704,7 @@ An unexpected server-side error. The envelope holds even here: the API never ans
 
 **Type** `api_error` · **Status** `503`
 
-Every request slot on the server stayed full for 10 seconds. {/* limit: server_busy_wait_seconds */}
+Every request slot on the server stayed full for 10 seconds {/* limit: server_busy_wait_seconds */}, or a `PUT` of an element met other writes of the same element or its world each time it tried. Nothing was written.
 
 - **How to fix:** retry after the `Retry-After` header's seconds.
 
