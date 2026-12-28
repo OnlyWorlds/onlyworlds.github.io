@@ -21,7 +21,7 @@ node scripts/verify-commit-words.mjs origin/main..HEAD   # your commit messages
 
 `main` requires two checks: `build` (in `.github/workflows/ci.yml`: install, then `npm run build` and `npm run verify`) and `check` (in `.github/workflows/generated.yml`: the two `--check` commands above). A pull request also runs `commits` (`.github/workflows/commits.yml`, the commit-message check), which is not required but must be green.
 
-The `build` job also runs report-only steps against live sources: the API, the MCP server, a CORS preflight, the practice world, schema-dist, the toolkit's newest release, PyPI, and the docs addresses onlyworlds.com's `llms.txt` links. They print a warning and do not fail the job; you do not need to run them. Two of them, as CI runs them:
+The `build` job also runs report-only steps against live sources: the API, the MCP server, a CORS preflight, the practice world, schema-dist, the toolkit's newest release, PyPI, and the docs addresses onlyworlds.com's `llms.txt` links. They print a warning and do not fail the job; you do not need to run them. The node checks run through `scripts/report.mjs`, which says whether something moved or the source did not answer (`verify-report.mjs` holds that). Two of them, as CI runs them:
 
 ```bash
 git clone --depth 1 https://github.com/OnlyWorlds/schema-dist ../schema-dist-clone

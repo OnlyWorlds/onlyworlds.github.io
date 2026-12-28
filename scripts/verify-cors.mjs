@@ -218,13 +218,14 @@ if (args.has('--live')) {
   if (!viaRegex) blind('contract/cors.json has no https://*.<host> regex to sample');
   const none = 'https://docs-check.example';
   if (allowed(snap, none)) blind(`${none} is allowed by contract/cors.json; pick another refused sample`);
+  const there = (r) => { if (r.status >= 500) throw new Error(`HTTP ${r.status}`); return r; };   // a server that is down has not changed its settings
   const ask = async (method, origin) => {
     const headers = { Origin: origin };
     if (method === 'OPTIONS') Object.assign(headers, { 'Access-Control-Request-Method': 'PATCH', 'Access-Control-Request-Headers': 'api-key,api-pin,if-match' });
     else headers['API-Key'] = DEMO_KEY;
     const r = await fetch(URL_, { method, headers, signal: AbortSignal.timeout(20000) });
     await r.arrayBuffer();
-    return r;
+    return there(r);
   };
   let answers;
   try {
@@ -257,7 +258,7 @@ if (args.has('--live')) {
     if (!new URL(URL_).pathname.startsWith(snap.api_any_origin)) blind(`${URL_} is outside ${snap.api_any_origin}; pick an API sample`);
     const SITE = 'https://www.onlyworlds.com/account/';
     if (new URL(SITE).pathname.startsWith(snap.api_any_origin)) blind(`${SITE} is inside ${snap.api_any_origin}; pick a site page`);
-    const site = async (origin) => { const r = await fetch(SITE, { headers: { Origin: origin }, redirect: 'manual', signal: AbortSignal.timeout(20000) }); await r.arrayBuffer(); return r; };
+    const site = async (origin) => { const r = await fetch(SITE, { headers: { Origin: origin }, redirect: 'manual', signal: AbortSignal.timeout(20000) }); await r.arrayBuffer(); return there(r); };
     let fromDisk, siteListed, siteNone;
     try { fromDisk = await ask('OPTIONS', 'null'); siteListed = await site(exact); siteNone = await site(none); } catch (e) { blind(`a sample (${e.message})`); }
     for (const [origin, r] of [[none, answers.none], ['null', fromDisk]]) {

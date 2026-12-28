@@ -34,7 +34,8 @@ const args = new Set(process.argv.slice(2));
 const problems = [];
 
 const fetchLive = async () => {
-  const r = await fetch(OPENAPI, { signal: AbortSignal.timeout(20000) });
+  let r;
+  try { r = await fetch(OPENAPI, { signal: AbortSignal.timeout(20000) }); } catch (e) { console.error(`gen_errors: ${OPENAPI} could not be read (${e.message})`); process.exit(2); }
   if (!r.ok) { console.error(`gen_errors: ${OPENAPI} answered ${r.status}`); process.exit(2); }
   const codes = (await r.json())?.components?.schemas?.Error?.['x-ow-error-codes'];
   if (!codes || typeof codes !== 'object') { console.error('gen_errors: the live OpenAPI has no Error.x-ow-error-codes'); process.exit(2); }
