@@ -13,6 +13,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 - **[MCP server](/docs/development/api/hidden#through-the-mcp-server): an AI can hide an element that is already saved, and show it again.** `update_element` takes `hidden`: `true` hides, with a new text or without one, and `false` unhides in a call of its own. Only the owner's key and a co-builder's may. `hidden: true` in a `bulk_apply` item now hides an element it replaces, where it was ignored before. A search, the world index and an element's files mark what is hidden from other readers.
 - **[Upsert](/docs/development/api/writes#upsert): a `PUT` that keeps meeting other writes of the same element answers `503`.** It has then written nothing: wait for `Retry-After` and send it again. The code is [`server_busy`](/api/errors/#server_busy).
+- **[Conventions](/docs/schema/conventions#time-and-units): where a challenge rating of 1/8, 1/4 or 1/2 goes.** Into `x_challenge_rating` as a decimal, with the whole-number `challenge_rating` left empty. If your tool imports fifth-edition monsters or shows them, write and read that key.
 
 ## 2026-12-27
 

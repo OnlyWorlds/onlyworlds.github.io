@@ -142,6 +142,8 @@ A Zone with no Markers is a valid Zone: a region the world names before anyone d
 
 Dates are integers in the world's own time units, set on the [world](/docs/schema/worlds): a Character's `birth_date`, an Event's `start_date` and `end_date`, a Relation's span. Height, weight, elevation, range and speed use the world's units, named by `length_unit`, `mass_unit` and `distance_unit` on the [world](/docs/schema/worlds#units) (free text such as `cm`, `kg` or `km`). All numbers are whole, and the API truncates decimals, so choose units small enough that values come out whole.
 
+**A challenge rating below 1.** Rules such as D&D's fifth edition rate many small monsters 1/8, 1/4 or 1/2, and a Creature's `challenge_rating` takes whole numbers: the API stores `0.25` as `0`. Leave the field empty and write the rating as a decimal in `x_challenge_rating`: `0.125`, `0.25` or `0.5`. Never round it: `0` is a rating of its own. A reader takes the field when it is filled, and the key otherwise.
+
 ## Story and description
 
 On a [Narrative](/docs/schema/element_categories/narrative), `story` holds the content of the narrative, as told or remembered. `description`, the base field every element has, holds details about it. Put the text of a tale, a chronicle or a message in `story`, and an account of it in `description`.
