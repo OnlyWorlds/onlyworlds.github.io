@@ -18,6 +18,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 - **[Upsert](/docs/development/api/writes#upsert): a `PUT` that keeps meeting other writes of the same element answers `503`.** It has then written nothing: wait for `Retry-After` and send it again. The code is [`server_busy`](/api/errors/#server_busy).
 - **[Conventions](/docs/schema/conventions#time-and-units): where a challenge rating of 1/8, 1/4 or 1/2 goes.** Into `x_challenge_rating` as a decimal, with the whole-number `challenge_rating` left empty. If your tool imports fifth-edition monsters or shows them, write and read that key.
 - **[The AI door](/docs/development/ai#the-ai-door-a-use-by-name): it reads a photo of a drawing.** `POST /api/v2/account/ai/drawing` takes a map or picture drawn on paper and answers what is on it: each thing with its box and its name, every piece of writing, and a question or two for whoever drew it. It needs an account and no world, and is paid from the account's token rating. To see it at work, press **Read it for me** on [draw.onlyworlds.com](https://draw.onlyworlds.com).
+- **[The AI door](/docs/development/ai#the-ai-door-a-use-by-name): a drawing's things say whether they stand.** Each thing has `stands`: true for a hut or a mountain, false for an island or a lake. A building is now a Location and a ship an Object; Construct is no longer among the types.
 
 ## 2026-12-27
 

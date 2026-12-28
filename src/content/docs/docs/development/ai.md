@@ -132,7 +132,7 @@ Asking and sorting also run through one door, where a tool names a use instead o
 The answer, beside `model`, `stop_reason`, `usage` and the door's meter fields:
 
 - `title`: the drawing's own name, or an empty string.
-- `things`: at most 40, each `{name, what, type, box, sure}`. `name` is what is written for it on the paper and empty when nothing is; `what` says what it looks like; `type` is Location, Creature, Character, Object, Construct, Collective or `none`; `sure` is false when the model had to guess.
+- `things`: at most 40, each `{name, what, type, stands, box, sure}`. `name` is what is written for it on the paper and empty when nothing is; `what` says what it looks like; `type` is Location, Creature, Character, Object, Collective or `none`; `stands` is true for what rises from the ground (a hut, a mountain, a ship) and false for what is ground or water itself (an island, a lake, a road); `sure` is false when the model had to guess.
 - `writing`: every piece of writing, each `{text, box}`.
 - `questions`: at most two for the person who drew it, each `{about, question}`, `about` being the thing's place in `things`.
 
