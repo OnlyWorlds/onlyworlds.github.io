@@ -350,7 +350,7 @@
   "server_busy": {
     "type": "api_error",
     "status": 503,
-    "summary": "Every request slot stayed full for 10 seconds; retry after Retry-After."
+    "summary": "Every request slot stayed full for 10 seconds, or a PUT met other writes of the same element or its world each time it tried and wrote nothing; retry after Retry-After."
   },
   "payload_too_large": {
     "type": "api_error",
