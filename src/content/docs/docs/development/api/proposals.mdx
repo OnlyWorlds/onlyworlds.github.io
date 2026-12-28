@@ -63,4 +63,6 @@ Not held by the switch: hide and unhide, and files. A `PUT` proposal is a whole 
 
 ## In the clients
 
+An AI connected [by MCP](/docs/development/mcp) reads what became of its changes with `list_proposals` and takes one back with `withdraw_proposal`; it has no tool to accept or decline.
+
 The TypeScript SDK and the Python package carry the six calls and type the `202`: a write that was turned into a proposal is raised as its own error (`OwProposedError` with `isProposed`; `ProposedError` with `is_proposed`) carrying the proposal, never returned as if the element had changed; a `/bulk` slot keeps its `202` as the document shapes it. See [TypeScript](/docs/development/typescript) and [Python](/docs/development/python).
