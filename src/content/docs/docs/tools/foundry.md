@@ -19,7 +19,7 @@ It is made for Foundry 14. If you have the older **OnlyWorlds Export** module, r
 
 ## Bring a world in
 
-1. Save your world as a file. On [onlyworlds.com](https://www.onlyworlds.com), open your world's page and press **Download world file** under **Access**. In [Atlas](/docs/tools/atlas), press **Download the whole world**.
+1. Save your world as a file. On [onlyworlds.com](https://www.onlyworlds.com), open your world's page and press **Download world file** under **Share**. In [Atlas](/docs/tools/atlas), press **Download the whole world**.
 2. In your game, open the Journal sidebar and press **Import OnlyWorlds**.
 3. Choose the file, read what will happen, and press **Import**.
 

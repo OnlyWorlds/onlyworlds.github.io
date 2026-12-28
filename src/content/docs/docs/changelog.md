@@ -11,6 +11,8 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-28
 
+- **[Tools](/docs/tools): Draw is on the list.** Put an island on paper and take a photo of it: it stands up in front of you, becomes land, and opens in Atlas as a world with your drawing as its Map. No account.
+- **[onlyworlds.com](/docs/tools/onlyworlds-com): your world's page has a Share pane.** Who may see the world, a published page, a player's link, an invitation and the world file stand on it together, and each says what they see, whether they need an account and whether it's on. What was called Access is **Members and keys**, with **Let an AI in**. Public reading moved from Settings to Share. Nobody's rights changed, and every old address still opens the right pane. The pages here that send you there say the new names.
 - **[A book, read partway](/docs/schema/conventions#a-book-read-partway): a name told later.** A stranger can be "The man in the grey coat" until the chapter that says who he is: that chapter holds a Narrative with supertype `Named`, and only a reader who has finished it knows the name. [TypeScript](/docs/development/typescript-readers#a-book-read-partway) 4.288.0 and [Python](/docs/development/python) 0.200.0 answer it as `called`.
 - **[TypeScript](/docs/development/typescript) 4.288.0 has no pattern left that Safari before 16.4 can't read**, in what a page loads. Such a browser used to load nothing of the package, or of its plain script.
 - **[Atlas](/docs/tools/atlas) 1.148.3: a world that comes by a link shows its Map.** With exactly one Map, the world opens with it in view. In a private window of Safari or Firefox, where Atlas can keep no world, the link isn't lost any more: **Copy the link** takes it to a normal window.

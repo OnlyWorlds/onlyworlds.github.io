@@ -3,7 +3,7 @@ title: Keys and PINs
 description: The credentials the OnlyWorlds API accepts, which headers carry them, and when the PIN is needed.
 ---
 
-A **world key** names one world and says what the caller may do in it. The **PIN** proves the caller may write. Both are managed in the [account portal](https://www.onlyworlds.com/account/), where keys are minted and revoked. A world's keys are on its page under Access; `https://www.onlyworlds.com/account/worlds/<world_id>/keys` opens them there for the world's owner, after a sign-in if one is needed.
+A **world key** names one world and says what the caller may do in it. The **PIN** proves the caller may write. Both are managed in the [account portal](https://www.onlyworlds.com/account/), where keys are minted and revoked. A world's keys are on its page under **Members and keys**; `https://www.onlyworlds.com/account/worlds/<world_id>/keys` opens them there for the world's owner, after a sign-in if one is needed.
 
 ## Headers
 
@@ -126,7 +126,7 @@ Message wording may change: branch on `code`, and use the message only to tell a
 - An MCP client stores the `API-Key` and `API-Pin` headers in its own configuration as written. Use a key you can revoke on its own. See [MCP server](/docs/development/mcp).
 - An AI seat's key and secret are shown once, when the seat is made or joins; a lost one is replaced with a new key, never shown again. See [AI agents](/docs/development/agents).
 - A leaked key is revoked in the account portal; mint a new one in its place.
-- **A lost phone or computer, or a tool you no longer trust.** Taking back a tool's token can leave the world keys it made, which still work. **Disconnect**, on the tool's row in the account settings, ends its tokens and those keys, on all your devices; a tool you signed in to with your password or a pasted token has no such row. **Sign out everywhere** covers those too: it ends every tool's sign-in, every browser's and every account token, with the keys they made; change your password first if someone may know it. Both leave AI seats, invite links and keys that no token made, such as one from a world's page: look over each world's **Access** page and remove what you don't know. See [Consent and revoking](/docs/development/api/signin#consent-and-revoking).
+- **A lost phone or computer, or a tool you no longer trust.** Taking back a tool's token can leave the world keys it made, which still work. **Disconnect**, on the tool's row in the account settings, ends its tokens and those keys, on all your devices; a tool you signed in to with your password or a pasted token has no such row. **Sign out everywhere** covers those too: it ends every tool's sign-in, every browser's and every account token, with the keys they made; change your password first if someone may know it. Both leave AI seats, invite links and keys that no token made, such as one from a world's page: look over each world's **Members and keys** and its **Share** page, and remove what you don't know. See [Consent and revoking](/docs/development/api/signin#consent-and-revoking).
 
 ## Account tokens
 

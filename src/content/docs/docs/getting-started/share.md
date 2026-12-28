@@ -33,7 +33,7 @@ More on pages: [Atlas](/docs/tools/atlas#published-pages).
 
 Your whole world gets its own web address: `onlyworlds.com/w/` and a name you choose. Every Character, Location, Event and so on has its own page there, linked to the others. It always shows your world as it is now, and leaves out anything you hid. See an example: [Moppetopia](https://www.onlyworlds.com/w/moppetopia).
 
-To turn it on, open your world on onlyworlds.com, then **Settings**, then **Who can see this world**. For the steps, the styling and what stays private, see [A world's public page](/docs/getting-started/public-page).
+To turn it on, open your world on onlyworlds.com, then **Share**, then **Open it to everyone** under **Everyone**. For the steps, the styling and what stays private, see [A world's public page](/docs/getting-started/public-page).
 
 Anyone can also open a public world in Atlas, as a copy they can browse without changing yours.
 
@@ -41,7 +41,7 @@ Anyone can also open a public world in Atlas, as a copy they can browse without 
 
 Give a player a link that opens the world as one Character and shows them only that Character's part of it. They don't need an account and can't edit anything.
 
-Open your world on onlyworlds.com, then **Access**, **Let someone in**, **Players at a table**. Or in Atlas: **Settings**, **This world**, **Invite someone**.
+Open your world on onlyworlds.com, then **Share**, and under **A player** press **Make a player link**. Or in Atlas: **Settings**, **This world**, **Invite someone**.
 
 How to keep a twist from them: [Secrets and what players see](/docs/getting-started/secrets).
 
@@ -49,8 +49,8 @@ How to keep a twist from them: [Secrets and what players see](/docs/getting-star
 
 Invite someone who has an OnlyWorlds account, or will make one, and pick their role. A **guest** reads their Character's part of the world, a **contributor** adds to it and edits what they added, and a **co-builder** can edit everything. See [Roles](/docs/getting-started/roles) for the rest.
 
-Open your world on onlyworlds.com, then **Access**, **Let someone in**, **A person**. You can invite an AI assistant from the same card. In Atlas, **Invite someone** creates an invite for a contributor.
+Open your world on onlyworlds.com, then **Share**, and under **Somebody who works on it with you** press **Invite someone**. An AI assistant comes in under **Members and keys**, **Let an AI in**. In Atlas, **Invite someone** creates an invite for a contributor.
 
 ## The world file
 
-One `.owworld` file with everything in it, including anything you hid. Keep it as a backup, or send it to someone you trust with your secrets. Open your world on onlyworlds.com, then **Access**, and press **Download world file**. [Atlas](/docs/tools/atlas), the [Obsidian plugin](/docs/tools/obsidian-plugin) and our game engine packages all open it.
+One `.owworld` file with everything in it, including anything you hid. Keep it as a backup, or send it to someone you trust with your secrets. Open your world on onlyworlds.com, then **Share**, and press **Download world file** at its foot. [Atlas](/docs/tools/atlas), the [Obsidian plugin](/docs/tools/obsidian-plugin) and our game engine packages all open it.

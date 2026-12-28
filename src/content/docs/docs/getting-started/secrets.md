@@ -41,7 +41,7 @@ The same holds for a guest: a member who joined with the guest role and plays a 
 
 ## Let a friend in as a player
 
-A player link lets a friend read the world as one Character, with no account and no PIN. On the world's page, open **Let someone in**, then **Players at a table**: **One player**, or one link that seats a whole table of up to 50, each person picking their Character once. [Atlas](/docs/tools/atlas) and [Lantern](/docs/tools/lantern) make one too, under **Invite someone**. A player changes nothing. At most, a tool can send you a change they propose.
+A player link lets a friend read the world as one Character, with no account and no PIN. On the world's page, open **Share**, then **A player**: **Make a player link**, for one, or one link for the whole table, up to 50 people, each person picking their Character once. [Atlas](/docs/tools/atlas) and [Lantern](/docs/tools/lantern) make one too, under **Invite someone**. A player changes nothing. At most, a tool can send you a change they propose.
 
 ## Check before they see it
 

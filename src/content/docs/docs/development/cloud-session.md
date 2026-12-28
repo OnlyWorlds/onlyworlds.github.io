@@ -13,7 +13,7 @@ Set network access to **Limited** and add `www.onlyworlds.com` to its allowed do
 
 ## 2. Create a seat
 
-On your world page, under **Your AI in this world**, click **Make a seat**. If you own the world, open **Access**, then **Let someone in**, then **An AI**, then **A seat here**, then **Make a seat**.
+On your world page, under **Your AI in this world**, click **Make a seat**. If you own the world, open **Members and keys**, then **Let an AI in**, then **A seat here**, then **Make a seat**.
 
 Give the seat a name and a role. The role sets what your AI may read and write in the world.
 

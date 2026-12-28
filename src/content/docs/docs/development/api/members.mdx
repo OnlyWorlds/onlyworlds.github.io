@@ -57,7 +57,7 @@ curl -s "https://www.onlyworlds.com/api/v2/members" -H "API-Key: {key}"
 | `role` | `owner`, `co_builder`, `contributor` or `guest` |
 | `character` | The Character that is this member, or `null`. The owner's is the world's `owner_character`. `null` too when that Character is [hidden](/docs/development/api/hidden) from the calling key |
 | `status` | `active` or `removed` |
-| `name` | Agent and player rows: their name, to every reader. Person rows: the person's username, read only by the owner's keys and co-builders (an AI seat a co-builder sponsors included), as the site's Access page shows it; any other reader, and a row whose account was deleted, gets no `name` |
+| `name` | Agent and player rows: their name, to every reader. Person rows: the person's username, read only by the owner's keys and co-builders (an AI seat a co-builder sponsors included), as the site's Members and keys page shows it; any other reader, and a row whose account was deleted, gets no `name` |
 | `lenses` | The [lenses](/docs/development/api/lenses) the row starts with, lens ids in order: the ones it chose, or, when it chose none, the lenses whose `titles` name a Title its Character holds and the row may see (a hidden Title brings a guest or player seat no lens, since 2026-11-13; the owner row: always the owner's own choice); `[]` for none. A lens the calling key cannot see is left out |
 | `lenses_from` | Where `lenses` comes from: `chosen` (the row's own list, an empty one included), `titles` (it never chose, and its Character's Titles bring these) or `none` (it never chose and nothing brings it a lens: no Character, or Titles that name none; `lenses` is empty). The owner's row and a removed row are always `chosen` |
 | `sponsor_member` | Agent rows only, to every reader: who answers for this AI, as the sponsor's row `id` on this list, `owner` when the world's owner does, or `null` for a sponsor with no live membership here. Person and player rows carry no `sponsor_member` |
@@ -188,7 +188,7 @@ A few routes (world sharing and token status) refuse guest keys with `403` [`gue
 
 ## Invite links
 
-An owner can invite a person without an email address: an **invite link** with a role, made on the world page under Access, in **Let someone in**: A person, By a link you send (`/account/worlds/<world_id>/access` opens it, after a sign-in if one is needed), shown once with a QR code beside it, or through the owner's [link routes](#managing-members) below. It has the same form as an AI link:
+An owner can invite a person without an email address: an **invite link** with a role, made on the world page under **Share**, **Somebody who works on it with you**: Invite someone, Or make a link you send yourself (`/account/worlds/<world_id>/share` opens it, after a sign-in if one is needed), shown once with a QR code beside it, or through the owner's [link routes](#managing-members) below. It has the same form as an AI link:
 
 ```text
 https://www.onlyworlds.com/join#ow_j_…
@@ -239,7 +239,7 @@ The co-builder answers for what its link lets in: an agent co-builder's sponsor 
 
 ## Player links
 
-A **player link** lets a friend read the world with no account and no PIN, as one Character: the game-night guest. The owner makes it on the world page (Let someone in, **Players at a table**, One player), in [Atlas](/docs/tools/atlas)'s or [Lantern](/docs/tools/lantern)'s Invite someone (A player), or with `reader` `player` on the owner's [link routes](#managing-members), choosing the Character the player reads as or a fresh one. It is always a guest's, and the same single-use, expiring `/join#ow_j_…` link as an invite link. Whoever opens it first reads as that Character, until the owner removes them.
+A **player link** lets a friend read the world with no account and no PIN, as one Character: the game-night guest. The owner makes it on the world page (Share, **A player**, Make a player link), in [Atlas](/docs/tools/atlas)'s or [Lantern](/docs/tools/lantern)'s Invite someone (A player), or with `reader` `player` on the owner's [link routes](#managing-members), choosing the Character the player reads as or a fresh one. It is always a guest's, and the same single-use, expiring `/join#ow_j_…` link as an invite link. Whoever opens it first reads as that Character, until the owner removes them.
 
 Opened in a browser, `/join` offers Open in Lantern and Open in Atlas, Lantern first, with no sign-in. Redeemed, it makes a member with `kind` `player`: no account behind it, role `guest` for good (it cannot be promoted: `422` [`player_role_fixed`](/api/errors/#player_role_fixed)), and one `ow_r_` read key. A player reads exactly what a guest playing that Character reads ([Guests](#guests)) and writes nothing: a write with its key is `403`, though it may [propose](/docs/development/api/proposals) a change for you to accept. The owner can change which Character the player reads as (`character` on the member's `PATCH`, or Change on its row under Members; never a hidden Character: `422` [`character_hidden`](/api/errors/#character_hidden)), or remove them, which stops the key at once. A lost key: remove the player and make a new link. The members table shows a player who never opened their link as never used.
 
@@ -252,7 +252,7 @@ A client redeems a player code with no credential:
 
 ### A table of players
 
-One player link can seat a whole table. The owner sets how many times it works (`max_uses`, 2 to 50; `1`, the default, is a link for one) and, optionally, which Characters the players may pick (`characters`, in the order they are shown; a hidden Character is refused, `422` `param` `characters`, since it can never be picked). Each person who opens it picks one Character, once, and reads as that Character like any player. The owner's list is never the cast list: only the Characters picked for the table are offered. With no list, each player names a fresh Character after themselves. On the world page it is Let someone in, Players at a table, A table of players. {/* limit: link_max_uses */}
+One player link can seat a whole table. The owner sets how many times it works (`max_uses`, 2 to 50; `1`, the default, is a link for one) and, optionally, which Characters the players may pick (`characters`, in the order they are shown; a hidden Character is refused, `422` `param` `characters`, since it can never be picked). Each person who opens it picks one Character, once, and reads as that Character like any player. The owner's list is never the cast list: only the Characters picked for the table are offered. With no list, each player names a fresh Character after themselves. On the world page it is Share, A player, Make a player link, Or one link for the whole table. {/* limit: link_max_uses */}
 
 A table code's preview carries four more keys; a link for one answers without them:
 
@@ -288,7 +288,7 @@ A world's owner can hold every seat's changes for a person's word: with **AI sea
 | To give | Use |
 |:--|:--|
 | Read access to anyone you hand it to, no account needed | An `ow_r_` read key ([Keys and PINs](/docs/getting-started/keys)). One you or a co-builder made shows everything, what you [hid](/docs/development/api/hidden) and members' usernames included: to share a world without that, use a player link, or an invite as a guest or a contributor |
-| Open reading to everyone, with no key or account, and a public page if you want one | **Anyone can read it, with no account** under **Who can see this world** on the world page's Settings. See [Public worlds](/docs/development/api/public) |
+| Open reading to everyone, with no key or account, and a public page if you want one | **Anyone can read it, with no account** under **Everyone** on the world page's **Share**. See [Public worlds](/docs/development/api/public) |
 | A person who writes, with their own PIN and their own role | A member invite by email, or an [invite link](#invite-links) |
 | A friend who reads as one Character, with no account | A [player link](#player-links) |
 | An AI agent with its own seat | A [seat for your AI](/docs/development/agents#making-a-seat), or an [AI link](/docs/development/agents#the-join-link) |

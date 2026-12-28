@@ -14,10 +14,10 @@ Both are off for every world until you turn them on, and you can turn them off a
 
 ## Turn it on
 
-1. On the world's page on onlyworlds.com, open **Settings**, then the card **Who can see this world**.
+1. On the world's page on onlyworlds.com, open **Share**, then **Open it to everyone** under **Everyone**.
 2. Press **View as the public** first: it shows the world exactly as a stranger will see it.
 3. Pick **Anyone can read it, with no account**.
-4. For a page, tick **Give it a public page at onlyworlds.com/w/…** and keep the address it suggests or type your own: 3 to 40 lowercase letters, numbers and hyphens. The card says **Free** or **Taken** as you type.
+4. That ticks **Give it a public page at onlyworlds.com/w/…** as well. Untick it if you want no page; otherwise keep the address it suggests or type your own: 3 to 40 lowercase letters, numbers and hyphens. The card says **Free** or **Taken** as you type.
 5. Press **Save**.
 
 To close it again, pick **Only people you invite**. That closes the page too. Closing the page frees its address for someone else to use.
@@ -34,7 +34,7 @@ Opening a world never shows:
 
 So before you open a world, [hide](/docs/getting-started/secrets) what visitors should not see. Four things are easy to miss:
 
-- **Older messages.** In a world you open, messages sent before 24 December 2026, and letters or messages saved as ordinary elements, can be read by everyone unless you hide them. **Settings** says how many there are before you open the world.
+- **Older messages.** In a world you open, messages sent before 24 December 2026, and letters or messages saved as ordinary elements, can be read by everyone unless you hide them. **Share** says how many there are before you open the world.
 - **Guests' Characters.** A guest who joined before 2026-12-23 may have a Character that still carries their username as its name; rename it or hide it. Since then a new guest's Character is named Guest.
 - **Names in text.** The name of something hidden, typed into a visible element's text, stays there.
 - **Pictures.** An [uploaded picture](/docs/development/api/images#who-can-see-an-image) is open to anyone who has its address, whether the world is open or not.
