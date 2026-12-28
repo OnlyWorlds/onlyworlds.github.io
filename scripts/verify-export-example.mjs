@@ -31,11 +31,20 @@ const code = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]
 vm.runInContext(code, box);
 const before = JSON.parse(vm.runInContext('JSON.stringify(map)', box));
 
-pressed.export.onclick(); pressed.export.onclick(); pressed.atlas.onclick();
+pressed.export.onclick(); pressed.export.onclick(); pressed.atlas.onclick(); pressed.atlas.onclick();
 same('files written', files.length, 2);
 same('a second export', Buffer.from(files[1]).equals(Buffer.from(files[0])), true);
-const payload = /^https:\/\/atlas\.onlyworlds\.com\/#\/take\/([A-Za-z0-9_-]+)$/.exec(opened[0] ?? '')?.[1];
-same('the link to Atlas holds the same file', payload && Buffer.from(payload, 'base64url').equals(Buffer.from(files[0])), true);
+// A link opens as a new world each time: what each holds is the exported world, and no id is in two of them.
+const linked = opened.map((u) => /^https:\/\/atlas\.onlyworlds\.com\/#\/take\/([A-Za-z0-9_-]+)$/.exec(u)?.[1]).map((p) => p && new Uint8Array(Buffer.from(p, 'base64url')));
+same('links to Atlas', [linked.length, linked.every(Boolean)], [2, true]);
+const told = [new Uint8Array(files[0]), ...linked].map((bytes) => {
+  let text = readWorldFile(bytes).files.filter((f) => f.path.endsWith('.json')).map((f) => new TextDecoder().decode(f.data)).join('\n');
+  const ids = [...new Set(text.match(/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/g))];
+  ids.forEach((id, i) => { text = text.replaceAll(id, `id ${i}`); });
+  return { text: text.split('\n').sort().join('\n').replace(/id \d+/g, 'id'), ids };
+});
+same('what a link holds beside its ids', told.map((t) => t.text === told[0].text), [true, true, true]);
+same('ids in two of the three worlds', told.flatMap((t) => t.ids).length - new Set(told.flatMap((t) => t.ids)).size, 0);
 
 const client = new OwV2Client({ fetch: folderFetch(readWorldFile(new Uint8Array(files[0])).files) });
 const all = async (type) => (await client.list(type)).data;

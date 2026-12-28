@@ -55,7 +55,7 @@ A world kept only in this browser asks for a copy once its first story is whole:
 
 Atlas also opens a world file another tool saved as `.owworld`. Under any other name but `.json`, a file opens by what it holds.
 
-A page that made a world can hand it to Atlas in a link (since 1.125.86): `https://atlas.onlyworlds.com/#/take/` followed by the `.owworld` file's bytes in base64url without padding, at most 512,000 characters. The part after `#` is never sent to a server, and Atlas takes it out of the address bar before it reads it, so a reload never takes the world twice. Atlas reads at most 16 MiB unpacked and 5,000 files, and asks before it keeps the world.
+A page that made a world can hand it to Atlas in a link (since 1.125.86): `https://atlas.onlyworlds.com/#/take/` followed by the `.owworld` file's bytes in base64url without padding, at most 512,000 characters. The part after `#` is never sent to a server, and Atlas takes it out of the address bar before it reads it, so a reload never takes the world twice. Atlas reads at most 16 MiB unpacked and 5,000 files, and asks before it keeps the world. It opens as a new world every time, so make the ids anew for each link: element ids are unique across all of onlyworlds.com, and of two worlds that share theirs only the first can be made online as it is.
 
 A world file of a world already in Atlas can open beside it as a copy to read, never changed and never online. It is named in your list with the day the file was made, when the file says one, so last week's world sits next to today's.
 

@@ -203,7 +203,7 @@ let map = null;   // what the AI read: { title, places, regions, lines }
 let told = [];    // what the table answered: [{ x, y, title, text }]
 let unanswered = []; // what was asked and left open: not in the world, but a story stops there and looks round the room
 let keptTitle = ''; // the name an island was kept under, until the AI's answer has one of its own
-let worldId = ''; // one photo is one world: saved again after a correction, it is the same one
+let worldId = ''; // one photo is one world file: saved again after a correction, it is the same one
 
 function onCanvas(source, width, height, quarter) {
   const by = Math.min(1, WIDEST / Math.max(width, height)), w = Math.round(width * by), h = Math.round(height * by);
@@ -553,12 +553,12 @@ $('copyask').onclick = async () => {
 };
 
 const fileName = () => `${(map.title || 'my map').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-map'}.owworld`;
-const world = async (quality) => toWorldFile(worldId, map, photo.width, photo.height, await pictureBytes(quality), told.filter((t) => t.title.trim()));
+const world = async (quality, id = worldId) => toWorldFile(id, map, photo.width, photo.height, await pictureBytes(quality), told.filter((t) => t.title.trim()));
 $('save').onclick = async () => { download(await world(), fileName(), 'application/octet-stream'); say('said5', 'Saved. Atlas opens it under Other ways in, Open a world file.'); };
 $('atlas').onclick = async () => {
-  const tab = newTab();
+  const tab = newTab(), id = crypto.randomUUID(); // Atlas makes a new world of a link each time: with one id for two, only the first could go online
   for (const quality of [0.88, 0.7, 0.5]) { // the world travels in the link itself, to no server, and a link has a longest size
-    const text = btoa(Array.from(await world(quality), (b) => String.fromCharCode(b)).join('')).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+    const text = btoa(Array.from(await world(quality, id), (b) => String.fromCharCode(b)).join('')).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
     if (text.length > 512000) continue;
     if (tab) tab.location = 'https://atlas.onlyworlds.com/#/take/' + text;
     return say('said5', tab ? '' : 'Your browser held back the new tab. Allow it, or save the world file.', !tab);

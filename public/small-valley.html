@@ -438,9 +438,9 @@ $('save').onclick = () => {
   a.click();
   say(`Saved as ${a.download}.`);
 };
-$('atlas').onclick = () => { // the world travels in the link itself, to no server
+$('atlas').onclick = () => { // the world travels in the link itself, to no server; Atlas makes a new world of it each time, so each has an id of its own
   if (!ready()) return;
-  const binary = Array.from(toWorldFile(valley), b => String.fromCharCode(b)).join('');
+  const binary = Array.from(toWorldFile({ ...valley, worldId: crypto.randomUUID() }), b => String.fromCharCode(b)).join('');
   const text = btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
   if (text.length > 512000) return say('This valley is too big for a link. Save the file, and open it in Atlas.');
   window.open('https://atlas.onlyworlds.com/#/take/' + text);

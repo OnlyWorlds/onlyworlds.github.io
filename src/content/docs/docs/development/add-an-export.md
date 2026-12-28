@@ -63,7 +63,8 @@ Save this as `index.html` and open it with a double click. It is a tool with two
     a.click();
   };
   document.getElementById('atlas').onclick = () => { // the world travels in the link itself, to no server
-    const binary = Array.from(toWorldFile(map), b => String.fromCharCode(b)).join('');
+    // Atlas opens a link as a new world each time, so each gets an id of its own: of two with one id, only the first can go online
+    const binary = Array.from(toWorldFile({ ...map, worldId: crypto.randomUUID() }), b => String.fromCharCode(b)).join('');
     const text = btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
     if (text.length > 512000) return alert('This map is too big for a link: export the file, and open it in Atlas.');
     window.open('https://atlas.onlyworlds.com/#/take/' + text);
