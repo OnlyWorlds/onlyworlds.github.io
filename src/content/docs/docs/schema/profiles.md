@@ -36,7 +36,7 @@ The work done on a world (chat, tasks, reports) can live in it as ordinary eleme
 - **[Calendar](#calendar)**: a world's own months, weeks, eras and leap days, so every tool says a date the same way. The dates stay plain numbers.
 - **[Family](/docs/schema/conventions#family-ties)**: who is whose parent and who married whom, written as Relations, and how a reader works out children, brothers and sisters from them.
 - **[Location ties](/docs/schema/conventions#who-owns-runs-or-works-in-a-location)**: who lives at a Location, who holds it and who works there, written as Relations, and how a reader works out where a Character lives.
-- **[Reveal](/docs/schema/conventions#a-book-read-partway)**: what somebody partway through a book has met, and which of its people have turned out to be one by then, so a page beside the book can leave out the rest.
+- **[Reveal](/docs/schema/conventions#a-book-read-partway)**: what somebody partway through a book has met, which of its people have turned out to be one by then, and what each is called by then, so a page beside the book can leave out the rest.
 - **[Names](#names)**: a world's own words for the types, a Character shown as *Employee*, an Institution as *Team*. The data keeps the standard's names.
 - **[Map space](#map-space)**: how Maps, Zones, Markers and Pins become shapes and points to draw, and where a Map drawn inside another lies on it.
 - **[Layout](#default-layouts)**: three ways to draw a world nobody has laid out, each giving the same points in every tool.
