@@ -458,9 +458,10 @@ if (here) console.log(here.elements.length, here.taken_back);
 - **`elements`**: what may be shown, in the order you gave, each a copy without its links to what is still to come. A `parent_narrative` is kept.
 - **`met`**: every id met, one that is not among your elements included.
 - **`taken_back`**: ids that a later chapter, finished by now, says were never so. Show them as taken back.
+- **`one`** (since 4.287.0): who is one person by now under several names, as groups of ids, and an empty list where nobody is. The chapter that tells it links a Relation with supertype [`Same person`](/docs/schema/conventions#a-book-read-partway). Show each group as one person; under which name is yours to choose. An id in a group may be one your elements don't hold.
 - **`left_out`**: each link that `elements` leaves out, as `{ from, field, to }`.
 
-The answer is null where there is no reading: no Narrative has the id, or it stands in its own ancestor. Then show nothing. The words in a field are as they were written, so a description that tells the ending still tells it. Hidden and proposed elements are left out unless you ask (`{ hidden: true, proposed: true }`), and room elements always are. A [Map](/docs/schema/element_categories/map) and its Pins are never met, since no chapter links them.
+The answer is null where there is no reading: no Narrative has the id, or it stands in its own ancestor. Then show nothing. Every element needs its `type`: without it no Narrative is found, and every answer is null. The words in a field are as they were written, so a description that tells the ending still tells it. Hidden and proposed elements are left out unless you ask (`{ hidden: true, proposed: true }`), and room elements always are. A [Map](/docs/schema/element_categories/map) and its Pins are never met, since no chapter links them.
 
 ## Records
 
