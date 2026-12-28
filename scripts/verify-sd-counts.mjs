@@ -31,6 +31,7 @@
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ask } from './ask.mjs';
 import { execFileSync } from 'node:child_process';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,7 +46,7 @@ const blind = (why) => { console.log(`verify-sd-counts: BLIND: ${why}`); process
 
 // ---- schema-dist's newest serial ---------------------------------------------------------------
 async function raw(tag, path) {
-  const r = await fetch(`https://raw.githubusercontent.com/${REPO}/${tag}/${path}`, { headers: { 'User-Agent': 'onlyworlds-docs verify-sd-counts' }, signal: AbortSignal.timeout(20000) });
+  const r = await ask(`https://raw.githubusercontent.com/${REPO}/${tag}/${path}`, { headers: { 'User-Agent': 'onlyworlds-docs verify-sd-counts' } });
   if (!r.ok) throw new Error(`${tag}:${path} answered HTTP ${r.status}`);
   return r.text();
 }

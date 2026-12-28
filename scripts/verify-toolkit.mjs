@@ -32,6 +32,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ask } from './ask.mjs';
 import { execFileSync } from 'node:child_process';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -54,7 +55,7 @@ async function get(url, json = true) {
   const headers = { 'User-Agent': 'onlyworlds-docs verify-toolkit' };
   if (json) headers.Accept = 'application/vnd.github+json';
   if (token && url.startsWith('https://api.github.com/')) headers.Authorization = `Bearer ${token}`;
-  const r = await fetch(url, { headers, signal: AbortSignal.timeout(20000) });
+  const r = await ask(url, { headers });
   if (!r.ok) throw new Error(`${url} answered HTTP ${r.status}`);
   return json ? r.json() : r.text();
 }

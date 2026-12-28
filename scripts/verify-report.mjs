@@ -41,7 +41,7 @@ try {
   const shim = `globalThis.fetch = async () => { if (process.env.NO_ANSWER === 'dead') throw new TypeError('fetch failed'); return new Response('Service Unavailable', { status: 503 }); };`;
   const load = ['--import', `data:text/javascript,${encodeURIComponent(shim)}`];
   await Promise.all([...checks].flatMap((c) => ['503', 'dead'].map(async (how) => {
-    const { code, out } = await run([...load, ...c.split(' ')], { NO_ANSWER: how });
+    const { code, out } = await run([...load, ...c.split(' ')], { NO_ANSWER: how, ASK_WAIT: '0' });
     if (code !== 2) fails.push(`${c} ends with ${code}, not 2, when ${how === '503' ? 'every answer is a 503' : 'nothing answers'}: ${out.trim().split('\n').pop().slice(0, 140)}`);
   })));
 
