@@ -265,7 +265,8 @@ for (const [t, r] of rows) {
 if (pinUnsaid.length) unchecked.push(`the PIN half of the write heading for ${pinUnsaid.join(', ')}: each description says "Requires a WRITE API-Key" and names no PIN`);
 
 // each row's parameters
-const literal = (s) => (/^-?\d+(\.\d+)?$/.test(s) ? Number(s) : s === 'true' ? true : s === 'false' ? false : s === 'null' ? null : undefined);
+// A default in a row's brackets: a number, true, false or null, or, as the first thing in them, a word as code (`open`).
+const literal = (s, i) => (i === 0 && /^`[^`]+`$/.test(s) ? s.slice(1, -1) : /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : s === 'true' ? true : s === 'false' ? false : s === 'null' ? null : undefined);
 const limitsIn = (text) => {
   const out = [];
   for (const m of text.matchAll(/\b(\d+) to (\d+)( characters)?\b/g)) out.push(['min', Number(m[1]), m[0]], ['max', Number(m[2]), m[0]]);
@@ -323,7 +324,7 @@ for (const [t, r] of rows) {
 
 // the hints sentence: clauses split on ';', each naming tools (or "the N reads") and the hints it claims
 const hintsLine = tools.split('\n').find((l) => l.includes('readOnlyHint'));
-const NUMBERS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen'.split(' ');
+const NUMBERS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
 if (!hintsLine) unchecked.push('the hints sentence: no line under "## Tools" names readOnlyHint');
 else {
   const tail = hintsLine.slice(hintsLine.indexOf(': ', hintsLine.indexOf('idempotentHint')) + 2);
