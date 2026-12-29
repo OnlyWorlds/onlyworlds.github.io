@@ -17,6 +17,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 - **[Godot](/docs/development/godot) [0.33.0](https://github.com/OnlyWorlds/godot-sdk/releases/tag/v0.33.0) goes from a wide Map down to a closer one**, with `OWMapSpace.down_of`: a tap on a region can open the town at that spot.
 - **All three say what an AI is called** when they read a link made for an AI, before the link is used: `AgentName` in Unity and Unreal, `agent_name` in Godot. All three are on schema-dist serial 178.
 - **[The MCP tools on a world folder](/docs/development/typescript#the-mcp-tools-on-a-world-folder) mark what is hidden, and say the year.** Since [TypeScript](/docs/development/typescript) 4.289.0 a search and the world index give a hidden element with `hidden: true`, as the MCP server does; before, an AI that ran a game from a folder couldn't tell a secret from the rest. `get_world` is there too: what year it is in the world, and what its dates count in.
+- **[Your first hour](/docs/getting-started/first-hour#what-you-can-leave-for-later): `npm create onlyworlds my-tool` bears with a hiccup.** Since [create-onlyworlds](https://www.npmjs.com/package/create-onlyworlds) 0.1.2 a file that GitHub answers with an error of its own is asked for again, up to three times. Before, one such answer ended the command.
 
 ## 2026-12-28
 
