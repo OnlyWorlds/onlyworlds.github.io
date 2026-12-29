@@ -11,6 +11,9 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-29
 
+- **[Atlas](/docs/tools/atlas#your-first-three) 1.144.0: a new world starts with three things, not five questions.** A story or something that happened, a Character and a Location, in the order you like, and you tick how they belong together. The page still told the five questions.
+- **[Atlas](/docs/tools/atlas#features) 1.149.0 opens a new element on a short page**, with its Description ready to write in. Since 1.145.0 it shows names you keep writing that have no element yet, and since 1.142.0 a Location's page says who lives there, holds it or works there, read from Relations.
+- **[Atlas](/docs/tools/atlas#getting-started) 1.148.5: "Other ways in" is now "Open or bring in a world"**, here and on [World folders](/docs/schema/folders). Since 1.148.4 invites open the world's page at Share.
 - **[MCP](/docs/development/mcp#read-a-key-or-a-sign-in): four new tools for an AI connected to a world.** `get_world` says what year it is there and what its dates count in. `list_members` turns a `created_by` into a name. `list_proposals` says what became of a change that waited for a yes, and why one was declined, if a reason was given, and `withdraw_proposal` takes one back while nobody has decided. Accepting and declining stay with the owner and co-builders, [by the REST API](/docs/development/api/proposals#accept-decline-withdraw).
 - **[Proposals](/docs/development/api/proposals#the-queue): a `since` that is no date is refused** with a `422` on both lists. One like month 13 used to end in a `500`.
 - **[Unity](/docs/development/unity) [0.73.0](https://github.com/OnlyWorlds/unity-sdk/releases/tag/v0.73.0) and [Unreal](/docs/development/unreal) [0.35.0](https://github.com/OnlyWorlds/unreal-sdk/releases/tag/v0.35.0) open a world kept deep on a Windows disk.** A file whose path is 260 characters or longer used to be skipped, and a `world.json` that deep kept the whole world from opening. Such files are read, saved and packed like any other now.
@@ -18,6 +21,17 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 - **All three say what an AI is called** when they read a link made for an AI, before the link is used: `AgentName` in Unity and Unreal, `agent_name` in Godot. All three are on schema-dist serial 178.
 - **[The MCP tools on a world folder](/docs/development/typescript#the-mcp-tools-on-a-world-folder) mark what is hidden, and say the year.** Since [TypeScript](/docs/development/typescript) 4.289.0 a search and the world index give a hidden element with `hidden: true`, as the MCP server does; before, an AI that ran a game from a folder couldn't tell a secret from the rest. `get_world` is there too: what year it is in the world, and what its dates count in.
 - **[Your first hour](/docs/getting-started/first-hour#what-you-can-leave-for-later): `npm create onlyworlds my-tool` bears with a hiccup.** Since [create-onlyworlds](https://www.npmjs.com/package/create-onlyworlds) 0.1.2 a file that GitHub answers with an error of its own is asked for again, up to three times. Before, one such answer ended the command.
+
+<!-- atlas 1.148.7: no docs change (what a press on the front page opens; no page states it) -->
+<!-- atlas 1.148.6: no docs change (the first screen's logo stands still where it can't move; no page states it) -->
+<!-- atlas 1.148.2: no docs change (a sentence on the first screen; no page quotes it) -->
+<!-- atlas 1.148.1: no docs change (a very long page has its contents list too, which the page already says of a long page) -->
+<!-- atlas 1.148.0: no docs change (the desktop service's panel, Tangle, and the contents list the page already states) -->
+<!-- atlas 1.147.0: no docs change (a battle recorded from the desktop app's Tangle tab; the page follows with that app's release) -->
+<!-- atlas 1.146.0: no docs change (the desktop app's Tangle tab; the page follows with that app's release) -->
+<!-- atlas 1.145.1: no docs change (the words of an empty Potentials list; no page quotes them) -->
+<!-- atlas 1.143.1: no docs change (a second Home is named on the Character's page, and Make online names every Map; no page states either) -->
+<!-- atlas 1.143.0: no docs change (a current time of 0 counts as no time set, as OnlyWorlds means it; no page states what Atlas made of it) -->
 
 ## 2026-12-28
 

@@ -21,9 +21,11 @@ The docs state facts that other people's work changes: the API, the MCP server, 
 5. **Walk the living map of sharing** (the maintainer's map of every sharing route, kept outside this repository; its check runs with `--write`). A DRIFT (a row names a route keel no longer has) is fixed in the map's `rows.json` before the stamp. Its findings (a sharing route with no row, a route nothing classifies, a row with no walk or no control, a walk older than two weeks) are the sweep's walking list: re-walk what the docs' pages lean on, and route the rest to the row's owner.
 6. **Stamp it below** and report the sweep in one line: what was stale, what was fixed, what is open.
 
-**Last swept**: 2026-12-25 10:26 (Kael). Stale: 10, one blind. The toolkit's 5.24.0, out during the sweep (a changelog line and a sentence on its page); a word on Atlas 1.139.1; three small Atlas releases no page speaks of, marked. Four Atlas releases had their line on another page, which the check now takes. The sign-in reader and the public view's reader had lost keel's code behind renamed names: mended, both snapshots right. What else moved since 12-22 had been followed as it shipped.
+**Last swept**: 2026-12-29 23:33 (Kael). Stale: 20. Sixteen Atlas releases since 1.142.0: one section of its page told a start that Atlas had replaced, and five sentences on three pages an old name; the rest are marked. Two readers had lost keel's code behind renamed names again: mended, both snapshots right. A link answered 404 once and 200 a minute later. One list of another tool's words became a table.
 
-Before it: 2026-12-22 12:04, stale 17, one blind; Atlas 1.125.105 to 1.125.120 and one false link.
+Before it: 2026-12-25 10:26, stale 10, one blind. The toolkit's 5.24.0, out during the sweep (a changelog line and a sentence on its page); a word on Atlas 1.139.1; three small Atlas releases no page speaks of, marked. Four Atlas releases had their line on another page, which the check now takes. The sign-in reader and the public view's reader had lost keel's code behind renamed names: mended, both snapshots right. What else moved since 12-22 had been followed as it shipped.
+
+And 2026-12-22 12:04, stale 17, one blind; Atlas 1.125.105 to 1.125.120 and one false link.
 
 ## The terms (one place)
 

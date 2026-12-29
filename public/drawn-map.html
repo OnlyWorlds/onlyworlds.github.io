@@ -554,7 +554,7 @@ $('copyask').onclick = async () => {
 
 const fileName = () => `${(map.title || 'my map').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-map'}.owworld`;
 const world = async (quality, id = worldId) => toWorldFile(id, map, photo.width, photo.height, await pictureBytes(quality), told.filter((t) => t.title.trim()));
-$('save').onclick = async () => { download(await world(), fileName(), 'application/octet-stream'); say('said5', 'Saved. Atlas opens it under Other ways in, Open a world file.'); };
+$('save').onclick = async () => { download(await world(), fileName(), 'application/octet-stream'); say('said5', 'Saved. Atlas opens it under Open or bring in a world, Open a world file.'); };
 $('atlas').onclick = async () => {
   const tab = newTab(), id = crypto.randomUUID(); // Atlas makes a new world of a link each time: with one id for two, only the first could go online
   for (const quality of [0.88, 0.7, 0.5]) { // the world travels in the link itself, to no server, and a link has a longest size
@@ -565,7 +565,7 @@ $('atlas').onclick = async () => {
   }
   tab?.close();
   $('save').click();
-  say('said5', 'This one is too big for a link, so it was saved: Atlas opens it under Other ways in, Open a world file.');
+  say('said5', 'This one is too big for a link, so it was saved: Atlas opens it under Open or bring in a world, Open a world file.');
 };
 function newTab() { return window.open('about:blank', '_blank'); } // at the press itself, before anything is waited for, or a phone holds the tab back
 

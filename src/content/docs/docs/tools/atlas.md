@@ -15,7 +15,7 @@ Atlas reads and writes your world as plain JSON files, in a folder on your own m
 
 No signup is needed to start. The first screen leads with **Create a world**, and under it **Explore**, which opens Moppetopia, the public demo world, as an editable copy in your browser that never syncs back. Later, Settings → **Explore Moppetopia** opens it again.
 
-Below them, **Watch how it works** is the guided tour, and **Other ways in** opens a world folder you have, downloads a world from OnlyWorlds, views a shared world, opens a world file or brings in notes or JSON.
+Below them, **Watch how it works** is the guided tour, and **Open or bring in a world** opens a world folder you have, downloads a world from OnlyWorlds, views a shared world, opens a world file or brings in notes or JSON.
 
 **When you pick a folder, your browser asks a question of its own**: whether atlas.onlyworlds.com may edit the files in it. Say yes (the button reads **Allow** or **Save changes**): that is how Atlas saves your world, and without it the folder does not open. It may ask again on a later visit. A browser does not hand out the top of Desktop, Documents or Downloads: pick a folder inside one of them.
 
@@ -31,15 +31,15 @@ On Windows and Linux, Atlas also runs as a desktop app: [OnlyWorlds for Windows 
 
 On Windows, [Little Lens](/docs/tools/little-lens) has a tab beside Atlas in the app (since 1.127.0). It opens the folder world you have open in Atlas, read from your disk, with no account and nothing uploaded, and it works with the network off. What you typed in Atlas is saved first.
 
-### Your first story
+<a id="your-first-story"></a>
 
-A new world's Home asks for its first story, one question at a time: the story's name and text, then who it is about, what happens in it, where it happened, and whether they are still there. The main character can take a Born date and the location a Founded date.
+### Your first three
 
-Each answer becomes a box joined to the one before. A step can wait (**Skip for now**), and a filled box's ⋯ menu has **Edit here** to change it in place.
+A new world's Home asks for three things: a story or something that happened, a Character and a Location (since 1.144.0). Start with any of them; what you typed comes along when you change your mind. If it happened at a set time it is an Event, and if it is a story someone tells, a Narrative: Atlas asks which.
 
-A short line above each box says where it can grow: the story in the writing room, the event on the timeline in Charts, the location on a map, the character on their own page.
+With each new one Atlas asks how it belongs to the others, one line for each way: the Character takes the lead, is at the Location now, was born there. You tick what fits, only that is written, and a press on the box changes it later. A step can wait (**Skip for now**).
 
-Under the story stands **Or start with one person** (since 1.129.0): type a name, press **Create**, and that Character's page opens. Once the world has a Location, each Character you make by hand is offered one, the Location whose page you have open or else the one you last made or used, with **Another Location** beside it. **Stop offering Locations in this world** ends the offers there, and Settings turns them on again.
+These first three are the world's strand. A small world that has none, with one Character, one Location and one story or Event in it, is offered them as its strand.
 
 A story that began outside Atlas, on onlyworlds.com or in a world file, may have no supertype, so no room in Atlas holds it yet. Its line then offers **Write it** in the writing room (since 1.125.100): a press sets the story's supertype to your first writing label, Book unless you renamed it, and opens it there. A story that has a supertype keeps it.
 
@@ -69,13 +69,13 @@ A world folder written by another tool opens in place. An element file in it tha
 
 When the browser or your disk will not list a world's files, Atlas leaves that world closed and says so, with a button to try again (since 1.125.102). Before that it could open empty, as if the world held nothing.
 
-Before you have a world, Other ways in → **Bring in a file, notes or JSON** opens the Data room, and so does the link [atlas.onlyworlds.com/#/import](https://atlas.onlyworlds.com/#/import). **Copy our prompt** there gives you the words that have an AI assistant turn your notes into JSON Atlas reads. A world file opens as it is. OnlyWorlds JSON, such as the JSON an AI assistant makes from your notes, is reviewed first: each type's count opens into its names (since 1.128.0). Then **Create world** makes a world from it, or a press on a name under **Or add it to a world you have** opens that world with the same import ready (since 1.129.0). An import with no world name and one Narrative gives the world that Narrative's name (since 1.128.0). For a second batch, into a world you already have, see [Bring in your notes](/docs/tools/#bring-in-your-notes).
+Before you have a world, Open or bring in a world → **Bring in a file, notes or JSON** opens the Data room, and so does the link [atlas.onlyworlds.com/#/import](https://atlas.onlyworlds.com/#/import). **Copy our prompt** there gives you the words that have an AI assistant turn your notes into JSON Atlas reads. A world file opens as it is. OnlyWorlds JSON, such as the JSON an AI assistant makes from your notes, is reviewed first: each type's count opens into its names (since 1.128.0). Then **Create world** makes a world from it, or a press on a name under **Or add it to a world you have** opens that world with the same import ready (since 1.129.0). An import with no world name and one Narrative gives the world that Narrative's name (since 1.128.0). For a second batch, into a world you already have, see [Bring in your notes](/docs/tools/#bring-in-your-notes).
 
 ## Features
 
-- **Build and browse.** Every element type in an editor driven by the standard. Link fields are pickers, and every element lists what links to it. A Location's page begins with who and what is there (since 1.139.0). A description or other text field written in Markdown reads as headings, lists and tables (since 1.125.90), and so does a story (1.125.92); the editor shows the text as you wrote it.
+- **Build and browse.** Every element type in an editor driven by the standard. Link fields are pickers, and every element lists what links to it. A Location's page begins with who and what is there (since 1.139.0), and says who lives there, who holds it and who works there, read from [Relations](/docs/schema/conventions#who-owns-runs-or-works-in-a-location) (since 1.142.0). A description or other text field written in Markdown reads as headings, lists and tables (since 1.125.90), and so does a story (1.125.92); the editor shows the text as you wrote it. A new element opens on a short page: what it holds, its Description ready to write in, and **Show all fields** at the foot; in a small world the page of a Character, Location, Event or story also lists ways it can belong to what is there, one tick for each link (since 1.149.0).
 - **Home.** A world's charter, its guide and its domains come first, each a link. They stay out of the element list, the counts, Search and Charts, so the world reads as its story. A world's charter is the newest one marked as its charter, and its owner or a co-builder sees **Mark as this world's charter** on an unmarked one's page.
-- **Write.** Books, chapters and scenes (you set the tier names). Names in your prose become links with a click, and the find bar's **Link to element…** links every match at once. The words stay yours.
+- **Write.** Books, chapters and scenes (you set the tier names). Names in your prose become links with a click, and the find bar's **Link to element…** links every match at once. A name you keep writing that has no element yet stands beside the story under **Potentials**, with how often you wrote it, and **Create** makes the element (since 1.145.0). Atlas only counts, no AI reads your text. The words stay yours.
 - **Web.** Any element's connections as a small graph, including everything that links to it. An element waiting for review or hidden on OnlyWorlds gets a dotted ring and the word beside its name.
 - **Family.** A Character's family tree, beside the Web (since 1.126.0): parents above, brothers and sisters beside, and each marriage with its own children. Press anyone and the tree moves to them while your page stays. It reads the [family ties](/docs/schema/conventions#family-ties) in your world and never guesses one: a couple with no marriage written down says so. Adding a parent, a marriage or a child finds somebody you have or makes a new Character by the name you typed, and writes the tie with it (since 1.132.0).
 - **Lenses.** The **Lens** button above the Web's graph reads the Web through any lens in your world: it shows what the lens keeps, and says how many it keeps and why the rest were left out. **Keep a lens on** (an element's name), in the same menu, saves one of that element and what links to it or from it.
@@ -187,7 +187,7 @@ The owner of a linked world invites people from Settings → This world → **In
 - a player, who needs no account and reads in Lantern as one Character, picked or new;
 - a player with an account.
 
-Seeing and taking back links stays on the world's page on onlyworlds.com. Signed out, the button opens that page at Access, also when the site asks you to sign in first.
+Seeing and taking back links stays on the world's page on onlyworlds.com. Signed out, the button opens that page at Share, also when the site asks you to sign in first. Removing somebody's seat is on the same page, under Members and keys.
 
 ### Joining from a link
 

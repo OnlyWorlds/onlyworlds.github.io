@@ -37,7 +37,18 @@ From Python: `import_cartovox`.
 
 CartoVox simulates a planet and fills it with towns, realms and peoples, and you write your own world into it. **The importer brings what you wrote, and what your words name.** A town or a realm that an entry of yours links, names in a field or applies to comes along with its name and `x_cartovox_generated: true`, and none of the text CartoVox wrote for it. Everything else CartoVox made stays behind, and the report counts it by kind.
 
-**What becomes what.** CartoVox's kind of entry decides the element type: a place is a Location, a faction or a faith an Institution, magic a Construct, a creature a Species, an item an Object, a note a Narrative. Character pages, imported pages, dated events and story pins come over too, and a tie you drew becomes a Relation. A field with no home in the type stays under `x_cartovox_fields`, as you wrote it.
+**What becomes what.** CartoVox's kind of entry decides the element type:
+
+| In CartoVox | In OnlyWorlds |
+|---|---|
+| Place | Location |
+| Faction, Faith | Institution |
+| Magic | Construct |
+| Creature | Species |
+| Item | Object |
+| Note | Narrative |
+
+Character pages, imported pages, dated events and story pins come over too, and a tie you drew becomes a Relation. A field with no home in the type stays under `x_cartovox_fields`, as you wrote it.
 
 **Names.** CartoVox links by name, so a name becomes a link only when it can mean one thing. Your own page comes before a town of the same name, and a realm you renamed is found by its old name too. The report lists each name that matched nothing, or more than one thing.
 

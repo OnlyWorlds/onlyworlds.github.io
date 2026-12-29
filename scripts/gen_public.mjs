@@ -80,7 +80,7 @@ function facts(show) {
   const pw = wapi.match(/\ndef _public_world\([\s\S]*?(?=\ndef )/)?.[0] ?? '';
   if (!pw) throw new Error('core/world_api.py: no _public_world');
   const ownerNull = /\n {4}body\["owner_character"\] = None\n/.test(pw);
-  const counted = /\n {4}body\["counts"\] = public_counts\(w, viewer\)\n/.test(pw);
+  const counted = /\n {4}body\["counts"\] = public_counts\(w, viewer\)\n/.test(pw) || /\n {4}body\["counts"\], sums, epoch = public_counts_and_sums\(w, viewer\)\n/.test(pw); // the counts, with the sums its ETag is made of read beside them
 
   const urls = show('web/urls.py'), views = show('web/public_views.py');
   const pages = [];

@@ -122,7 +122,7 @@ function keelDiffs(s) {
   want('portal/signin.py: the redirect a code goes back in', backs.find((b) => b.includes('code')) ?? null, s.authorize.back);
   want('portal/signin.py: the Cancel\'s error', portal.match(/decision == "cancel"[\s\S]*?error="([a-z_]+)"/)?.[1], CANCEL_ERROR);
   want('portal/signin.py: a redirect is HttpResponseRedirect (302)', (/HttpResponseRedirect\(signin\.back_to_tool/.test(portal) || (/^class _ToolRedirect\(HttpResponseRedirect\):/m.test(portal) && /_ToolRedirect\(signin\.back_to_tool/.test(portal))) ? 302 : null, REDIRECT_STATUS);
-  want('portal/signin.py: a refusal\'s page status', Number(portal.match(/except signin\.Refusal as refusal:\s*\n\s*return _page\([^\n]*status=(\d+)\)/)?.[1]), REFUSED_STATUS);
+  want('portal/signin.py: a refusal\'s page status', Number((/except signin\.Refusal as refusal:\s*\n\s*return _refused\(request, /.test(portal) ? portal.match(/\ndef _refused\([\s\S]*?\n {4}return _page\([^\n]*status=(\d+)\)/) : null)?.[1]), REFUSED_STATUS);
   want('accounts/signin_api.py: the token route', api.match(/@router\.post\("([^"]+)"[^\n]*\n\s*def exchange_signin_code/)?.[1], s.token.path.replace('/api/v2/auth', ''));
   // the optional pair for an AI door token: read through ai_token's constants when the exchange uses them
   const aiTok = /ai_token\.USES_PARAM/.test(api) ? show('accounts/ai_token.py') : '';
