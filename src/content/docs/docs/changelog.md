@@ -16,6 +16,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 - **[Unity](/docs/development/unity) [0.73.0](https://github.com/OnlyWorlds/unity-sdk/releases/tag/v0.73.0) and [Unreal](/docs/development/unreal) [0.35.0](https://github.com/OnlyWorlds/unreal-sdk/releases/tag/v0.35.0) open a world kept deep on a Windows disk.** A file whose path is 260 characters or longer used to be skipped, and a `world.json` that deep kept the whole world from opening. Such files are read, saved and packed like any other now.
 - **[Godot](/docs/development/godot) [0.33.0](https://github.com/OnlyWorlds/godot-sdk/releases/tag/v0.33.0) goes from a wide Map down to a closer one**, with `OWMapSpace.down_of`: a tap on a region can open the town at that spot.
 - **All three say what an AI is called** when they read a link made for an AI, before the link is used: `AgentName` in Unity and Unreal, `agent_name` in Godot. All three are on schema-dist serial 178.
+- **[The MCP tools on a world folder](/docs/development/typescript#the-mcp-tools-on-a-world-folder) mark what is hidden, and say the year.** Since [TypeScript](/docs/development/typescript) 4.289.0 a search and the world index give a hidden element with `hidden: true`, as the MCP server does; before, an AI that ran a game from a folder couldn't tell a secret from the rest. `get_world` is there too: what year it is in the world, and what its dates count in.
 
 ## 2026-12-28
 
