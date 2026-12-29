@@ -9,6 +9,12 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-29
+
+- **[Unity](/docs/development/unity) [0.73.0](https://github.com/OnlyWorlds/unity-sdk/releases/tag/v0.73.0) and [Unreal](/docs/development/unreal) [0.35.0](https://github.com/OnlyWorlds/unreal-sdk/releases/tag/v0.35.0) open a world kept deep on a Windows disk.** A file whose path is 260 characters or longer used to be skipped, and a `world.json` that deep kept the whole world from opening. Such files are read, saved and packed like any other now.
+- **[Godot](/docs/development/godot) [0.33.0](https://github.com/OnlyWorlds/godot-sdk/releases/tag/v0.33.0) goes from a wide Map down to a closer one**, with `OWMapSpace.down_of`: a tap on a region can open the town at that spot.
+- **All three say what an AI is called** when they read a link made for an AI, before the link is used: `AgentName` in Unity and Unreal, `agent_name` in Godot. All three are on schema-dist serial 178.
+
 ## 2026-12-28
 
 - **[Tools](/docs/tools): Draw is on the list.** Put an island on paper and take a photo of it: it stands up in front of you, becomes land, and opens in Atlas as a world with your drawing as its Map. No account.
