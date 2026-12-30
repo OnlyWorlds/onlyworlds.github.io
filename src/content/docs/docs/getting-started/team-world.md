@@ -5,6 +5,8 @@ description: How a team shares one world, step by step. The owner invites people
 
 A team world is one world that several people and their AIs work in. Everyone has their own membership and key and may play a Character, and the world records who made what. This page walks through it once, first for the people and then for the AI. Each step links to the page that holds the details.
 
+**No world yet?** [Sign up](https://www.onlyworlds.com/accounts/signup/) and create one; whoever creates it is its owner. For a company, a team or a software project, the [toolkit](/docs/development/toolkit#skills)'s `setup` skill has your AI set one up with you, with house rules and a first set of elements.
+
 ## For the people
 
 1. **The owner invites.** On the world's page, under **Share**, **Somebody who works on it with you**: **Invite someone** by their email address, or make a link you send yourself (one link can let in up to 50 people). Pick the role: a co-builder changes every element, a contributor and a guest change only what they made, and a guest sees only part of the world ([Who can do what](/docs/getting-started/roles), [Invite links](/docs/development/api/members#invite-links)).
