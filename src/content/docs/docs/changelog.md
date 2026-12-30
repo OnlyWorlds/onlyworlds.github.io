@@ -9,6 +9,11 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-31
+
+- **[Atlas](/docs/tools/atlas#features) 1.157.0: a Location drawn as a Zone counts as on the map**, with no Pin of its own, and whoever is there stands in the middle of the Zone. In a small world a new Object, Creature or Phenomenon now asks how it belongs to the others, as a Character does, and the Web stays on whoever you pressed while you write. A message whose sender nobody can confirm reads "From Ravi (not confirmed)", the [message profile](/docs/schema/profiles/messages)'s words.
+- **[Atlas](/docs/tools/atlas#features) 1.156.0: whoever is at a Location stands beside its Pin on the map**, by name. Say on Gelon's page that he is in Gela, and he stands there. No Pin is made for him.
+
 ## 2026-12-30
 
 - **[Connect your AI](/docs/getting-started/connect-your-ai#play-in-your-chat) says how to play in your world**: one sentence starts a game and has what happens saved, and "Where were we?" goes on with it in a new chat.
