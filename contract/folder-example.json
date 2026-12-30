@@ -1,7 +1,7 @@
 {
   "source": "schema-dist example/hyperion, written by scripts/gen_elements.py from a checkout verified against its MANIFEST.json",
-  "serial": "124",
-  "canonical": "00.34.01",
+  "serial": "179",
+  "canonical": "00.34.02",
   "folder": "hyperion",
   "kinds": [
     "ability",

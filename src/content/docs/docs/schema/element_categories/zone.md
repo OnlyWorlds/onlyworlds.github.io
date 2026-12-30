@@ -52,4 +52,4 @@ Integers are whole numbers: the API truncates a decimal, and a range is a displa
 | `context` | text | Historical and key knowledge about the zone |
 | `populations` | links to Collective | Distinct collective groups or communities residing within the zone |
 | `titles` | links to Title | Titles assigned to represent, manage, or protect the zone |
-| `principles` | links to Construct | Influential mechanics acted within, upon, or by the zone |
+| `principles` | links to Construct | Constructs at work within the zone, upon it, or through it |

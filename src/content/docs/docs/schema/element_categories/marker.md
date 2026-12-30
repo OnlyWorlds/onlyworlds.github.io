@@ -31,7 +31,7 @@ Integers are whole numbers: the API truncates a decimal, and a range is a displa
 | Field | Type | Description |
 |---|---|---|
 | `map` | link to Map | Map this marker is placed on |
-| `zone` | link to Zone | Zone that is defined by this marker |
+| `zone` | link to Zone | Zone that this marker helps to define |
 | `x` | integer | x coordinate, from bottom left of the map |
 | `y` | integer | y coordinate, from bottom left of the map |
 | `z` | integer | z coordinate, in case of depth |

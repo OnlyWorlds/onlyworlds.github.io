@@ -175,7 +175,7 @@ The world page's **Download JSON** button (**Members and keys**, **This world as
 ```json
 {
   "format": "onlyworlds-world-export",
-  "schema_version": "00.34.01",
+  "schema_version": "00.34.02",
   "exported_at": "…",
   "world": {
     "id": "…", "name": "Hyperion", "description": "…", "time_basic_unit": "Year",

@@ -43,7 +43,7 @@ Integers are whole numbers: the API truncates a decimal, and a range is a displa
 |---|---|---|
 | `form` | text | Visual and environmental aspects of the location |
 | `function` | text | Main use, role, or purpose of the location within the world |
-| `founding_date` | integer | Date on which the location was founded, established, or designated |
+| `founding_date` | integer | Date on which the location was founded, established, or designated, in the world's time unit (World time_basic_unit) |
 | `parent_location` | link to Location | Wider location that this location is part of |
 | `vehicle` | link to Object | The Object this place is the inside of: a ship, a train, an airship, a walking city, a station that moves. Set it when the place moves with the thing; a place inside another place uses parent_location instead |
 | `populations` | links to Collective | Distinct collective groups or communities residing within the location |
@@ -54,7 +54,7 @@ Integers are whole numbers: the API truncates a decimal, and a range is a displa
 |---|---|---|
 | `political_climate` | text | Political structure, stability, and dynamics of the location |
 | `primary_power` | link to Institution | Institution that has the highest degree of political control over the location |
-| `governing_title` | link to Title | Governing figure assigned by the location's primary power |
+| `governing_title` | link to Title | Title of the office that governs the location, assigned by its primary power |
 | `secondary_powers` | links to Institution | Institutions with significant political control |
 | `zone` | link to Zone | Zone of interest that is associated with the location |
 | `rival` | link to Location | Location with an active, traditional, or historical rivalry with this one |

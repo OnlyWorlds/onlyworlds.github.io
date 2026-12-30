@@ -41,7 +41,7 @@ Integers are whole numbers: the API truncates a decimal, and a range is a displa
 | `background` | text | History and origin of the relation |
 | `start_date` | integer | Date when the relation began, in the world's time unit (World time_basic_unit) |
 | `end_date` | integer | Date when the relation ended if any, in the world's time unit (World time_basic_unit) |
-| `intensity` | integer, 0 to 100 | Significance of the relation, on a relative scale of 0 to 100 |
+| `intensity` | integer, 0 to 100 | Strength of the relation, on a relative scale of 0 to 100 |
 | `actor` | link to Character | Primary character defining the relation |
 | `events` | links to Event | Events where the relation is involved or relevant |
 

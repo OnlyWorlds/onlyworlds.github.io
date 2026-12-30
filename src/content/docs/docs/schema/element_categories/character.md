@@ -54,7 +54,7 @@ Integers are whole numbers: the API truncates a decimal, and a range is a displa
 
 | Field | Type | Description |
 |---|---|---|
-| `reputation` | text | Brief summary of the character's current condition, role, or predicament |
+| `reputation` | text | How the character is seen: what others say and think of them, by whom and where |
 | `location` | link to Location | The character's present physical location |
 | `objects` | links to Object | Key objects owned by or symbolically linked to the character |
 | `institutions` | links to Institution | Institutions the character is affiliated with |

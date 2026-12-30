@@ -47,7 +47,7 @@ Integers are whole numbers: the API truncates a decimal, and a range is a displa
 | Field | Type | Description |
 |---|---|---|
 | `activity` | text | Primary behaviors or actions the collective engages in |
-| `disposition` | text | Emotional control or volatility expressed by the collective |
+| `disposition` | text | Usual temper and attitude of the collective, and how steady or volatile it is |
 | `state` | text | Current condition or operational status of the collective |
 | `abilities` | links to Ability | Abilities commonly shared among members of the collective, or abilities of that collective as a whole |
 | `symbolism` | links to Construct | Cultural expressions, rituals, or symbols that unify or distinguish the collective |

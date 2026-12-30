@@ -1,8 +1,8 @@
 {
-  "source": "schema-dist v0.34.1-dist.178: VERSION, profiles/*.fixture.json cases, fixtures/owworld/verdicts.json reasons",
-  "read_at": "2026-12-28",
-  "tag": "v0.34.1-dist.178",
-  "canonical": "00.34.01",
+  "source": "schema-dist v0.34.2-dist.179: VERSION, profiles/*.fixture.json cases, fixtures/owworld/verdicts.json reasons",
+  "read_at": "2026-12-30",
+  "tag": "v0.34.2-dist.179",
+  "canonical": "00.34.02",
   "pages": [
     "address",
     "calendar",

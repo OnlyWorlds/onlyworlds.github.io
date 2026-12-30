@@ -49,9 +49,9 @@ Integers are whole numbers: the API truncates a decimal, and a range is a displa
 | `instincts` | text | Innate behavioral drives and survival tendencies |
 | `sociality` | text | Typical patterns of social behavior |
 | `temperament` | text | Overall behavioral disposition |
-| `communication` | text | Typical methods and approaches of interaction |
+| `communication` | text | How members of the species typically communicate |
 | `aggression` | integer, 0 to 100 | General aggressiveness level, on relative scale of 0 to 100 |
-| `traits` | links to Trait | Behavioral patterns associated with the species |
+| `traits` | links to Trait | Traits associated with the species |
 
 ### World
 

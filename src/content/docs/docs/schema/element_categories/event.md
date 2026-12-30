@@ -42,8 +42,8 @@ Integers are whole numbers: the API truncates a decimal, and a range is a displa
 | `history` | text | Historical context and background of the event |
 | `challenges` | text | Adversity or difficulties faced during the event |
 | `consequences` | text | Outcomes and impacts resulting from the event |
-| `start_date` | integer | Date on which the event began |
-| `end_date` | integer | Date on which the event concluded |
+| `start_date` | integer | Date on which the event began, in the world's time unit (World time_basic_unit) |
+| `end_date` | integer | Date on which the event concluded, in the world's time unit (World time_basic_unit) |
 | `triggers` | links to Event | Events that precipitated this event |
 
 ### Involves
@@ -65,4 +65,4 @@ Integers are whole numbers: the API truncates a decimal, and a range is a displa
 | `families` | links to Family | Families relevant to the event |
 | `relations` | links to Relation | Interpersonal or political relations relevant to the event |
 | `titles` | links to Title | Titles relevant to the event |
-| `constructs` | links to Construct | Concepts, systems or built entities relevant to the event |
+| `constructs` | links to Construct | Concepts, systems or other constructs relevant to the event |

@@ -49,9 +49,9 @@ Integers are whole numbers: the API truncates a decimal, and a range is a displa
 
 | Field | Type | Description |
 |---|---|---|
-| `prevalence` | text | How widely the ability is known or practiced, and potential clues to its origins and cultural diffusion |
-| `tradition` | link to Construct | A construct that expresses the conceptual, social, or institutional system this ability operates within |
+| `prevalence` | text | How widely the ability is known or practiced, among whom, and how it has spread |
+| `tradition` | link to Construct | The school, custom, or teaching, as a construct, in which this ability is practiced |
 | `source` | link to Phenomenon | The phenomenon that serves as the enabling force or condition that allows this ability to function |
 | `locus` | link to Location | Location where the ability is most strongly rooted, developed, or traditionally practiced |
 | `instruments` | links to Object | Objects or tools required to activate, channel, or perform the ability |
-| `systems` | links to Construct | Magic frameworks or structures that the ability associates with |
+| `systems` | links to Construct | Frameworks, magical or otherwise, that the ability is associated with |
