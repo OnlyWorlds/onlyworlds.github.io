@@ -406,16 +406,20 @@ if (!flag('--no-links')) {
   const worker = async () => {
     while (i < list.length) {
       const [u, f] = list[i++];
-      const ask = async (url) => {
+      const ask = async (url) => { // any refusal is confirmed by a whole request: a host can answer HEAD with 404 for a page it serves
         let r = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(15000) });
-        if (r.status >= 400 && r.status !== 404) r = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(15000) });
+        if (r.status >= 400) r = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(15000) });
         return r;
       };
       let why = null;
-      try {
-        const r = await ask(u);
-        if (r.status >= 400 && !ALLOW.has(r.status)) why = String(r.status);
-      } catch (e) { why = e.cause?.code ?? e.name; }
+      for (let turn = 0; turn < 2; turn++) { // no answer at all is asked for once more: a timeout says little about the page
+        why = null;
+        try {
+          const r = await ask(u);
+          if (r.status >= 400 && !ALLOW.has(r.status)) why = String(r.status);
+          break;
+        } catch (e) { why = e.cause?.code ?? e.name; }
+      }
       // Until the docs' address is set in the repository's Pages settings, docs.onlyworlds.com does not serve and the old host
       // does; after it, the old host redirects there. The same path on the old host, redirects followed, answers in both states.
       if (why && u.startsWith(`https://${DOCS_HOST}/`)) {
