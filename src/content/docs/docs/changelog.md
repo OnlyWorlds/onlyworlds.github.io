@@ -9,6 +9,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2026-12-30
+
+- **[Atlas](/docs/tools/atlas#features) 1.150.0 draws a Relation of two Characters as a line**, with its word on it, where it was a dot between them. In a small world, a new Character's page asks who they are to another and saves the answer as that Relation. A battle under Records shows its date in the world first, then the day it was played.
+
 ## 2026-12-29
 
 - **[Atlas](/docs/tools/atlas#your-first-three) 1.144.0: a new world starts with three things, not five questions.** A story or something that happened, a Character and a Location, in the order you like, and you tick how they belong together. The page still told the five questions.
