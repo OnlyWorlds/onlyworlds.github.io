@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-30
 
+- **[Draw](/docs/tools) is a new page.** Beside a photo of a drawing it takes an empty sheet and six pens, colors the land, and flies over it. It keeps your last six maps in your browser. The notes and the walk on the paper are gone.
 - **[Python package](/docs/development/python) 0.201.0: `read_folder` says what went away while it read.** `folder.gone` lists the files another program deleted, moved or renamed in the middle of the read. Until now they were missing without a word, which matters to a tool that deletes what the folder lacks.
 - **[Atlas](/docs/tools/atlas#features) 1.150.0 draws a Relation of two Characters as a line**, with its word on it, where it was a dot between them. In a small world, a new Character's page asks who they are to another and saves the answer as that Relation. A battle under Records shows its date in the world first, then the day it was played.
 
