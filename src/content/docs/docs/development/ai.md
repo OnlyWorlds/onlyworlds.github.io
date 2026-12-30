@@ -42,6 +42,18 @@ Install it in Claude Code:
 
 Restart Claude Code to load it. Other coding agents (Cursor, Codex, Copilot and the like) take the skills with `npx skills add OnlyWorlds/toolkit`, or read the skill and knowledge files straight from [github.com/OnlyWorlds/toolkit](https://github.com/OnlyWorlds/toolkit).
 
+### Make a tool in two sentences
+
+With the toolkit installed, open Claude Code in an empty folder and say what you'd like:
+
+```text
+Make me a quiz about the people of Sikelia, an open world on OnlyWorlds. It should work with any other open world too.
+```
+
+That needs no account and no key, since [Sikelia](https://www.onlyworlds.com/w/sikelia) is open to everyone. On 2026-12-30 it gave one web page after four minutes, and [here it is to play](https://docs.onlyworlds.com/world-quiz.html), as it was written. Yours will look different: we tried it four times and got four different quizzes.
+
+The second sentence matters. Without it, one of our four had its questions written in by hand and knew no other world. For a quiz on a world of your own, open its [public page](/docs/development/api/public) first, or ask for one that takes a read-only key.
+
 ## With a key: the API or an SDK
 
 An assistant or agent given a world's key reads it over the [REST API](/docs/development/api-reference) or through the [npm](/docs/development/typescript) or [Python](/docs/development/python) package. A read-only key (`ow_r_`) needs no PIN and suits a tool that only reads. One you made shows the tool your whole world, what you [hid](/docs/development/api/hidden) included; for a tool you didn't write, [make it a seat](/docs/development/api/members#sharing-a-world) as a contributor. Writes take an `ow_w_` key with the PIN, or an [AI seat](/docs/development/agents), which gives the agent its own key and secret to use in place of the PIN. Two demo keys read public sample worlds with no account: `0000000000` and `0000000001`.

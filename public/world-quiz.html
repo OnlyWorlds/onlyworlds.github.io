@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who's who quiz</title>
+<meta name="description" content="A quiz about the people of any world that is open to everyone on OnlyWorlds. An AI made it from two sentences.">
+<!--
+  Made on 2026-12-30 by Claude Code with the OnlyWorlds toolkit, in four minutes, from two sentences:
+  "Make me a quiz about the people of Sikelia, an open world on OnlyWorlds. It should work with any other open world too."
+  Everything below is as it wrote it. MIT, by OnlyWorlds: copy it, change it, keep it.
+-->
+<style>
+:root{
+  --hue:250;
+  --ground:oklch(97% .012 var(--hue)); --panel:oklch(99.5% .004 var(--hue));
+  --ink:oklch(24% .035 var(--hue)); --soft:oklch(47% .03 var(--hue)); --line:oklch(85% .02 var(--hue));
+  --accent:oklch(45% .13 var(--hue)); --on-accent:oklch(99% .005 var(--hue)); --tint:oklch(93% .03 var(--hue));
+  --good:oklch(45% .11 150); --good-bg:oklch(94% .05 150); --bad:oklch(48% .16 25); --bad-bg:oklch(94% .035 25);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ground:oklch(19% .022 var(--hue)); --panel:oklch(24% .025 var(--hue));
+  --ink:oklch(94% .012 var(--hue)); --soft:oklch(74% .025 var(--hue)); --line:oklch(38% .03 var(--hue));
+  --accent:oklch(78% .11 var(--hue)); --on-accent:oklch(19% .03 var(--hue)); --tint:oklch(31% .045 var(--hue));
+  --good:oklch(81% .13 150); --good-bg:oklch(31% .055 150); --bad:oklch(78% .12 25); --bad-bg:oklch(31% .06 25);
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--ground);color:var(--ink);font:1rem/1.55 system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1,h2,blockquote,.name{font-family:var(--serif);text-wrap:balance}
+h1{font-size:clamp(2.5rem,9vw,4.25rem);line-height:1;font-weight:600;margin:0 0 1rem;letter-spacing:-.02em;overflow-wrap:anywhere}
+h2{font-size:clamp(1.45rem,4.5vw,2rem);line-height:1.2;font-weight:600;margin:0 0 1.25rem;overflow-wrap:anywhere}
+h1:focus,h2:focus{outline:none}
+p{margin:0 0 1rem}
+.soft{color:var(--soft)}
+a{color:var(--accent)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:.5rem;padding:.75rem 1.5rem;font-weight:600}
+.plain{background:none;border:0;padding:.25rem 0;color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+fieldset{border:0;padding:0;margin:1.75rem 0;display:flex;flex-wrap:wrap;gap:.75rem}
+legend{padding:0;margin-bottom:.5rem;font-weight:600}
+.pick{flex:1 1 15rem;display:flex;gap:.65rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);cursor:pointer}
+.pick:has(:checked){border-color:var(--accent);background:var(--tint)}
+.pick input{accent-color:var(--accent);margin:.3rem 0 0}
+.pick small{display:block;color:var(--soft);font-size:.875rem}
+form{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+form label{display:block;font-weight:600;margin-bottom:.4rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem}
+.row input{flex:1 1 14rem;min-width:0;padding:.65rem .8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--panel)}
+.row button{border:1px solid var(--accent);background:none;color:var(--accent);border-radius:.5rem;padding:.65rem 1.1rem;font-weight:600}
+form .soft{font-size:.9rem;margin:.6rem 0 0}
+.error{color:var(--bad);font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.6rem}
+.marks{display:flex;gap:.3rem;margin-bottom:2.25rem}
+.marks i{flex:1;height:.45rem;border-radius:1rem;background:var(--line)}
+.marks .now{background:var(--accent)} .marks .good{background:var(--good)} .marks .bad{background:var(--bad)}
+blockquote{margin:0 0 1.5rem;font-size:1.2rem;line-height:1.55;max-width:36em;overflow-wrap:anywhere;text-wrap:pretty}
+.portrait{display:block;max-width:100%;max-height:20rem;border-radius:.5rem;margin-bottom:1.25rem}
+.options{display:grid;gap:.6rem}
+.opt{display:flex;gap:.9rem;align-items:baseline;width:100%;text-align:left;padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);overflow-wrap:anywhere}
+.opt b{color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
+.opt em{margin-left:auto;font-style:normal;font-weight:600;font-size:.9rem;white-space:nowrap}
+.opt:enabled:hover{border-color:var(--accent);background:var(--tint)}
+.opt:disabled{cursor:default;color:var(--soft)}
+.opt.good:disabled{border-color:var(--good);background:var(--good-bg);color:var(--ink)} .opt.good em{color:var(--good)}
+.opt.bad:disabled{border-color:var(--bad);background:var(--bad-bg);color:var(--ink)} .opt.bad em{color:var(--bad)}
+.after{margin-top:1.75rem}
+.after .name{font-size:1.2rem;font-weight:600;margin-bottom:.25rem}
+.score{font-family:var(--serif);font-size:clamp(3.5rem,16vw,6rem);line-height:1;margin:0 0 .5rem}
+.missed{list-style:none;padding:0;margin:0 0 2rem}
+.missed li{padding:.9rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.missed span{display:block;color:var(--soft)}
+</style>
+</head>
+<body>
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<script>
+/* ---- questions: pure functions, no page and no network ---- */
+const SMALL = new Set('the of and son daughter wife house family clan lord lady sir king queen master from von van der den del della das les des'.split(' '));
+const words = s => (String(s || '').match(/[\p{L}\p{M}\p{N}]+/gu) || []);
+// The words of a name that identify it: "Pibon of Mastrome" gives Pibon, Mastrome.
+const keyWords = s => words(s).filter(w => [...w].length > 1 && !SMALL.has(w.toLowerCase()) && w[0] === w[0].toUpperCase());
+const stem = w => w.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').slice(0, 4);
+// Does one name give the other away? Compares word beginnings, so Gela and Gelan count, Syrakousai and Syrakousan too.
+const hints = (a, b) => { const s = new Set(words(b).map(stem)); return keyWords(a).some(w => s.has(stem(w))); };
+const same = s => String(s || '').trim().toLowerCase();
+const cap = s => { s = String(s || '').trim(); return s.charAt(0).toUpperCase() + s.slice(1); };
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const list = v => Array.isArray(v) ? v : v ? [v] : [];
+
+function hideName(text, name) {
+  let out = text;
+  for (const w of keyWords(name).sort((a, b) => b.length - a.length)) {
+    const spaced = /[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}]/u.test(w);
+    out = out.replace(new RegExp(spaced ? `(?<![\\p{L}\\p{M}])${w}(?![\\p{L}\\p{M}])` : w, 'giu'), '_____');
+  }
+  return out.replace(/_____(?:[\s-]+_____)+/g, '_____');
+}
+function shorten(text, max = 380) {
+  text = text.replace(/\s+/g, ' ').trim();
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max), end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  return end > 120 ? cut.slice(0, end + 1) : cut.slice(0, cut.lastIndexOf(' ')) + '…';
+}
+
+function makeBook(data) {
+  const seen = t => (data[t] || []).filter(x => !x.x_room_of && String(x.name || '').trim());
+  const book = { people: seen('character') };
+  for (const t of ['location', 'species', 'institution', 'family', 'title']) book[t] = seen(t);
+  book.by = new Map();
+  for (const t of ['people', 'location', 'species', 'institution', 'family', 'title']) for (const x of book[t]) book.by.set(x.id, x);
+
+  // Everyone a person is tied to, from either side.
+  book.ties = new Map(book.people.map(p => [p.id, new Set()]));
+  const tie = (a, b) => { if (a !== b) { book.ties.get(a)?.add(b); book.ties.get(b)?.add(a); } };
+  for (const p of book.people) for (const o of [...list(p.friends), ...list(p.rivals)]) tie(p.id, o);
+  for (const r of data.relation || []) { const c = list(r.characters); for (const a of c) for (const b of c) tie(a, b); }
+
+  const named = {}; for (const p of book.people) named[same(p.name)] = (named[same(p.name)] || 0) + 1;
+  book.unique = p => named[same(p.name)] === 1;
+
+  const held = new Map(); for (const t of book.title) for (const h of list(t.holders)) held.set(h, (held.get(h) || 0) + 1);
+  const fame = p => book.ties.get(p.id).size + list(p.institutions).length + (held.get(p.id) || 0) + list(p.family).length
+    + (p.image_url ? 2 : 0) + Math.min(2, (p.description || '').length / 300);
+  book.famous = book.people.map(p => [fame(p), p]).sort((a, b) => b[0] - a[0]).slice(0, Math.max(40, Math.ceil(book.people.length / 10))).map(x => x[1]);
+  return book;
+}
+
+// True when one element is the other or sits somewhere inside it.
+function nested(book, a, b, field) {
+  const up = id => { const s = new Set(); while (id && !s.has(id)) { s.add(id); id = book.by.get(id)?.[field]; } return s; };
+  return up(a).has(b) || up(b).has(a);
+}
+
+// Three wrong answers (two at the least), none sharing a name; the ones `like` prefers come first.
+function wrong(pool, answer, ok, like = () => false) {
+  const used = new Set([same(answer.name)]), near = [], far = [];
+  for (const x of shuffle(pool)) {
+    if (x.id === answer.id || used.has(same(x.name)) || !ok(x)) continue;
+    used.add(same(x.name));
+    (like(x) ? near : far).push(x);
+    if (near.length === 3) break;
+  }
+  const out = [...near, ...far].slice(0, 3);
+  return out.length >= 2 ? out : null;
+}
+
+function finish(kind, about, ask, answer, others, extra = {}) {
+  if (!others) return null;
+  const options = shuffle([answer, ...others]).map(o => ({ text: cap(o.name), right: o === answer }));
+  return { kind, about, ask, options, answer: cap(answer.name), ...extra };
+}
+const role = p => [p.supertype, p.subtype].map(cap).filter(Boolean).join(', ');
+
+const KINDS = {
+  who(b, p) {
+    const text = shorten(p.description || '');
+    const quote = hideName(text, p.name);
+    if (quote.replace(/_____/g, '').trim().length < 50) return null;
+    const others = wrong(b.people, p, x => b.unique(x) && !hints(x.name, text), x => x.supertype && x.supertype === p.supertype);
+    return finish('who', p, 'Who is this?', p, others, { quote });
+  },
+  portrait(b, p) {
+    if (!/^https:\/\//.test(p.image_url || '')) return null;
+    return finish('portrait', p, 'Whose picture is this?', p, wrong(b.people, p, x => b.unique(x) && x.image_url !== p.image_url, x => x.supertype === p.supertype), { image: p.image_url });
+  },
+  birthplace(b, p) {
+    const at = b.by.get(p.birthplace);
+    if (!at || hints(at.name, p.name)) return null;
+    const pool = [...new Set(b.people.map(x => x.birthplace))].map(id => b.by.get(id)).filter(Boolean);
+    const ok = x => !nested(b, x.id, at.id, 'parent_location');
+    return finish('birthplace', p, `Where was ${p.name} born?`, at, wrong(pool, at, ok) || wrong(b.location, at, ok, x => x.supertype === at.supertype));
+  },
+  bornIn(b, p) {
+    const at = b.by.get(p.birthplace);
+    if (!at || hints(at.name, p.name)) return null;
+    const others = wrong(b.people, p, x => b.unique(x) && b.by.has(x.birthplace) && !nested(b, x.birthplace, at.id, 'parent_location'), x => x.supertype === p.supertype);
+    return finish('bornIn', p, `Who was born in ${at.name}?`, p, others);
+  },
+  location(b, p) {
+    const at = b.by.get(p.location);
+    if (!at || hints(at.name, p.name)) return null;
+    return finish('location', p, `Where is ${p.name} now?`, at, wrong(b.location, at, x => !nested(b, x.id, at.id, 'parent_location') && !hints(x.name, p.name), x => x.supertype === at.supertype));
+  },
+  species(b, p) {
+    const own = list(p.species), s = b.by.get(own[0]);
+    if (!s || hints(s.name, p.name)) return null;
+    return finish('species', p, `Which people or species does ${p.name} belong to?`, s, wrong(b.species, s, x => !own.some(id => nested(b, x.id, id, 'parent_species'))));
+  },
+  role(b, p) {
+    const name = role(p);
+    if (!name || hints(name, p.name)) return null;
+    const differs = x => role(x) && same(x.supertype) !== same(p.supertype) && same(x.subtype) !== same(p.subtype)
+      && same(x.supertype) !== same(p.subtype) && same(x.subtype) !== same(p.supertype);
+    const pool = b.people.filter(differs).map(x => ({ id: role(x), name: role(x) }));
+    return finish('role', p, `What is ${p.name}?`, { id: name, name }, wrong(pool, { id: name, name }, () => true));
+  },
+  family(b, p) {
+    const own = list(p.family), f = b.by.get(own[0]);
+    if (!f || hints(f.name, p.name)) return null;
+    return finish('family', p, `Which family is ${p.name} part of?`, f, wrong(b.family, f, x => !own.includes(x.id) && !hints(x.name, p.name), x => x.subtype === f.subtype));
+  },
+  institution(b, p) {
+    const own = list(p.institutions), i = b.by.get(shuffle(own)[0]);
+    if (!i || hints(i.name, p.name)) return null;
+    return finish('institution', p, `Which of these does ${p.name} belong to?`, i, wrong(b.institution, i, x => !own.some(id => nested(b, x.id, id, 'parent_institution')) && !hints(x.name, p.name), x => x.supertype === i.supertype));
+  },
+  friend: (b, p) => bond(b, p, 'friends', 'friend'),
+  rival: (b, p) => bond(b, p, 'rivals', 'rival'),
+  title(b, p) {
+    const t = shuffle(b.title.filter(x => list(x.holders).includes(p.id)))[0];
+    if (!t || hints(t.name, p.name)) return null;
+    const others = wrong(b.people, p, x => b.unique(x) && !hints(x.name, t.name) && !b.title.some(y => same(y.name) === same(t.name) && list(y.holders).includes(x.id)), x => x.supertype === p.supertype);
+    return finish('title', p, `Who holds the title “${cap(t.name)}”?`, p, others);
+  },
+};
+function bond(b, p, field, word) {
+  const o = b.by.get(shuffle(list(p[field]))[0]);
+  if (!o || o.id === p.id || !b.unique(o) || hints(o.name, p.name)) return null;
+  const ok = x => x.id !== p.id && b.unique(x) && !b.ties.get(p.id).has(x.id) && !hints(x.name, p.name);
+  return finish(word, p, `Who is a ${word} of ${p.name}?`, o, wrong(b.people, o, ok, x => x.supertype === o.supertype));
+}
+
+// A round mixes the kinds and never asks about one person twice.
+function makeRound(book, pool, size = 10) {
+  const order = shuffle(pool.filter(book.unique)), used = new Set(), round = [];
+  let kinds = shuffle([...Object.keys(KINDS), 'who', 'who', 'portrait']);
+  while (round.length < size && kinds.length) {
+    const next = [];
+    for (const k of kinds) {
+      if (round.length === size) break;
+      for (const p of order) {
+        if (used.has(p.id)) continue;
+        const q = KINDS[k](book, p);
+        if (q) { used.add(p.id); round.push(q); next.push(k); break; }
+      }
+    }
+    kinds = shuffle(next);
+  }
+  return shuffle(round);
+}
+/* ---- end of questions ---- */
+
+const API = 'https://www.onlyworlds.com/api/v2';
+const NEEDS = {
+  character: 'id,name,description,supertype,subtype,image_url,birthplace,location,species,institutions,family,friends,rivals,x_room_of',
+  location: 'id,name,supertype,parent_location,x_room_of',
+  species: 'id,name,parent_species,x_room_of',
+  institution: 'id,name,supertype,parent_institution,x_room_of',
+  family: 'id,name,subtype,x_room_of',
+  title: 'id,name,holders,x_room_of',
+  relation: 'id,characters',
+};
+const app = document.getElementById('app');
+const state = { world: null, book: null, level: 'famous', job: 0 };
+
+// Elements built with textContent: a world's text is data, never markup.
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) k in n ? n[k] = v : n.setAttribute(k, v);
+  n.append(...kids.filter(k => k != null));
+  return n;
+}
+const show = (...kids) => { app.replaceChildren(...kids.filter(Boolean)); scrollTo(0, 0); };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+async function get(path, note) {
+  for (let tries = 0; ; tries++) {
+    let res;
+    try { res = await fetch(API + path, { signal: AbortSignal.timeout(45000) }); }
+    catch { throw new Error('Could not reach onlyworlds.com. Check your connection and try again.'); }
+    if (res.ok) return res.json();
+    if (res.status === 404) throw new Error('No open world has that address. The world may be private, or the address may be mistyped.');
+    if ((res.status === 429 || res.status === 503) && tries < 3) {
+      const s = Math.min(60, Number(res.headers.get('Retry-After')) || 5);
+      note(`onlyworlds.com asked for a pause; going on in ${s} seconds…`);
+      await wait(s * 1000);
+      continue;
+    }
+    throw new Error(`onlyworlds.com answered with an error (${res.status}). Try again in a minute.`);
+  }
+}
+
+// Takes a page address, an ow:// address, an id or the short name.
+function worldFrom(text) {
+  text = text.trim();
+  const m = text.match(/\/w\/([^\/?#@\s]+)/) || text.match(/^ow:\/\/([^\/?#@\s]+)/);
+  return m ? m[1] : text.replace(/[?#@].*$/, '').replace(/^\/+|\/+$/g, '');
+}
+
+async function load(text) {
+  const job = ++state.job, wanted = worldFrom(text), status = el('p', { className: 'soft' }, 'Opening the world…');
+  const note = s => { if (job === state.job) status.textContent = s; };
+  show(el('h1', {}, 'Who’s who'), status);
+  try {
+    if (!wanted) throw new Error('Enter the address of an open world.');
+    const world = await get(`/world?world=${encodeURIComponent(wanted)}`, note);
+    const total = Object.keys(NEEDS).reduce((n, t) => n + (world.counts?.types?.[t] || 0), 0);
+    const data = {}; let done = 0;
+    for (const [type, fields] of Object.entries(NEEDS)) {
+      data[type] = [];
+      if (world.counts?.types?.[type] === 0) continue;
+      let cursor = null;
+      do {
+        if (job !== state.job) return;
+        note(`Reading ${world.name}…${total ? ` ${Math.min(99, Math.round(done / total * 100))}%` : ''}`);
+        const page = await get(`/${type}?world=${world.id}&limit=1000&fields=${fields}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`, note);
+        data[type].push(...page.data); done += page.data.length;
+        cursor = page.has_more ? page.next_cursor : null;
+      } while (cursor);
+    }
+    if (job !== state.job) return;
+    state.world = world; state.book = makeBook(data);
+    let h = 0; for (const c of world.id) h = (h * 31 + c.charCodeAt(0)) % 360;
+    document.documentElement.style.setProperty('--hue', h);
+    document.title = `${world.name}: who’s who quiz`;
+    try { const u = new URL(location.href); u.searchParams.set('world', world.slug || world.id); history.replaceState(null, '', u); } catch {}
+    home();
+  } catch (e) {
+    if (job !== state.job) return;
+    show(el('h1', {}, 'Who’s who'), el('p', { className: 'error', role: 'alert' }, e.message), picker(text));
+  }
+}
+
+function picker(value = '') {
+  const input = el('input', { id: 'world', value, placeholder: 'onlyworlds.com/w/…', autocomplete: 'off', spellcheck: false });
+  return el('form', { onsubmit: e => { e.preventDefault(); load(input.value); } },
+    el('label', { htmlFor: 'world' }, state.world ? 'Play another world' : 'Open a world'),
+    el('div', { className: 'row' }, input, el('button', { type: 'submit' }, 'Open world')),
+    el('p', { className: 'soft' }, 'Paste the address of any world that is open to the public on OnlyWorlds.'));
+}
+
+const bestKey = () => `whoswho:${state.world.id}:${state.level}`;
+const best = v => { try { if (v != null) localStorage.setItem(bestKey(), v); return Number(localStorage.getItem(bestKey())) || 0; } catch { return 0; } };
+
+function home() {
+  const { world, book } = state, n = book.people.length;
+  const choice = (id, label, small) => el('label', { className: 'pick' },
+    el('input', { type: 'radio', name: 'level', checked: state.level === id, onchange: () => { state.level = id; } }),
+    el('span', {}, label, el('small', {}, small)));
+  const many = n > book.famous.length;
+  if (!many) state.level = 'all';
+  show(el('h1', {}, world.name),
+    world.description ? el('p', {}, shorten(world.description, 420)) : null,
+    n < 3 ? el('p', { className: 'error' }, 'This world has too few characters for a quiz.') : null,
+    many ? el('fieldset', {}, el('legend', {}, 'Who should the quiz ask about?'),
+      choice('famous', 'Well-known people', `The ${book.famous.length} with the most ties to others`),
+      choice('all', 'Anyone', `All ${n.toLocaleString('en')} characters`)) : null,
+    n >= 3 ? el('button', { className: 'primary', onclick: start }, 'Start the quiz') : null,
+    picker());
+}
+
+const pictureLoads = src => Promise.race([
+  new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = src; }), wait(6000).then(() => false)]);
+
+async function start() {
+  const job = ++state.job, { book } = state;
+  const pool = state.level === 'famous' ? book.famous : book.people;
+  show(el('p', { className: 'soft' }, 'Writing the questions…'));
+  let round = makeRound(book, pool, 13);
+  const loads = await Promise.all(round.map(q => !q.image || pictureLoads(q.image)));
+  if (job !== state.job) return;
+  round = round.filter((_, i) => loads[i]).slice(0, 10);
+  if (!round.length) {
+    show(el('h1', {}, state.world.name), el('p', { className: 'error' }, 'This world’s characters have too little written about them for a quiz: it needs descriptions, birthplaces, roles or ties.'), picker());
+    return;
+  }
+  ask(round, 0, []);
+}
+
+let onKey = null;
+addEventListener('keydown', e => { if (onKey && !e.ctrlKey && !e.metaKey && !e.altKey && e.target.tagName !== 'INPUT') onKey(e); });
+
+function ask(round, i, results) {
+  const q = round[i], job = state.job;
+  const marks = el('div', { className: 'marks', 'aria-hidden': 'true' }, ...round.map((_, k) =>
+    el('i', { className: k < i ? (results[k].right ? 'good' : 'bad') : k === i ? 'now' : '' })));
+  const heading = el('h2', { tabIndex: -1 }, q.ask), after = el('div', { className: 'after' });
+  const buttons = q.options.map((o, k) => el('button', { className: 'opt', type: 'button', onclick: () => pick(k) }, el('b', {}, String(k + 1)), el('span', {}, o.text)));
+
+  function pick(k) {
+    if (results.length > i) return;
+    const right = q.options[k].right;
+    results.push({ q, right, chosen: q.options[k].text });
+    marks.children[i].className = right ? 'good' : 'bad';
+    buttons.forEach((b, n) => {
+      b.disabled = true;
+      if (q.options[n].right) { b.classList.add('good'); b.append(el('em', {}, n === k ? 'Correct' : 'The answer')); }
+      else if (n === k) { b.classList.add('bad'); b.append(el('em', {}, 'Your answer')); }
+    });
+    const p = q.about, last = i + 1 === round.length;
+    const next = el('button', { className: 'primary', onclick: go }, last ? 'See your score' : 'Next question');
+    after.append(el('p', { className: 'name' }, p.name),
+      el('p', { className: 'soft' }, q.quote ? role(p) : shorten(p.description || role(p))),
+      state.world.public_page?.on ? el('p', {}, el('a', { href: `https://www.onlyworlds.com/w/${state.world.slug || state.world.id}/character/${p.id}`, target: '_blank', rel: 'noopener' }, 'Read more on OnlyWorlds')) : null,
+      next);
+    next.focus({ preventScroll: true });
+    next.scrollIntoView({ block: 'nearest' });
+  }
+  function go() { if (job !== state.job) return; onKey = null; i + 1 === round.length ? score(results) : ask(round, i + 1, results); }
+
+  onKey = e => { const k = Number(e.key) - 1; if (buttons[k] && !buttons[k].disabled) { e.preventDefault(); pick(k); } };
+  show(el('div', { className: 'top soft' }, el('span', {}, `Question ${i + 1} of ${round.length}`),
+      el('button', { className: 'plain', onclick: () => { onKey = null; state.job++; home(); } }, 'Leave quiz')),
+    marks, heading,
+    q.image ? el('img', { className: 'portrait', src: q.image, alt: 'The character’s picture' }) : null,
+    q.quote ? el('blockquote', {}, q.quote) : null,
+    el('div', { className: 'options' }, ...buttons), after);
+  heading.focus({ preventScroll: true });
+}
+
+function score(results) {
+  const n = results.filter(r => r.right).length, pct = Math.round(n / results.length * 100), before = best();
+  if (pct > before) best(pct);
+  const missed = results.filter(r => !r.right);
+  show(el('h2', { tabIndex: -1 }, `Your score in ${state.world.name}`),
+    el('p', { className: 'score' }, `${n} / ${results.length}`),
+    el('p', { className: 'soft' }, pct > before ? 'Your best round here so far.' : `Your best round here: ${before}%.`),
+    el('p', {}, el('button', { className: 'primary', onclick: start }, 'Play again'), ' '),
+    missed.length ? el('h2', {}, 'What you missed') : null,
+    missed.length ? el('ul', { className: 'missed' }, ...missed.map(r => el('li', {},
+      r.q.quote ? `“${shorten(r.q.quote, 140)}”` : r.q.ask,
+      el('span', {}, `${r.q.answer}. You said ${r.chosen}.`)))) : null,
+    el('button', { className: 'plain', onclick: home }, 'Change the people or the world'));
+  app.querySelector('h2').focus({ preventScroll: true });
+}
+
+load(new URLSearchParams(location.search).get('world') || 'sikelia');
+</script>
+</body>
+</html>
