@@ -59,6 +59,38 @@ With no key at all, a client given a world's id reads what the public reads of i
 const open = new OwV2Client({ world: worldId }); // no key: what the public reads
 ```
 
+### A world that draws itself
+
+Ten lines that start at a name and follow the links: Gelon, the Location where he was born, that Location's Pin, the Pin's Map, and every line drawn on it. [Sikelia](https://www.onlyworlds.com/w/sikelia) is open to everyone, so no key is needed. Save this as `draw.mjs` (it needs Node 22 or later):
+
+```js
+import { OwV2Client } from '@onlyworlds/sdk';
+const sikelia = new OwV2Client({ world: '49501a68-179b-4a3c-8eaf-7f46f73d5fd2', pageSize: 1000 });
+const { data: [gelon] } = await sikelia.list('character', { filter: { name: 'Gelon' } });
+const home = await sikelia.get('location', gelon.birthplace);
+const { data: [pin] } = await sikelia.list('pin', { filter: { element: home.id } });
+const dots = await Array.fromAsync(sikelia.listAll('marker', { filter: { map: pin.map } }));
+const lines = Object.groupBy(dots.sort((a, b) => b.order - a.order), (m) => m.zone);
+const ink = Object.values(lines).map((l) => `<polyline points="${l.map((m) => [m.x, -m.y])}"/>`);
+const name = `<text x="${pin.x}" y="${-pin.y}">${gelon.name} comes from ${home.name} &#9679;</text>`;
+console.log(`<link rel=stylesheet href=ink.css><svg viewBox="0 -5700 8000 7600">${ink}${name}</svg>`);
+```
+
+And this beside it as `ink.css`, the colors and the movement:
+
+```css
+body { margin: 0; background: #0b111f; }
+svg { display: block; width: 100vw; height: 100vh; }
+polyline { fill: none; stroke: #7fb2ff; stroke-width: 17; stroke-linejoin: round; stroke-dasharray: 9000; }
+polyline { animation: draw 6s calc(sqrt(sibling-index()) * 190ms) linear both; }
+text { fill: #ffd98a; font: 600 330px system-ui; text-anchor: end; translate: 97px 89px; }
+text { stroke: #0b111f; stroke-width: 80; stroke-linejoin: round; paint-order: stroke; animation: light 1s 3.8s both; }
+@keyframes draw { from { stroke-dashoffset: 9000; } }
+@keyframes light { from { opacity: 0; } 30% { opacity: 1; filter: drop-shadow(0 0 120px #ffd98a); } }
+```
+
+Run `node draw.mjs > sikelia.html` and open the page. In a browser that doesn't know `sibling-index()` yet, such as Firefox 150, the lines stand there at once instead of drawing themselves. For a world of your own that isn't open to everyone, add its key: `new OwV2Client({ apiKey, pageSize: 1000 })`.
+
 ## Write
 
 Keep the write key and PIN out of the code, in a `.env` file beside it. These two are the [practice world](/docs/getting-started/keys#the-practice-world)'s, which anyone may write to and which goes back to the same copy every night; for your own world, put in its `ow_w_` key, minted on the world's page on onlyworlds.com ([Key types](/docs/getting-started/keys#key-types)), and your account's [PIN](/docs/getting-started/keys#the-pin).
