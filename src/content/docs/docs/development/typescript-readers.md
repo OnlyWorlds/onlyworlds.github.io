@@ -500,20 +500,21 @@ A hand is the member whose key wrote an element: `created_by` records the hand t
 A world folder or an export carries no `created_by`, so there is no hand to check: `unreadFor` trusts a message's `narrator` (`senderStatus` still answers `unverifiable`), a read mark counts, and `members` can be left out. On the wire, pass `members`, or every message that claims to be from the reader stays unread for them.
 
 ```typescript
-import { isMessage, isAddressedTo, senderStatus, readMarkOf, unreadFor } from '@onlyworlds/sdk';
+import { isMessage, isAddressedTo, senderLine, senderSentence, readMarkOf, unreadFor } from '@onlyworlds/sdk';
 
 const { character: myCharacter } = await client.me(); // the id of the Character you play here: a member's key (null for an owner's or the demo key)
 if (!myCharacter) throw new Error('this key plays no Character here: read mail with a member key');
 const messages = [];
 for await (const n of client.listAll('narrative', { filter: { supertype: 'Message' } })) if (isMessage(n)) messages.push(n);
 const members = await client.members();
+const names = new Map(); // a Character's id to its name
+for await (const c of client.listAll('character')) names.set(c.id, c.name);
 const marks = [];
 for await (const r of client.listAll('relation', { filter: { supertype: 'Read' } })) marks.push(r);
 const mark = readMarkOf(marks, myCharacter, members);   // only a mark in my own hand counts
 for (const m of unreadFor(messages, myCharacter, mark, members)) {   // members: only a verified sender makes a message mine
-  const { status, claimed, writtenBy } = senderStatus(m, members);
-  // 'verified': show the sender; 'mismatch': "claims to be from <claimed>, written by <writtenBy>'s key";
-  // 'unverifiable': "claims to be from <claimed>" (or "from nobody" when claimed is null)
+  const line = senderLine(m, members); // pieces to draw your own way: our words, a Character's id, a seat's name
+  console.log(senderSentence(line, (id) => names.get(id))); // 'from Mara', or 'from Mara (not confirmed)'
 }
 ```
 

@@ -1,7 +1,7 @@
 {
-  "source": "schema-dist v0.34.2-dist.179: VERSION, profiles/*.fixture.json cases, fixtures/owworld/verdicts.json reasons",
+  "source": "schema-dist v0.34.2-dist.180: VERSION, profiles/*.fixture.json cases, fixtures/owworld/verdicts.json reasons",
   "read_at": "2026-12-30",
-  "tag": "v0.34.2-dist.179",
+  "tag": "v0.34.2-dist.180",
   "canonical": "00.34.02",
   "pages": [
     "address",
@@ -43,7 +43,7 @@
     "location-ties": 79,
     "map-space": 46,
     "markdown": 214,
-    "message": 132,
+    "message": 160,
     "names": 29,
     "packet": 25,
     "record": 47,

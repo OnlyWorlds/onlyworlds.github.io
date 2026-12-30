@@ -69,6 +69,7 @@ What the AI reads goes to the app you connected, under that app's own terms.
 - "Use OnlyWorlds: what is https://www.onlyworlds.com/w/moppetopia about, and who is in it?" Without the first two words an app may open the link as a web page, which shows the first few elements of each type and a link to the rest.
 - "Read these notes and tell me what in them doesn't fit my world."
 - With Read and write: "Here is what happened last session. Add the new people and places, and link them to what is already there."
+- With Read and write, to play: "Let's play. I'm a rider in Gelon's camp, the evening before the battle. Keep what happens in my world." Put in who you'd like to be, and where. The last sentence is the one that has it saved: a knife you gave away, a promise you made. In a new chat, "Where were we?" goes on from there.
 
 It has no way to delete an element. With Read and write it can change the ones you have, so if you want to see changes first, ask it to suggest them before it writes.
 
