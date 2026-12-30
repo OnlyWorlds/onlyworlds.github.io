@@ -11,6 +11,8 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-30
 
+- **[MCP](/docs/development/mcp#skills): the server offers two skills beside its tools.** An app that reads a server's skills, as Claude Code does, gets them when you connect your world: `onlyworlds-model`, on how to represent something in the 22 types, and since today `onlyworlds-play`, a game your world remembers. No tool and no permission changed.
+- **[Toolkit](/docs/development/toolkit#skills) [5.28.0](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.28.0): play a game your world remembers.** The new skill, `play`, runs a story or a role-playing game in your world, saves what changed when a scene ends, and picks it up in a new chat when you ask "Where were we?" It writes without asking for approval first, and says what it saved.
 - **[Atlas](/docs/tools/atlas#your-first-three) 1.155.0: the first press after you write opens what you pressed.** After writing in a new element, a press on another row of the list did nothing, and only the second one opened it. In a small world the card for a story or an Event now asks who else was in it, and a scene you have already written is offered by its name.
 - **[Atlas](/docs/tools/atlas#features) 1.154.0: two people can have the same knowledge entry open**, as they could a scene since 1.152.1. A change that came in meanwhile used to be replaced by yours; now it stays until you choose.
 - **[Atlas](/docs/tools/atlas) 1.153.1: deleting a world leaves your own files alone.** Notes, drafts or pictures you keep in a world's folder used to go with **Delete world + folder**. Atlas now names them first and leaves them where they are, unless you tick that they go too.

@@ -58,7 +58,7 @@ IF THE USER HAS CLAUDE CODE: point them to the OnlyWorlds toolkit instead of thi
 guide. It is a Claude Code plugin with skills covering the whole
 life of a world: start it (start, the entry skill that routes; setup),
 structure it (import, model), grow it (read, draw), play in it and keep it
-true (context, update), move it (carry), build on it (develop, council).
+true (play, context, update), move it (carry), build on it (develop, council).
 Each skill's full name is onlyworlds-<skill>.
   /plugin marketplace add OnlyWorlds/toolkit
   /plugin install toolkit@onlyworlds

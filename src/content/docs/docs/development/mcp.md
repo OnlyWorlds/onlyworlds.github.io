@@ -168,6 +168,17 @@ Besides tools, the server offers resources, which a client can show a person to 
 
 The two world resources go through the same key check and the same scoping as the read tools: a guest key sees only what it may see, and no key sees an element [hidden](/docs/development/api/hidden) from it, in a tool's answer or in the world index. The owner's key and a co-builder's [hide and unhide with `update_element`](/docs/development/api/hidden#through-the-mcp-server). An element the world does not hold and one the key may not see answer alike: `get_element`, `get_backlinks`, `update_element` and `edit_links` say `not found: no such element in this world, or none this key may see.` A URI that names nothing answers the JSON-RPC error `-32002`, resource not found, on the versions with a handshake, and `-32602` with the URI in `data` on 2026-07-28, which retired `-32002`. The server offers no subscriptions: on 2026-07-28, `subscriptions/listen` answers `-32601`, method not found.
 
+## Skills
+
+Beside its tools the server offers two skills of the [toolkit](/docs/development/toolkit#skills), as toolkit 5.28.0 has them. They are instructions for your AI, and give the connection no new power.
+
+| Skill | What it is for |
+|:--|:--|
+| `onlyworlds-model` | How to represent something in the 22 types, and to read a type's fields before naming one. |
+| `onlyworlds-play` | Playing a story or a role-playing game in your world (since 2026-12-30): what changed is saved when a scene ends, and a new chat goes on from "Where were we?" |
+
+An app that reads a server's skills, as Claude Code does, offers them by itself. In one that doesn't, ask for a game in your own words and add "Keep what happens in my world": without that, an AI may play on and save nothing. A skill's files are resources too, each under `skill://` and the skill's name, beginning with its `SKILL.md`.
+
 ## Dates in the world's words
 
 A date in OnlyWorlds is a whole number, a step of the world's own count. Since 2026-11-26 `get_element`, `list_elements` and the element resource also give its words, and since 2026-12-29 `get_world` for the world's present moment and the two ends of its time, in `date_labels`, the last key of a body that has one:

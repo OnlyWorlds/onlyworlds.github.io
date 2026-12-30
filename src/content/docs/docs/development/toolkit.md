@@ -3,7 +3,7 @@ title: Toolkit
 description: The OnlyWorlds toolkit, a Claude Code plugin of skills for structuring, growing, playing in, moving and building on worlds.
 ---
 
-The toolkit is a Claude Code plugin: eleven skills, an orchestration agent and a knowledge base for working with worlds. Its skills follow the life of a world: structure it, grow it, play in it and keep it true, move it, build on it. Any AI that reads markdown can use its files; it is built for Claude Code.
+The toolkit is a Claude Code plugin: twelve skills, an orchestration agent and a knowledge base for working with worlds. Its skills follow the life of a world: structure it, grow it, play in it and keep it true, move it, build on it. Any AI that reads markdown can use its files; it is built for Claude Code.
 
 **Repository**: [github.com/OnlyWorlds/toolkit](https://github.com/OnlyWorlds/toolkit)
 
@@ -59,7 +59,8 @@ The skill files themselves sit in the repository's `skills/` folder, one folder 
 | | `model` | How to represent a system (magic, a political order, an economy, a tech tree) in the 22 types, and every type's fields across [every element type](/docs/schema/). |
 | Grow it | `read` | Checks a whole world and writes one of three reports: the survey report (a creative brief of what it holds), the links report (the connections it is missing) or the consistency report (where it contradicts itself). |
 | | `draw` | Draws a world as a graph, its maps with their pins and zones, or its events on a timeline in the calendar the World names in `x_calendar` (or its only calendar), in a file you open in a browser. The drawing never changes the world; to name a calendar for the world, the session asks first. |
-| Play in it and keep it true | `context` | Designs how the right part of a world gets loaded into each AI session: fresh, scoped, sourced. |
+| Play in it and keep it true | `play` | Runs a story or a role-playing game in your world, in any genre and by the rules you like (since 5.28.0). Say "Let's play". When a scene ends it saves what changed, a new Character, an item that changed hands, a promise, and says what it saved; it doesn't ask first, as `update` does. What your hero doesn't know yet is saved [hidden](/docs/development/api/hidden). In a new chat, "Where were we?" picks the game up. Works in a world folder, an empty folder or a world on onlyworlds.com. In a folder what is hidden is still a plain file on your disk. |
+| | `context` | Designs how the right part of a world gets loaded into each AI session: fresh, scoped, sourced. |
 | | `update` | Writes a finished session (notes, recap, transcript) back into the world through a change list you approve, so canon holds. If someone in your story doesn't know a thing yet, say so in your notes, by name. Since 5.22.0 the skill writes what they still believe as theirs and brings the rest of the world up to date; something wholly new to them is written only with those who do know. Since 5.24.0 a move home also writes [where they live](/docs/schema/conventions#where-a-character-lives), a `Home`. Check the change list before you approve it. Since 5.21.0 you can also tell it one thing that happened ("the merchant was killed, what does that change?"): it lists what follows, and its ideas too, as numbered rows, and you pick by number. Saying "go on" writes nothing. |
 | Move it | `carry` | Moves a world between files, tools and homes: one [`.owworld` file](/docs/schema/folders) and back, an export from World Anvil, LegendKeeper, Kanka, Campfire, CartoVox or Notion, Markdown or OKF, a folder to an account and back. |
 | Build on it | `develop` | Builds a tool, game, app or AI agent on world data: the API, the SDK, the MCP server, credentials and deployment. |
