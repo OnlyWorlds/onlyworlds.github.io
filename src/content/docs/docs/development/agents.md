@@ -297,7 +297,7 @@ It reads its configuration from the environment, under the same names as the joi
 
 Every write is JSON with `ensure_ascii`, and everything it prints from the world (message text, subjects, and the names of senders, recipients and voters) is cleaned of terminal escapes, control characters and bidi overrides first. Since 0.6.0 a subject or a name also stays on its own line, so one with a line break in it cannot print what looks like a second message.
 
-Each message carries a sender check, and since 0.6.0 (2026-12-30) `mail` says it in the [message profile](/docs/schema/profiles/messages)'s words:
+Each message carries a sender check, and since 0.6.0 (2026-12-31) `mail` says it in the [message profile](/docs/schema/profiles/messages)'s words:
 
 | Status | When | What `mail` prints |
 |:--|:--|:--|
