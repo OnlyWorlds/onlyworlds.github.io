@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-30
 
+- **[Atlas](/docs/tools/atlas#your-first-three) 1.153.0 asks a new world what you want to start with**: a Character, a story or something that happened, or a Location. No card is open until you press one, and each keeps what you typed on it. The first card no longer asks for a date. [Bring in your notes](/docs/tools#bring-in-your-notes) says it too.
 - **[Atlas](/docs/tools/atlas#features) 1.152.1: two people can have the same scene open.** A version that came from a sync or another program used to be replaced by yours at the next letter. Now it stays until you choose, and your unsaved text waits in this browser if you leave first.
 - **[Atlas](/docs/tools/atlas#features) 1.152.0 saves a new element's Description while you pause**, and says where it is: in this browser, in its folder, or on its way to OnlyWorlds once you leave the box. The writing room says so beside its word count. Words you deleted there while they were being saved used to stay in the file; they no longer do.
 - **[Atlas](/docs/tools/atlas#your-first-three) 1.151.0: a second Character as easily as the first.** In a small world the first one's box on Home has **Add another Character**, and asks who they are to somebody who is there. A world kept only in your browser now also asks for a copy once you have written about what is between two Characters.

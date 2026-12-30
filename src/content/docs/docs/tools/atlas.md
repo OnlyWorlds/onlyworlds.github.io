@@ -35,7 +35,7 @@ On Windows, [Little Lens](/docs/tools/little-lens) has a tab beside Atlas in the
 
 ### Your first three
 
-A new world's Home asks for three things: a story or something that happened, a Character and a Location (since 1.144.0). Start with any of them; what you typed comes along when you change your mind. If it happened at a set time it is an Event, and if it is a story someone tells, a Narrative: Atlas asks which.
+A new world's Home asks **What do you want to start with?** and offers three: a Character, **A story, or something that happened**, and a Location (since 1.153.0). Press one and its card opens. Change your mind as often as you like: each card keeps what you typed on it. For an Object, a Creature or anything else, press **+ New** under the three. If something happened at a set time it is an Event, and if it is a story someone tells, a Narrative: Atlas asks which.
 
 With each new one Atlas asks how it belongs to the others, one line for each way: the Character takes the lead, is at the Location now, was born there. You tick what fits, only that is written, and a press on the box changes it later. A step can wait (**Skip for now**).
 
