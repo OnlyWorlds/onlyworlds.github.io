@@ -34,6 +34,10 @@ It is there since 2026-12-24, and tried that day on a Plus account. OpenAI [says
 
 3. onlyworlds.com opens. Sign in, and choose what the app may do.
 
+## It says connected, but your AI finds no worlds
+
+Disconnect OnlyWorlds in the app's own settings, connect it again, and ask in a new chat. A new chat alone may not be enough. It happened in Claude on 2026-12-31: the connector said it was connected, and the chat had none of its tools until it was connected again. Nothing in your world is touched by this.
+
 ## A chat with no connection
 
 Any chat can work from a copy of your world, with nothing to connect.
