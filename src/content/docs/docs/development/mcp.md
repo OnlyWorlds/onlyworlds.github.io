@@ -39,7 +39,10 @@ Have an account? Run the command with neither header. The server offers Claude C
 
 ```bash
 claude mcp add --transport http onlyworlds https://www.onlyworlds.com/mcp
+claude mcp login onlyworlds
 ```
+
+The second command opens the sign-in page. On a machine without a browser, add `--no-browser`: it prints the page's address instead, and asks for the address you land on after **Allow**.
 
 Each command is a single line: paste it whole. A backslash-continued form breaks in PowerShell.
 
