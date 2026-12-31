@@ -7,7 +7,44 @@ The [`onlyworlds` Python package](/docs/development/python) brings a world in fr
 
 Install the package first ([Install](/docs/development/python#install)). If you use a coding agent, the [toolkit](/docs/development/toolkit)'s `carry` skill also brings in an export from these apps (CartoVox since 5.26.0).
 
-**One source, one world.** Every importer makes the world's id and each element's id from the source itself, so importing the same source again gives the same ids. onlyworlds.com refuses an id another world already holds, so one source goes online as one world: a second world made from the same source is refused.
+**One source, one world.** Every importer makes the world's id and each element's id from the source itself, so importing the same source again gives the same ids. onlyworlds.com refuses an id another world already holds, so one source goes online as one world: a second world made from the same source is refused. For a second one, give every element a new id: `items(world_file, fresh=True)`, [below](#any-of-them-in-one-call).
+
+**Mentions are links.** "I left Rose at the Rose": where an export says that the first is a woman and the second an inn, the text does too, `[Rose](ow://character/<id>)` and `[Rose](ow://location/<id>)` (since 0.204.0; before, both were a bare name). That holds for mentions in Kanka, LegendKeeper and World Anvil, and for links between pages in Notion. A visible text never links something hidden: it keeps the name alone. A name, a `supertype` and a value kept as an `x_` key hold names too.
+
+## Any of them, in one call
+
+`onlyworlds.bring` (since 0.204.0) takes a file's bytes, tells which app made it and gives one [world file](/docs/schema/folders), with every element as that app's own importer writes it. It makes no request, leaves nothing on the disk, and runs in a browser with [Pyodide](https://pyodide.org).
+
+```python
+from pathlib import Path
+
+from onlyworlds.bring import CannotBring, bring
+
+try:
+    brought = bring(Path("export.zip").read_bytes(), "export.zip")
+except CannotBring as e:
+    print(e.reason, e.app, e.choose)
+else:
+    Path(brought.file_name).write_bytes(brought.world_file)
+    print(brought.report["counts"], brought.report["hidden"], "hidden")
+```
+
+- **`brought.report`** is plain JSON for a page to show: `counts` and `names` by type, `hidden`, `left` (what did not come along), `links` (which elements link each other), `passages` (a few sentences that hold links) and `said`, the importer's own report. `private_marks` says whether that app's export is known to mark what was private there: `kept` for Kanka and LegendKeeper, `none` for Campfire and Notion, whose exports carry no such mark, and `unproven` for World Anvil and CartoVox.
+- **`recognise(data)`** only says which export a file is, by what is in it and never by its name.
+- **A file it can't bring** raises `CannotBring`. Its `reason` is `other_format` (an app's export in a format no importer reads: `found` and `choose` name the two, LegendKeeper's `markdown` and `lk`), `notes` or `document` (somebody's own text, a Word or PDF file), `empty`, `damaged`, `refused` or `unknown`.
+- **`change(world_file, name="…", without=[…])`** gives the world another name, or leaves elements out with every link to them.
+- **`items(world_file)`** gives the body of `POST /api/v2/account/worlds/handover`, which puts a whole world into an account. `fresh=True` gives every element a new id, in links and texts too.
+
+The [TypeScript SDK](/docs/development/typescript) has the first step, from `@onlyworlds/sdk/convert` (since 4.293.0), with the same answers:
+
+```typescript
+import { recogniseExport } from '@onlyworlds/sdk/convert';
+
+const reading = recogniseExport(bytes); // the file's bytes, a Uint8Array
+// { kind: 'export', app: 'kanka' }
+// { kind: 'wrong-format', app: 'legendkeeper', found: 'markdown', choose: 'lk' }
+// { kind: 'notes', in: 'text' }, or 'world', 'empty', 'damaged', 'unknown'
+```
 
 ## Campfire
 
@@ -82,6 +119,8 @@ From Python: `import_kanka`.
 
 **Starter entries.** In the export read when the importer was built (2026-10-23), the new campaign held template entries with bracketed names, and nothing in the data told them from what the person typed. So every entry is imported, and the report names the ones made within five seconds of the campaign as possibly starter content: a note, never a leave-out.
 
+**Mentions.** An `[entity:N]` in a text becomes a link to that entry's element (since 0.204.0), and its id joins `x_kanka_mentions`.
+
 **Tags.** A tag becomes a Narrative that links what carries it, but a visible tag never links a hidden element (since 0.49.0).
 
 **Pictures** are not imported. An element whose picture is in the export's `gallery/` keeps its reference as `x_kanka_image`, and the report names each one, since an OnlyWorlds picture is a web address and a world folder has no place for image files yet.
@@ -139,7 +178,7 @@ Page blocks become Markdown in the description. A sidebar or infobox key becomes
 
 **The two roads do not bring the same things.** From the export file, an image inside a page comes in as a link to LegendKeeper's host, never copied. Through the API it does not come in: LegendKeeper's API answers some blocks and properties as unsupported, with nothing in them. On the project this was measured on, those were the images inside pages, a list of sub-pages and the sidebar rows that show a page's tags or aliases (the tags and aliases themselves are read from the page). The report counts them and, since 0.133.1, says that the export file holds them and that `--file` reads them. Since 0.133.1 the file road also names in its notes any key of a document's content that it does not read, with the number of documents that hold it.
 
-A titled link list becomes a link field when the element's type has one of that name, else a Relation per target. Inline mentions keep their text and join `x_legendkeeper_mentions`.
+A titled link list becomes a link field when the element's type has one of that name, else a Relation per target. An inline mention becomes a link to its element (since 0.204.0), and its id joins `x_legendkeeper_mentions`.
 
 ### Maps
 
@@ -199,7 +238,7 @@ From Python: `import_notion`. `--plan` prints the same report and writes nothing
 - A database becomes elements of one element type when its title names one (Characters, Locations) or a `Type` column does.
 - A column maps to a field when its name, lowercased with spaces as underscores, is that field's name.
 - A relation column maps to a link field of the same name, each target resolved by its Notion id or its title.
-- A page becomes a Narrative with its Markdown as the description and its sub-pages their own.
+- A page becomes a Narrative with its Markdown as the description and its sub-pages their own. A link to another page of the export leads to that page's element (since 0.204.0; before, it kept the exported file's path).
 - Attachments go to `media/notion/`.
 
 **Nothing is dropped.** Every column the importer could not place is kept as `x_notion_<column>` and named in the report, with every link it could not resolve, so you see what to rename in Notion before the next export.
@@ -222,7 +261,7 @@ The Export World page is one print-style page, not data: save it from the browse
 
 **Dates.** An article's dates are kept as `x_worldanvil_created`, `_updated` and `_published`.
 
-**Links and mentions.** A link to another article keeps its text, and its target's id joins `x_worldanvil_mentions`. A mention World Anvil left unresolved (`@Name`) is kept as written, and the report names each.
+**Links and mentions.** A link to another article becomes a link to its element (since 0.204.0), and its target's id joins `x_worldanvil_mentions`. A mention World Anvil left unresolved (`@Name`) is kept as written, and the report names each.
 
 **Pictures.** A Character's uploaded portrait is its `image_url`, and any other picture the importer does not read is kept as `x_worldanvil_unread_images` and named.
 
