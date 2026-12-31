@@ -50,7 +50,7 @@ const reading = recogniseExport(bytes); // the file's bytes, a Uint8Array
 
 ## Campfire
 
-Reads the html from Campfire's web app (File, Export Elements) into a world folder, with no AI and no account. Since 0.41.0.
+Reads Campfire's html export, one page with an entry for each element, into a world folder, with no AI and no account. Since 0.41.0.
 
 ```bash
 python -m onlyworlds.campfire --file EXPORT.html OUT-DIR [--project NAME] [--plan]
@@ -66,7 +66,7 @@ The description becomes `description`, and every panel value is kept as `x_campf
 
 ## CartoVox
 
-Reads the project backup from [CartoVox](https://cartovox.org) (Export, Complete project backup) into a world folder, with no AI and no account. Since 0.198.0.
+Reads the project backup from [CartoVox](https://cartovox.org), the complete project in one `.cartovox` file, into a world folder, with no AI and no account. Since 0.198.0.
 
 ```bash
 python -m onlyworlds.cartovox MY-WORLD.cartovox OUT-DIR [--plan]
@@ -101,7 +101,7 @@ Character pages, imported pages, dated events and story pins come over too, and 
 
 ## Kanka
 
-Reads Kanka's JSON export (Campaign, Settings, Data, Export, JSON) into a world folder, with no AI and no account. Since 0.37.0.
+Reads Kanka's JSON export, one zip with a JSON file for each entry, into a world folder, with no AI and no account. Since 0.37.0.
 
 ```bash
 python -m onlyworlds.kanka EXPORT.zip OUT-DIR [--plan]
