@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-31
 
+- **[A new world keeps its settings](/docs/getting-started/keys#reading-a-world-with-an-account-token).** `POST /api/v2/account/worlds` and the hand-over take a world's description, picture, time and unit settings, by the rules of `PATCH /world`; until today they passed them over without a word. So a world whose dates count days says so from its first moment.
 - **[Python](/docs/development/python-import) [0.204.1](https://pypi.org/project/onlyworlds/0.204.1/): a brought world keeps what it says of itself.** `items`, which gives a world the way an account takes it, left out the world's description and its settings. It gives them now, with the unit the dates count in: a LegendKeeper world with a calendar counts days, and without that word its dates read as years.
 - **[Bring your world](https://bring.onlyworlds.com): an export from another app becomes a world in your browser.** Drop in what World Anvil, Kanka, LegendKeeper, Campfire or Notion gives you. It is read on your own device with no account, and you see what came along and what didn't; then open it in [Atlas](/docs/tools/atlas), keep it online with a free account, or save it as a file. From a command line, the same importers are in the [Python package](/docs/development/python-import).
 - **[Sign in with OnlyWorlds](/docs/development/api/signin)** names two more tools whose token lasts six hours: Draw and Bring your world.
