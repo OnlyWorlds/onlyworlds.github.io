@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-31
 
+- **[Atlas](/docs/tools/atlas#your-first-story) 1.158.0 and 1.159.0: a first map is a shore you draw**, with a finger or the mouse, and your Location goes on it with one more press. When a Location stands inside an area you drew, Atlas asks whether that area is somewhere one can go. If it is, it writes a Location with that Zone as its `zone`, and the first Location, if it had none, gets it as its `parent_location`.
 - **[Subs](https://subs.onlyworlds.com) asks for your account's PIN when you save a crossing.** A write into your world needs it, and until this morning the game didn't ask, so every save was refused and nothing was written. The PIN goes to onlyworlds.com with the save and is not kept.
 - **[Claude Code](/docs/development/mcp#connect-from-claude-code) can sign in to the MCP server.** Its current version broke off with "Invalid URL" before the sign-in page opened, because our answer to its registration held an empty `client_uri`. The field is now [left out when none was sent](/docs/development/api/signin#ai-assistants). The page also gives the command that signs in, `claude mcp login onlyworlds`.
 - **[A new world on onlyworlds.com](/docs/tools/onlyworlds-com#getting-started) can start with somebody, somewhere.** The page that creates it asks for three first names, each optional, and makes a Character, a Location and an Event of them, linked. A small world with no map is then offered one.
