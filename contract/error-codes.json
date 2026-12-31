@@ -310,7 +310,7 @@
   "too_many_requests": {
     "type": "rate_limited",
     "status": 429,
-    "summary": "Over the request budget: 300 requests a minute per key or account token, 60 a minute per address for a request with neither, and for a read that sends no key and no Bearer token and names a world, reads and writes together (a /bulk call is one request); retry after Retry-After. Every reply carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset."
+    "summary": "Over the request budget: 300 requests a minute per key or account token, and 300 a minute per address for a request with neither, and for a read that sends no key and no Bearer token and names a world, reads and writes together (a /bulk call is one request); retry after Retry-After. Every reply carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset."
   },
   "idempotency_error": {
     "type": "idempotency_error",

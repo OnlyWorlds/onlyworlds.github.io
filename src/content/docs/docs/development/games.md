@@ -46,7 +46,7 @@ What a live read can count on:
 
 - **It's free**, with no fee and no account tiers.
 - **300 requests a minute per key**, reads and writes together. Every copy of a game that ships the same key shares that key's 300; each reply's `RateLimit-Remaining` header says what is left, and over the budget the server answers `429` [`too_many_requests`](/api/errors/#too_many_requests) with a `Retry-After` header. See [Limits](/docs/development/api-reference#limits). <!-- limit: requests_per_minute -->
-- **60 requests a minute per address with no key**, so each player's connection has its own. <!-- limit: requests_per_minute_keyless -->
+- **300 requests a minute per address with no key**, so each player's connection has its own. <!-- limit: requests_per_minute_keyless -->
 - **Under load the server answers `503`** [`server_busy`](/api/errors/#server_busy) with a `Retry-After` header. Wait that long, then retry.
 - **Image uploads have a daily cap** per world.
 - **The API can be briefly unavailable**, and there is no uptime guarantee.

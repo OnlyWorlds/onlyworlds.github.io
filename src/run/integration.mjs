@@ -31,7 +31,7 @@ function practice() {
   return p;
 }
 // The limits a 429's panel states, from contract/limits.json: the practice world's per address (as
-// the Keys page ties it, the keyless limit's value: 60 a minute) and a key's (a demo key's: 300).
+// the Keys page ties it, the keyless limit's value) and a key's (a demo key's).
 export function rates() {
   const l = JSON.parse(read('contract/limits.json')).limits ?? {};
   const address = l.requests_per_minute_keyless?.value, key = l.requests_per_minute?.value;

@@ -357,7 +357,7 @@ SDK throws OwApiError. The common ones:
   old ten-digit keys from one address (param API-Key); wait the Retry-After time
 - 429 quota_exceeded: the world's image or file upload tickets for the last
   24 hours (1,000 image, 200 file) are used up; wait the Retry-After time
-- 429 too_many_requests: over 300 requests a minute for this key (60 per
+- 429 too_many_requests: over 300 requests a minute for this key (300 per
   address without one); wait the Retry-After time. Every reply carries
   RateLimit-Remaining
 Decide what to do from code, never from type. Every code:

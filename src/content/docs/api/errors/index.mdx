@@ -41,7 +41,7 @@ A `403` whose body is an HTML page titled "Blocked", not this envelope, comes fr
 :::
 
 :::note
-A `429` in plain text, not this envelope, comes from onlyworlds.com's own pages, not the API: one address may fetch 250 of the site's pages a minute (a world's [public page](/docs/development/api/public) keeps its own 60), counted on the clock's minute. Wait the `Retry-After` seconds. The API's budget is apart from it: see [`too_many_requests`](#too_many_requests).
+A `429` in plain text, not this envelope, comes from onlyworlds.com's own pages, not the API: one address may fetch 250 of the site's pages a minute (a world's [public page](/docs/development/api/public) counts against the API's budget, 300), counted on the clock's minute. Wait the `Retry-After` seconds. The API's budget is apart from it: see [`too_many_requests`](#too_many_requests).
 :::
 
 :::note[A 5xx without this envelope: the write may have landed]
@@ -120,7 +120,7 @@ Each code belongs to one family, its `type`, and a family's codes do not share o
 | [`quota_exceeded`](#quota_exceeded) | `rate_limited` | `429` | A daily limit is used up (the world's image upload tickets, its file upload tickets, or the account's token rating for AI); retry after Retry-After. |
 | [`use_ceiling`](#use_ceiling) | `rate_limited` | `429` | This account has made today's calls to this AI use (`param` use): its daily ceiling is reached; retry after Retry-After (midnight UTC). Nothing was counted. A saved AI key does not lift it: the limit is the use's, not the token rating's. |
 | [`use_in_flight`](#use_in_flight) | `rate_limited` | `429` | Another call to this AI use (`param` use) is still running for this account: a use allows one at a time. Retry after Retry-After (a few seconds); nothing was counted. |
-| [`too_many_requests`](#too_many_requests) | `rate_limited` | `429` | Over the request budget: 300 requests a minute per key or account token, 60 a minute per address for a request with neither, and for a read that sends no key and no Bearer token and names a world, reads and writes together (a /bulk call is one request); retry after Retry-After. Every reply carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset. |
+| [`too_many_requests`](#too_many_requests) | `rate_limited` | `429` | Over the request budget: 300 requests a minute per key or account token, and 300 a minute per address for a request with neither, and for a read that sends no key and no Bearer token and names a world, reads and writes together (a /bulk call is one request); retry after Retry-After. Every reply carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset. |
 | [`idempotency_error`](#idempotency_error) | `idempotency_error` | `409` | An Idempotency-Key was reused with a different request body. |
 | [`idempotency_in_flight`](#idempotency_in_flight) | `idempotency_error` | `409` | A request with this Idempotency-Key is still running; retry after Retry-After (1 s): once it has answered, the same key and body replay its answer. |
 | [`api_error`](#api_error) | `api_error` | `500` | An unexpected server-side error; the envelope is kept even here. |
@@ -668,7 +668,7 @@ A daily limit is used up. These routes answer it:
 
 **Type** `rate_limited` · **Status** `429`
 
-Over the request budget: 300 requests a minute for one key or account token (an app's `X-Session-Token` and onlyworlds.com's own signed-in session each count as one), 60 a minute from one address for a request with none of them. Reads and writes count together, and a `/bulk` call is one request. The minute is the clock's minute, so the count starts again at its end. The message names the budget and the wait: `Too many requests: 300 a minute for this key. Wait 12 seconds.` {/* limit: requests_per_minute requests_per_minute_keyless */}
+Over the request budget: 300 requests a minute for one key or account token (an app's `X-Session-Token` and onlyworlds.com's own signed-in session each count as one), and 300 a minute from one address for a request with none of them. Reads and writes count together, and a `/bulk` call is one request. The minute is the clock's minute, so the count starts again at its end. The message names the budget and the wait: `Too many requests: 300 a minute for this key. Wait 12 seconds.` {/* limit: requests_per_minute requests_per_minute_keyless */}
 
 - **Common cause:** a loop that never sleeps, or many copies of one program (every player of a game, every tab of a page) sending the same key, which share its 300. {/* limit: requests_per_minute */}
 - **How to fix:** wait the `Retry-After` seconds, which equal `RateLimit-Reset`. To stay under, read the `RateLimit-Remaining` header every reply carries, batch writes into [`/bulk`](/docs/development/api/writes#bulk), and follow [`/changes`](/docs/development/api/changes) instead of reading every element type again. A key locked by wrong PINs answers [`rate_limited`](#rate_limited) instead, even over the budget. See [Limits](/docs/development/api-reference#limits).
