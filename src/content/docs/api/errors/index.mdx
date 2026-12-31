@@ -225,7 +225,7 @@ Since 2026-12-23. This world deleted the element with the `id` you sent, and you
 `POST /api/v2/account/worlds/handover` ([a world with its first elements](/docs/getting-started/keys#a-world-with-its-first-elements)) refused one of its items, so nothing was written: not the world, not its elements, not the account PIN. Beside the error, `items` holds each item's result, and the refused ones carry their own `error`.
 
 - **`409`:** an item's `id` is held in another world, or by a membership (since 2026-11-11); that slot says `id_conflict`. Give it a new id and send the whole call again.
-- **`422`:** any other refusal, named in the slot that failed.
+- **`422`:** any other refusal, named in the slot that failed. The same id in two items is refused before that, as [`invalid_request`](#invalid_request) on `items`.
 - **A retry after a lost answer** meets `409` on every id, because they landed in the first world: that world is under the account's worlds (`GET /api/v2/account/worlds`). Since 2026-11-07 the route takes an `Idempotency-Key`: send one, and the same key and body answer the first `201` again, the one world.
 
 ### precondition_failed
