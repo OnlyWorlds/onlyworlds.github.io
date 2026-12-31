@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-31
 
+- **[TypeScript](/docs/development/typescript-readers#markdown-in-text-fields) [4.294.0](https://github.com/OnlyWorlds/sdk/releases/tag/v4.294.0): what is indented under a list's item stands in it.** `markdownToHtml` drew a command, a quote or a table under "1. Run this:" outside the list and began a new list after it; a table's cells ran into the item's text. They now stand in the item, and so does an indented paragraph after a blank line. The View card draws descriptions the same way.
 - **[Lenses](/docs/development/api/lenses): an AI starts with its person's roles.** An AI's seat that never chose its lenses, and whose own Titles bring it none, now starts with the ones its person's Titles bring. `lenses_from` reads `titles` either way. A list it chose wins as before, and a lens it may not see stays unseen.
 - **[Python](/docs/development/python-import) [0.204.0](https://pypi.org/project/onlyworlds/0.204.0/): a mention in an export becomes a link in the text.** In "I left Rose at the Rose" the converted text now says which Rose is the woman and which the inn, from Kanka, LegendKeeper, World Anvil and Notion. A visible text never links something hidden.
 - **[`onlyworlds.bring`](/docs/development/python-import#any-of-them-in-one-call) takes any export in one call.** It tells which app made the file and gives one world file and a report a page can show, in a browser too. A file in the wrong format gets the one to choose instead.
