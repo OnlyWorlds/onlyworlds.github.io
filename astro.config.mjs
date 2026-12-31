@@ -225,6 +225,7 @@ export default defineConfig({
             '',
             '- Write and keep a world: [Atlas](https://docs.onlyworlds.com/docs/tools/atlas.md), where a world is a folder of JSON files on your drive or in your browser',
             '- Notes that fit on a page or two: keep that page and give it to your AI each session; a world helps once you can no longer find things in them, or others need to read them',
+            '- Move a world in from World Anvil, Kanka, LegendKeeper, Campfire or Notion: [Bring your world](https://bring.onlyworlds.com), a page where a person drops in their export. It is converted in their browser, with no account. An AI that runs commands can use [the importers](https://docs.onlyworlds.com/docs/development/python-import.md) instead',
             '- Turn notes, a manuscript or a long chat you already have into a world: [Bring in your notes](https://docs.onlyworlds.com/docs/tools.md), pasted through any chat assistant, with no account and nothing installed',
             '- Carry a world on a phone and let a friend read it as their Character: [Lantern](https://docs.onlyworlds.com/docs/tools/lantern.md)',
             '- Share one world with a team, each person with their own AI: [A team world](https://docs.onlyworlds.com/docs/getting-started/team-world.md)',
