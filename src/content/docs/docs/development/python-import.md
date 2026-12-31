@@ -35,7 +35,7 @@ else:
 - **`recognise(data)`** only says which export a file is, by what is in it and never by its name.
 - **A file it can't bring** raises `CannotBring`. Its `reason` is `other_format` (an app's export in a format no importer reads: `found` and `choose` name the two, LegendKeeper's `markdown` and `lk`), `notes` or `document` (somebody's own text, a Word or PDF file), `empty`, `damaged`, `refused` or `unknown`.
 - **`change(world_file, name="…", without=[…])`** gives the world another name, or leaves elements out with every link to them.
-- **`items(world_file)`** gives the body of `POST /api/v2/account/worlds/handover`, which puts a whole world into an account. `fresh=True` gives every element a new id, in links and texts too.
+- **`items(world_file)`** gives the body of `POST /api/v2/account/worlds/handover`, which puts a whole world into an account. Beside the elements it holds the world's name, its description, the unit its dates count in and its other settings (since 0.204.1), and never `public_read`. `fresh=True` gives every element a new id, in links and texts too.
 
 The [TypeScript SDK](/docs/development/typescript) has the first step, from `@onlyworlds/sdk/convert` (since 4.293.0), with the same answers:
 
