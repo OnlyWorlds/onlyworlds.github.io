@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2026-12-31
 
+- **[Subs](https://subs.onlyworlds.com) opens a whole world and asks who takes the helm.** A link to a world, `https://subs.onlyworlds.com/#/open/` and its id, lists its Characters, with a field to find one. A public world needs no account. Until now a link had to name the Character.
 - **[`ow_wire.py`](/docs/development/agents#ow_wirepy) 0.6.0 says who a message is from in the message profile's words**: "from Mara" is proved, "from Mara (not confirmed)" is not, with the seat or member that wrote it. A script that looked for `(verified)` in a printed line no longer finds it. `thread` no longer loses the messages under a report, and a subject with a line break in it prints on one line. If you keep a copy, download it again.
 - **[Atlas](/docs/tools/atlas#features) 1.157.0: a Location drawn as a Zone counts as on the map**, with no Pin of its own, and whoever is there stands in the middle of the Zone. In a small world a new Object, Creature or Phenomenon now asks how it belongs to the others, as a Character does, and the Web stays on whoever you pressed while you write. A message whose sender nobody can confirm reads "From Ravi (not confirmed)", the [message profile](/docs/schema/profiles/messages)'s words.
 - **[Atlas](/docs/tools/atlas#features) 1.156.0: whoever is at a Location stands beside its Pin on the map**, by name. Say on Gelon's page that he is in Gela, and he stands there. No Pin is made for him.
