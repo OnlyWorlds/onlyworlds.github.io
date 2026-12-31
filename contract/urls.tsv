@@ -77,7 +77,7 @@
 /docs/development/api/proposals	load-bearing	200	toolkit:skills/onlyworlds-update/SKILL.md; source docs/development/api/proposals.mdx (new 2026-10-22)
 /docs/development/api/public	load-bearing	200	toolkit:skills/onlyworlds-start/SKILL.md; source docs/development/api/public.mdx (new 2026-10-23)
 /docs/development/schema	page	200	source docs/development/schema.md
-/docs/development/python-import	page	200	source docs/development/python-import.md (new 2026-11-04, the import tools from the Python page)
+/docs/development/python-import	load-bearing	200	www.onlyworlds.com/workflows/migration (since 2026-12-31); source docs/development/python-import.md (new 2026-11-04)
 /docs/getting-started/	page	200	source docs/getting-started/index.md
 /docs/schema/element_categories	page	200	source docs/schema/element_categories.md
 /docs/schema/element_categories/ability	page	200	source docs/schema/element_categories/ability.md
