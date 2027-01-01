@@ -12,7 +12,7 @@ OnlyWorlds runs a hosted [Model Context Protocol](https://modelcontextprotocol.i
 - **Transport**: streamable HTTP. Point an MCP client at the URL; there is no package to install.
 - MCP clients POST JSON-RPC to that exact URL, with no trailing slash. The server is stateless: each POST stands alone, with no session to open first.
 - **MCP versions**: 2024-11-05, 2025-03-26, 2025-06-18 and 2025-11-25, which open with a handshake, and 2026-07-28 (since 2026-12-07), where each request carries its version and there is none. A client on any of them is offered the same tools.
-- A browser opening the URL gets a short page with the connect commands, and a GET asking for `text/markdown` or `text/plain` gets the same text as Markdown. Any other GET, such as a bare `curl`, answers `405 Method Not Allowed`: the server is up, it only speaks POST.
+- A browser opening the URL gets a short page with the connect commands, and a GET asking for `text/markdown` or `text/plain` gets the same text as Markdown. Any other GET, such as a bare `curl`, answers `401` without a key and `405 Method Not Allowed` with one: the server is up, it only speaks POST.
 - The old npm client (`@onlyworlds/mcp-client`) and the `/mcp/messages/` endpoint are retired. Use the hosted server above.
 
 The server runs on the same schema registry and service layer as the [World API](/docs/development/api-reference): an element read or written through MCP has the same body, validation and permissions as through `/api/v2/`. The tools are shaped for assistants, so paging, filters and errors differ: see [How it differs from REST](#how-it-differs-from-rest).

@@ -148,7 +148,9 @@ Answer with one JSON object and nothing else, in this form:
 - regions: outlines that follow the ink. "what" is one of land, island, wood, hills, mountains, marsh, lake, sea, desert. The main coast is one region of 60 to 150 points; every small island, lake, wood and group of mountains is a region of its own, of 8 to 40 points. Don't repeat the first point at the end.
 - lines: "what" is river, road or border. Follow the ink from one end to the other.
 - Write each name exactly as it is drawn, capitals and accents too. If you can't read one for certain, give your best reading and add "unsure": true. What has no name gets "".
-- Add nothing that isn't drawn.`;
+- Add nothing that isn't drawn.
+
+What comes after, for when I ask: I paste your answer back into the page this text came from (https://docs.onlyworlds.com/drawn-map), and the drawing becomes a world with this map in it. For anything else about OnlyWorlds, https://www.onlyworlds.com/llms.txt is a short page that leads on. If you can't open web pages, say so and give me that address.`;
 
 // The one who asks: a text for the chat that holds the photo; its last words are the form readAnswers takes.
 const QUESTIONS = `We drew a map on paper; the photo is in this chat. Be the one who asks us about it. I hold the phone, read you out to the others at the table, and type what they say.
@@ -169,7 +171,7 @@ For a small child: an animal or somebody to like, and what it's called.
 - Somebody who doesn't want to is skipped, and nobody is asked why.
 - Keep it short enough to be read aloud, in the language we write.
 
-**At the end**, after the second round or when I say "done", give me this and nothing more, so that I can paste it into the page the map came from: one row for every question you asked, in both rounds. The text is exactly what I typed, mistakes and all, and "" where nobody answered. x and y are where the thing stands in the photo, as fractions of its width and height from the top left corner:
+**At the end**, after the second round or when I say "done", give me this and nothing more, so that I can paste it into the page the map came from (https://docs.onlyworlds.com/drawn-map): one row for every question you asked, in both rounds. The text is exactly what I typed, mistakes and all, and "" where nobody answered. x and y are where the thing stands in the photo, as fractions of its width and height from the top left corner:
 [{"x": 0.5, "y": 0.5, "title": "your question, without the name of whoever it was for", "text": "our words"}]`;
 // Somebody to talk to: a text for the same chat, after the questions.
 const VISIT = `We drew a map on paper and made up who lives on it. What we said about it stands in this chat, or I paste it below. I'd like to visit one of them.

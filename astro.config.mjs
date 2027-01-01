@@ -257,7 +257,7 @@ export default defineConfig({
             '- [Schema](https://docs.onlyworlds.com/docs/schema.md) and [fields](https://docs.onlyworlds.com/docs/schema/fields.md); one page per element type, its path `docs/schema/element_categories/<type>.md` with the type in lower case, such as [Character](https://docs.onlyworlds.com/docs/schema/element_categories/character.md)',
             '- [AI seats](https://docs.onlyworlds.com/docs/development/agents.md): the key and secret of a seat, the join link, what to send on every request, in-world messages',
             '- [Your AI in a Claude Code cloud session](https://docs.onlyworlds.com/docs/development/cloud-session.md): a seat whose key the session\'s network holds, for an AI on claude.ai with nothing installed',
-            '- [The LLM guide](https://docs.onlyworlds.com/assets/ow_llm_guide.txt): the whole standard in one text file',
+            '- [The LLM guide](https://docs.onlyworlds.com/assets/ow_llm_guide.txt): one text file to paste into a chat that helps somebody build a tool',
             '- [Agent policy](https://www.onlyworlds.com/agents) (Markdown with `Accept: text/markdown`): what an agent may do in a world, what is asked of it and what the platform keeps',
             '- [OpenAPI document](https://www.onlyworlds.com/api/v2/openapi.json): the API, machine-readable',
           ].join('\n'),
