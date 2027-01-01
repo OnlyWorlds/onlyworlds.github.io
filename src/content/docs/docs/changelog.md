@@ -9,6 +9,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2027-01-01
+
+- **[Atlas](/docs/tools/atlas#keeping-your-world) 1.167.0: a public world opens in a private window.** Where a browser keeps nothing for Atlas, the link to a public world opens it to read, with its pages, its maps and its Web, and nothing stays behind when the tab is closed. And an export from Kanka, World Anvil, LegendKeeper, Campfire or Notion, dropped into Bring in, leads to that app's own line at [Bring your world](https://bring.onlyworlds.com).
+
 ## 2026-12-31
 
 - **[A hand-over loses no element and no answer](/docs/getting-started/keys#a-world-with-its-first-elements).** An id sent twice in one `POST /api/v2/account/worlds/handover` is now a `422` that names both items, where the second used to take the first one's place. And a repeat with the same `Idempotency-Key` answers with the world even when the first answer was lost before the server had kept it, where it was a `500`.

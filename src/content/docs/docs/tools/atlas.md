@@ -53,6 +53,8 @@ Once the world holds more than this first story and its parts, Home shows **Pict
 
 A world kept only in this browser asks for a copy once its first story is whole, or once you have written about what is between two Characters (since 1.151.0): **Download the whole world**, **Move to a folder** or **Make online**. If the browser clears its storage, a world kept only there goes with it.
 
+**In a private window** of Firefox or Safari Atlas can keep nothing. The link to a public world still opens it there, to read (since 1.167.0): its pages, its maps and its Web. Nothing of it stays when you close the tab, and a reload asks again. To keep it, download it as one file in Settings, under **This world**.
+
 ### One file
 
 **Download the whole world** saves the world as a single .zip: elements, pages, notes, charts and images. It leaves out the OnlyWorlds link and its key, and the record of which member and which tool last wrote each element, which a JSON export leaves out too. Hidden elements are in the file, marked hidden: whoever opens it can read them. Atlas says how many there are and asks before it makes this file, a saved JSON or a copied one (since 1.126.1). Atlas opens the file in any browser as a world of its own.
