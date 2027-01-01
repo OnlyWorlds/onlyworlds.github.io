@@ -11,6 +11,8 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2027-01-01
 
+- **[onlyworlds.com](/docs/tools/onlyworlds-com#features) has a News page,** at [onlyworlds.com/news](https://www.onlyworlds.com/news): the larger things you can do now, each with a picture and a button that leads there. It's a feed at `/news.xml` and JSON at `/news.json` too. The Changelog keeps its address and its feed.
+- **[A new world's page](/docs/tools/onlyworlds-com#getting-started) asks what happens between two Characters who want something, and then "And then?".** The answers are paragraphs of one Event, so its `description` can hold blank lines.
 - **[Python](/docs/development/python-import) [0.209.0](https://pypi.org/project/onlyworlds/0.209.0/): `bring`'s report says how many files should stay with their owner.** `stays_home` also counts something hidden in a file no reader shows and a record an app marked private, where `hidden` says 0.
 - **[Folder format](/docs/schema/folders#folders-and-onlyworldscom) 0.3.35, serial 181: what a world file made for somebody else leaves out.** Hidden elements, files that are no element, pictures nothing in it names and every folder whose name begins with a dot, with 40 cases in schema-dist for anyone who writes one. No folder changes by it.
 - **[The sign-in page for OnlyWorlds' own web tools](/docs/development/api/signin#consent-and-revoking) asks "Continue to Atlas?",** and its button reads "Continue to Atlas", with each tool's name. Who is asked, and when, is as before, and so is the page for every other tool.

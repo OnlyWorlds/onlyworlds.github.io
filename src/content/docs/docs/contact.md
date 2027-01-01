@@ -14,6 +14,7 @@ OnlyWorlds is free to use and extend.
 
 - **[Discord](https://discord.gg/twCjqvVBwb).** Chat, feedback and tool requests.
 - **[Feedback](https://www.onlyworlds.com/feedback).** Report issues and request features.
+- **[News](https://www.onlyworlds.com/news).** The larger things you can do now and couldn't before, with an [Atom feed](https://www.onlyworlds.com/news.xml).
 - **[Changelog](https://www.onlyworlds.com/changelog).** What shipped on onlyworlds.com, Atlas, the Obsidian plugin, the toolkit, the TypeScript, Python and Unity SDKs and schema-dist, newest first, with an [Atom feed](https://www.onlyworlds.com/changelog.xml).
 - **[Council](/docs/tools/council).** Delegate your characters to shape the OnlyWorlds standard ([council.onlyworlds.com](https://council.onlyworlds.com)).
 
