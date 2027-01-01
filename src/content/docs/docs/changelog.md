@@ -11,6 +11,8 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2027-01-01
 
+- **[Toolkit](/docs/development/toolkit#skills) [5.32.0](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.32.0): a world from a starter pack has a calendar.** Its dates read as "22 October 2026" beside the number, in Atlas and in any tool that reads calendars. A world set up before gets one when you ask your AI to make its dates show as real dates; no date in it changes.
+- **[Toolkit](/docs/development/toolkit#skills) [5.31.0](https://github.com/OnlyWorlds/toolkit/releases/tag/v5.31.0): an import keeps the days, and who was there.** Notes that count in days keep them, in the world's own calendar. An Event links only those who were present or had a hand in it, something told twice becomes one Event with both sides, and what hasn't happened yet is named "Planned:" or "Possible:".
 - **[Name your world's calendar](/docs/schema/profiles#calendar), and onlyworlds.com says its dates in its words.** With `x_calendar` on the World, the world's page, an element's page, a lens and a published page write "Year 20 BT" beside the number 230, for every reader who may read the calendar. Nothing moves in the API's answers.
 - **[Atlas](/docs/tools/atlas#keeping-your-world) 1.167.0: a public world opens in a private window.** Where a browser keeps nothing for Atlas, the link to a public world opens it to read, with its pages, its maps and its Web, and nothing stays behind when the tab is closed. And an export from Kanka, World Anvil, LegendKeeper, Campfire or Notion, dropped into Bring in, leads to that app's own line at [Bring your world](https://bring.onlyworlds.com).
 
