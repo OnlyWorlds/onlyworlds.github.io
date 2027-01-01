@@ -9,6 +9,10 @@ What changed for developers, newest first: the API on onlyworlds.com, the client
 
 What changed on onlyworlds.com for everyone is on its own [Changelog](https://www.onlyworlds.com/changelog); this page stays the developer log.
 
+## 2027-01-02
+
+- **[Connect your AI](/docs/getting-started/connect-your-ai) says near its top how we see AI in a world:** a lot, a little or none, as long as you don't leave yourself out of it.
+
 ## 2027-01-01
 
 - **What you paste into a chat now says where to go on.** The [LLM guide](/docs/development/llm-guide) and the text on [From a drawing to a world](https://docs.onlyworlds.com/drawn-map) give your assistant one address for everything they don't hold, [onlyworlds.com/llms.txt](https://www.onlyworlds.com/llms.txt). The guide writes out its addresses with `https://`.

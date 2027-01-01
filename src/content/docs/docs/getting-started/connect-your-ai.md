@@ -7,6 +7,8 @@ Once your AI is connected, it can look things up in your worlds and answer from 
 
 Your world needs to be on onlyworlds.com, in your account. If you have no world there yet, [sign up](https://www.onlyworlds.com/accounts/signup/) and start one.
 
+Use AI a lot, a little, or not at all. It's your world. Just don't leave yourself out of it: your own rambles, your scribbles and rough sketches, the odd thing you've carried around for years. And respect other people's work.
+
 ## Connect Claude
 
 1. Open [OnlyWorlds in Claude's connector directory](https://claude.ai/plugins/id/plugin_01UFHAnabJZgP3yqMB94ULC8) and press **Connect**.
