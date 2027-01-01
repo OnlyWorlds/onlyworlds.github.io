@@ -329,9 +329,9 @@ Besides the `api` block, the writer leaves two things out by default and keeps o
 
 - **Who wrote each element.** `created_by`, `changed_by`, `changed_via`, `changed_client` and `doors` record a member's id and a tool's door, which mean nothing to someone the world is handed to, so they are left out; `created_at` and `updated_at` stay. Pass `includeAuthorFields: true` to archive your own world as it is. (Versions before 4.109.0 kept them.) A file whose text writes an integer no double holds (`9007199254740993`, which JavaScript reads as `...992`) travels as written, its author fields with it, so a copy never changes a number (since 4.203.2).
 - **Private records.** Every `records/<producer>/` that `records/RECORDS.json` marks `"private": true` is left out, whole. `writeWorldFile(files, top, { includePrivateRecords: true })` carries them ([private records](/docs/schema/folders#folders-and-onlyworldscom)). (Versions before 4.63.0 carried them.)
-- **Hidden elements stay in.** A world file is a copy, so by default an element file carrying the [hidden](/docs/development/api/hidden) mark travels byte for byte. A tool making a file to hand to someone else passes `{ includeHidden: false }`.
+- **Hidden elements stay in.** A world file is a copy, so by default an element file carrying the [hidden](/docs/development/api/hidden) mark travels byte for byte. A tool making a file to hand to someone else passes `{ includeHidden: false }`: hidden elements stay out, and with them every picture under `media/` that nothing in the file names (since 4.296.0).
 
-`report: r => …` tells you what was left out: it is called once with `{ hiddenLeftOut, authorFieldsLeftOut, unreadLeftOut, unreadPaths }`, the hidden elements and the author-field files left out and, on a share, the files that could not be read as an element, after the archive is made and never on a refusal; the return stays the bytes.
+`report: r => …` tells you what was left out: it is called once with `{ hiddenLeftOut, authorFieldsLeftOut, unreadLeftOut, unreadPaths, mediaLeftOut }`, the hidden elements and the author-field files left out and, on a share, the files that could not be read as an element and the files under `media/` that nothing in it names, after the archive is made and never on a refusal; the return stays the bytes.
 
 The writer refuses a folder the reader would refuse: since 4.212.3 one that holds `world.json`, `elements/` or `spatial/` only in another case (`Spatial/` beside `elements/`, say) throws `name_case` and writes nothing. Before, a full copy left that folder out and a share left out every element.
 
@@ -350,7 +350,8 @@ A private `records/<producer>/` is matched by name after the same fold as a `col
 
 - every element file whose JSON has a top-level `hidden` (anything but absent, `null` or `false`, so `"true"` and `1` count) is left out whole
 - a file under `elements/` or `spatial/` travels only when it was read as an element, and "read as an element" is the [folder reader](#a-world-folder-as-the-source)'s own verdict: a `.json` file directly in a type folder, one JSON object with a non-empty string `id`. Every other file there is left out too, since its mark cannot be told: not UTF-8 JSON (a write cut short, or text after the one JSON value), nested more than 200 deep, holding a number too large for a double, not an object, without an `id`, with another extension (`notes.txt`, `M.JSON`), deeper than a type folder (a hidden element's file moved into `old/` by hand), directly under `elements/`, or in a folder that is no type. The report names these apart, in `unreadLeftOut` and `unreadPaths` (since 4.197.0; 4.196.0 left out only a file in a type folder that it could not parse, earlier versions kept that one too, and 4.195.0 threw on one too deep)
-- an id that two files hold travels in neither file, in one layout or across `elements/` and `spatial/`: which of the two marks is the element's cannot be said, so both are named in `unreadPaths` (since 4.197.0; before, each file was judged by its own mark, and a hidden element's second, unmarked file travelled)
+- of several files with one id, in one layout or across `elements/` and `spatial/`, the one the folder reader serves travels and the others are named in `unreadPaths`. When any of them is hidden none travels, since which file's mark is the element's cannot be said (since 4.296.0; 4.197.0 to 4.295.1 left all of them out, hidden or not)
+- a file under `media/` travels only when something that travels names it (since 4.296.0; before, all of `media/` did, a hidden element's picture too). An element or `world.json` names it when its path, `media/gate.png`, stands in one of its texts, as written or percent-encoded. A Map names its picture by `image_media_id`: the note `<that id>.meta.json` under `media/` holds the picture's `filename`, and the two go together. `mediaLeftOut` lists every other file there, so write its path into the element it belongs to if you want it in the share
 - a copy (no `includeHidden: false`) carries every such file: byte for byte, except that one which is one JSON object loses its author fields, as above (since 4.203.1)
 - nothing else is rewritten: a visible element's link to a hidden one keeps its id
 
@@ -530,7 +531,7 @@ The package also ships `SCHEMA.md` (every field and its meaning, generated) and 
 
 ## Reference
 
-Generated from the types of `@onlyworlds/sdk` 4.295.1, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
+Generated from the types of `@onlyworlds/sdk` 4.296.0, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
 
 ### Client options
 
@@ -628,7 +629,7 @@ Generated from the types of `@onlyworlds/sdk` 4.295.1, the version these docs pi
 
 ### Deprecated names
 
-Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.295.1. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
+Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.296.0. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
 
 | Name | Deprecated since | Leaves in | What its comment says |
 |---|---|---|---|
