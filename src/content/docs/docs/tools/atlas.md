@@ -108,7 +108,7 @@ Link a world to onlyworlds.com to push and pull. The folder stays the source of 
 
 ### Signing in
 
-Settings → OnlyWorlds → **Sign in with OnlyWorlds**: onlyworlds.com asks once whether Atlas may sign in as you, and you come back where you were, signed in. Your email or username and password still work, and an account token can be pasted in under **I have an account token**.
+Settings → OnlyWorlds → **Sign in with OnlyWorlds**: onlyworlds.com asks once, **Continue to Atlas?**, and you come back where you were, signed in. Your email or username and password still work, and an account token can be pasted in under **I have an account token**.
 
 Signed in, your worlds on onlyworlds.com, your own and those shared with you, are listed under the first screen's buttons, and one click opens one.
 
