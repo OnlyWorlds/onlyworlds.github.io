@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2027-01-01
 
+- **[TypeScript](/docs/development/typescript#writing-a-world-file) [4.298.0](https://github.com/OnlyWorlds/sdk/releases/tag/v4.298.0) and [Python](/docs/development/python#what-it-covers) [0.210.0](https://pypi.org/project/onlyworlds/0.210.0/): a new world folder says folder format 0.3.35.** Both packages are on serial 181. Nothing else in a folder changes, and a folder that says 0.3.34 reads as before.
 - **[onlyworlds.com](/docs/tools/onlyworlds-com#features) has a News page,** at [onlyworlds.com/news](https://www.onlyworlds.com/news): the larger things you can do now, each with a picture and a button that leads there. It's a feed at `/news.xml` and JSON at `/news.json` too. The Changelog keeps its address and its feed.
 - **[A new world's page](/docs/tools/onlyworlds-com#getting-started) asks what happens between two Characters who want something, and then "And then?".** The answers are paragraphs of one Event, so its `description` can hold blank lines.
 - **[Python](/docs/development/python-import) [0.209.0](https://pypi.org/project/onlyworlds/0.209.0/): `bring`'s report says how many files should stay with their owner.** `stays_home` also counts something hidden in a file no reader shows and a record an app marked private, where `hidden` says 0.
