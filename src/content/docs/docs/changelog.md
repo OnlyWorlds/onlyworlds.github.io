@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2027-01-01
 
+- **[Name your world's calendar](/docs/schema/profiles#calendar), and onlyworlds.com says its dates in its words.** With `x_calendar` on the World, the world's page, an element's page, a lens and a published page write "Year 20 BT" beside the number 230, for every reader who may read the calendar. Nothing moves in the API's answers.
 - **[Atlas](/docs/tools/atlas#keeping-your-world) 1.167.0: a public world opens in a private window.** Where a browser keeps nothing for Atlas, the link to a public world opens it to read, with its pages, its maps and its Web, and nothing stays behind when the tab is closed. And an export from Kanka, World Anvil, LegendKeeper, Campfire or Notion, dropped into Bring in, leads to that app's own line at [Bring your world](https://bring.onlyworlds.com).
 
 ## 2026-12-31
