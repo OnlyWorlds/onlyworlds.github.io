@@ -767,12 +767,13 @@ const rows = cardFields({
   calendar: cardCalendar(theWorld, bodies), // read once for these bodies, kept for the next card
   unit: worldUnit(theWorld),            // the World's time_basic_unit
 });
-// each row: { field, label, kind: 'text' | 'value' | 'links' | 'none', text, links, missing, trimmed }
+// each row: { field, label, kind: 'text' | 'value' | 'links' | 'none', text, number?, links, missing, trimmed }
 ```
 
 - **Left out**: `name` and `description` (your card draws them itself), `image_url` (an address on any host, never fetched), every key the schema does not name for the type (`id`, `type`, `world`, times, `x_` keys), and every field with no value: an empty or blank string, `null`, an empty list, or a value of the wrong kind.
 - **Text** (`kind: 'text'`) keeps its lines: line ends become `\n`, a run of blank lines becomes one, and both ends are trimmed (`cardLines`). A text field may hold Markdown; the row keeps it as text, and a card that draws it uses [`markdownToHtml`](#markdown-in-text-fields).
 - **A number** (`kind: 'value'`) is written as it is, never rounded. A whole number in a field named `date` or ending in `_date` speaks the world's calendar (`cardCalendar`), else the World's unit and the number (`Year 12`), else the number.
+- **A date that comes with its words** (since 4.295.0): when the element carries [`date_labels`](/docs/development/mcp#dates-in-the-worlds-words), as the MCP server's answers do, `text` is those words and `number` the date as stored, to show beside them: "Year 20 BT" and `230`. They win over the calendar you hand in. Draw them as text, since somebody typed them.
 - **Links** (`kind: 'links'`): each target your `held` answers is its name, else the world's word for its kind and "with no name" (by its supertype first, then its type; the type's own name when the world has none). A target `held` answers null for is counted in `missing`, not drawn. A repeated id counts once.
 - **Trimmed**: a field the server left out for this reader (the element's `x_served_trimmed` names it) keeps a row with `trimmed: true`, `kind: 'none'` when nothing of it was served, so the card can say some of it may be missing.
 
