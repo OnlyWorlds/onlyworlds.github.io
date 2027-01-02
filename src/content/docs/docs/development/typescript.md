@@ -306,7 +306,7 @@ The reader checks the archive's directory before it inflates anything, and refus
 | `not_openable` | not a zip the reader can read: no zip at all, a zip spanned across disks, or a broken entry |
 | `duplicate` | two entries with one name |
 | `collision` | two names that differ only in case or in how their characters are encoded |
-| `name_case` | `world.json`, `elements/` or `spatial/` only in another case, such as `Elements/` with no `elements/` (since 4.204.0; `World.JSON` alone was `not_a_world`) |
+| `name_case` | `world.json`, `elements/` or `spatial/` only in another case, such as `Elements/` with no `elements/` (since 4.204.0; `World.JSON` alone was `not_a_world`). From the writer also `records/RECORDS.json` under another spelling, such as `records.json` (since 4.302.2) |
 | `link` | a link or device entry |
 | `method` | an encrypted entry, or one compressed by a method other than stored or deflate |
 | `name` | a name with a device name, a trailing dot or space, a forbidden character or no UTF-8 flag on non-ASCII |
@@ -333,7 +333,7 @@ Besides the `api` block, the writer leaves two things out by default and keeps o
 
 `report: r => …` tells you what was left out: it is called once with `{ hiddenLeftOut, authorFieldsLeftOut, unreadLeftOut, unreadPaths, mediaLeftOut, toolFilesLeftOut }`, the hidden elements and the author-field files left out and, on a share, the files that could not be read as an element, the files under `media/` that nothing in it names and those of a tool's dot-folder, after the archive is made and never on a refusal; the return stays the bytes.
 
-The writer refuses a folder the reader would refuse: since 4.212.3 one that holds `world.json`, `elements/` or `spatial/` only in another case (`Spatial/` beside `elements/`, say) throws `name_case` and writes nothing. Before, a full copy left that folder out and a share left out every element.
+The writer refuses a folder the reader would refuse: since 4.212.3 one that holds `world.json`, `elements/` or `spatial/` only in another case (`Spatial/` beside `elements/`, say) throws `name_case` and writes nothing. Since 4.302.2 that holds for `records/records.json` too: under that spelling nothing says which records are private, and they all went along. Before, a full copy left that folder out and a share left out every element.
 
 <details>
 <summary>What the writer does, in detail (the folder format's rules)</summary>
@@ -532,7 +532,7 @@ The package also ships `SCHEMA.md` (every field and its meaning, generated) and 
 
 ## Reference
 
-Generated from the types of `@onlyworlds/sdk` 4.302.1, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
+Generated from the types of `@onlyworlds/sdk` 4.302.2, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
 
 ### Client options
 
@@ -630,7 +630,7 @@ Generated from the types of `@onlyworlds/sdk` 4.302.1, the version these docs pi
 
 ### Deprecated names
 
-Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.302.1. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
+Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.302.2. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
 
 | Name | Deprecated since | Leaves in | What its comment says |
 |---|---|---|---|
