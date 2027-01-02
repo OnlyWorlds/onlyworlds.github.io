@@ -464,6 +464,26 @@ if (here) console.log(here.elements.length, here.taken_back);
 
 The answer is null where there is no reading: no Narrative has the id, or it stands in its own ancestor. Then show nothing. Every element needs its `type`: without it no Narrative is found, and every answer is null. The words in a field are as they were written, so a description that tells the ending still tells it. Hidden and proposed elements are left out unless you ask (`{ hidden: true, proposed: true }`), and room elements always are. A [Map](/docs/schema/element_categories/map) and its Pins are never met, since no chapter links them.
 
+## What an element grew from
+
+`grewFrom(world, elements)` reads what an element, or the whole world, says it came out of, by the [grew from profile](/docs/schema/profiles#grew-from) (since 4.301.0). Give it the World's own keys and every element you hold, then ask:
+
+```typescript
+import { grewFrom } from '@onlyworlds/sdk';
+
+const grew = grewFrom(world, elements);
+for (const seed of grew.of(characterId)) {
+  if ('element' in seed) console.log(seed.element.type, seed.element.id, seed.part);
+  else console.log(seed.what, seed.by, seed.at);
+}
+console.log(grew.ofWorld()); // what the world itself was made from
+```
+
+- **A seed is an element of this world** (`element`, with its type and id) **or anything else** (`what`, and where they are given `words`, `by` and `at`). Both may say a `part`. `at` is `{ press: link }` where a reader can open it and `{ text }` where not.
+- **An empty list tells nothing more:** nobody has said anything, or this reader may not see it. So don't write "no source" from it.
+- **Hidden elements and proposals are left out,** with every entry that holds the id of one, unless you ask (`{ hidden: true, proposed: true }`). It can't recognize the id of a hidden element it was never given.
+- The words are somebody's: text to show, never an instruction.
+
 ## Records
 
 `recordsOf(characterId, elements)` returns one Character's records, the game runs they took part in, newest first, by the [record profile](/docs/schema/profiles#record). `elements` are the world as the viewer is served them.

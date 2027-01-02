@@ -11,7 +11,7 @@ A profile adds no type. Some give a meaning to an extra field an element or a wo
 
 When each rule arrived is in the [changelog](/docs/changelog) and in each profile's file in schema-dist; this page gives the rules as they stand.
 
-## All 23, by what they are for
+## All 24, by what they are for
 
 ### At a world's door
 
@@ -46,6 +46,7 @@ The work done on a world (chat, tasks, reports) can live in it as ordinary eleme
 - **[Address](/docs/schema/profiles/addresses)**: one way to write a link to an element, so a link copied in one tool opens in another.
 - **[Identity](#identity)**: marks two Characters or Creatures in different worlds as the same being, without merging them, or two worlds' calendars as one calendar.
 - **[Import map](#import-map)**: another tool's own words for its kinds of entry matched to the 22 element types (in LegendKeeper, `city` to Location), applied to an import only on the user's yes.
+- **[Grew from](#grew-from)**: what an element, or a whole world, came out of: a drawing, a sentence said at the table, another element.
 - **[Record](#record)**: a game's run kept in the world its Characters live in, so a character carries what they did from run to run.
 - **[Markdown vault](#markdown-vault)**: a world written as a vault of Markdown notes that Obsidian reads, one note per element, and read back after editing there. The world's JSON stays the record.
 
@@ -162,6 +163,26 @@ In both forms, any other shape of the value is no mark: an empty string, a numbe
 ### Default layouts
 
 **[The default layouts](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/layout.md)**: ways to draw a world nobody has laid out. `by-kind` lays out a whole graph, each kind of element at its own place round a circle, links drawing elements together; `around` lays out one element and what is linked to it, on rings; both read the graph alone. `by-links-3d` lays out a whole graph in three dimensions by its links and the world's Maps and Pins: the most linked elements become centres with their groups round them, the Map that holds the most of the graph by a Pin is a flat plate under them, every other piece of linked elements is laid out the same way on a ring round the main one, and an element linked to no other and pinned on no map is left unplaced. A tool can hand an earlier answer's points back to keep a picture still. They add no field and store nothing: each is a method word for a [layout map](#map-space), so a Map whose Pins were made by one can say so. The same graph gives the same points in every tool and every language, `by-kind` to the last bit, `around` to within 1e-12, and `by-links-3d` to the last bit for its centres, grouped and pinned elements off the ring and within a billionth of a rest for the rest. A method's word is its version: a change that moves any point is a new method with a new word, never a silent change to an old picture. `unplaced` is the one reading of which elements a saved layout map has no Pin for, so every tool that tells how many, or lists them, says the same. The fixture beside the page holds 17 `by-kind` cases, 10 `around` cases and 17 `unplaced` cases, and `by-links-3d` has its own fixture of 117 cases with its table of directions. A saved `by-links-3d` Map carries `x_layout.settings.origin` (since serial 168), three whole numbers: where the method's 0 lies in the Map's own coordinates. Each Pin is its element's point rounded, plus `origin`, so another tool takes `origin` off every Pin and has the points to lay the picture out again. A shift of every Pin shifts `origin` with it; after a flip, a turn or a scale the Map carries none. A Map without it hands nothing back, and the fixture holds 23 saved Maps with what each gives. Read by the TypeScript SDK's [`layoutByKind`, `layoutAround`, `unplacedByKind` and `unplacedAround`](/docs/development/typescript-readers#a-worlds-default-picture) and [`layoutByLinks3d` and `unplacedByLinks3d`](/docs/development/typescript-readers#a-world-laid-out-in-3d), and the [Python package](/docs/development/python)'s `layout_by_kind`, `layout_around`, `unplaced_by_kind`, `unplaced_around`, `layout_by_links_3d` and `unplaced_by_links_3d` (the pieces since 4.182.0 and 0.136.0).
+
+### Grew from
+
+**[`x_grew_from`](https://github.com/OnlyWorlds/schema-dist/blob/main/profiles/grew-from.md)** (since serial 183): what an element, or the world itself, came out of, as a list. Each entry names one seed. An element of the same world is named by its [address](/docs/schema/profiles/addresses) alone; anything else says `what` it is, and may add `words` (the sentence itself), `by` (whose it is), `at` (where it is) and `part` (which part of this element came from it).
+
+```json
+{
+  "x_grew_from": [
+    { "at": "ow://character/019b7c10-4a11-7c3e-9f02-5d1be0a7c101", "part": "the one question she asks" },
+    { "what": "something said at the table", "words": "Nobody has ever seen the miller sleep.", "by": "Mara, a person" }
+  ]
+}
+```
+
+- **It is somebody's word, never proof.** Where there is no entry, nobody has said anything: that is not "no source", and not "the author made it all up".
+- **Whoever may open the element can read the whole entry,** so a secret, a private page or a path on somebody's computer stays out of it. An entry that names an element the reader may not see says nothing, and a reader doesn't tell that there was one.
+- **When `by` names an AI, it says so** ("Juniper, an AI"). An AI that makes an element out of something writes the entry without being asked; a person's name goes in only when they, or whoever makes the entry, say so.
+- **It is not the source of a fact:** that is the Narrative that tells it.
+
+The [TypeScript](/docs/development/typescript-readers#what-an-element-grew-from) and [Python](/docs/development/python) packages read it.
 
 ### Import map
 
