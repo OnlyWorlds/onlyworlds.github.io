@@ -5,7 +5,7 @@ description: "The OnlyWorlds SDK for Unreal: a C++ source plugin with a Blueprin
 
 The OnlyWorlds SDK for Unreal is a plugin that brings a world into your Unreal game, in Blueprints or C++. You can ship a world with your game, as a world folder or an `.owworld` file, or read it at run time over the [onlyworlds.com API](/docs/development/api-reference). For what a world gives a game, see [Games](/docs/development/games).
 
-The plugin is an early release (0.36.0); its [changelog](https://github.com/OnlyWorlds/unreal-sdk/blob/main/CHANGELOG.md) lists what each version changed. The source is at [OnlyWorlds/unreal-sdk](https://github.com/OnlyWorlds/unreal-sdk), and the [reference](https://github.com/OnlyWorlds/unreal-sdk/blob/main/docs/reference.md) covers every class and Blueprint node, with what each one refuses.
+The plugin is an early release (0.36.1); its [changelog](https://github.com/OnlyWorlds/unreal-sdk/blob/main/CHANGELOG.md) lists what each version changed. The source is at [OnlyWorlds/unreal-sdk](https://github.com/OnlyWorlds/unreal-sdk), and the [reference](https://github.com/OnlyWorlds/unreal-sdk/blob/main/docs/reference.md) covers every class and Blueprint node, with what each one refuses.
 
 ## Install
 
@@ -13,7 +13,7 @@ You need Unreal Engine 5.8 on Windows, and Visual Studio 2022 (17.14 or later) w
 
 Unreal compiles the plugin with your project, so the project must be a C++ project. If yours is Blueprint-only, add one empty C++ class (**Tools → New C++ Class**) to convert it; after that you can keep working in Blueprints.
 
-1. Download `onlyworlds-unreal-0.36.0.zip` from the repository's [Releases](https://github.com/OnlyWorlds/unreal-sdk/releases) page.
+1. Download `onlyworlds-unreal-0.36.1.zip` from the repository's [Releases](https://github.com/OnlyWorlds/unreal-sdk/releases) page.
 2. Unpack it into the `Plugins` folder beside your `.uproject`; make the folder if there is none. The plugin is then at `Plugins/OnlyWorlds/OnlyWorlds.uplugin`.
 3. Open the project. The first open takes a while, since Unreal compiles the plugin.
 4. Check that **OnlyWorlds** is enabled under **Edit → Plugins**.
@@ -119,6 +119,8 @@ In the editor your game reads a world from anywhere in the project. A packaged g
 3. Change the **Path** to `Content/Worlds/hyperion`. It works in the editor and in the packaged game.
 
 A file you download from your own world holds the elements you hid, too, so anyone who has the game could read them. To leave them out, open the file with **Open World File**, call **Share To File** on the world it gives you (since 0.36.0; before, **Pack To File** with **As Share** ticked), and ship the new file. It tells you what stayed out. Start from the `.owworld` file, not the JSON download: the JSON doesn't mark [hidden elements](/docs/development/api/hidden), so a file made from it still holds them, and nothing tells you. Hidden elements go, and since 0.36.0 the pictures nothing in the file names, a tool's own folder and any file beside the world's own. A link to a hidden element keeps its id, and a text that names one still does.
+
+**Private records stay home** in a copy and in a share, as a folder's `records/RECORDS.json` marks them ([private records](/docs/schema/folders#folders-and-onlyworldscom)), unless C++ code passes `include_private`. Since 0.36.1 a world whose list is called anything else, such as `records.json`, is not packed, and the message says which file to rename. Before, such a list counted as none, and every private record went along. **If yours was called that and you have handed on a file this plugin made, look at what is in it:** an `.owworld` is a zip.
 
 Until 0.35.0 a share carried every picture, and **Pack To File** also carried an `.env` that lay inside an `.owworld` somebody had zipped by hand, in a copy and in a share. If you passed on such a file, look inside it with any zip tool, and change the keys if an `.env` is there.
 
