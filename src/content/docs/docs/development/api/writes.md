@@ -192,6 +192,7 @@ A key is held while its request runs, so two sends with it do not both write; th
 | `owner_character` | A Character id in this world (the Character that is the owner), or `null` |
 | `x_…`, `atlas_…`, `shadow_…` | Any JSON value: the world's extension keys (since 2026-10-23). A key sent is set, `null` removes it, and keys not sent are kept. All of them together, with the World's `source`, `producer`, `time_format_names` and `time_format_equivalents` (since 2026-12-21), hold at most 64 KB as compact JSON, else a `422` with `param` `extensions`, or the counted field sent when the write sent no extension key. <!-- limit: extensions_bytes --> An object or array in one may sit at most 16 levels deep, the World record as the first (200 before 2026-12-21), else a `422` naming the key. |
 | `source`, `producer` | An object or `null` each: the [folder's provenance lines](/docs/schema/folders#worldjson), for a tool that makes the world from a folder (`source.world` and `producer.tool` strings when present; an object or array in either at most 16 levels deep, the World record as the first; both count toward the World's 64 KB with its extension keys). Read back under `origin`; `origin` itself is a `422` here. `POST /api/v2/account/worlds` takes the same two, and since 2026-10-31 the extension keys too ([keys](/docs/getting-started/keys#account-tokens)). |
+| `came_in` | Tolerated and ignored: a [keyless read](/docs/development/api/public#the-keyless-reads) of the World may carry it |
 
 ```bash
 curl -s -X PATCH "https://www.onlyworlds.com/api/v2/world" \
