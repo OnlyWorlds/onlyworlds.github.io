@@ -327,7 +327,7 @@ A `collision` is two names that are one after NFC and simple case folding, both 
 
 Besides the `api` block, the writer leaves two things out by default and keeps one in:
 
-- **Who wrote each element.** `created_by`, `changed_by`, `changed_via`, `changed_client` and `doors` record a member's id and a tool's door, which mean nothing to someone the world is handed to, so they are left out; `created_at` and `updated_at` stay. Pass `includeAuthorFields: true` to archive your own world as it is. (Versions before 4.109.0 kept them.) A file whose text writes an integer no double holds (`9007199254740993`, which JavaScript reads as `...992`) travels as written, its author fields with it, so a copy never changes a number (since 4.203.2).
+- **Who wrote each element.** `created_by`, `changed_by`, `changed_via`, `changed_client` and `doors` record a member's id and a tool's door, which mean nothing to someone the world is handed to, so they are left out; `created_at` and `updated_at` stay. Since 4.300.1 `came_in`, which way an element came in, is left out with them, and `world.json` loses its own. Pass `includeAuthorFields: true` to archive your own world as it is. (Versions before 4.109.0 kept them.) A file whose text writes an integer no double holds (`9007199254740993`, which JavaScript reads as `...992`) travels as written, its author fields with it, so a copy never changes a number (since 4.203.2).
 - **Private records.** Every `records/<producer>/` that `records/RECORDS.json` marks `"private": true` is left out, whole. `writeWorldFile(files, top, { includePrivateRecords: true })` carries them ([private records](/docs/schema/folders#folders-and-onlyworldscom)). (Versions before 4.63.0 carried them.)
 - **Hidden elements stay in.** A world file is a copy, so by default an element file carrying the [hidden](/docs/development/api/hidden) mark travels byte for byte. A tool making a file to hand to someone else passes `{ includeHidden: false }`: hidden elements stay out, and with them every picture under `media/` that nothing in the file names (since 4.296.0).
 
@@ -532,7 +532,7 @@ The package also ships `SCHEMA.md` (every field and its meaning, generated) and 
 
 ## Reference
 
-Generated from the types of `@onlyworlds/sdk` 4.300.0, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
+Generated from the types of `@onlyworlds/sdk` 4.300.1, the version these docs pin. The full declarations ship in the package (`dist/index.d.ts`), with `SCHEMA.md` and `AGENTS.md` beside them.
 
 ### Client options
 
@@ -630,7 +630,7 @@ Generated from the types of `@onlyworlds/sdk` 4.300.0, the version these docs pi
 
 ### Deprecated names
 
-Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.300.0. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
+Every name the package's declarations mark `@deprecated`, read from the same files as the tables above: 23 in 4.300.1. Each row is the mark's own comment, to the sentence that names the version the name leaves in. How much notice a change to the API itself gets: [Stability and deprecation](/docs/development/api/stability).
 
 | Name | Deprecated since | Leaves in | What its comment says |
 |---|---|---|---|
