@@ -3,7 +3,7 @@ title: Images
 description: How to host an element's or the world's picture on OnlyWorlds, in three steps.
 ---
 
-An element's or the world's `image_url` takes any URL. To host the image on OnlyWorlds instead, there are three steps. The API never handles the image itself: it issues a ticket, and a separate upload host takes the bytes.
+An element's or the world's `image_url` takes any URL. (In a [world folder](/docs/schema/folders#a-picture-in-the-folder) it may be the path of a file there instead; never send such a path, upload the file.) To host the image on OnlyWorlds instead, there are three steps. The API never handles the image itself: it issues a ticket, and a separate upload host takes the bytes.
 
 ## 1. Get a ticket
 

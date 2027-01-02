@@ -1,13 +1,13 @@
 ---
 title: Import from other apps
-description: "The onlyworlds Python package's importers: Campfire, CartoVox, Kanka, LegendKeeper, Notion and World Anvil, each read into a world folder."
+description: "The onlyworlds Python package's importers: Campfire, CartoVox, Kanka, LegendKeeper, Notion, SillyTavern and World Anvil, each read into a world folder."
 ---
 
 **No terminal?** [Bring your world](https://bring.onlyworlds.com) runs these same importers in your browser, for World Anvil, Kanka, LegendKeeper, Campfire and Notion. Drop in the export; there is nothing to install.
 
-The [`onlyworlds` Python package](/docs/development/python) brings a world in from six other worldbuilding apps: Campfire, CartoVox, Kanka, LegendKeeper, Notion and World Anvil. Each importer is a command (`python -m onlyworlds.<app>`) and a Python function, and each writes a [world folder](/docs/schema/folders) and a report of what it read.
+The [`onlyworlds` Python package](/docs/development/python) brings a world in from six other apps people build worlds in, Campfire, CartoVox, Kanka, LegendKeeper, Notion and World Anvil, and takes the character cards and lorebooks of SillyTavern. Each importer is a command (`python -m onlyworlds.<app>`) and a Python function, and each writes a [world folder](/docs/schema/folders) and a report of what it read.
 
-Install the package first ([Install](/docs/development/python#install)). If you use a coding agent, the [toolkit](/docs/development/toolkit)'s `carry` skill also brings in an export from these apps (CartoVox since 5.26.0).
+Install the package first ([Install](/docs/development/python#install)). If you use a coding agent, the [toolkit](/docs/development/toolkit)'s `carry` skill also brings in an export from the first six (CartoVox since 5.26.0).
 
 **One source, one world.** Every importer makes the world's id and each element's id from the source itself, so importing the same source again gives the same ids. onlyworlds.com refuses an id another world already holds, so one source goes online as one world: a second world made from the same source is refused. For a second one, give every element a new id: `items(world_file, fresh=True)`, [below](#any-of-them-in-one-call).
 
@@ -31,13 +31,33 @@ else:
     print(brought.report["counts"], brought.report["hidden"], "hidden")
 ```
 
-- **`brought.report`** is plain JSON for a page to show: `counts` and `names` by type, `hidden`, `left` (what did not come along), `links` (which elements link each other), `passages` (a few sentences that hold links) and `said`, the importer's own report. `private_marks` says whether that app's export is known to mark what was private there: `kept` for Kanka and LegendKeeper, `none` for Campfire and Notion, whose exports carry no such mark, and `unproven` for World Anvil and CartoVox.
+- **`brought.report`** is plain JSON for a page to show: `counts` and `names` by type, `hidden`, `left` (what did not come along), `links` (which elements link each other), `passages` (a few sentences that hold links) and `said`, the importer's own report. `private_marks` says whether that app's export is known to mark what was private there: `kept` for Kanka and LegendKeeper, `none` for Campfire, Notion and SillyTavern, whose files carry no such mark, and `unproven` for World Anvil and CartoVox.
 - **`brought.report["stays_home"]`** says how many files the one to pass on (below) would leave out, pictures aside (since 0.209.0). Ask it before a page tells somebody that nothing in their file is hidden: `hidden` counts only what was read as an element, so it is 0 where something hidden lies in a file cut short, in one with no id, in a folder that is no type, or in a record the app marked private. It may count a file that was only unreadable, and it is `None` when the file's records don't say which of them are private. For an app whose exports mark nothing (`private_marks` is `none` or `unproven`), 0 doesn't mean that nothing was private there.
+- **`brought.report["instructions"]`** says which elements hold hidden instructions (since 0.214.0): what a SillyTavern card tells the AI, or the card's user, and never shows in the chat. Whoever can read the world can read them, so a page shows this before the world goes online. Each has its `kind` (`system_prompt`, `post_history_instructions`, `creator_notes` or `depth_prompt`) and `at`, the keys that lead to the text in the element's file. The text itself is never in the report:
+
+  ```json
+  {
+    "rows": [
+      {
+        "type": "character",
+        "id": "484593f0-…",
+        "name": "Ilse Varrow",
+        "texts": [
+          { "kind": "creator_notes", "at": ["x_card_creator_notes"] }
+        ]
+      }
+    ],
+    "more": 0
+  }
+  ```
+
+  A depth prompt stands deeper, at `["x_card_extensions", "depth_prompt", "prompt"]`. A step into a list is its number, and a hidden element's row has `"hidden": true`. `more` counts the texts past the bounds: 200 elements, 50 texts of each, and 1,000 letters for the keys that lead to one. So `rows` can be empty while `more` is not 0. The report looks in the elements, so a world file saved and brought back another day still tells; where there is nothing to tell, `rows` is empty.
+- **`brought.report["pictures_in_file"]`** says which pictures lie in the file and so stay behind when the world goes online (since 0.214.0; [a picture in the folder](/docs/schema/folders#a-picture-in-the-folder)): `{"elements": 3, "world": false, "missing": {"count": 1, "examples": ["Ilse"]}}`. `elements` is how many show such a picture, `world` whether the world itself does, and `missing` counts and names (at most 50) those whose path names no file.
 - **`recognise(data)`** only says which export a file is, by what is in it and never by its name.
 - **A file it can't bring** raises `CannotBring`. Its `reason` is `other_format` (an app's export in a format no importer reads: `found` and `choose` name the two, LegendKeeper's `markdown` and `lk`), `notes` or `document` (somebody's own text, a Word or PDF file), `empty`, `damaged`, `refused`, `too_large` or `unknown`. `too_large` (since 0.213.0; before, `refused`) is a file that unpacks to more than 256 MB and more than four times its own size, or a small one that would be written out as far more than it holds. An `.owworld` has the same bound here, where `read_world_file` takes up to 2 GB.
 - **`change(world_file, name="…", without=[…])`** gives the world another name, or leaves elements out with every link to them. What it gives back is still its owner's own copy, with everything hidden or private in it.
 - **`change(world_file, hidden=False)`** makes one to pass on to somebody (since 0.206.0): no [hidden](/docs/development/api/hidden) element, no link to one, and no records an app marked private. Since 0.211.1 nothing else in it names a hidden element either: an entry of an `x_` key that does goes out whole, with the sentence beside the address, `world.json` is read like an element, and a record that names one stays home. Before that, such an entry went along; if you passed on a file made by 0.206.0 to 0.211.0, look in it for the ids of your hidden elements. Of several elements with one id the one a reader shows is in it, and none of them when any is hidden, since an open one may be the copy from before it was hidden. Of the files under `media/` only those something in it names go with it, so a picture only a hidden element shows stays behind, and a list passed as `media_left_out=` receives the rest (since 0.207.0; 0.206.0 kept them all).
-- **`items(world_file)`** gives the body of `POST /api/v2/account/worlds/handover`, which puts a whole world into an account. Beside the elements it holds the world's name, its description, the unit its dates count in and its other settings (since 0.204.1), and never `public_read`. `fresh=True` gives every element a new id, in links and texts too.
+- **`items(world_file)`** gives the body of `POST /api/v2/account/worlds/handover`, which puts a whole world into an account. Beside the elements it holds the world's name, its description, the unit its dates count in and its other settings (since 0.204.1), and never `public_read`. `fresh=True` gives every element a new id, in links and texts too. An `image_url` that is the path of a file in the world file is left out (since 0.214.0), since it would be a broken picture online.
 
 The [TypeScript SDK](/docs/development/typescript) has the first step, from `@onlyworlds/sdk/convert` (since 4.293.0), with the same answers:
 
@@ -49,6 +69,8 @@ const reading = recogniseExport(bytes); // the file's bytes, a Uint8Array
 // { kind: 'wrong-format', app: 'legendkeeper', found: 'markdown', choose: 'lk' }
 // { kind: 'notes', in: 'text' }, or 'world', 'empty', 'damaged', 'unknown'
 ```
+
+It knows the seven apps of this page, `app: 'sillytavern'` since 4.303.0. A picture or a JSON file that is no character card and no lorebook is `unknown`.
 
 ## Campfire
 
@@ -127,7 +149,7 @@ From Python: `import_kanka`.
 
 **Tags.** A tag becomes a Narrative that links what carries it, but a visible tag never links a hidden element (since 0.49.0).
 
-**Pictures** are not imported. An element whose picture is in the export's `gallery/` keeps its reference as `x_kanka_image`, and the report names each one, since an OnlyWorlds picture is a web address and a world folder has no place for image files yet.
+**Pictures** are not imported. An element whose picture is in the export's `gallery/` keeps its reference as `x_kanka_image`, and the report names each one; the picture files stay in your export.
 
 ### Kanka in TypeScript
 
@@ -248,6 +270,42 @@ From Python: `import_notion`. `--plan` prints the same report and writes nothing
 **Nothing is dropped.** Every column the importer could not place is kept as `x_notion_<column>` and named in the report, with every link it could not resolve, so you see what to rename in Notion before the next export.
 
 Ids are stable across exports of the same workspace. Built on the export's shape as seen in practice; a real export is the fixture still to be banked.
+
+## SillyTavern
+
+Reads a character card or a lorebook from [SillyTavern](https://github.com/SillyTavern/SillyTavern), one file, into a world folder, with no AI and no account. Since 0.214.0.
+
+```bash
+python -m onlyworlds.sillytavern CARD.png OUT-DIR [--plan]
+```
+
+From Python: `import_sillytavern`. `--plan` prints the same report and writes nothing. [Atlas](/docs/tools/atlas#getting-started) opens the folder that comes out.
+
+**What goes in.** A character card, as a PNG (a picture with the card's text inside the same file) or as JSON, by the card specs V2 and V3 or in the older flat form. Or a lorebook, which SillyTavern calls World Info, as JSON. `.charx` files and the lorebooks of other apps are not read.
+
+**What becomes what:**
+
+| In SillyTavern | In OnlyWorlds |
+|---|---|
+| The card: name, description, personality | A Character: `name`, `description`, `mentality` |
+| The scenario | A Narrative, its text in `story` |
+| The first message, and each alternate greeting | A Narrative each, its text in `story` |
+| Each entry of a lorebook | A Narrative with supertype `Article`, its text the `description` |
+| The picture of a PNG card | A file in the folder's `media/`, which the Character's `image_url` names |
+
+The scenario, the greetings and the entries of a card's own lorebook link the Character. A lorebook by itself has nobody to link: its world takes the book's name, or else the file's. An entry with no title is named by its first key. A person or a town from a lorebook comes in as a Narrative too, since nothing in the file says which it is.
+
+**What has no field is kept** on the element under `x_card_`: the example messages, the tags, the creator, and for an entry the keys that wake it, its order and its switches (`x_card_keys`, `x_card_enabled`). Settings only SillyTavern knows are kept together in `x_card_other`. An entry you switched off comes along like the rest, and the report counts those. `{{char}}` and `{{user}}` stay as you wrote them. The report names whatever stays behind: an entry with nothing in it, or the older copy of a card's lorebook that SillyTavern keeps in the file when you save that lorebook by itself.
+
+**Hidden instructions come along, and anyone who can read the world can read them.** A card can carry a system prompt, instructions after the chat, a depth prompt and its creator's notes, none of which SillyTavern shows in the chat. They are kept on the Character (`x_card_system_prompt`, `x_card_post_history_instructions`, `x_card_creator_notes`, and the depth prompt in `x_card_extensions`). The report says which the card has and prints none of their text. To keep one to yourself, take it out of the Character's file before you share the world or put it online. Nothing in these files is marked private, so no element comes in hidden.
+
+**The picture comes without the card.** A PNG card holds all of its text, the hidden instructions too, in the picture file. The importer writes the picture anew with the picture alone in it, pixel for pixel, so you can pass that file on. A picture that is broken or cut short stays behind, the report says why, and the card comes in without it. Pictures a card only lists (its `assets`) stay behind too; one with a web address keeps that address in `x_card_assets`.
+
+**An entry that came out of an OnlyWorlds world** gets its element type and its name back. Its id is a new one, and the old one stays beside it in `x_card_element_id`.
+
+**Ids** are made from what is written in the card, so the same file gives the same world again, and a card's PNG and its JSON give the same ids. A card with a sentence changed comes in as a new world: SillyTavern gives a copy of a card the name and the date of the first, so nothing in the file tells an edited card from a second one.
+
+**How far it was tried.** On two cards (each as PNG and JSON) and two lorebooks saved from SillyTavern, and on the example card and lorebook that come with it. A lorebook of some hundred entries that somebody really plays with has not been tried yet.
 
 ## World Anvil
 

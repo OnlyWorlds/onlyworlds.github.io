@@ -1,6 +1,6 @@
 ---
 title: Reading worlds as a tool
-description: "The @onlyworlds/sdk readers that turn a world into what a tool shows: search, lenses, the graph, a world's landing, map space, reading aids, the strand, records, messages, calendars, addresses and the Open with menu."
+description: "The @onlyworlds/sdk readers that turn a world into what a tool shows: search, lenses, the graph, a world's landing, map space, reading aids, the strand, records, messages, calendars, addresses, the picture of an element in a folder and the Open with menu."
 ---
 
 These functions, the readers, are part of [`@onlyworlds/sdk`](/docs/development/typescript). Each takes a world you have already read, as the person who will see the result is served it, and gives back what a tool shows: search hits, a lens's reading, a graph, a first picture, map space, the reading aids, a world's story in miniature, a Character's records, messages, dates and links. The last section draws the Open with menu on a page.
@@ -830,6 +830,32 @@ const html = markdownToHtml(element.description ?? '', {
 
 Not drawn, shown as text: setext headings, indented code, nested quotes, a list inside a quote, link reference definitions, footnotes and bare web addresses. `markdownLinkSpans`, `escapeLinkLabel` and `unescapeLinkLabel` read and write a link's `[label](target)` the same way, for a tool that edits links in a story. `markdownLinkReading(text)` (since 4.263.0) gives more from one pass: `links`, the same as `markdownLinkSpans`; `images`, a Map from a link to the images its label holds; and `openerOf(close)`, the offset of the `[` paired with the `]` at that offset, or -1 when none is, or when no link can open there. Every offset counts in UTF-16 units, as JavaScript's `slice` does.
 
+## The picture of an element in a folder
+
+In a [world folder](/docs/schema/folders) or an `.owworld` file, an element's `image_url` may be the path of a file that lies there, `media/ilse.png`, instead of a web address ([a picture in the folder](/docs/schema/folders#a-picture-in-the-folder)). `ownPictures(paths)` from `@onlyworlds/sdk/folder` (since 4.303.0) takes the paths of the folder's files and gives back a function: hand it an `image_url`, and it answers with the path of the file, or null.
+
+```ts
+import { OwV2Client, readWorldFile } from '@onlyworlds/sdk';
+import { folderFetch, ownPictures } from '@onlyworlds/sdk/folder';
+
+const { files } = readWorldFile(bytes); // the bytes of an .owworld file
+const pictureOf = ownPictures(files.map((f) => f.path));
+
+const client = new OwV2Client({ fetch: folderFetch(files) });
+for await (const el of client.listAll('character')) {
+  const path = pictureOf(el.image_url); // 'media/ilse.png', or null
+  const picture = files.find((f) => f.path === path);
+  if (picture) console.log(el.name, path, `${picture.data.length} bytes`);
+}
+```
+
+- **Null is two answers:** the value is no such path (a web address, or nothing), or it is one and no file is there. `image_url` begins with `media/` in the second case: show no picture then, never a broken one.
+- **The file may be no picture.** `media/letter.txt` is found as well, so look at what the file holds before you draw it. In a page, `URL.createObjectURL(new Blob([picture.data]))` gives an address for an `<img>`.
+- **Never send the path online.** Upload the file with [`uploadImage`](/docs/development/typescript#images) and write the address you get, or leave `image_url` out and say that the picture stayed behind.
+- **On a disk, list `media/` yourself:** `entriesFromDirectory` reads the world and its elements, not the pictures. The list is read once, so make a new function when files come or go.
+
+It also finds a path that is percent-encoded, or that writes an accent another way than the file's name does. Anything but a list of strings is a `TypeError`.
+
 ## A file somebody has, as text
 
 `readText(bytes)` from `@onlyworlds/sdk/text` (since 4.300.0) turns a file with somebody's notes into Markdown: Word (`.docx`), Excel (`.xlsx`), OpenDocument (`.odt`, `.ods`), `.csv`, `.tsv`, Markdown or plain text. It tells them by what is in the file, never by the name. It runs in a browser or in Node and makes no request.
@@ -852,7 +878,7 @@ if (file.ok) {
 - **Where a link leads is in the text**, though a person sees it only by pointing at it. Only `http`, `https` and `mailto` addresses are kept.
 - **`headings`** lists a text's headings, each with the part that stands under it and its length, for a page that takes only some of a long text.
 - **A table** comes as Markdown in `text` and as rows by column in `tables`. `figures` says for each column how many different values and empty cells it has, and names the values while there are at most 20 (`TEXT_FEW_VALUES`). A column of few values in a long table is likely a link to something else.
-- **What it doesn't read has a `reason`**: a PDF, rich text, a saved web page, a file of Apple's Pages, Word and Excel files of before 2007, one with a password. An app's export is `export` with its `app` ([Import from other apps](/docs/development/python-import)), a world file is `world`.
+- **What it doesn't read has a `reason`**: a PDF, rich text, a saved web page, a file of Apple's Pages, Word and Excel files of before 2007, one with a password. An app's export is `export` with its `app` ([Import from other apps](/docs/development/python-import); a SillyTavern character card or lorebook too, since 4.303.0), a world file is `world`.
 
 `sharedDocument(link)` turns the link of a shared Google Doc or Sheet, as it stands in the address bar, into the address a page can fetch by itself, as Markdown or CSV. It is null for any other link, and fetches nothing.
 
