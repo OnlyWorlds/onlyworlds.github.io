@@ -11,6 +11,7 @@ What changed on onlyworlds.com for everyone is on its own [Changelog](https://ww
 
 ## 2027-01-02
 
+- **[Word, Excel and other files as text](/docs/development/typescript-readers#a-file-somebody-has-as-text), in the browser:** `readText` from `@onlyworlds/sdk/text`, in [TypeScript](/docs/development/typescript#install) [4.300.0](https://github.com/OnlyWorlds/sdk/releases/tag/v4.300.0), turns somebody's notes into Markdown with no request. What they hid or deleted in the file stays out and is counted. `sharedDocument` does the first step for a shared Google Doc or Sheet.
 - **[A visitor of an open world](/docs/development/api/public#the-keyless-reads) can see what came in through an AI's seat, where the owner shows it.** A keyless read then carries `came_in` on each element (`seat`, `other` or `before`), and two numbers on the World. Where it is missing, nothing is said about AI. [TypeScript](/docs/development/typescript#install) [4.299.0](https://github.com/OnlyWorlds/sdk/releases/tag/v4.299.0) and [Python](/docs/development/python#what-it-covers) [0.211.0](https://pypi.org/project/onlyworlds/0.211.0/) know the key, on serial 182.
 - **[Connect your AI](/docs/getting-started/connect-your-ai) says near its top how we see AI in a world:** a lot, a little or none, as long as you don't leave yourself out of it.
 
