@@ -374,6 +374,12 @@
     "internal": true,
     "summary": "The home page's scales read nothing this time (POST /front/weigh, the home page's own route). One answer for every reason, and it does not say which."
   },
+  "other_account": {
+    "type": "invalid_request",
+    "status": 409,
+    "internal": true,
+    "summary": "The `account` a page of ours sent is not the one signed in by now (POST /front/first-sort/mine, such a page's own route). Nothing was counted."
+  },
   "ticket_required": {
     "type": null,
     "status": 401,
