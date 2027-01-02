@@ -182,7 +182,7 @@ In both forms, any other shape of the value is no mark: an empty string, a numbe
 - **When `by` names an AI, it says so** ("Juniper, an AI"). An AI that makes an element out of something writes the entry without being asked; a person's name goes in only when they, or whoever makes the entry, say so.
 - **It is not the source of a fact:** that is the Narrative that tells it.
 
-The [TypeScript](/docs/development/typescript-readers#what-an-element-grew-from) and [Python](/docs/development/python) packages read it.
+The [TypeScript](/docs/development/typescript-readers#what-an-element-grew-from) and [Python](/docs/development/python) packages read it, and the [toolkit](/docs/development/toolkit#skills)'s `import` skill writes it (since 5.34.0).
 
 ### Import map
 
